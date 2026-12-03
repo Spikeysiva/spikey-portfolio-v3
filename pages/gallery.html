@@ -458,7 +458,7 @@
 </div>
 
 <!-- Lightbox -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer" aria-hidden="true">
   <button class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
   <div class="lightbox-content">
     <div id="lightbox-visual"></div>
@@ -480,56 +480,91 @@
 
 <script src="../js/main.js"></script>
 <script>
-  // Filter
+  // Accessible category filters
   const filterBtns = document.querySelectorAll('.filter-btn');
   const items = document.querySelectorAll('.gallery-item-full');
 
   filterBtns.forEach(btn => {
+    btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
     btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
+      filterBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
-      const f = btn.dataset.filter;
+      btn.setAttribute('aria-pressed', 'true');
+      const filter = btn.dataset.filter;
       items.forEach(item => {
-        if (f === 'all' || item.dataset.cat === f) {
-          item.style.display = '';
-        } else {
-          item.style.display = 'none';
-        }
+        const visible = filter === 'all' || item.dataset.cat === filter;
+        item.style.display = visible ? '' : 'none';
+        item.setAttribute('aria-hidden', visible ? 'false' : 'true');
+        if (!visible) item.setAttribute('tabindex', '-1');
+        else item.setAttribute('tabindex', '0');
       });
     });
   });
 
-  // Lightbox
+  // Keyboard-operable gallery cards and focus-managed lightbox
   const lightbox = document.getElementById('lightbox');
   const lbClose = document.getElementById('lightbox-close');
   const lbVisual = document.getElementById('lightbox-visual');
   const lbTitle = document.getElementById('lightbox-title');
   const lbDesc = document.getElementById('lightbox-desc');
+  let lightboxTrigger = null;
+  let previousBodyOverflow = '';
 
   items.forEach(item => {
-    item.addEventListener('click', () => {
-      const visual = item.querySelector('.gallery-visual').cloneNode(true);
+    item.setAttribute('role', 'button');
+    item.setAttribute('tabindex', '0');
+    item.setAttribute('aria-haspopup', 'dialog');
+    item.setAttribute('aria-label', 'View ' + (item.dataset.title || 'gallery item'));
+    const openFromCard = () => {
+      const visualSource = item.querySelector('.gallery-visual');
+      if (!visualSource) return;
+      lightboxTrigger = item;
+      const visual = visualSource.cloneNode(true);
       visual.querySelectorAll('.gallery-hover-info').forEach(el => el.remove());
       lbVisual.innerHTML = '';
       lbVisual.appendChild(visual);
-      lbTitle.textContent = item.dataset.title;
-      lbDesc.textContent = item.dataset.desc;
+      lbTitle.textContent = item.dataset.title || '';
+      lbDesc.textContent = item.dataset.desc || '';
+      previousBodyOverflow = document.body.style.overflow;
+      lightbox.setAttribute('aria-hidden', 'false');
       lightbox.classList.add('open');
       document.body.style.overflow = 'hidden';
+      lbClose.focus();
+    };
+    item.addEventListener('click', openFromCard);
+    item.addEventListener('keydown', event => {
+      if (event.target !== item) return;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openFromCard();
+      }
     });
   });
 
   function closeLightbox() {
+    if (!lightbox.classList.contains('open')) return;
     lightbox.classList.remove('open');
-    document.body.style.overflow = '';
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = previousBodyOverflow;
+    if (lightboxTrigger && document.contains(lightboxTrigger)) lightboxTrigger.focus();
   }
 
   lbClose.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
+  lightbox.addEventListener('click', event => {
+    if (event.target === lightbox) closeLightbox();
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeLightbox();
+  document.addEventListener('keydown', event => {
+    if (!lightbox.classList.contains('open')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeLightbox();
+    } else if (event.key === 'Tab') {
+      event.preventDefault();
+      lbClose.focus();
+    }
   });
 </script>
 </body>
