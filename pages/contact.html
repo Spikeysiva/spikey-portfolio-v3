@@ -132,6 +132,11 @@
       border-bottom: 1px solid rgba(255,255,255,0.07);
     }
     .faq-question {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      font: inherit;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -329,41 +334,41 @@
         <h3 class="faq-title">Frequently Asked</h3>
 
         <div class="faq-item">
-          <div class="faq-question" role="button" tabindex="0">
+          <button type="button" class="faq-question" aria-expanded="false">
             What's your typical turnaround time?
             <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-answer">
+          </button>
+          <div class="faq-answer" aria-hidden="true">
             Turnaround depends on the project scope. Simple graphic designs take 1–3 days. Video editing ranges from 3–7 days. Full brand identities take 5–14 days. Rush delivery is available for an additional fee.
           </div>
         </div>
 
         <div class="faq-item">
-          <div class="faq-question" role="button" tabindex="0">
+          <button type="button" class="faq-question" aria-expanded="false">
             What file formats do you deliver?
             <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-answer">
+          </button>
+          <div class="faq-answer" aria-hidden="true">
             For print design: PDF, AI, EPS, and high-res PNG/JPEG. For digital: PNG, JPEG, SVG. For video: MP4, MOV, and transparent WebM for animations. Source files (PSD, AI, AEP, PRPROJ) are always included.
           </div>
         </div>
 
         <div class="faq-item">
-          <div class="faq-question" role="button" tabindex="0">
+          <button type="button" class="faq-question" aria-expanded="false">
             How many revisions do you offer?
             <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-answer">
+          </button>
+          <div class="faq-answer" aria-hidden="true">
             All projects include 2–3 revision rounds as standard. Additional revisions can be arranged depending on the project. I work collaboratively to ensure you're 100% satisfied with the result.
           </div>
         </div>
 
         <div class="faq-item">
-          <div class="faq-question" role="button" tabindex="0">
+          <button type="button" class="faq-question" aria-expanded="false">
             Do you work with international clients?
             <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-answer">
+          </button>
+          <div class="faq-answer" aria-hidden="true">
             Absolutely! I work with clients worldwide through Fiverr and direct collaborations. Communication happens via email or messaging apps, and payments are handled securely.
           </div>
         </div>
@@ -459,16 +464,25 @@
 
 <script src="../js/main.js"></script>
 <script>
-  // FAQ accordion
-  document.querySelectorAll('.faq-question').forEach(q => {
-    q.addEventListener('click', () => {
-      const item = q.closest('.faq-item');
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
-    });
-    q.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); q.click(); }
+  // Accessible single-open FAQ accordion
+  document.querySelectorAll('.faq-question').forEach((button, index) => {
+    const answer = button.nextElementSibling;
+    const answerId = 'contact-faq-answer-' + (index + 1);
+    answer.id = answerId;
+    button.setAttribute('aria-controls', answerId);
+    button.addEventListener('click', () => {
+      const shouldOpen = button.getAttribute('aria-expanded') !== 'true';
+      document.querySelectorAll('.faq-question').forEach(otherButton => {
+        const otherAnswer = otherButton.nextElementSibling;
+        otherButton.setAttribute('aria-expanded', 'false');
+        otherAnswer.setAttribute('aria-hidden', 'true');
+        otherButton.closest('.faq-item').classList.remove('open');
+      });
+      if (shouldOpen) {
+        button.setAttribute('aria-expanded', 'true');
+        answer.setAttribute('aria-hidden', 'false');
+        button.closest('.faq-item').classList.add('open');
+      }
     });
   });
 
