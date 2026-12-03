@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Spikey Siva — Graphic Designer & Visual Creator from Chennai, India. Learn about my journey, skills, and experience." />
+  <title>About — Spikey Siva® Creative Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@400;600;700&family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/design-system.css" />
+  <link rel="stylesheet" href="../css/nav.css" />
+  <link rel="stylesheet" href="../css/sections.css" />
+  <style>
+    .page-hero {
+      padding: calc(var(--nav-h) + 60px) 24px 60px;
+      max-width: 1360px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .about-page-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px var(--section-pad);
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .about-sticky-portrait {
+      position: sticky;
+      top: calc(var(--nav-h) + 24px);
+    }
+    .about-portrait-card {
+      background: var(--paper-primary);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 8px 10px 30px rgba(0,0,0,0.5);
+      transform: rotate(-1deg);
+    }
+    .about-portrait-visual {
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #c8a882 0%, #8a6040 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-portrait-info {
+      padding: 20px 20px 24px;
+      background: var(--paper-primary);
+    }
+    .about-portrait-name {
+      font-family: var(--font-script);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+    .about-portrait-role {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    .about-portrait-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .about-portrait-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--text-dark);
+      color: var(--paper-primary);
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+    /* Right side: content */
+    .about-content-block {
+      margin-bottom: 48px;
+    }
+    .about-content-block h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      letter-spacing: 0.04em;
+      color: var(--text-white);
+      margin-bottom: 16px;
+      position: relative;
+      display: inline-block;
+    }
+    .about-content-block h2::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: -20px;
+      height: 2.5px;
+      background: var(--yellow);
+      border-radius: 1px;
+    }
+    .about-content-block p {
+      color: var(--text-off-white);
+      line-height: 1.75;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    /* Skills bars */
+    .skill-bar { margin-bottom: 20px; }
+    .skill-bar-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .skill-name {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-white);
+    }
+    .skill-pct {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--yellow);
+    }
+    .skill-track {
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--yellow), var(--pink));
+      border-radius: 3px;
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.4,0,0.2,1) 0.3s;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 6px; top: 0; bottom: 0;
+      width: 2px;
+      background: rgba(255,212,0,0.2);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 32px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -26px; top: 6px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 3px solid var(--bg-primary);
+    }
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--yellow);
+      font-weight: 500;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .timeline-title {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 4px;
+    }
+    .timeline-company {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--pink);
+      margin-bottom: 6px;
+    }
+    .timeline-desc {
+      font-size: 0.84rem;
+      color: var(--text-off-white);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .about-page-grid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+      }
+      .about-sticky-portrait { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="../index.html" class="nav__logo">
+      <span class="nav__logo-wordmark">SPIKEY<sup class="nav__logo-reg">®</sup></span>
+      <span class="nav__logo-badge">V3</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="../index.html" class="nav__link">Home</a></li>
+      <li><a href="about.html" class="nav__link active">About</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="services.html" class="nav__link">Services</a></li>
+      <li><a href="gallery.html" class="nav__link">Gallery</a></li>
+      <li><a href="contact.html" class="nav__link">Contact</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a href="contact.html" class="nav__cta">
+        Let's Talk
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+      <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="nav__mobile" id="mobile-menu">
+  <ul>
+    <li><a href="../index.html" class="nav__mobile-link">Home</a></li>
+    <li><a href="about.html" class="nav__mobile-link active">About</a></li>
+    <li><a href="projects.html" class="nav__mobile-link">Projects</a></li>
+    <li><a href="services.html" class="nav__mobile-link">Services</a></li>
+    <li><a href="gallery.html" class="nav__mobile-link">Gallery</a></li>
+    <li><a href="contact.html" class="nav__mobile-link">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="btn-yellow nav__mobile-cta">Let's Talk ↗</a>
+</div>
+
+<!-- Page hero -->
+<div class="page-hero">
+  <span class="section-tag">The person behind the work</span>
+  <h1 class="section-title" style="font-size:clamp(2.5rem,7vw,5rem);">About Me</h1>
+</div>
+
+<!-- Main content -->
+<div class="about-page-grid">
+
+  <!-- Left: portrait sticky card -->
+  <div class="about-sticky-portrait reveal-left">
+    <div class="about-portrait-card">
+      <div class="about-portrait-visual">
+        <!-- Portrait SVG -->
+        <svg viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:85%;height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,0.4))">
+          <rect x="60" y="210" width="180" height="190" rx="10" fill="#1a1a1a"/>
+          <path d="M60 240 Q20 255 28 285 Q34 305 60 295 L60 265" fill="#1a1a1a"/>
+          <path d="M240 240 Q280 255 272 285 Q266 305 240 295 L240 265" fill="#1a1a1a"/>
+          <path d="M60 265 Q90 285 150 275 Q210 265 240 265 L240 295 Q200 315 150 305 Q100 295 60 295 Z" fill="#222"/>
+          <rect x="118" y="182" width="64" height="40" rx="10" fill="#c8a882"/>
+          <ellipse cx="150" cy="158" rx="78" ry="85" fill="#c8a882"/>
+          <path d="M72 138 Q80 78 97 68 Q115 58 133 53 Q152 48 170 53 Q190 58 206 72 Q220 86 225 108 Q229 130 225 150 Q218 122 207 108 Q192 90 177 83 Q163 77 149 77 Q135 77 122 84 Q107 92 97 108 Q88 124 84 145 Z" fill="#1a1a1a"/>
+          <ellipse cx="76" cy="162" rx="12" ry="16" fill="#c8a882"/>
+          <ellipse cx="224" cy="162" rx="12" ry="16" fill="#c8a882"/>
+          <ellipse cx="130" cy="156" rx="13" ry="14" fill="white"/>
+          <ellipse cx="170" cy="156" rx="13" ry="14" fill="white"/>
+          <ellipse cx="131" cy="157" rx="9" ry="10" fill="#1a0a00"/>
+          <ellipse cx="171" cy="157" rx="9" ry="10" fill="#1a0a00"/>
+          <circle cx="134" cy="154" r="3.5" fill="white"/>
+          <circle cx="174" cy="154" r="3.5" fill="white"/>
+          <path d="M118 140 Q130 134 143 138" stroke="#1a0a00" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M157 138 Q170 133 182 138" stroke="#1a0a00" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M148 170 Q155 177 162 174" stroke="#a07858" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M134 196 Q150 208 166 196" stroke="#a07858" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <!-- Pink splash -->
+        <div style="position:absolute;bottom:-30px;left:-30px;width:160px;height:160px;background:var(--pink);border-radius:50%;opacity:0.7;z-index:0;"></div>
+      </div>
+      <div class="about-portrait-info">
+        <div class="about-portrait-name">Spikey Siva</div>
+        <div class="about-portrait-role">Graphic Designer & Visual Creator</div>
+        <div class="about-portrait-tags">
+          <span class="about-portrait-tag">Chennai, India</span>
+          <span class="about-portrait-tag">Fiverr Pro</span>
+          <span class="about-portrait-tag">3+ Years</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Available badge -->
+    <div style="margin-top:16px;display:flex;align-items:center;gap:10px;background:var(--bg-secondary);border:1px solid rgba(34,197,94,0.3);border-radius:6px;padding:12px 16px;">
+      <span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0;animation:pulse-glow 2s ease infinite;box-shadow:0 0 8px rgba(34,197,94,0.6);"></span>
+      <span style="font-size:0.82rem;font-weight:600;color:var(--text-white);">Available for new projects</span>
+    </div>
+  </div>
+
+  <!-- Right: about content -->
+  <div class="about-content">
+
+    <div class="about-content-block reveal">
+      <h2>Who I Am</h2>
+      <p>Hello! I'm <strong style="color:var(--yellow)">Spikey Siva</strong>, a passionate Graphic Designer and Visual Creator based in Chennai, Tamil Nadu, India. With over 3 years of hands-on experience, I specialise in creating bold, eye-catching visuals that communicate and connect.</p>
+      <p>My journey started on YouTube — I taught myself Photoshop, Illustrator, After Effects, and Premiere Pro through tutorials and relentless practice. That self-taught foundation gave me a deep appreciation for craft and a hunger to constantly improve.</p>
+      <p>Today I work full-time as a freelance creative on Fiverr, helping businesses and creators bring their ideas to life through thoughtful design and storytelling.</p>
+    </div>
+
+    <div class="about-content-block reveal" id="skills">
+      <h2>Skills</h2>
+      <div class="skill-bar reveal">
+        <div class="skill-bar-header"><span class="skill-name">Graphic Design</span><span class="skill-pct">95%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="95"></div></div>
+      </div>
+      <div class="skill-bar reveal">
+        <div class="skill-bar-header"><span class="skill-name">Video Editing</span><span class="skill-pct">90%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+      </div>
+      <div class="skill-bar reveal">
+        <div class="skill-bar-header"><span class="skill-name">Motion Graphics (After Effects)</span><span class="skill-pct">80%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
+      </div>
+      <div class="skill-bar reveal">
+        <div class="skill-bar-header"><span class="skill-name">Brand Identity Design</span><span class="skill-pct">88%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
+      </div>
+      <div class="skill-bar reveal">
+        <div class="skill-bar-header"><span class="skill-name">Social Media Content</span><span class="skill-pct">92%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="92"></div></div>
+      </div>
+      <div class="skill-bar reveal">
+        <div class="skill-bar-header"><span class="skill-name">Packaging Design</span><span class="skill-pct">82%</span></div>
+        <div class="skill-track"><div class="skill-fill" data-width="82"></div></div>
+      </div>
+    </div>
+
+    <div class="about-content-block reveal" id="experience">
+      <h2>Work Experience</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2024 – Present</div>
+          <div class="timeline-title">Freelance Graphic Designer</div>
+          <div class="timeline-company">Fiverr — Full Time</div>
+          <p class="timeline-desc">Delivering high-quality graphic design, video editing, and branding services to global clients. Consistently maintaining 5-star ratings with 200+ completed orders.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2022 – 2024</div>
+          <div class="timeline-title">Visual Content Creator</div>
+          <div class="timeline-company">Freelance — Various Clients</div>
+          <p class="timeline-desc">Creating social media graphics, YouTube thumbnails, poster designs, and motion content for clients across India and internationally.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">2021 – 2022</div>
+          <div class="timeline-title">Self-Study & Portfolio Building</div>
+          <div class="timeline-company">YouTube & Online Learning</div>
+          <p class="timeline-desc">Mastered Adobe Creative Suite through dedicated self-study, building a strong portfolio from personal projects and pro-bono work.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-content-block reveal" id="education">
+      <h2>Education</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2019 – 2024</div>
+          <div class="timeline-title">Self-Taught Design Education</div>
+          <div class="timeline-company">YouTube & Online Resources</div>
+          <p class="timeline-desc">Acquired comprehensive design skills through YouTube tutorials, online courses, and consistent practice. Covering Adobe Photoshop, Illustrator, After Effects, Premiere Pro, and more.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="reveal" style="display:flex;gap:16px;flex-wrap:wrap;padding-top:8px;">
+      <a href="contact.html" class="btn-yellow" style="font-size:0.9rem;padding:12px 24px;">
+        Work With Me
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+      <a href="projects.html" class="btn-outline" style="font-size:0.9rem;padding:12px 24px;">
+        See My Work →
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Footer (abbreviated) -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2024 <span>Spikey Siva</span>. Designed & built with ♥ in Chennai.</p>
+      <button class="footer__back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  // Animate skill bars
+  const fills = document.querySelectorAll('.skill-fill');
+  const skillObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const pct = e.target.dataset.width;
+        e.target.style.width = pct + '%';
+        skillObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  fills.forEach(f => skillObs.observe(f));
+</script>
+</body>
+</html>

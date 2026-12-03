@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gallery — Spikey Siva's design work. Posters, branding, packaging, video stills, social media content, and motion graphics." />
+  <title>Gallery — Spikey Siva® Creative Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@400;600;700&family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/design-system.css" />
+  <link rel="stylesheet" href="../css/nav.css" />
+  <link rel="stylesheet" href="../css/sections.css" />
+  <style>
+    .gallery-page-wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: calc(var(--nav-h) + 60px) 24px var(--section-pad);
+    }
+    .gallery-page-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    /* Filter bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 8px 18px;
+      border-radius: 4px;
+      border: 1.5px solid rgba(255,255,255,0.12);
+      background: transparent;
+      color: var(--text-off-white);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--text-dark);
+    }
+
+    /* Gallery masonry */
+    .gallery-masonry {
+      columns: 4;
+      column-gap: 12px;
+    }
+    .gallery-item-full {
+      break-inside: avoid;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      background: var(--bg-secondary);
+      transition: var(--transition);
+    }
+    .gallery-item-full:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.6);
+      z-index: 2;
+    }
+    .gallery-visual {
+      width: 100%;
+      display: block;
+    }
+    .gallery-visual.r43 { aspect-ratio: 4/3; }
+    .gallery-visual.r11 { aspect-ratio: 1; }
+    .gallery-visual.r34 { aspect-ratio: 3/4; }
+    .gallery-visual.r169 { aspect-ratio: 16/9; }
+    .gallery-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .gallery-hover-info {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      transition: var(--transition);
+      padding: 16px;
+    }
+    .gallery-item-full:hover .gallery-hover-info { opacity: 1; }
+    .gallery-hover-cat {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--yellow);
+    }
+    .gallery-hover-title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: var(--text-white);
+      text-align: center;
+    }
+    .gallery-hover-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--yellow);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-dark);
+      margin-top: 4px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+      transition: var(--transition);
+    }
+    .lightbox-close:hover { color: var(--yellow); transform: rotate(90deg); }
+    .lightbox-content {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 8px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .lightbox-content svg, .lightbox-content img {
+      max-width: 100%;
+      max-height: 75vh;
+      border-radius: 6px;
+    }
+    .lightbox-info {
+      margin-top: 16px;
+    }
+    .lightbox-info h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      letter-spacing: 0.04em;
+      color: white;
+    }
+    .lightbox-info p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 1100px) { .gallery-masonry { columns: 3; } }
+    @media (max-width: 768px) { .gallery-masonry { columns: 2; } }
+    @media (max-width: 480px) { .gallery-masonry { columns: 1; } }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="../index.html" class="nav__logo">
+      <span class="nav__logo-wordmark">SPIKEY<sup class="nav__logo-reg">®</sup></span>
+      <span class="nav__logo-badge">V3</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="../index.html" class="nav__link">Home</a></li>
+      <li><a href="about.html" class="nav__link">About</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="services.html" class="nav__link">Services</a></li>
+      <li><a href="gallery.html" class="nav__link active">Gallery</a></li>
+      <li><a href="contact.html" class="nav__link">Contact</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a href="contact.html" class="nav__cta">Let's Talk <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav__mobile" id="mobile-menu">
+  <ul>
+    <li><a href="../index.html" class="nav__mobile-link">Home</a></li>
+    <li><a href="about.html" class="nav__mobile-link">About</a></li>
+    <li><a href="projects.html" class="nav__mobile-link">Projects</a></li>
+    <li><a href="services.html" class="nav__mobile-link">Services</a></li>
+    <li><a href="gallery.html" class="nav__mobile-link active">Gallery</a></li>
+    <li><a href="contact.html" class="nav__mobile-link">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="btn-yellow nav__mobile-cta">Let's Talk ↗</a>
+</div>
+
+<div class="gallery-page-wrap">
+  <div class="gallery-page-header">
+    <span class="section-tag">My Work</span>
+    <h1 class="section-title">Gallery</h1>
+  </div>
+
+  <!-- Filter bar -->
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="poster">Poster</button>
+    <button class="filter-btn" data-filter="branding">Branding</button>
+    <button class="filter-btn" data-filter="social">Social Media</button>
+    <button class="filter-btn" data-filter="video">Video</button>
+    <button class="filter-btn" data-filter="packaging">Packaging</button>
+    <button class="filter-btn" data-filter="motion">Motion</button>
+  </div>
+
+  <!-- Gallery masonry grid -->
+  <div class="gallery-masonry" id="gallery-masonry">
+
+    <!-- Item 1 -->
+    <div class="gallery-item-full reveal" data-cat="poster" data-title="Event Poster Vol.1" data-desc="Poster Design">
+      <div class="gallery-visual r34" style="background:linear-gradient(160deg,#2b0a3d 0%,#080808 100%);">
+        <svg viewBox="0 0 240 320" fill="none" style="width:80%;height:auto">
+          <rect x="10" y="10" width="220" height="300" rx="4" fill="none" stroke="rgba(255,0,107,0.3)" stroke-width="1.5"/>
+          <text x="120" y="90" text-anchor="middle" fill="rgba(255,0,107,0.6)" font-family="'Bebas Neue',sans-serif" font-size="30" letter-spacing="3">DESIGN</text>
+          <text x="120" y="145" text-anchor="middle" fill="rgba(255,212,0,0.5)" font-family="'Permanent Marker',cursive" font-size="24">EVENT</text>
+          <text x="120" y="195" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="'Space Grotesk',sans-serif" font-size="11" letter-spacing="2">CHENNAI</text>
+        </svg>
+        <div class="gallery-hover-info">
+          <span class="gallery-hover-cat">Poster Design</span>
+          <span class="gallery-hover-title">Event Poster Vol.1</span>
+          <div class="gallery-hover-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M14 10l6.1-6.1M9 21H3v-6M10 14l-6.1 6.1"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 2 -->
+    <div class="gallery-item-full reveal" data-cat="branding" data-title="SPIKEY® Logo" data-desc="Brand Identity">
+      <div class="gallery-visual r43" style="background:linear-gradient(135deg,#111 0%,#1a1a1a 100%);">
+        <svg viewBox="0 0 320 240" fill="none" style="width:85%;height:auto">
+          <text x="160" y="130" text-anchor="middle" fill="rgba(255,212,0,0.6)" font-family="'Permanent Marker',cursive" font-size="52">SPIKEY</text>
+          <text x="160" y="175" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="'Bebas Neue',sans-serif" font-size="18" letter-spacing="8">CREATIVE STUDIO</text>
+        </svg>
+        <div class="gallery-hover-info">
+          <span class="gallery-hover-cat">Branding</span>
+          <span class="gallery-hover-title">SPIKEY® Logo Design</span>
+          <div class="gallery-hover-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M14 10l6.1-6.1M9 21H3v-6M10 14l-6.1 6.1"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 3 -->
+    <div class="gallery-item-full reveal" data-cat="social" data-title="Instagram Carousel" data-desc="Social Media">
+      <div class="gallery-visual r11" style="background:linear-gradient(135deg,#2b1700 0%,#0a0a0a 100%);">
+        <svg viewBox="0 0 300 300" fill="none" style="width:85%;height:auto">
+          <rect x="10" y="10" width="130" height="130" rx="8" fill="rgba(255,154,0,0.2)" stroke="rgba(255,154,0,0.3)" stroke-width="1.5"/>
+          <rect x="160" y="10" width="130" height="130" rx="8" fill="rgba(255,0,107,0.2)" stroke="rgba(255,0,107,0.3)" stroke-width="1.5"/>
+          <rect x="10" y="160" width="130" height="130" rx="8" fill="rgba(37,138,203,0.2)" stroke="rgba(37,138,203,0.3)" stroke-width="1.5"/>
+          <rect x="160" y="160" width="130" height="130" rx="8" fill="rgba(255,212,0,0.2)" stroke="rgba(255,212,0,0.3)" stroke-width="1.5"/>
+        </svg>
+        <div class="gallery-hover-info">
+          <span class="gallery-hover-cat">Social Media</span>
+          <span class="gallery-hover-title">Instagram Carousel</span>
+          <div class="gallery-hover-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M14 10l6.1-6.1M9 21H3v-6M10 14l-6.1 6.1"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 4 -->
+    <div class="gallery-item-full reveal" data-cat="packaging" data-title="Product Packaging" data-desc="Packaging Design">
+      <div class="gallery-visual r34" style="background:linear-gradient(160deg,#c43e1c 0%,#1a0800 100%);">
+        <svg viewBox="0 0 240 320" fill="none" style="width:60%;height:auto">
+          <rect x="20" y="10" width="200" height="300" rx="8" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <rect x="40" y="30" width="160" height="260" rx="4" fill="rgba(255,255,255,0.05)"/>
+          <text x="120" y="170" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="'Bebas Neue',sans-serif" font-size="18" letter-spacing="4">SPIKEY®</text>
+          <text x="120" y="195" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="'Space Grotesk',sans-serif" font-size="9" letter-spacing="2">PREMIUM</text>
+        </svg>
+        <div class="gallery-hover-info">
+          <span class="gallery-hover-cat">Packaging</span>
+          <span class="gallery-hover-title">Product Packaging Design</span>
+          <div class="gallery-hover-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M14 10l6.1-6.1M9 21H3v-6M10 14l-6.1 6.1"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 5 -->
+    <div class="gallery-item-full reveal" data-cat="video" data-title="Video Thumbnail" data-desc="Video Design">
+      <div class="gallery-visual r169" style="background:linear-gradient(135deg,#001e36 0%,#0a0a1a 100%);">
+        <svg viewBox="0 0 320 180" fill="none" style="width:90%;height:auto">
+          <rect x="5" y="5" width="310" height="170" rx="4" fill="rgba(255,0,0,0.08)"/>
+          <polygon points="135,60 185,90 135,120" fill="rgba(255,212,0,0.8)"/>
+          <text x="160" y="150" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="'Bebas Neue',sans-serif" font-size="12" letter-spacing="2">YOUTUBE THUMBNAIL</text>
+        </svg>
+        <div class="gallery-hover-info">
+          <span class="gallery-hover-cat">Video</span>
+          <span class="gallery-hover-title">YouTube Thumbnail</span>
+          <div class="gallery-hover-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M14 10l6.1-6.1M9 21H3v-6M10 14l-6.1 6.1"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 6 -->
+    <div class="gallery-item-full reveal" data-cat="motion" data-title="Logo Animation" data-desc="Motion Graphics">
+      <div class="gallery-visual r43" style="background:linear-gradient(135deg,#001a30 0%,#080808 100%);">
+        <svg viewBox="0 0 320 240" fill="none" style="width:80%;height:auto">
+          <circle cx="160" cy="120" r="80" stroke="rgba(37,138,203,0.3)" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+          <circle cx="160" cy="120" r="55" stroke="rgba(255,212,0,0.3)" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+          <circle cx="160" cy="120" r="30" fill="rgba(255,212,0,0.1)" stroke="rgba(255,212,0,0.4)" stroke-width="1.5"/>
+          <text x="160" y="125" text-anchor="middle" fill="rgba(255,212,0,0.6)" font-family="'Permanent Marker',cursive" font-size="13">SP</text>
+        </svg>
+        <div class="gallery-hover-info">
+          <span class="gallery-hover-cat">Motion Graphics</span>
+          <span class="gallery-hover-title">Logo Animation</span>
+          <div class="gallery-hover-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M14 10l6.1-6.1M9 21H3v-6M10 14l-6.1 6.1"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 7 -->
+    <div class="gallery-item-full reveal" data-cat="poster" data-title="Brand Poster" data-desc="Poster Design">
+      <div class="gallery-visual r43" style="background:linear-gradient(160deg,#0d0020 0%,#080808 100%);">
+        <svg viewBox="0 0 320 240" fill="none" style="width:85%;height:auto">
+          <rect x="20" y="20" width="280" height="200" rx="6" fill="rgba(255,0,107,0.07)" stroke="rgba(255,0,107,0.2)" stroke-width="1.5"/>
+          <text x="160" y="110" text-anchor="middle" fill="rgba(255,0,107,0.5)" font-family="'Permanent Marker',cursive" font-size="38">BOLD</text>
+          <text x="160" y="150" text-anchor="middle" fill="rgba(255,212,0,0.4)" font-family="'Bebas Neue',sans-serif" font-size="16" letter-spacing="6">BY SPIKEY SIVA</text>
+        </svg>
+        <div class="gallery-hover-info">
+          <span class="gallery-hover-cat">Poster Design</span>
+          <span class="gallery-hover-title">Brand Poster</span>
+          <div class="gallery-hover-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M14 10l6.1-6.1M9 21H3v-6M10 14l-6.1 6.1"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 8 -->
+    <div class="gallery-item-full reveal" data-cat="social" data-title="Story Template" data-desc="Social Media">
+      <div class="gallery-visual r34" style="background:linear-gradient(135deg,#001e36 0%,#0a0a0a 100%);">
+        <svg viewBox="0 0 240 320" fill="none" style="width:65%;height:auto">
+          <rect x="10" y="10" width="220" height="300" rx="12" fill="rgba(37,138,203,0.1)" stroke="rgba(37,138,203,0.2)" stroke-width="1.5"/>
+          <circle cx="120" cy="80" r="40" fill="rgba(37,138,203,0.15)" stroke="rgba(37,138,203,0.3)" stroke-width="1.5"/>
+          <text x="120" y="170" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-family="'Caveat',cursive" font-size="18" font-weight="700">Your Name</text>
+          <rect x="30" y="200" width="180" height="4" rx="2" fill="rgba(255,255,255,0.1)"/>
+          <rect x="30" y="215" width="130" height="3" rx="1" fill="rgba(255,255,255,0.07)"/>
+          <rect x="40" y="260" width="160" height="36" rx="6" fill="rgba(37,138,203,0.3)"/>
+          <text x="120" y="283" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="'Bebas Neue',sans-serif" font-size="13" letter-spacing="2">FOLLOW NOW</text>
+        </svg>
+        <div class="gallery-hover-info">
+          <span class="gallery-hover-cat">Social Media</span>
+          <span class="gallery-hover-title">Instagram Story Template</span>
+          <div class="gallery-hover-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M14 10l6.1-6.1M9 21H3v-6M10 14l-6.1 6.1"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 9 -->
+    <div class="gallery-item-full reveal" data-cat="branding" data-title="Color System" data-desc="Brand Identity">
+      <div class="gallery-visual r11" style="background:#111">
+        <svg viewBox="0 0 300 300" fill="none" style="width:85%;height:auto">
+          <rect x="10" y="10" width="85" height="85" rx="6" fill="#FFD400"/>
+          <rect x="107" y="10" width="85" height="85" rx="6" fill="#FF006B"/>
+          <rect x="204" y="10" width="85" height="85" rx="6" fill="#E83E35"/>
+          <rect x="10" y="107" width="85" height="85" rx="6" fill="#258ACB"/>
+          <rect x="107" y="107" width="85" height="85" rx="6" fill="#F3E5C5"/>
+          <rect x="204" y="107" width="85" height="85" rx="6" fill="#080808" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <rect x="10" y="204" width="85" height="85" rx="6" fill="#151515" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <rect x="107" y="204" width="85" height="85" rx="6" fill="#17120F"/>
+          <rect x="204" y="204" width="85" height="85" rx="6" fill="#F7F5F0"/>
+        </svg>
+        <div class="gallery-hover-info">
+          <span class="gallery-hover-cat">Branding</span>
+          <span class="gallery-hover-title">Color System Design</span>
+          <div class="gallery-hover-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M14 10l6.1-6.1M9 21H3v-6M10 14l-6.1 6.1"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 10 -->
+    <div class="gallery-item-full reveal" data-cat="video" data-title="Promo Video Still" data-desc="Video Editing">
+      <div class="gallery-visual r169" style="background:linear-gradient(135deg,#001e36 0%,#0a0a0a 100%);">
+        <svg viewBox="0 0 320 180" fill="none" style="width:90%;height:auto">
+          <rect x="5" y="5" width="310" height="170" rx="4"/>
+          <rect x="5" y="140" width="310" height="35" fill="rgba(0,0,0,0.6)"/>
+          <rect x="10" y="150" width="90" height="4" rx="2" fill="rgba(255,212,0,0.6)"/>
+          <rect x="10" y="160" width="50" height="3" rx="1" fill="rgba(255,255,255,0.3)"/>
+          <circle cx="160" cy="78" r="30" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <polygon points="150,65 175,78 150,91" fill="rgba(255,255,255,0.4)"/>
+        </svg>
+        <div class="gallery-hover-info">
+          <span class="gallery-hover-cat">Video</span>
+          <span class="gallery-hover-title">Promo Video Still</span>
+          <div class="gallery-hover-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M14 10l6.1-6.1M9 21H3v-6M10 14l-6.1 6.1"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 11 -->
+    <div class="gallery-item-full reveal" data-cat="motion" data-title="Kinetic Type" data-desc="Motion Graphics">
+      <div class="gallery-visual r43" style="background:linear-gradient(160deg,#0d0020 0%,#080808 100%);">
+        <svg viewBox="0 0 320 240" fill="none" style="width:85%;height:auto">
+          <text x="160" y="90" text-anchor="middle" fill="rgba(255,212,0,0.6)" font-family="'Permanent Marker',cursive" font-size="40">KINETIC</text>
+          <text x="160" y="145" text-anchor="middle" fill="rgba(255,0,107,0.5)" font-family="'Bebas Neue',sans-serif" font-size="30" letter-spacing="8">TYPE</text>
+          <line x1="40" y1="162" x2="280" y2="162" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <text x="160" y="185" text-anchor="middle" fill="rgba(255,255,255,0.2)" font-family="'Space Grotesk',sans-serif" font-size="10" letter-spacing="4">MOTION GRAPHICS</text>
+        </svg>
+        <div class="gallery-hover-info">
+          <span class="gallery-hover-cat">Motion</span>
+          <span class="gallery-hover-title">Kinetic Typography</span>
+          <div class="gallery-hover-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M14 10l6.1-6.1M9 21H3v-6M10 14l-6.1 6.1"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Item 12 -->
+    <div class="gallery-item-full reveal" data-cat="poster" data-title="Typography Poster" data-desc="Poster Design">
+      <div class="gallery-visual r11" style="background:linear-gradient(135deg,#111 0%,#0a0a0a 100%);">
+        <svg viewBox="0 0 300 300" fill="none" style="width:85%;height:auto">
+          <text x="150" y="80" text-anchor="middle" fill="rgba(255,255,255,0.1)" font-family="'Bebas Neue',sans-serif" font-size="28" letter-spacing="8">DESIGN</text>
+          <text x="150" y="155" text-anchor="middle" fill="rgba(255,212,0,0.6)" font-family="'Permanent Marker',cursive" font-size="52">TYPE</text>
+          <text x="150" y="210" text-anchor="middle" fill="rgba(255,0,107,0.5)" font-family="'Bebas Neue',sans-serif" font-size="20" letter-spacing="4">MATTERS</text>
+          <line x1="50" y1="240" x2="250" y2="240" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        </svg>
+        <div class="gallery-hover-info">
+          <span class="gallery-hover-cat">Poster</span>
+          <span class="gallery-hover-title">Typography Poster</span>
+          <div class="gallery-hover-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M14 10l6.1-6.1M9 21H3v-6M10 14l-6.1 6.1"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
+  <div class="lightbox-content">
+    <div id="lightbox-visual"></div>
+    <div class="lightbox-info">
+      <h3 id="lightbox-title"></h3>
+      <p id="lightbox-desc"></p>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2024 <span>Spikey Siva</span>. Designed & built with ♥ in Chennai.</p>
+      <button class="footer__back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  // Filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.gallery-item-full');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      items.forEach(item => {
+        if (f === 'all' || item.dataset.cat === f) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lbClose = document.getElementById('lightbox-close');
+  const lbVisual = document.getElementById('lightbox-visual');
+  const lbTitle = document.getElementById('lightbox-title');
+  const lbDesc = document.getElementById('lightbox-desc');
+
+  items.forEach(item => {
+    item.addEventListener('click', () => {
+      const visual = item.querySelector('.gallery-visual').cloneNode(true);
+      visual.querySelectorAll('.gallery-hover-info').forEach(el => el.remove());
+      lbVisual.innerHTML = '';
+      lbVisual.appendChild(visual);
+      lbTitle.textContent = item.dataset.title;
+      lbDesc.textContent = item.dataset.desc;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+</body>
+</html>
