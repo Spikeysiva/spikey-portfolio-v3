@@ -231,14 +231,36 @@
   filter: grayscale(100%) contrast(1.1);
   position: relative;
   z-index: 2;
+  display: block;
+  border-radius: 4px;
 }
 
-/* Portrait placeholder (when no real image) */
-.hero__portrait-placeholder {
-  width: 320px;
-  height: 420px;
-  position: relative;
-  z-index: 2;
+/* Portrait missing-file fallback */
+.hero__portrait-fallback {
+  width: 100%;
+  height: 100%;
+  border: 2px dashed rgba(255,255,255,0.15);
+  border-radius: 8px;
+  display: none;        /* shown via onerror JS */
+  align-items: center;
+  justify-content: center;
+}
+.hero__portrait-fallback-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+}
+.hero__portrait-fallback-inner span {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.3);
+  font-family: var(--font-mono);
+  line-height: 1.6;
+}
+.hero__portrait-fallback-inner code {
+  color: var(--yellow);
 }
 
 /* ---- Checklist card (floating) --------------------------- */

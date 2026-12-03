@@ -367,3 +367,168 @@ body::before {
   opacity: 1;
   transform: translateX(0);
 }
+
+/* ============================================================
+   ACCESSIBILITY & REDUCED-MOTION
+   ============================================================ */
+
+/* Respect prefers-reduced-motion for all transitions/animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Reveal elements immediately — no scroll animation */
+  .reveal,
+  .reveal-left,
+  .reveal-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+
+  .hero__blob,
+  .hero__crown,
+  .hero__deco-splat,
+  .hero__checklist-card,
+  .hero__tool-card {
+    animation: none !important;
+  }
+
+  html { scroll-behavior: auto; }
+}
+
+/* Focus ring — visible for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Skip-to-content link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  background: var(--yellow);
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 8px 16px;
+  border-radius: 0 0 4px 4px;
+  z-index: 10001;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* ============================================================
+   MOBILE LAYOUT IMPROVEMENTS (375–1024px)
+   ============================================================ */
+
+/* Prevent hero name overflowing at 375px */
+@media (max-width: 430px) {
+  .hero__name-spikey {
+    font-size: clamp(3.5rem, 18vw, 5.5rem);
+    transform: none;
+  }
+  .hero__name-siva {
+    font-size: clamp(4rem, 20vw, 6rem);
+    transform: none;
+  }
+  .hero__title-label {
+    font-size: 1.1rem;
+    padding: 6px 16px 8px;
+  }
+  .hero__subtitle {
+    font-size: 0.75rem;
+  }
+  .hero__social-email {
+    display: none;
+  }
+  .nav__inner {
+    padding: 0 16px;
+  }
+  .nav__logo-wordmark {
+    font-size: 1.25rem;
+  }
+}
+
+/* 390px — iPhone 14 Pro */
+@media (max-width: 400px) {
+  .hero__inner {
+    padding: 20px 16px 48px;
+  }
+  .hero__right {
+    min-height: 300px;
+  }
+  .hero__portrait-wrap {
+    width: 200px;
+    height: 270px;
+  }
+  .hero__blob {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+/* 768px — tablet */
+@media (max-width: 768px) {
+  :root {
+    --section-pad: clamp(40px, 6vw, 80px);
+  }
+
+  .about-section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .contact-section {
+    padding: var(--section-pad) 20px;
+  }
+
+  .footer__top {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+/* 1024px — small laptop */
+@media (max-width: 1024px) {
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 180px;
+  }
+}
+
+/* Touch target minimum 44×44px for interactive elements */
+.nav__link,
+.nav__mobile-link,
+.hero__social-link,
+.footer__social,
+.filter-btn,
+.nav__burger {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}

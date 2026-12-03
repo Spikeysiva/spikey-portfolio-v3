@@ -97,98 +97,275 @@
 })();
 
 
-/* ---- Counter animation ------------------------------------ */
+/* ---- Counter animation (runs only if stat spans are present) ---- */
 (function initCounters() {
-  const counters = [
-    { el: document.getElementById('stat-projects'), target: 500, suffix: '' },
-    { el: document.getElementById('stat-clients'), target: 200, suffix: '' },
-    { el: document.getElementById('stat-years'), target: 3, suffix: '' },
-    { el: document.getElementById('stat-rating'), target: 4.9, suffix: '', decimals: 1 },
-  ];
+  // These IDs are only present if the owner opts back in with verified numbers.
+  // The default stats bar no longer uses animated counters.
+  var counters = [
+    { id: 'stat-projects', target: 500, decimals: 0 },
+    { id: 'stat-clients',  target: 200, decimals: 0 },
+    { id: 'stat-years',    target: 3,   decimals: 0 },
+    { id: 'stat-rating',   target: 4.9, decimals: 1 },
+  ].filter(function(c) { return !!document.getElementById(c.id); });
 
-  function animateCounter(el, target, duration = 1800, decimals = 0) {
-    if (!el) return;
-    const start = performance.now();
+  if (!counters.length) return;
+
+  function animateCounter(el, target, duration, decimals) {
+    var start = performance.now();
     function update(now) {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      // Ease out
-      const ease = 1 - Math.pow(1 - progress, 3);
-      const value = target * ease;
-      el.textContent = decimals > 0 ? value.toFixed(decimals) : Math.round(value);
+      var elapsed = now - start;
+      var progress = Math.min(elapsed / duration, 1);
+      var ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = decimals > 0 ? (target * ease).toFixed(decimals) : Math.round(target * ease);
       if (progress < 1) requestAnimationFrame(update);
     }
     requestAnimationFrame(update);
   }
 
-  // Fire when stats bar enters viewport
-  const statsBar = document.querySelector('.stats-bar');
+  var statsBar = document.querySelector('.stats-bar');
   if (!statsBar) return;
-
-  let animated = false;
-  const observer = new IntersectionObserver((entries) => {
+  var animated = false;
+  var observer = new IntersectionObserver(function(entries) {
     if (entries[0].isIntersecting && !animated) {
       animated = true;
-      counters.forEach(c => animateCounter(c.el, c.target, 1800, c.decimals));
+      counters.forEach(function(c) {
+        animateCounter(document.getElementById(c.id), c.target, 1800, c.decimals);
+      });
       observer.disconnect();
     }
   }, { threshold: 0.4 });
-
   observer.observe(statsBar);
 })();
 
 
 /* ---- Contact form ---------------------------------------- */
 (function initContactForm() {
-  const form = document.getElementById('contact-form');
-  const success = document.getElementById('form-success');
-  if (!form) return;
+  document.querySelectorAll('[data-contact-form]').forEach(function(form) {
+    var success = form.parentElement.querySelector('[data-form-success]');
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
 
-    const name = form.querySelector('[name="name"]')?.value.trim();
-    const email = form.querySelector('[name="email"]')?.value.trim();
-    const message = form.querySelector('[name="message"]')?.value.trim();
+      var nameEl    = form.querySelector('[name="name"]');
+      var emailEl   = form.querySelector('[name="email"]');
+      var messageEl = form.querySelector('[name="message"]');
+      var serviceEl = form.querySelector('[name="service"]');
+      var subjectEl = form.querySelector('[name="subject"]');
+      var companyEl = form.querySelector('[name="company"]');
+      var budgetEl  = form.querySelector('[name="budget"]');
+      var timelineEl= form.querySelector('[name="timeline"]');
 
-    if (!name || !email || !message) {
-      showFormError('Please fill in all required fields.');
-      return;
-    }
+      var name    = nameEl    ? nameEl.value.trim()    : '';
+      var email   = emailEl   ? emailEl.value.trim()   : '';
+      var message = messageEl ? messageEl.value.trim() : '';
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      showFormError('Please enter a valid email address.');
-      return;
-    }
+      // Validate required fields
+      if (!name) {
+        showFormError(form, 'Please enter your name.');
+        nameEl && nameEl.focus();
+        return;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFormError(form, 'Please enter a valid email address.');
+        emailEl && emailEl.focus();
+        return;
+      }
+      if (!message) {
+        showFormError(form, 'Please enter your message.');
+        messageEl && messageEl.focus();
+        return;
+      }
 
-    // Simulate submission
-    const btn = form.querySelector('.form-submit');
-    if (btn) {
-      btn.textContent = 'Sending...';
-      btn.disabled = true;
-    }
+      // Build a mailto: URI — the browser's mail client sends the actual email.
+      // This is intentionally honest: no fake success, no phantom requests.
+      var service  = serviceEl  ? serviceEl.value  : '';
+      var subject  = subjectEl  ? subjectEl.value  : '';
+      var company  = companyEl  ? companyEl.value  : '';
+      var budget   = budgetEl   ? budgetEl.value   : '';
+      var timeline = timelineEl ? timelineEl.value : '';
 
-    setTimeout(() => {
-      form.style.display = 'none';
-      if (success) success.style.display = 'block';
-    }, 1200);
+      var mailSubject = subject
+        ? encodeURIComponent(subject)
+        : encodeURIComponent('Portfolio Enquiry from ' + name + (service ? ' — ' + service : ''));
+
+      var body = 'From: ' + name + '\n'
+        + 'Email: ' + email + '\n'
+        + (company  ? 'Company: '  + company  + '\n' : '')
+        + (service  ? 'Service: '  + service  + '\n' : '')
+        + (budget   ? 'Budget: '   + budget   + '\n' : '')
+        + (timeline ? 'Timeline: ' + timeline + '\n' : '')
+        + '\n'
+        + message;
+
+      var mailto = 'mailto:spikeysiva@gmail.com'
+        + '?subject=' + mailSubject
+        + '&body='    + encodeURIComponent(body);
+
+      // Open mail client. If it fails (no default mail app), show a helpful
+      // fallback message directing user to email directly.
+      try {
+        window.location.href = mailto;
+        // Show a note — NOT a success message, because we cannot confirm delivery
+        showFormNote(form, success,
+          'Your mail client should open now. If it did not, please email ' +
+          '<a href="mailto:spikeysiva@gmail.com" style="color:var(--yellow)">spikeysiva@gmail.com</a> directly.'
+        );
+      } catch (err) {
+        showFormError(form,
+          'Could not open your mail client. Please email spikeysiva@gmail.com directly.'
+        );
+      }
+    });
   });
 
-  function showFormError(msg) {
-    let err = form.querySelector('.form-error');
+  function showFormError(form, msg) {
+    var err = form.querySelector('.form-error');
     if (!err) {
       err = document.createElement('p');
       err.className = 'form-error';
-      err.style.cssText = 'color:var(--red);font-size:0.82rem;margin-bottom:12px;';
+      err.style.cssText = 'color:var(--red);font-size:0.82rem;margin-bottom:12px;padding:10px 14px;background:rgba(232,62,53,0.08);border-radius:4px;border:1px solid rgba(232,62,53,0.2);';
       form.prepend(err);
     }
     err.textContent = msg;
-    setTimeout(() => err.remove(), 4000);
+    err.setAttribute('role', 'alert');
+    setTimeout(function() { if (err.parentElement) err.remove(); }, 6000);
+  }
+
+  function showFormNote(form, successEl, html) {
+    if (successEl) {
+      successEl.innerHTML = html;
+      successEl.style.display = 'block';
+      successEl.setAttribute('role', 'status');
+      successEl.focus();
+    } else {
+      var note = document.createElement('p');
+      note.style.cssText = 'color:var(--text-off-white);font-size:0.85rem;margin-top:14px;padding:12px 14px;background:rgba(255,212,0,0.07);border-radius:4px;border:1px solid rgba(255,212,0,0.15);';
+      note.setAttribute('role', 'status');
+      note.innerHTML = html;
+      form.after(note);
+    }
   }
 })();
 
 
-/* ---- Smooth scroll for anchor links ---------------------- */
+/* ---- Search ---------------------------------------------- */
+(function initSearch() {
+  var triggers = document.querySelectorAll('.nav__search');
+  if (!triggers.length) return;
+
+  // Build overlay once
+  var overlay = document.createElement('div');
+  overlay.id = 'search-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Site search');
+  overlay.style.cssText = [
+    'display:none;position:fixed;inset:0;z-index:10000;',
+    'background:rgba(8,8,8,0.97);backdrop-filter:blur(16px);',
+    'flex-direction:column;align-items:center;padding:80px 24px 40px;',
+    'opacity:0;transition:opacity 0.25s ease;'
+  ].join('');
+
+  overlay.innerHTML = [
+    '<button id="search-close" aria-label="Close search" style="',
+      'position:absolute;top:20px;right:24px;background:none;border:none;',
+      'color:#F7F5F0;font-size:1.8rem;cursor:pointer;line-height:1;padding:4px 8px;">✕</button>',
+    '<div style="width:100%;max-width:640px;">',
+      '<div style="position:relative;margin-bottom:28px;">',
+        '<svg style="position:absolute;left:16px;top:50%;transform:translateY(-50%);" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(247,245,240,0.4)" stroke-width="2" stroke-linecap="round" aria-hidden="true">',
+          '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+        '</svg>',
+        '<input id="search-input" type="search" placeholder="Search pages, services, sections…"',
+          ' autocomplete="off" aria-label="Search site" style="',
+          'width:100%;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.15);',
+          'border-radius:6px;padding:14px 16px 14px 48px;font-family:Space Grotesk,sans-serif;',
+          'font-size:1rem;color:#F7F5F0;outline:none;"/>',
+      '</div>',
+      '<ul id="search-results" role="listbox" style="list-style:none;display:flex;flex-direction:column;gap:4px;"></ul>',
+      '<p id="search-hint" style="font-size:0.8rem;color:rgba(247,245,240,0.3);margin-top:16px;">',
+        'Type to search pages and sections.',
+      '</p>',
+    '</div>'
+  ].join('');
+  document.body.appendChild(overlay);
+
+  // Index of searchable items — built from nav links + section headings
+  var index = [
+    { label: 'Home',          url: (window.location.pathname.includes('/pages/') ? '../' : '') + 'index.html',           desc: 'Portfolio homepage' },
+    { label: 'About',         url: (window.location.pathname.includes('/pages/') ? '' : 'pages/') + 'about.html',        desc: 'About Spikey Siva' },
+    { label: 'Projects',      url: (window.location.pathname.includes('/pages/') ? '' : 'pages/') + 'projects.html',     desc: 'All design projects' },
+    { label: 'Services',      url: (window.location.pathname.includes('/pages/') ? '' : 'pages/') + 'services.html',     desc: 'Graphic design, video editing, branding…' },
+    { label: 'Gallery',       url: (window.location.pathname.includes('/pages/') ? '' : 'pages/') + 'gallery.html',      desc: 'Design gallery' },
+    { label: 'Contact',       url: (window.location.pathname.includes('/pages/') ? '' : 'pages/') + 'contact.html',      desc: 'Start a project' },
+    { label: 'Graphic Design',    url: (window.location.pathname.includes('/pages/') ? '' : 'pages/') + 'services.html#graphic-design',  desc: 'Service: posters, flyers, ads' },
+    { label: 'Video Editing',     url: (window.location.pathname.includes('/pages/') ? '' : 'pages/') + 'services.html#video-editing',   desc: 'Service: YouTube, reels, promo' },
+    { label: 'Motion Graphics',   url: (window.location.pathname.includes('/pages/') ? '' : 'pages/') + 'services.html#motion-graphics', desc: 'Service: After Effects animations' },
+    { label: 'Brand Identity',    url: (window.location.pathname.includes('/pages/') ? '' : 'pages/') + 'services.html#brand-identity',  desc: 'Service: logos, guidelines, systems' },
+    { label: 'Social Media Design',url:(window.location.pathname.includes('/pages/') ? '' : 'pages/') + 'services.html#social-media',   desc: 'Service: carousels, thumbnails, stories' },
+    { label: 'Packaging Design',  url: (window.location.pathname.includes('/pages/') ? '' : 'pages/') + 'services.html#packaging',      desc: 'Service: labels, boxes, print-ready' },
+    { label: 'Work Experience',   url: (window.location.pathname.includes('/pages/') ? '' : 'pages/') + 'about.html#experience',        desc: 'Freelance on Fiverr' },
+    { label: 'Education',         url: (window.location.pathname.includes('/pages/') ? '' : 'pages/') + 'about.html#education',         desc: 'Self-taught via YouTube' },
+  ];
+
+  var input   = overlay.querySelector('#search-input');
+  var results = overlay.querySelector('#search-results');
+  var hint    = overlay.querySelector('#search-hint');
+  var closeBtn= overlay.querySelector('#search-close');
+
+  function open() {
+    overlay.style.display = 'flex';
+    requestAnimationFrame(function() { overlay.style.opacity = '1'; });
+    input.value = '';
+    results.innerHTML = '';
+    hint.style.display = 'block';
+    input.focus();
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    overlay.style.opacity = '0';
+    document.body.style.overflow = '';
+    setTimeout(function() { overlay.style.display = 'none'; }, 260);
+    // Return focus to trigger
+    var t = document.querySelector('.nav__search');
+    if (t) t.focus();
+  }
+
+  triggers.forEach(function(t) { t.addEventListener('click', open); });
+  closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', function(e) { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && overlay.style.display === 'flex') close();
+  });
+
+  input.addEventListener('input', function() {
+    var q = input.value.trim().toLowerCase();
+    results.innerHTML = '';
+    if (!q) { hint.style.display = 'block'; return; }
+    hint.style.display = 'none';
+    var matches = index.filter(function(item) {
+      return item.label.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+    });
+    if (!matches.length) {
+      var li = document.createElement('li');
+      li.style.cssText = 'color:rgba(247,245,240,0.4);font-size:0.9rem;padding:12px 16px;';
+      li.textContent = 'No results for "' + input.value + '"';
+      results.appendChild(li);
+      return;
+    }
+    matches.forEach(function(item, i) {
+      var li = document.createElement('li');
+      li.setAttribute('role', 'option');
+      li.innerHTML = '<a href="' + item.url + '" style="display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);transition:background 0.15s;" '
+        + 'onmouseover="this.style.background=\'rgba(255,212,0,0.08)\'" onmouseout="this.style.background=\'rgba(255,255,255,0.04)\'">'
+        + '<span style="font-family:\'Bebas Neue\',sans-serif;letter-spacing:0.04em;font-size:1rem;color:#F7F5F0;">' + item.label + '</span>'
+        + '<span style="font-size:0.78rem;color:rgba(247,245,240,0.45);">' + item.desc + '</span>'
+        + '</a>';
+      li.querySelector('a').addEventListener('click', close);
+      results.appendChild(li);
+    });
+  });
+})();
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', (e) => {
     const target = document.querySelector(anchor.getAttribute('href'));
@@ -247,3 +424,16 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   // Fallback
   setTimeout(() => { document.body.style.opacity = '1'; }, 500);
 })();
+
+/* ---- Smooth scroll for anchor links ---------------------- */
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+  anchor.addEventListener('click', function(e) {
+    var target = document.querySelector(anchor.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      var navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 68;
+      var top = target.getBoundingClientRect().top + window.scrollY - navH;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+  });
+});
