@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact Spikey Siva — Start a creative project. Graphic design, video editing, branding and more. Based in Chennai, India." />
+  <title>Contact — Spikey Siva® Creative Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@400;600;700&family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/design-system.css" />
+  <link rel="stylesheet" href="../css/nav.css" />
+  <link rel="stylesheet" href="../css/sections.css" />
+  <style>
+    .contact-page-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: calc(var(--nav-h) + 60px) 24px var(--section-pad);
+    }
+    .contact-page-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .contact-page-header .section-title { margin-bottom: 12px; }
+    .contact-page-header p {
+      color: var(--text-off-white);
+      font-size: 1rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* Big contact grid */
+    .contact-full-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* Availability badge */
+    .avail-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.3);
+      border-radius: 20px;
+      padding: 6px 14px;
+      margin-bottom: 32px;
+    }
+    .avail-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #22C55E;
+      animation: pulse-glow 2s ease infinite;
+      box-shadow: 0 0 8px rgba(34,197,94,0.6);
+    }
+    .avail-text {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #22C55E;
+    }
+
+    /* Contact channel cards */
+    .contact-channels {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .channel-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg-secondary);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 8px;
+      padding: 16px 20px;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    .channel-card:hover {
+      border-color: var(--yellow);
+      transform: translateX(6px);
+    }
+    .channel-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+    .channel-card:hover .channel-icon {
+      transform: rotate(-5deg) scale(1.05);
+    }
+    .channel-info { flex: 1; }
+    .channel-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-off-white);
+      margin-bottom: 2px;
+    }
+    .channel-value {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--text-white);
+    }
+    .channel-arrow {
+      color: var(--text-off-white);
+      transition: var(--transition);
+      font-size: 1rem;
+    }
+    .channel-card:hover .channel-arrow {
+      color: var(--yellow);
+      transform: translateX(4px);
+    }
+
+    /* FAQ section */
+    .faq-section { margin-top: 48px; }
+    .faq-title {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      letter-spacing: 0.04em;
+      color: var(--text-white);
+      margin-bottom: 20px;
+    }
+    .faq-item {
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-white);
+      gap: 16px;
+      transition: var(--transition);
+      list-style: none;
+      user-select: none;
+    }
+    .faq-question:hover { color: var(--yellow); }
+    .faq-icon {
+      width: 20px; height: 20px;
+      border: 1.5px solid currentColor;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      transition: var(--transition);
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      font-size: 0.85rem;
+      color: var(--text-off-white);
+      line-height: 1.65;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+      padding-bottom: 16px;
+    }
+
+    /* Big contact form */
+    .contact-form-full {
+      background: var(--bg-secondary);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 48px 40px;
+      position: relative;
+    }
+    .contact-form-full::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 32px; right: 32px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--yellow), var(--pink), transparent);
+    }
+    .contact-form-title {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      letter-spacing: 0.04em;
+      color: var(--text-white);
+      margin-bottom: 8px;
+    }
+    .contact-form-sub {
+      font-size: 0.85rem;
+      color: var(--text-off-white);
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 900px) {
+      .contact-full-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-form-full { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="../index.html" class="nav__logo">
+      <span class="nav__logo-wordmark">SPIKEY<sup class="nav__logo-reg">®</sup></span>
+      <span class="nav__logo-badge">V3</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="../index.html" class="nav__link">Home</a></li>
+      <li><a href="about.html" class="nav__link">About</a></li>
+      <li><a href="projects.html" class="nav__link">Projects</a></li>
+      <li><a href="services.html" class="nav__link">Services</a></li>
+      <li><a href="gallery.html" class="nav__link">Gallery</a></li>
+      <li><a href="contact.html" class="nav__link active" aria-current="page">Contact</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a href="contact.html" class="nav__cta">Let's Talk <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav__mobile" id="mobile-menu">
+  <ul>
+    <li><a href="../index.html" class="nav__mobile-link">Home</a></li>
+    <li><a href="about.html" class="nav__mobile-link">About</a></li>
+    <li><a href="projects.html" class="nav__mobile-link">Projects</a></li>
+    <li><a href="services.html" class="nav__mobile-link">Services</a></li>
+    <li><a href="gallery.html" class="nav__mobile-link">Gallery</a></li>
+    <li><a href="contact.html" class="nav__mobile-link active" aria-current="page">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="btn-yellow nav__mobile-cta">Let's Talk ↗</a>
+</div>
+
+<div class="contact-page-wrap" id="main-content" tabindex="-1">
+  <div class="contact-page-header">
+    <span class="section-tag">Start a Conversation</span>
+    <h1 class="section-title">Let's Work Together</h1>
+    <p>Have a project in mind? Drop me a message and let's create something remarkable.</p>
+  </div>
+
+  <div class="contact-full-grid">
+
+    <!-- Left: info -->
+    <div class="reveal-left">
+      <div class="avail-badge">
+        <span class="avail-dot"></span>
+        <span class="avail-text">Available for new projects</span>
+      </div>
+
+      <h2 style="font-family:var(--font-heading);font-size:clamp(1.8rem,3vw,2.8rem);letter-spacing:0.04em;color:var(--text-white);margin-bottom:12px;line-height:1.1;">
+        Say Hello. <br><span style="color:var(--yellow)">Let's Create.</span>
+      </h2>
+      <p style="color:var(--text-off-white);line-height:1.75;margin-bottom:32px;font-size:0.95rem;">
+        I'm always excited to work on fresh projects. Whether it's a logo, poster, video, or a full brand — I'll bring bold ideas and sharp execution to the table.
+      </p>
+
+      <!-- Contact channels -->
+      <div class="contact-channels">
+        <a href="mailto:spikeysiva@gmail.com" class="channel-card">
+          <div class="channel-icon" style="background:rgba(255,212,0,0.1);color:var(--yellow);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="channel-info">
+            <div class="channel-label">Email</div>
+            <div class="channel-value">spikeysiva@gmail.com</div>
+          </div>
+          <span class="channel-arrow">→</span>
+        </a>
+
+        <a href="https://www.behance.net/spikeysiva" target="_blank" rel="noopener" class="channel-card">
+          <div class="channel-icon" style="background:rgba(37,138,203,0.1);color:var(--blue);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 1.202.715 1.843 1.865 1.843.736 0 1.224-.368 1.472-1.146h2.37zm-5.401-4.502c.021-1.153-.601-1.887-1.729-1.887-1.064 0-1.75.75-1.826 1.887h3.555zm-13.253 0C6.666 11.714 8 10.571 8 8.5 8 6.342 6.619 5 4.5 5H0v14h4.5c2.1 0 4.03-1.129 4.03-3.6 0-1.414-.69-2.571-2.03-2.9h1.572zM2.5 7H4c.828 0 1.5.671 1.5 1.5S4.828 10 4 10H2.5V7zm0 5H4c1.105 0 2 .672 2 1.5S5.105 15 4 15H2.5v-3z"/></svg>
+          </div>
+          <div class="channel-info">
+            <div class="channel-label">Behance Portfolio</div>
+            <div class="channel-value">behance.net/spikeysiva</div>
+          </div>
+          <span class="channel-arrow">→</span>
+        </a>
+
+        <a href="https://www.instagram.com/spikeysiva" target="_blank" rel="noopener" class="channel-card">
+          <div class="channel-icon" style="background:rgba(255,0,107,0.1);color:var(--pink);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </div>
+          <div class="channel-info">
+            <div class="channel-label">Instagram</div>
+            <div class="channel-value">@spikeysiva</div>
+          </div>
+          <span class="channel-arrow">→</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/spikeysiva" target="_blank" rel="noopener" class="channel-card">
+          <div class="channel-icon" style="background:rgba(37,138,203,0.1);color:var(--blue);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </div>
+          <div class="channel-info">
+            <div class="channel-label">LinkedIn</div>
+            <div class="channel-value">linkedin.com/in/spikeysiva</div>
+          </div>
+          <span class="channel-arrow">→</span>
+        </a>
+
+        <a href="https://www.youtube.com/@spikeysiva" target="_blank" rel="noopener" class="channel-card">
+          <div class="channel-icon" style="background:rgba(232,62,53,0.1);color:var(--red);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+          </div>
+          <div class="channel-info">
+            <div class="channel-label">YouTube</div>
+            <div class="channel-value">@spikeysiva</div>
+          </div>
+          <span class="channel-arrow">→</span>
+        </a>
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq-section">
+        <h3 class="faq-title">Frequently Asked</h3>
+
+        <div class="faq-item">
+          <div class="faq-question" role="button" tabindex="0">
+            What's your typical turnaround time?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Turnaround depends on the project scope. Simple graphic designs take 1–3 days. Video editing ranges from 3–7 days. Full brand identities take 5–14 days. Rush delivery is available for an additional fee.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" role="button" tabindex="0">
+            What file formats do you deliver?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            For print design: PDF, AI, EPS, and high-res PNG/JPEG. For digital: PNG, JPEG, SVG. For video: MP4, MOV, and transparent WebM for animations. Source files (PSD, AI, AEP, PRPROJ) are always included.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" role="button" tabindex="0">
+            How many revisions do you offer?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            All projects include 2–3 revision rounds as standard. Additional revisions can be arranged depending on the project. I work collaboratively to ensure you're 100% satisfied with the result.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" role="button" tabindex="0">
+            Do you work with international clients?
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Absolutely! I work with clients worldwide through Fiverr and direct collaborations. Communication happens via email or messaging apps, and payments are handled securely.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Contact form -->
+    <div class="contact-form-full reveal-right">
+      <h2 class="contact-form-title">Send a Message</h2>
+      <p class="contact-form-sub">Fill in the form below and I'll get back to you within 24 hours.</p>
+
+      <form id="contact-form" data-contact-form novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="form-name" class="form-label">Full Name *</label>
+            <input type="text" id="form-name" name="name" class="form-input" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="form-email" class="form-label">Email Address *</label>
+            <input type="email" id="form-email" name="email" class="form-input" placeholder="your@email.com" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="form-company" class="form-label">Company / Brand</label>
+          <input type="text" id="form-company" name="company" class="form-input" placeholder="Your company name (optional)" />
+        </div>
+
+        <div class="form-group">
+          <label for="form-service" class="form-label">Service Required *</label>
+          <select id="form-service" name="service" class="form-input" style="cursor:pointer;" required>
+            <option value="">Select a service...</option>
+            <option>Graphic Design</option>
+            <option>Video Editing</option>
+            <option>Motion Graphics</option>
+            <option>Brand Identity</option>
+            <option>Social Media Design</option>
+            <option>Packaging Design</option>
+            <option>Multiple Services</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="form-budget" class="form-label">Budget Range</label>
+            <select id="form-budget" name="budget" class="form-input" style="cursor:pointer;">
+              <option value="">Select budget...</option>
+              <option>Under $50</option>
+              <option>$50 – $100</option>
+              <option>$100 – $250</option>
+              <option>$250 – $500</option>
+              <option>$500+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="form-timeline" class="form-label">Timeline</label>
+            <select id="form-timeline" name="timeline" class="form-input" style="cursor:pointer;">
+              <option value="">Select timeline...</option>
+              <option>ASAP (Rush)</option>
+              <option>Within 3 days</option>
+              <option>Within 1 week</option>
+              <option>Within 2 weeks</option>
+              <option>Flexible</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="form-message" class="form-label">Project Details *</label>
+          <textarea id="form-message" name="message" class="form-textarea" style="min-height:150px;" placeholder="Describe your project. What are you looking to create? Any reference links, style inspiration, or specific requirements?" required></textarea>
+        </div>
+
+        <button type="submit" class="form-submit">
+          Send Message
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+
+      <div id="form-success" data-form-success tabindex="-1" style="display:none;padding:20px;font-size:0.88rem;color:var(--text-off-white);line-height:1.6;"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2024 <span>Spikey Siva</span>. Designed & built with ♥ in Chennai.</p>
+      <button class="footer__back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+    q.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); q.click(); }
+    });
+  });
+
+  // Pre-select service from URL param
+  const urlParams = new URLSearchParams(window.location.search);
+  const serviceParam = urlParams.get('service');
+  if (serviceParam) {
+    const sel = document.getElementById('form-service');
+    if (sel) {
+      Array.from(sel.options).forEach(opt => {
+        if (opt.value.toLowerCase().replace(/-/g,' ') === serviceParam.replace(/-/g,' ')) {
+          opt.selected = true;
+        }
+      });
+    }
+  }
+</script>
+</body>
+</html>

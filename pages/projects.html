@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Projects by Spikey Siva — Brand Identity, Packaging, Video Editing, Poster Design, Motion Graphics & Social Media." />
+  <title>Projects — Spikey Siva® Creative Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@400;600;700&family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/design-system.css" />
+  <link rel="stylesheet" href="../css/nav.css" />
+  <link rel="stylesheet" href="../css/sections.css" />
+  <style>
+    .projects-page-wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: calc(var(--nav-h) + 60px) 24px var(--section-pad);
+    }
+    .projects-page-header {
+      margin-bottom: 48px;
+    }
+    /* Filter bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 48px;
+    }
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 8px 18px;
+      border-radius: 4px;
+      border: 1.5px solid rgba(255,255,255,0.12);
+      background: transparent;
+      color: var(--text-off-white);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--text-dark);
+    }
+    /* Masonry-style grid */
+    .projects-masonry {
+      columns: 3;
+      column-gap: 24px;
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 24px;
+      background: var(--bg-secondary);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: var(--transition);
+      display: block;
+    }
+    .masonry-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,212,0,0.15);
+    }
+    .masonry-thumb {
+      position: relative;
+      overflow: hidden;
+    }
+    .masonry-thumb-visual {
+      width: 100%;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .masonry-thumb-visual.tall { aspect-ratio: 3/4; }
+    .masonry-thumb-visual.square { aspect-ratio: 1; }
+    .masonry-thumb-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      filter: grayscale(20%);
+    }
+    .masonry-item:hover .masonry-thumb-visual img {
+      transform: scale(1.07);
+      filter: grayscale(0%);
+    }
+    .masonry-info {
+      padding: 20px;
+    }
+    .masonry-cat {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--yellow);
+      margin-bottom: 6px;
+    }
+    .masonry-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--text-white);
+      margin-bottom: 6px;
+      transition: var(--transition);
+    }
+    .masonry-item:hover .masonry-title { color: var(--yellow); }
+    .masonry-desc {
+      font-size: 0.82rem;
+      color: var(--text-off-white);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+    .masonry-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .masonry-tag {
+      font-size: 0.68rem;
+      color: var(--text-off-white);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+    .masonry-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--yellow);
+      margin-top: 8px;
+      transition: var(--transition);
+    }
+    .masonry-link:hover { gap: 8px; }
+
+    @media (max-width: 1000px) {
+      .projects-masonry { columns: 2; }
+    }
+    @media (max-width: 600px) {
+      .projects-masonry { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="../index.html" class="nav__logo">
+      <span class="nav__logo-wordmark">SPIKEY<sup class="nav__logo-reg">®</sup></span>
+      <span class="nav__logo-badge">V3</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="../index.html" class="nav__link">Home</a></li>
+      <li><a href="about.html" class="nav__link">About</a></li>
+      <li><a href="projects.html" class="nav__link active" aria-current="page">Projects</a></li>
+      <li><a href="services.html" class="nav__link">Services</a></li>
+      <li><a href="gallery.html" class="nav__link">Gallery</a></li>
+      <li><a href="contact.html" class="nav__link">Contact</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a href="contact.html" class="nav__cta">Let's Talk <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav__mobile" id="mobile-menu">
+  <ul>
+    <li><a href="../index.html" class="nav__mobile-link">Home</a></li>
+    <li><a href="about.html" class="nav__mobile-link">About</a></li>
+    <li><a href="projects.html" class="nav__mobile-link active" aria-current="page">Projects</a></li>
+    <li><a href="services.html" class="nav__mobile-link">Services</a></li>
+    <li><a href="gallery.html" class="nav__mobile-link">Gallery</a></li>
+    <li><a href="contact.html" class="nav__mobile-link">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="btn-yellow nav__mobile-cta">Let's Talk ↗</a>
+</div>
+
+<!-- Main content -->
+<div class="projects-page-wrap" id="main-content" tabindex="-1">
+
+  <div class="projects-page-header">
+    <span class="section-tag">My Work</span>
+    <h1 class="section-title">Projects</h1>
+  </div>
+
+  <!-- Filter bar -->
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="branding">Branding</button>
+    <button class="filter-btn" data-filter="poster">Poster Design</button>
+    <button class="filter-btn" data-filter="video">Video Editing</button>
+    <button class="filter-btn" data-filter="motion">Motion Graphics</button>
+    <button class="filter-btn" data-filter="social">Social Media</button>
+    <button class="filter-btn" data-filter="packaging">Packaging</button>
+  </div>
+
+  <!-- Projects masonry grid -->
+  <div class="projects-masonry" id="projects-masonry">
+
+    <a class="masonry-item reveal" href="#brand-identity" data-cat="branding">
+      <div class="masonry-thumb">
+        <div class="masonry-thumb-visual" style="background:linear-gradient(135deg,#111 0%,#1a1a1a 100%);">
+          <svg viewBox="0 0 320 240" fill="none" style="width:85%;height:auto">
+            <rect x="40" y="30" width="240" height="180" rx="8" fill="rgba(255,212,0,0.08)" stroke="rgba(255,212,0,0.2)" stroke-width="1.5"/>
+            <text x="160" y="100" text-anchor="middle" fill="rgba(255,212,0,0.5)" font-family="'Permanent Marker',cursive" font-size="36">SPIKEY</text>
+            <text x="160" y="150" text-anchor="middle" fill="rgba(255,212,0,0.3)" font-family="'Permanent Marker',cursive" font-size="26">SIVA®</text>
+          </svg>
+        </div>
+      </div>
+      <div class="masonry-info">
+        <div class="masonry-cat">Branding</div>
+        <h3 class="masonry-title" id="brand-identity">SPIKEY® Brand Identity</h3>
+        <p class="masonry-desc">Complete brand system with logo, typography, color palette, and usage guidelines for the SPIKEY® creative studio.</p>
+        <div class="masonry-tags">
+          <span class="masonry-tag">Logo Design</span>
+          <span class="masonry-tag">Typography</span>
+          <span class="masonry-tag">Brand Guide</span>
+        </div>
+        <span class="masonry-link">View Details ↗</span>
+      </div>
+    </a>
+
+    <a class="masonry-item reveal" href="#packaging" data-cat="packaging" style="transition-delay:0.1s">
+      <div class="masonry-thumb">
+        <div class="masonry-thumb-visual tall" style="background:linear-gradient(160deg,#c43e1c 0%,#1a0800 100%);">
+          <svg viewBox="0 0 240 320" fill="none" style="width:60%;height:auto">
+            <rect x="20" y="10" width="200" height="300" rx="6" fill="rgba(255,255,255,0.1)"/>
+            <rect x="40" y="30" width="160" height="260" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+            <text x="120" y="170" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="'Bebas Neue',sans-serif" font-size="20" letter-spacing="4">SPIKEY®</text>
+          </svg>
+        </div>
+      </div>
+      <div class="masonry-info">
+        <div class="masonry-cat">Packaging</div>
+        <h3 class="masonry-title" id="packaging">Product Packaging Design</h3>
+        <p class="masonry-desc">Bold product packaging with strong visual identity, die-cut details, and print-ready artwork for a consumer brand.</p>
+        <div class="masonry-tags">
+          <span class="masonry-tag">Box Design</span>
+          <span class="masonry-tag">Label Design</span>
+          <span class="masonry-tag">Print Ready</span>
+        </div>
+        <span class="masonry-link">View Details ↗</span>
+      </div>
+    </a>
+
+    <a class="masonry-item reveal" href="#video-editing" data-cat="video" style="transition-delay:0.2s">
+      <div class="masonry-thumb">
+        <div class="masonry-thumb-visual" style="background:linear-gradient(135deg,#001e36 0%,#0a0a1a 100%);">
+          <svg viewBox="0 0 320 240" fill="none" style="width:85%;height:auto">
+            <rect x="20" y="20" width="280" height="200" rx="6" fill="rgba(37,138,203,0.1)"/>
+            <polygon points="130,80 200,120 130,160" fill="rgba(255,212,0,0.8)"/>
+            <rect x="20" y="180" width="280" height="40" rx="0" fill="rgba(0,0,0,0.5)"/>
+            <rect x="30" y="192" width="80" height="4" rx="2" fill="rgba(255,212,0,0.6)"/>
+            <rect x="30" y="200" width="40" height="3" rx="1" fill="rgba(255,255,255,0.3)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="masonry-info">
+        <div class="masonry-cat">Video Editing</div>
+        <h3 class="masonry-title" id="video-editing">YouTube Channel Videos</h3>
+        <p class="masonry-desc">Full video editing workflow — cuts, colour grading, sound design, motion titles, and dynamic transitions for YouTube content creators.</p>
+        <div class="masonry-tags">
+          <span class="masonry-tag">Premiere Pro</span>
+          <span class="masonry-tag">Colour Grading</span>
+          <span class="masonry-tag">Motion Titles</span>
+        </div>
+        <span class="masonry-link">View Details ↗</span>
+      </div>
+    </a>
+
+    <a class="masonry-item reveal" href="#social-media" data-cat="social">
+      <div class="masonry-thumb">
+        <div class="masonry-thumb-visual square" style="background:linear-gradient(135deg,#2b1700 0%,#0a0a0a 100%);">
+          <svg viewBox="0 0 300 300" fill="none" style="width:85%;height:auto">
+            <rect x="10" y="10" width="130" height="130" rx="8" fill="rgba(255,154,0,0.15)" stroke="rgba(255,154,0,0.2)" stroke-width="1.5"/>
+            <rect x="160" y="10" width="130" height="130" rx="8" fill="rgba(255,0,107,0.15)" stroke="rgba(255,0,107,0.2)" stroke-width="1.5"/>
+            <rect x="10" y="160" width="130" height="130" rx="8" fill="rgba(37,138,203,0.15)" stroke="rgba(37,138,203,0.2)" stroke-width="1.5"/>
+            <rect x="160" y="160" width="130" height="130" rx="8" fill="rgba(255,212,0,0.15)" stroke="rgba(255,212,0,0.2)" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="masonry-info">
+        <div class="masonry-cat">Social Media</div>
+        <h3 class="masonry-title" id="social-media">Instagram Carousel Series</h3>
+        <p class="masonry-desc">Scroll-stopping carousel posts and feed graphics for a lifestyle brand, designed for maximum reach and engagement.</p>
+        <div class="masonry-tags">
+          <span class="masonry-tag">Instagram</span>
+          <span class="masonry-tag">Carousel</span>
+          <span class="masonry-tag">Feed Design</span>
+        </div>
+        <span class="masonry-link">View Details ↗</span>
+      </div>
+    </a>
+
+    <a class="masonry-item reveal" href="#poster-design" data-cat="poster" style="transition-delay:0.1s">
+      <div class="masonry-thumb">
+        <div class="masonry-thumb-visual tall" style="background:linear-gradient(135deg,#2b0a3d 0%,#080808 100%);">
+          <svg viewBox="0 0 240 320" fill="none" style="width:65%;height:auto">
+            <rect x="10" y="10" width="220" height="300" rx="4" fill="none" stroke="rgba(255,0,107,0.3)" stroke-width="1.5"/>
+            <text x="120" y="90" text-anchor="middle" fill="rgba(255,0,107,0.6)" font-family="'Bebas Neue',sans-serif" font-size="28" letter-spacing="3">DESIGN</text>
+            <text x="120" y="140" text-anchor="middle" fill="rgba(255,212,0,0.5)" font-family="'Permanent Marker',cursive" font-size="22">EVENT</text>
+            <rect x="40" y="160" width="160" height="2" fill="rgba(255,255,255,0.1)"/>
+            <text x="120" y="200" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-family="'Space Grotesk',sans-serif" font-size="11">Chennai • Tamil Nadu</text>
+          </svg>
+        </div>
+      </div>
+      <div class="masonry-info">
+        <div class="masonry-cat">Poster Design</div>
+        <h3 class="masonry-title" id="poster-design">Event Poster Collection</h3>
+        <p class="masonry-desc">Bold event posters combining strong typography, vibrant color blocking, and editorial layouts. Print and digital formats.</p>
+        <div class="masonry-tags">
+          <span class="masonry-tag">Typography</span>
+          <span class="masonry-tag">Print Design</span>
+          <span class="masonry-tag">Editorial</span>
+        </div>
+        <span class="masonry-link">View Details ↗</span>
+      </div>
+    </a>
+
+    <a class="masonry-item reveal" href="#motion-graphics" data-cat="motion" style="transition-delay:0.2s">
+      <div class="masonry-thumb">
+        <div class="masonry-thumb-visual" style="background:linear-gradient(135deg,#001a30 0%,#080808 100%);">
+          <svg viewBox="0 0 320 240" fill="none" style="width:80%;height:auto">
+            <circle cx="160" cy="120" r="80" stroke="rgba(37,138,203,0.3)" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+            <circle cx="160" cy="120" r="55" stroke="rgba(255,212,0,0.3)" stroke-width="1.5" fill="none"/>
+            <circle cx="160" cy="120" r="30" stroke="rgba(255,0,107,0.4)" stroke-width="1.5" fill="none"/>
+            <circle cx="160" cy="120" r="10" fill="rgba(255,212,0,0.6)"/>
+            <line x1="160" y1="40" x2="160" y2="70" stroke="rgba(37,138,203,0.4)" stroke-width="1.5" stroke-dasharray="3 3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="masonry-info">
+        <div class="masonry-cat">Motion Graphics</div>
+        <h3 class="masonry-title" id="motion-graphics">Logo Animation Pack</h3>
+        <p class="masonry-desc">Smooth, professional logo reveal animations with customisable speed and style. Delivered as MP4 and transparent WebM.</p>
+        <div class="masonry-tags">
+          <span class="masonry-tag">After Effects</span>
+          <span class="masonry-tag">Logo Reveal</span>
+          <span class="masonry-tag">Animation</span>
+        </div>
+        <span class="masonry-link">View Details ↗</span>
+      </div>
+    </a>
+
+    <a class="masonry-item reveal" href="#thumbnail-design" data-cat="social">
+      <div class="masonry-thumb">
+        <div class="masonry-thumb-visual" style="background:linear-gradient(135deg,#001e36 0%,#0a0a0a 100%);">
+          <svg viewBox="0 0 320 180" fill="none" style="width:90%;height:auto">
+            <rect x="10" y="10" width="300" height="160" rx="6" fill="rgba(255,0,0,0.08)" stroke="rgba(255,0,0,0.2)" stroke-width="1.5"/>
+            <text x="160" y="85" text-anchor="middle" fill="rgba(255,212,0,0.7)" font-family="'Bebas Neue',sans-serif" font-size="24" letter-spacing="2">THUMBNAIL</text>
+            <text x="160" y="115" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-family="'Space Grotesk',sans-serif" font-size="11">YouTube Design</text>
+          </svg>
+        </div>
+      </div>
+      <div class="masonry-info">
+        <div class="masonry-cat">Social Media</div>
+        <h3 class="masonry-title" id="thumbnail-design">YouTube Thumbnail Design</h3>
+        <p class="masonry-desc">Eye-catching, click-worthy thumbnails designed to maximise CTR with bold typography and high-contrast compositions.</p>
+        <div class="masonry-tags">
+          <span class="masonry-tag">Thumbnails</span>
+          <span class="masonry-tag">YouTube</span>
+          <span class="masonry-tag">CTR Design</span>
+        </div>
+        <span class="masonry-link">View Details ↗</span>
+      </div>
+    </a>
+
+    <a class="masonry-item reveal" href="#ad-design" data-cat="poster" style="transition-delay:0.1s">
+      <div class="masonry-thumb">
+        <div class="masonry-thumb-visual" style="background:linear-gradient(135deg,#0d0020 0%,#080808 100%);">
+          <svg viewBox="0 0 320 240" fill="none" style="width:85%;height:auto">
+            <rect x="20" y="20" width="280" height="200" rx="8" fill="rgba(255,0,107,0.07)" stroke="rgba(255,0,107,0.15)" stroke-width="1.5"/>
+            <text x="160" y="110" text-anchor="middle" fill="rgba(255,0,107,0.5)" font-family="'Permanent Marker',cursive" font-size="30">AD DESIGN</text>
+            <rect x="80" y="130" width="160" height="40" rx="4" fill="rgba(255,212,0,0.15)" stroke="rgba(255,212,0,0.3)" stroke-width="1"/>
+            <text x="160" y="156" text-anchor="middle" fill="rgba(255,212,0,0.6)" font-family="'Bebas Neue',sans-serif" font-size="14" letter-spacing="2">BUY NOW</text>
+          </svg>
+        </div>
+      </div>
+      <div class="masonry-info">
+        <div class="masonry-cat">Ad Design</div>
+        <h3 class="masonry-title" id="ad-design">Social Media Ad Campaign</h3>
+        <p class="masonry-desc">Complete social media advertising campaign with cohesive visuals across different formats and platforms.</p>
+        <div class="masonry-tags">
+          <span class="masonry-tag">Facebook Ads</span>
+          <span class="masonry-tag">Instagram</span>
+          <span class="masonry-tag">Campaign</span>
+        </div>
+        <span class="masonry-link">View Details ↗</span>
+      </div>
+    </a>
+
+    <a class="masonry-item reveal" href="#motion-reel" data-cat="motion" style="transition-delay:0.2s">
+      <div class="masonry-thumb">
+        <div class="masonry-thumb-visual tall" style="background:linear-gradient(160deg,#1a0030 0%,#080808 100%);">
+          <svg viewBox="0 0 240 320" fill="none" style="width:65%;height:auto">
+            <rect x="20" y="20" width="200" height="280" rx="6" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+            <circle cx="120" cy="100" r="40" fill="none" stroke="rgba(255,0,107,0.3)" stroke-width="2"/>
+            <polygon points="105,85 140,100 105,115" fill="rgba(255,0,107,0.5)"/>
+            <rect x="40" y="160" width="160" height="4" rx="2" fill="rgba(255,255,255,0.08)"/>
+            <rect x="40" y="172" width="100" height="3" rx="1" fill="rgba(255,255,255,0.05)"/>
+            <rect x="40" y="195" width="160" height="30" rx="4" fill="rgba(255,0,107,0.1)"/>
+            <text x="120" y="215" text-anchor="middle" fill="rgba(255,0,107,0.5)" font-family="'Bebas Neue',sans-serif" font-size="14" letter-spacing="2">PLAY REEL</text>
+          </svg>
+        </div>
+      </div>
+      <div class="masonry-info">
+        <div class="masonry-cat">Motion Graphics</div>
+        <h3 class="masonry-title" id="motion-reel">Instagram Reels Package</h3>
+        <p class="masonry-desc">Animated Instagram reels with dynamic text overlays, transitions, music sync, and brand-consistent visual storytelling.</p>
+        <div class="masonry-tags">
+          <span class="masonry-tag">Reels</span>
+          <span class="masonry-tag">Animation</span>
+          <span class="masonry-tag">After Effects</span>
+        </div>
+        <span class="masonry-link">View Details ↗</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- Load more / CTA -->
+  <div style="text-align:center; margin-top:60px;">
+    <p style="color:var(--text-off-white);margin-bottom:20px;font-size:0.9rem;">Want to see more? Let's talk about your project.</p>
+    <a href="contact.html" class="btn-yellow" style="font-size:0.9rem; padding:14px 32px;">
+      Start a Project ↗
+    </a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2024 <span>Spikey Siva</span>. Designed & built with ♥ in Chennai.</p>
+      <button class="footer__back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  // Filter functionality
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.masonry-item');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      items.forEach(item => {
+        if (filter === 'all' || item.dataset.cat === filter) {
+          item.style.display = '';
+          item.style.opacity = '0';
+          item.style.transform = 'translateY(20px)';
+          setTimeout(() => {
+            item.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+            item.style.opacity = '1';
+            item.style.transform = '';
+          }, 10);
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
