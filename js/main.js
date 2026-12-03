@@ -1,3 +1,9 @@
+/* ============================================================
+   SPIKEY V3 — Main JavaScript
+   ============================================================ */
+
+'use strict';
+
 /* ---- Navigation: scroll sticky + accessible mobile menu ----- */
 (function initNav() {
   const nav = document.getElementById('nav');
