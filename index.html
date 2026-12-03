@@ -3,77 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Spikey Siva — Graphic Designer, Video Editor & Visual Creator from Chennai, India. Bold visuals, engaging content, brand experiences." />
-  <meta name="keywords" content="Spikey Siva, graphic designer, video editor, visual creator, Chennai, poster design, brand identity, motion graphics" />
+  <meta name="description" content="Spikey Siva — Graphic Designer, Video Editor and Visual Creator from Chennai, India. Bold visuals, engaging content and unforgettable brand experiences." />
+  <meta name="keywords" content="Spikey Siva, graphic designer, video editor, visual creator, Chennai, poster design, brand identity, motion graphics, packaging design" />
   <meta property="og:title" content="Spikey Siva® — Creative Designer" />
   <meta property="og:description" content="Graphic Designer / Video Editor / Visual Creator from Chennai, India." />
+  <meta property="og:image" content="assets/images/spikey-hero-final.webp" />
   <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FFD400" />
   <title>Spikey Siva® — Creative Designer</title>
 
-  <!-- Google Fonts -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@400;600;700&family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
 
+  <!-- Stylesheets — load homepage.css last so it wins -->
   <link rel="stylesheet" href="css/design-system.css" />
   <link rel="stylesheet" href="css/nav.css" />
-  <link rel="stylesheet" href="css/hero.css" />
-  <link rel="stylesheet" href="css/sections.css" />
-  <link rel="stylesheet" href="css/visual-refinement.css" />
   <link rel="stylesheet" href="css/complete-design.css" />
+  <link rel="stylesheet" href="css/homepage.css" />
 </head>
 <body>
+
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
 <!-- ============================================================
      NAVIGATION
 ============================================================ -->
-<nav class="nav" id="nav">
+<nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
   <div class="nav__inner">
 
-    <!-- Logo -->
-    <a href="index.html" class="nav__logo">
-      <span class="nav__logo-wordmark">SPIKEY<sup class="nav__logo-reg">®</sup></span>
-      <span class="nav__logo-badge">V3</span>
+    <a href="index.html" class="nav__logo" aria-label="Spikey Siva homepage">
+      <span class="nav__logo-wordmark">SPIKEY<sup class="nav__logo-reg" aria-hidden="true">®</sup></span>
+      <span class="nav__logo-badge" aria-label="Version 3">V3</span>
     </a>
 
-    <!-- Desktop links -->
-    <ul class="nav__links">
-      <li><a href="index.html" class="nav__link active" aria-current="page">Home</a></li>
-      <li><a href="pages/about.html" class="nav__link">About</a></li>
+    <ul class="nav__links" role="list">
+      <li><a href="index.html"          class="nav__link active" aria-current="page">Home</a></li>
+      <li><a href="pages/about.html"    class="nav__link">About</a></li>
       <li><a href="pages/projects.html" class="nav__link">Projects</a></li>
       <li><a href="pages/services.html" class="nav__link">Services</a></li>
-      <li><a href="pages/gallery.html" class="nav__link">Gallery</a></li>
-      <li><a href="pages/contact.html" class="nav__link">Contact</a></li>
+      <li><a href="pages/gallery.html"  class="nav__link">Gallery</a></li>
+      <li><a href="pages/contact.html"  class="nav__link">Contact</a></li>
     </ul>
 
-    <!-- Actions -->
     <div class="nav__actions">
-      <button class="nav__search" aria-label="Search">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button class="nav__search" aria-label="Search site" id="search-trigger">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
       </button>
       <a href="pages/contact.html" class="nav__cta">
         Let's Talk
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
       </a>
-      <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <button class="nav__burger" id="burger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
 </nav>
 
-<!-- Mobile nav panel -->
-<div class="nav__mobile" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation">
+<!-- Mobile menu -->
+<div class="nav__mobile" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
   <ul role="list">
-    <li><a href="index.html" class="nav__mobile-link active" aria-current="page">Home</a></li>
-    <li><a href="pages/about.html" class="nav__mobile-link">About</a></li>
+    <li><a href="index.html"          class="nav__mobile-link active" aria-current="page">Home</a></li>
+    <li><a href="pages/about.html"    class="nav__mobile-link">About</a></li>
     <li><a href="pages/projects.html" class="nav__mobile-link">Projects</a></li>
     <li><a href="pages/services.html" class="nav__mobile-link">Services</a></li>
-    <li><a href="pages/gallery.html" class="nav__mobile-link">Gallery</a></li>
-    <li><a href="pages/contact.html" class="nav__mobile-link">Contact</a></li>
+    <li><a href="pages/gallery.html"  class="nav__mobile-link">Gallery</a></li>
+    <li><a href="pages/contact.html"  class="nav__mobile-link">Contact</a></li>
   </ul>
   <a href="pages/contact.html" class="btn-yellow nav__mobile-cta">
     Let's Talk
@@ -83,112 +82,138 @@
 
 
 <main id="main-content" tabindex="-1">
+
 <!-- ============================================================
-     HERO SECTION
+     A. HERO SECTION
 ============================================================ -->
-<section class="hero" id="home">
-  <div class="hero__bg">
-    <!-- Grunge brush strokes SVG background -->
-    <svg class="hero__bg-texture" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.12;">
-      <!-- Rough brush strokes -->
-      <path d="M-50 200 Q200 180 400 220 Q600 260 800 190 Q1000 120 1200 200 Q1400 280 1500 240" stroke="#FFD400" stroke-width="80" stroke-linecap="round" opacity="0.3"/>
-      <path d="M-20 700 Q300 680 550 720 Q750 760 1000 700 Q1200 640 1460 680" stroke="#FF006B" stroke-width="40" stroke-linecap="round" opacity="0.15"/>
-      <path d="M200 500 Q400 480 600 510 Q800 540 1000 490 Q1150 450 1300 510" stroke="#fff" stroke-width="20" stroke-linecap="round" opacity="0.04"/>
-      <!-- Large halftone dots -->
-      <circle cx="1250" cy="150" r="180" fill="#FF006B" opacity="0.07"/>
-      <circle cx="80" cy="750" r="120" fill="#FFD400" opacity="0.06"/>
-      <circle cx="700" cy="820" r="90" fill="#258ACB" opacity="0.06"/>
+<section class="hero" id="home" aria-label="Introduction">
+
+  <!-- Background layer -->
+  <div class="hero__bg" aria-hidden="true">
+    <!-- Large faint grunge brushstrokes -->
+    <svg class="hero__bg-strokes" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-60 240 Q220 200 440 260 Q680 320 900 220 Q1100 140 1300 230 Q1440 290 1500 260" stroke="#FFD400" stroke-width="90" stroke-linecap="round" opacity="1"/>
+      <path d="M-30 680 Q300 650 580 710 Q820 760 1040 700 Q1240 650 1480 690" stroke="#F00068" stroke-width="50" stroke-linecap="round" opacity="1"/>
+      <path d="M200 480 Q420 460 640 500 Q840 540 1060 480 Q1200 450 1360 490" stroke="#fff" stroke-width="24" stroke-linecap="round" opacity="1"/>
     </svg>
 
-    <!-- Large decorative #SPIKEY hashtag text in background -->
-    <div style="position:absolute;bottom:40px;right:-20px;font-family:'Permanent Marker',cursive;font-size:clamp(5rem,12vw,10rem);color:rgba(255,255,255,0.025);letter-spacing:-0.05em;line-height:1;user-select:none;pointer-events:none;">#SPIKEY</div>
+    <!-- Faint watermark text -->
+    <div style="position:absolute;bottom:20px;right:clamp(-10px,-2vw,-20px);font-family:'Permanent Marker',cursive;font-size:clamp(5rem,13vw,11rem);color:rgba(255,255,255,0.025);letter-spacing:-.05em;line-height:1;user-select:none;pointer-events:none;" aria-hidden="true">#SPIKEY</div>
+
+    <!-- Yellow paint brush splash top-left -->
+    <svg style="position:absolute;top:-20px;left:-20px;width:220px;height:180px;opacity:0.07;pointer-events:none;" viewBox="0 0 220 180" fill="none" aria-hidden="true">
+      <path d="M20 90 Q60 20 120 40 Q180 60 200 120 Q220 180 160 170 Q100 160 60 150 Q20 140 20 90Z" fill="#FFD400"/>
+    </svg>
+
+    <!-- Pink blob accent top-right -->
+    <svg style="position:absolute;top:0;right:0;width:380px;height:380px;opacity:0.08;pointer-events:none;" viewBox="0 0 380 380" fill="none" aria-hidden="true">
+      <circle cx="310" cy="80" r="200" fill="#F00068"/>
+    </svg>
   </div>
 
   <div class="hero__inner">
-    <!-- LEFT: Text content -->
+
+    <!-- LEFT: Typography + text content -->
     <div class="hero__left">
 
-      <!-- Main name -->
+      <!-- Giant brush name -->
       <div class="hero__name">
-        <span class="hero__name-spikey">SPIKEY</span>
-        <span class="hero__name-siva">SIVA</span>
-
-        <!-- Crown icon -->
-        <svg class="hero__crown" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M6 36L10 20L20 30L24 14L28 30L38 20L42 36H6Z" fill="#FFD400" stroke="#FFD400" stroke-width="1" stroke-linejoin="round"/>
-          <circle cx="6" cy="36" r="3" fill="#FFD400"/>
-          <circle cx="42" cy="36" r="3" fill="#FFD400"/>
-          <circle cx="24" cy="14" r="3" fill="#FF006B"/>
-          <rect x="4" y="36" width="40" height="6" rx="1" fill="#FFD400"/>
+        <!-- Spinning star deco -->
+        <svg class="hero__star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
         </svg>
 
-        <!-- Yellow star deco -->
-        <svg style="position:absolute;top:-10px;left:-8px;width:28px;height:28px;animation:spin-slow 10s linear infinite;opacity:0.7;" viewBox="0 0 24 24" fill="#FFD400">
-          <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
+        <span class="hero__name-spikey" aria-hidden="true">SPIKEY</span>
+        <span class="hero__name-siva" aria-hidden="true">SIVA</span>
+        <span class="visually-hidden">Spikey Siva</span>
+
+        <!-- Gold crown -->
+        <svg class="hero__crown" viewBox="0 0 70 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 46L14 24L28 36L35 14L42 36L56 24L62 46H8Z" fill="#FFD400" stroke="#FFD400" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="8"  cy="47" r="5" fill="#FFD400"/>
+          <circle cx="62" cy="47" r="5" fill="#FFD400"/>
+          <circle cx="35" cy="14" r="5" fill="#F00068"/>
+          <rect x="6" y="46" width="58" height="10" rx="2" fill="#FFD400"/>
+          <!-- crown stars -->
+          <path d="M20 20 L21.4 24.3H26L22.3 26.9L23.7 31.2L20 28.5L16.3 31.2L17.7 26.9L14 24.3H18.6Z" fill="#F00068" transform="scale(0.5) translate(16,2)"/>
+        </svg>
+
+        <!-- Hand-drawn squiggle under SIVA -->
+        <svg style="position:absolute;bottom:-8px;left:4px;width:280px;height:16px;opacity:0.6;" viewBox="0 0 280 16" fill="none" aria-hidden="true">
+          <path d="M2 12 Q40 2 80 10 Q120 18 160 8 Q200 -2 240 10 Q260 15 278 8" stroke="#F00068" stroke-width="3" stroke-linecap="round" fill="none"/>
         </svg>
       </div>
 
-      <!-- Creative Designer label -->
-      <div class="hero__title-label">
+      <!-- Creative Designer torn-paper label -->
+      <div class="hero__title-label" role="text">
         Creative Designer
       </div>
 
-      <!-- Subtitle -->
+      <!-- Subtitle roles -->
       <p class="hero__subtitle">
-        Graphic Designer / Video Editor / Visual Creator
+        Graphic Designer&nbsp;&nbsp;/&nbsp;&nbsp;Video Editor&nbsp;&nbsp;/&nbsp;&nbsp;Visual Creator
+      </p>
+
+      <!-- Short intro -->
+      <p class="hero__intro">
+        Hello! I'm Spikey Siva — turning ideas into bold visuals, engaging content and memorable brand experiences from Chennai, India.
       </p>
 
       <!-- Social links -->
-      <div class="hero__socials">
-        <a href="https://www.behance.net/spikeysiva" target="_blank" rel="noopener" class="hero__social-link" aria-label="Behance">
-          <!-- Behance -->
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 1.202.715 1.843 1.865 1.843.736 0 1.224-.368 1.472-1.146h2.37zm-5.401-4.502c.021-1.153-.601-1.887-1.729-1.887-1.064 0-1.75.75-1.826 1.887h3.555zm-13.253 0C6.666 11.714 8 10.571 8 8.5 8 6.342 6.619 5 4.5 5H0v14h4.5c2.1 0 4.03-1.129 4.03-3.6 0-1.414-.69-2.571-2.03-2.9h1.572zM2.5 7H4c.828 0 1.5.671 1.5 1.5S4.828 10 4 10H2.5V7zm0 5H4c1.105 0 2 .672 2 1.5S5.105 15 4 15H2.5v-3z"/></svg>
+      <div class="hero__socials" aria-label="Social media links">
+        <a href="https://www.behance.net/spikeysiva" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="Behance portfolio">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 1.202.715 1.843 1.865 1.843.736 0 1.224-.368 1.472-1.146h2.37zm-5.401-4.502c.021-1.153-.601-1.887-1.729-1.887-1.064 0-1.75.75-1.826 1.887h3.555zm-13.253 0C6.666 11.714 8 10.571 8 8.5 8 6.342 6.619 5 4.5 5H0v14h4.5c2.1 0 4.03-1.129 4.03-3.6 0-1.414-.69-2.571-2.03-2.9h1.572zM2.5 7H4c.828 0 1.5.671 1.5 1.5S4.828 10 4 10H2.5V7zm0 5H4c1.105 0 2 .672 2 1.5S5.105 15 4 15H2.5v-3z"/></svg>
         </a>
-        <a href="https://www.instagram.com/spikeysiva" target="_blank" rel="noopener" class="hero__social-link" aria-label="Instagram">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        <a href="https://www.instagram.com/spikeysiva" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="Instagram">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
         </a>
-        <a href="https://www.youtube.com/@spikeysiva" target="_blank" rel="noopener" class="hero__social-link" aria-label="YouTube">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        <a href="https://www.youtube.com/@spikeysiva" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="YouTube channel">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
         </a>
-        <a href="https://www.linkedin.com/in/spikeysiva" target="_blank" rel="noopener" class="hero__social-link" aria-label="LinkedIn">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        <a href="https://www.linkedin.com/in/spikeysiva" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="LinkedIn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         </a>
-        <a href="mailto:spikeysiva@gmail.com" class="hero__social-link" aria-label="Email">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <a href="mailto:spikeysiva@gmail.com" class="hero__social-link" aria-label="Send email">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         </a>
-        <span class="hero__social-email">spikeysiva@gmail.com</span>
+        <span class="hero__social-email" aria-hidden="true">spikeysiva@gmail.com</span>
       </div>
-    </div>
+
+      <!-- CTA row -->
+      <div class="hero__cta-row">
+        <a href="pages/contact.html" class="hero__cta-primary">
+          Start a Project
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+        <a href="pages/projects.html" class="hero__cta-secondary">
+          View My Work →
+        </a>
+      </div>
+    </div><!-- /.hero__left -->
 
     <!-- RIGHT: Portrait + floating cards -->
-    <div class="hero__right">
+    <div class="hero__right" aria-hidden="true">
 
-      <!-- Pink blob background -->
+      <!-- Hot-pink organic blob -->
       <div class="hero__blob"></div>
 
-      <!--
-        REPLACE: Add spikey-hero.webp (or .png / .jpg) to assets/images/
-        and remove the data-missing attribute from the img element below.
-        The image should show Spikey Siva from roughly chest-up against a
-        transparent or white background so the pink blob shows through.
-      -->
+      <!-- Real portrait -->
       <div class="hero__portrait-wrap">
         <img
-          src="assets/images/spikey-hero.webp"
-          alt="Spikey Siva — Graphic Designer and Visual Creator from Chennai, India"
+          src="assets/images/spikey-hero-final.webp"
+          alt="Spikey Siva — Graphic Designer from Chennai"
           class="hero__portrait"
-          data-missing="true"
-          onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex';"
           loading="eager"
           decoding="async"
-          width="320"
-          height="420"
+          fetchpriority="high"
+          width="460"
+          height="580"
+          onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='flex';"
         />
-        <!-- Fallback shown when image file is missing -->
-        <div class="hero__portrait-fallback" aria-hidden="true" style="display:none;">
+        <div class="hero__portrait-fallback" style="display:none;">
           <div class="hero__portrait-fallback-inner">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-            <span>Add <code>assets/images/spikey-hero.webp</code></span>
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span>Add <code>assets/images/spikey-hero-final.webp</code></span>
           </div>
         </div>
       </div>
@@ -197,31 +222,31 @@
       <div class="hero__checklist-card">
         <div class="checklist-item">
           <div class="checklist-check">
-            <svg viewBox="0 0 12 12" fill="none" stroke="#17120F" stroke-width="2" stroke-linecap="round"><polyline points="1.5,6 5,9.5 10.5,2.5"/></svg>
+            <svg viewBox="0 0 12 12" fill="none" stroke="#17120F" stroke-width="2.2" stroke-linecap="round"><polyline points="1.5,6 5,9.5 10.5,2.5"/></svg>
           </div>
           <span>Design</span>
         </div>
         <div class="checklist-item">
           <div class="checklist-check">
-            <svg viewBox="0 0 12 12" fill="none" stroke="#17120F" stroke-width="2" stroke-linecap="round"><polyline points="1.5,6 5,9.5 10.5,2.5"/></svg>
+            <svg viewBox="0 0 12 12" fill="none" stroke="#17120F" stroke-width="2.2" stroke-linecap="round"><polyline points="1.5,6 5,9.5 10.5,2.5"/></svg>
           </div>
           <span>Edit</span>
         </div>
         <div class="checklist-item">
           <div class="checklist-check">
-            <svg viewBox="0 0 12 12" fill="none" stroke="#17120F" stroke-width="2" stroke-linecap="round"><polyline points="1.5,6 5,9.5 10.5,2.5"/></svg>
+            <svg viewBox="0 0 12 12" fill="none" stroke="#17120F" stroke-width="2.2" stroke-linecap="round"><polyline points="1.5,6 5,9.5 10.5,2.5"/></svg>
           </div>
           <span>Create</span>
         </div>
         <div class="checklist-item">
           <div class="checklist-check">
-            <svg viewBox="0 0 12 12" fill="none" stroke="#17120F" stroke-width="2" stroke-linecap="round"><polyline points="1.5,6 5,9.5 10.5,2.5"/></svg>
+            <svg viewBox="0 0 12 12" fill="none" stroke="#17120F" stroke-width="2.2" stroke-linecap="round"><polyline points="1.5,6 5,9.5 10.5,2.5"/></svg>
           </div>
           <span>Brand</span>
         </div>
       </div>
 
-      <!-- Floating Brush tool card -->
+      <!-- Floating Photoshop brush tool card -->
       <div class="hero__tool-card">
         <div class="hero__tool-card-title">Brush</div>
         <div class="tool-slider-row">
@@ -242,87 +267,91 @@
         </div>
         <div class="tool-search">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" placeholder="Search Brush" readonly />
+          <input type="text" placeholder="Search Brush" readonly tabindex="-1" />
         </div>
       </div>
 
-      <!-- Decorative elements -->
-      <!-- Yellow paint splat -->
-      <svg class="hero__deco-splat" style="top:10px;left:-40px;width:80px;height:80px;--rot:15deg;" viewBox="0 0 80 80" fill="none">
-        <path d="M40 5 Q50 20 65 15 Q55 30 70 40 Q55 42 65 55 Q50 50 50 65 Q40 52 30 65 Q30 50 15 55 Q25 42 10 40 Q25 30 15 15 Q30 20 40 5Z" fill="#FFD400" opacity="0.9"/>
+      <!-- Yellow paint splat decoration -->
+      <svg class="hero__deco-splat" style="top:8px;left:-36px;width:76px;height:76px;" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        <path d="M40 5 Q52 18 66 14 Q56 29 70 40 Q55 42 65 56 Q50 50 50 66 Q40 52 30 66 Q30 50 15 56 Q25 42 10 40 Q24 29 14 14 Q28 18 40 5Z" fill="#FFD400" opacity="0.95"/>
       </svg>
 
       <!-- Pink splat -->
-      <svg class="hero__deco-splat" style="bottom:30px;right:-30px;width:60px;height:60px;animation-delay:2s;--rot:-10deg;" viewBox="0 0 60 60" fill="none">
-        <path d="M30 3 Q40 15 52 10 Q44 24 55 30 Q44 32 52 44 Q40 38 38 50 Q30 38 22 50 Q20 38 8 44 Q16 32 5 30 Q16 24 8 10 Q20 15 30 3Z" fill="#FF006B" opacity="0.85"/>
+      <svg class="hero__deco-splat" style="bottom:28px;right:-24px;width:56px;height:56px;animation-delay:1.8s;" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+        <path d="M30 3 Q41 15 53 10 Q45 24 56 30 Q45 33 52 45 Q40 38 38 51 Q30 38 22 51 Q20 38 8 45 Q15 33 4 30 Q15 24 7 10 Q19 15 30 3Z" fill="#F00068" opacity="0.9"/>
       </svg>
 
-      <!-- Hand-drawn arrow pointing to portrait -->
-      <svg class="hero__deco-arrow" style="bottom:120px;left:-80px;width:70px;height:60px;opacity:0.6;" viewBox="0 0 70 60" fill="none">
-        <path d="M5 30 Q30 10 60 25" stroke="#FFD400" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-        <path d="M52 18 L62 25 L50 30" stroke="#FFD400" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <!-- Hand-drawn arrow pointing to portrait from left -->
+      <svg class="hero__deco-arrow" style="bottom:120px;left:-68px;width:62px;height:52px;opacity:0.65;" viewBox="0 0 62 52" fill="none" aria-hidden="true">
+        <path d="M4 28 Q26 10 56 22" stroke="#FFD400" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M48 15 L58 22 L46 27" stroke="#FFD400" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
       </svg>
-    </div>
-  </div>
+
+    </div><!-- /.hero__right -->
+  </div><!-- /.hero__inner -->
 </section>
 
 
 <!-- ============================================================
-     MARQUEE TICKER
+     B. MARQUEE TICKER
 ============================================================ -->
-<div class="marquee-bar" aria-hidden="true">
+<div class="marquee-bar" aria-hidden="true" role="presentation">
   <div class="marquee-track">
-    <!-- Duplicated for seamless loop -->
     <span class="marquee-item">Poster Design <span class="marquee-dot"></span></span>
     <span class="marquee-item">Video Editing <span class="marquee-dot"></span></span>
     <span class="marquee-item">Brand Identity <span class="marquee-dot"></span></span>
     <span class="marquee-item">Motion Graphics <span class="marquee-dot"></span></span>
     <span class="marquee-item">Ad Design <span class="marquee-dot"></span></span>
     <span class="marquee-item">Carousel Design <span class="marquee-dot"></span></span>
-    <span class="marquee-item">Promotional Design <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Packaging Design <span class="marquee-dot"></span></span>
     <span class="marquee-item">Thumbnail Design <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Illustration <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Social Media Design <span class="marquee-dot"></span></span>
+    <!-- duplicate for seamless loop -->
     <span class="marquee-item">Poster Design <span class="marquee-dot"></span></span>
     <span class="marquee-item">Video Editing <span class="marquee-dot"></span></span>
     <span class="marquee-item">Brand Identity <span class="marquee-dot"></span></span>
     <span class="marquee-item">Motion Graphics <span class="marquee-dot"></span></span>
     <span class="marquee-item">Ad Design <span class="marquee-dot"></span></span>
     <span class="marquee-item">Carousel Design <span class="marquee-dot"></span></span>
-    <span class="marquee-item">Promotional Design <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Packaging Design <span class="marquee-dot"></span></span>
     <span class="marquee-item">Thumbnail Design <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Illustration <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Social Media Design <span class="marquee-dot"></span></span>
   </div>
 </div>
 
 
 <!-- ============================================================
-     ABOUT + EXPERTISE + TOOLS — paper scrapbook layout
+     C. ABOUT ME + EXPERTISE + TOOLS
 ============================================================ -->
-<section id="about" aria-label="About Me" style="background:var(--bg-primary); padding: var(--section-pad) 0;">
+<section id="about" aria-labelledby="about-heading" style="background:#090807; padding-block: 0;">
   <div class="about-section">
 
-    <!-- LEFT: About paper card -->
+    <!-- LEFT: About Me paper card -->
     <div class="about__card reveal-left">
-      <!-- Tiny photo circle placeholder -->
-      <div class="about__card-photo" style="background:#c8a882;overflow:hidden;">
-        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
-          <rect width="80" height="80" fill="#c8a882"/>
-          <ellipse cx="40" cy="32" rx="18" ry="20" fill="#8a6040"/>
-          <ellipse cx="40" cy="75" rx="28" ry="22" fill="#8a6040"/>
-        </svg>
+      <!-- Small profile photo (uses portrait if available) -->
+      <div class="about__card-photo">
+        <img
+          src="assets/images/spikey-hero-final.webp"
+          alt="Spikey Siva profile photo"
+          onerror="this.onerror=null;this.style.background='#c8a882';this.style.display='none';"
+        />
       </div>
 
-      <h2 class="about__card-title underline-red">About Me</h2>
+      <h2 class="about__card-title" id="about-heading">About Me</h2>
       <p class="about__card-body">
-        Hello! I'm Spikey Siva, a Graphic Designer and Visual Creator from Chennai, India. I turn ideas into bold visuals, engaging content and brand experiences.
+        Hello! I'm Spikey Siva, a Graphic Designer and Visual Creator from Chennai, India. I turn ideas into bold visuals, engaging content and unforgettable brand experiences.
       </p>
 
       <div class="about__card-section">
         <h3 class="about__card-section-title">Work Experience</h3>
         <div class="about__timeline-item">
-          <span class="about__timeline-arrow">↑</span>
+          <span class="about__timeline-arrow" aria-hidden="true">↑</span>
           <div class="about__timeline-content">
             <span class="about__timeline-date">2024 – Present (3+ Years)</span>
             <span class="about__timeline-role">FREELANCING</span>
-            <span class="about__timeline-desc">Full time on Fiverr</span>
+            <span class="about__timeline-desc">Full time on Fiverr — serving global clients</span>
           </div>
         </div>
       </div>
@@ -330,11 +359,11 @@
       <div class="about__card-section">
         <h3 class="about__card-section-title">Education</h3>
         <div class="about__timeline-item">
-          <span class="about__timeline-arrow">↑</span>
+          <span class="about__timeline-arrow" aria-hidden="true">↑</span>
           <div class="about__timeline-content">
             <span class="about__timeline-date">2019 – 2024</span>
-            <span class="about__timeline-role">YOUTUBE & Self-Study</span>
-            <span class="about__timeline-desc">I acquired most of my design skills through YouTube.</span>
+            <span class="about__timeline-role">YOUTUBE &amp; Self-Study</span>
+            <span class="about__timeline-desc">Acquired design skills through dedicated self-study and YouTube tutorials.</span>
           </div>
         </div>
       </div>
@@ -345,10 +374,10 @@
       </div>
     </div>
 
-    <!-- RIGHT: Expertise + Tools -->
+    <!-- RIGHT column: Expertise + Tools stacked -->
     <div class="about__right">
 
-      <!-- Expertise card -->
+      <!-- Area of Expertise -->
       <div class="expertise__card reveal">
         <h2 class="expertise__title">Area of Expertise</h2>
         <div class="expertise__tags">
@@ -356,50 +385,50 @@
           <span class="expertise__tag expertise__tag--blue expertise__tag--large">Ad Design</span>
           <span class="expertise__tag expertise__tag--dark expertise__tag--small">Motion<br>Graphics</span>
           <span class="expertise__tag expertise__tag--yellow expertise__tag--large">Carousel Design</span>
-          <span class="expertise__tag expertise__tag--red expertise__tag--small">Promotional<br>Design</span>
+          <span class="expertise__tag expertise__tag--red expertise__tag--small">Packaging<br>Design</span>
           <span class="expertise__tag expertise__tag--dark expertise__tag--small">Brand<br>Identity</span>
           <span class="expertise__tag expertise__tag--blue expertise__tag--small">Video<br>Editing</span>
-          <span class="expertise__tag expertise__tag--pink expertise__tag--small">Thumbnail<br>Design</span>
+          <span class="expertise__tag expertise__tag--pink expertise__tag--small">Illustration</span>
+          <span class="expertise__tag expertise__tag--yellow expertise__tag--small">Social Media</span>
+          <span class="expertise__tag expertise__tag--red expertise__tag--small">Print<br>Design</span>
         </div>
       </div>
 
-      <!-- Tools card -->
+      <!-- Software & Tools -->
       <div class="tools__card reveal">
         <h2 class="tools__title">Software &amp; Tools</h2>
         <div class="tools__grid">
-          <div class="tool-icon tool-ps" title="Photoshop">Ps</div>
-          <div class="tool-icon tool-ai" title="Illustrator">Ai</div>
-          <div class="tool-icon tool-ae" title="After Effects">Ae</div>
-          <div class="tool-icon tool-pr" title="Premiere Pro">Pr</div>
-          <div class="tool-icon tool-lr" title="Lightroom">Lr</div>
-          <div class="tool-icon tool-id" title="InDesign">Id</div>
-          <div class="tool-icon tool-blender" title="Blender">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M12.51 13.214c.046-.8.438-1.538 1.075-2.028l6.722-5.133c.08-.06.166-.12.254-.173l.09-.051c1.6-.9 3.616-.402 4.552 1.153a3.28 3.28 0 01-.978 4.498l-.656.49c-.866.65-1.303 1.753-1.126 2.84l-.031.021c-.082-.02-.163-.046-.242-.074-1.595-.6-3.374.067-4.249 1.564l-.023.038c-.882-1.498-2.661-2.165-4.258-1.565a4.73 4.73 0 00-.254.1zM9.044 8.03a4.573 4.573 0 00-4.573 4.573 4.573 4.573 0 004.573 4.573 4.573 4.573 0 004.573-4.573A4.573 4.573 0 009.044 8.03zM12.51 13.214a4.573 4.573 0 00.03-.611 4.573 4.573 0 00-4.573-4.573 4.573 4.573 0 00-3.467 1.59L.455 6.63C-.398 5.864-.05 4.455 1.079 4.17l14.72-3.804c.906-.234 1.843.202 2.286 1.016l.023.04c.44.812.293 1.819-.361 2.467L15.46 7.19c-.653.646-.822 1.63-.459 2.455a4.566 4.566 0 00-2.49 3.569z"/></svg>
+          <!-- Adobe Creative Suite -->
+          <div class="tool-icon tool-ps" title="Photoshop" role="img" aria-label="Adobe Photoshop">Ps</div>
+          <div class="tool-icon tool-ai" title="Illustrator" role="img" aria-label="Adobe Illustrator">Ai</div>
+          <div class="tool-icon tool-ae" title="After Effects" role="img" aria-label="Adobe After Effects">Ae</div>
+          <div class="tool-icon tool-pr" title="Premiere Pro" role="img" aria-label="Adobe Premiere Pro">Pr</div>
+          <div class="tool-icon tool-lr" title="Lightroom" role="img" aria-label="Adobe Lightroom">Lr</div>
+          <div class="tool-icon tool-id" title="InDesign" role="img" aria-label="Adobe InDesign">Id</div>
+          <!-- 3D / Video -->
+          <div class="tool-icon tool-blender" title="Blender" role="img" aria-label="Blender">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12.51 13.214c.046-.8.438-1.538 1.075-2.028l6.722-5.133c.08-.06.166-.12.254-.173l.09-.051c1.6-.9 3.616-.402 4.552 1.153a3.28 3.28 0 01-.978 4.498l-.656.49c-.866.65-1.303 1.753-1.126 2.84l-.031.021c-.082-.02-.163-.046-.242-.074-1.595-.6-3.374.067-4.249 1.564l-.023.038c-.882-1.498-2.661-2.165-4.258-1.565a4.73 4.73 0 00-.254.1zM9.044 8.03a4.573 4.573 0 00-4.573 4.573 4.573 4.573 0 004.573 4.573 4.573 4.573 0 004.573-4.573A4.573 4.573 0 009.044 8.03zM12.51 13.214a4.573 4.573 0 00.03-.611 4.573 4.573 0 00-4.573-4.573 4.573 4.573 0 00-3.467 1.59L.455 6.63C-.398 5.864-.05 4.455 1.079 4.17l14.72-3.804c.906-.234 1.843.202 2.286 1.016l.023.04c.44.812.293 1.819-.361 2.467L15.46 7.19c-.653.646-.822 1.63-.459 2.455a4.566 4.566 0 00-2.49 3.569z"/></svg>
           </div>
-          <div class="tool-icon tool-davinci" title="DaVinci Resolve" style="font-size:0.65rem;text-align:center;line-height:1.2;">Da<br>Vinci</div>
-          <div class="tool-icon tool-capcut" title="CapCut">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-5 14H8v-2h6v2zm2-4H8v-2h8v2zm0-4H8V7h8v2z"/></svg>
+          <div class="tool-icon tool-davinci" title="DaVinci Resolve" role="img" aria-label="DaVinci Resolve" style="font-size:.6rem;text-align:center;line-height:1.1;">Da<br>Vinci</div>
+          <div class="tool-icon tool-capcut" title="CapCut" role="img" aria-label="CapCut" style="color:white;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-5 14H8v-2h6v2zm2-4H8v-2h8v2zm0-4H8V7h8v2z"/></svg>
           </div>
-          <div class="tool-icon tool-word" title="Microsoft Word" style="font-size:0.9rem;">W</div>
-          <div class="tool-icon tool-excel" title="Microsoft Excel" style="font-size:0.9rem;">X</div>
-          <div class="tool-icon tool-ppt" title="PowerPoint" style="font-size:0.9rem;">P</div>
-          <div class="tool-icon tool-figma" title="Figma">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M5 5.5A3.5 3.5 0 018.5 2H12v7H8.5A3.5 3.5 0 015 5.5zM12 2h3.5a3.5 3.5 0 110 7H12V2zm-6.5 7H12v7H8.5a3.5 3.5 0 010-7zM15.5 9a3.5 3.5 0 110 7 3.5 3.5 0 010-7zM8.5 16H12v3.5a3.5 3.5 0 11-3.5-3.5z"/></svg>
+          <!-- Design tools -->
+          <div class="tool-icon tool-figma" title="Figma" role="img" aria-label="Figma">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M5 5.5A3.5 3.5 0 018.5 2H12v7H8.5A3.5 3.5 0 015 5.5zM12 2h3.5a3.5 3.5 0 110 7H12V2zm-6.5 7H12v7H8.5a3.5 3.5 0 010-7zM15.5 9a3.5 3.5 0 110 7 3.5 3.5 0 010-7zM8.5 16H12v3.5a3.5 3.5 0 11-3.5-3.5z"/></svg>
           </div>
-          <div class="tool-icon tool-canva" title="Canva" style="font-size:0.75rem;font-weight:800;">Ca</div>
+          <div class="tool-icon tool-canva" title="Canva" role="img" aria-label="Canva" style="font-size:.8rem;font-weight:800;">Ca</div>
         </div>
       </div>
-    </div>
-  </div>
+    </div><!-- /.about__right -->
+  </div><!-- /.about-section -->
 </section>
 
 
 <!-- ============================================================
-     STATS BAR
-     NOTE: Numbers removed — replace with verified figures once
-     confirmed. Add actual Fiverr/client stats here.
+     D. HIGHLIGHTS BAR (pink background, editorial)
 ============================================================ -->
-<div class="stats-bar">
+<div class="stats-bar" role="presentation" aria-hidden="true">
   <div class="stats__inner">
     <div class="stat-item reveal">
       <div class="stat-item__num">3<span>+</span></div>
@@ -410,8 +439,8 @@
       <div class="stat-item__label">on Fiverr</div>
     </div>
     <div class="stat-item reveal">
-      <div class="stat-item__num">6</div>
-      <div class="stat-item__label">Services Offered</div>
+      <div class="stat-item__num">10</div>
+      <div class="stat-item__label">Services</div>
     </div>
     <div class="stat-item reveal">
       <div class="stat-item__num">🌍</div>
@@ -422,190 +451,205 @@
 
 
 <!-- ============================================================
-     FEATURED PROJECTS
+     E. FEATURED PROJECTS
 ============================================================ -->
-<section id="projects" class="projects-section">
+<section id="projects" class="projects-section" aria-labelledby="projects-heading">
   <div class="projects__header">
-    <div class="projects__header-left">
-      <div class="paper-heading">Projects ↗</div>
+    <div>
+      <div class="paper-heading" id="projects-heading">Projects ↗</div>
     </div>
     <a href="pages/projects.html" class="projects__view-all">
       View All Projects
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
     </a>
   </div>
 
+  <!--
+    ADD YOUR REAL WORK HERE
+    Place actual project screenshots in assets/images/ using the filenames below.
+    Until images are added the cards show labelled placeholder slots.
+    - project-brand-identity.jpg
+    - project-packaging.jpg
+    - project-video.jpg
+    - project-social.jpg
+    - project-poster.jpg
+    - project-motion.jpg
+  -->
   <div class="projects__grid">
 
-    <!--
-      REPLACE IMAGES: Add your real project screenshots/exports to assets/images/
-      File names expected: project-brand-identity.jpg, project-packaging.jpg,
-      project-video.jpg, project-social.jpg, project-poster.jpg, project-motion.jpg
-      Until images are added the cards show a labelled placeholder.
-    -->
-
-    <!-- Project 1: Brand Identity -->
+    <!-- 1: Brand Identity -->
     <div class="project-card reveal">
       <div class="project-card__thumb">
         <img
           src="assets/images/project-brand-identity.jpg"
-          alt="Brand Identity project — replace with real project image"
+          alt="Brand Identity project"
           class="project-card__img"
           loading="lazy"
           decoding="async"
           onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.removeAttribute('hidden');"
         />
-        <div class="project-card__thumb-placeholder" hidden style="background:linear-gradient(135deg,#111 0%,#1a1a1a 100%);">
-          <span class="project-card__replace-label">Add project-brand-identity.jpg</span>
+        <div class="project-card__thumb-placeholder" hidden style="background:radial-gradient(circle at 35% 30%,rgba(255,212,0,0.3),transparent 50%),linear-gradient(135deg,#211a0f,#0e0d0a);">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,212,0,0.3)" stroke-width="1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg>
+          <span class="project-card__replace-label">Add project-brand-identity.jpg<br>to assets/images/</span>
         </div>
         <span class="project-card__cat">Branding</span>
         <a href="pages/projects.html#brand-identity" class="project-card__arrow" aria-label="View Brand Identity project">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
       </div>
       <div class="project-card__info">
         <h3 class="project-card__title">Brand Identity</h3>
-        <p class="project-card__desc">Replace this description with the actual project name, client context, and what was delivered.</p>
+        <p class="project-card__desc">Complete brand system — logo, typography, colour palette and brand guidelines. <em style="color:rgba(255,212,0,0.5);font-style:normal;">[Replace with real project details]</em></p>
       </div>
     </div>
 
-    <!-- Project 2: Packaging Design -->
-    <div class="project-card reveal" style="transition-delay:0.1s">
+    <!-- 2: Packaging Design -->
+    <div class="project-card reveal" style="transition-delay:.08s">
       <div class="project-card__thumb">
         <img
           src="assets/images/project-packaging.jpg"
-          alt="Packaging Design project — replace with real project image"
+          alt="Packaging Design project"
           class="project-card__img"
           loading="lazy"
           decoding="async"
           onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.removeAttribute('hidden');"
         />
-        <div class="project-card__thumb-placeholder" hidden style="background:linear-gradient(135deg,#c43e1c 0%,#1a0800 100%);">
-          <span class="project-card__replace-label">Add project-packaging.jpg</span>
+        <div class="project-card__thumb-placeholder" hidden style="background:radial-gradient(circle at 65% 40%,rgba(240,0,104,0.3),transparent 50%),linear-gradient(135deg,#2a1409,#0e0d0a);">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(240,0,104,0.4)" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+          <span class="project-card__replace-label">Add project-packaging.jpg<br>to assets/images/</span>
         </div>
-        <span class="project-card__cat">Packaging</span>
+        <span class="project-card__cat" style="background:var(--red);">Packaging</span>
         <a href="pages/projects.html#packaging" class="project-card__arrow" aria-label="View Packaging Design project">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
       </div>
       <div class="project-card__info">
         <h3 class="project-card__title">Packaging Design</h3>
-        <p class="project-card__desc">Replace this description with the actual project name, client context, and what was delivered.</p>
+        <p class="project-card__desc">Product packaging with bold visual identity, die-cut labels and print-ready artwork. <em style="color:rgba(255,212,0,0.5);font-style:normal;">[Replace with real project details]</em></p>
       </div>
     </div>
 
-    <!-- Project 3: Video Editing -->
-    <div class="project-card reveal" style="transition-delay:0.2s">
+    <!-- 3: Video Editing -->
+    <div class="project-card reveal" style="transition-delay:.16s">
       <div class="project-card__thumb">
         <img
           src="assets/images/project-video.jpg"
-          alt="Video Editing project — replace with real project image"
+          alt="Video Editing project"
           class="project-card__img"
           loading="lazy"
           decoding="async"
           onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.removeAttribute('hidden');"
         />
-        <div class="project-card__thumb-placeholder" hidden style="background:linear-gradient(135deg,#001e36 0%,#0a0a1a 100%);">
-          <span class="project-card__replace-label">Add project-video.jpg</span>
+        <div class="project-card__thumb-placeholder" hidden style="background:radial-gradient(circle at 40% 60%,rgba(37,138,203,0.3),transparent 50%),linear-gradient(135deg,#061420,#0e0d0a);">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(37,138,203,0.5)" stroke-width="1" stroke-linecap="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span class="project-card__replace-label">Add project-video.jpg<br>to assets/images/</span>
         </div>
-        <span class="project-card__cat">Video</span>
+        <span class="project-card__cat" style="background:var(--blue);">Video</span>
         <a href="pages/projects.html#video-editing" class="project-card__arrow" aria-label="View Video Editing project">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
       </div>
       <div class="project-card__info">
         <h3 class="project-card__title">Video Editing</h3>
-        <p class="project-card__desc">Replace this description with the actual project name, client context, and what was delivered.</p>
+        <p class="project-card__desc">YouTube videos, reels and promotional content with dynamic motion graphics. <em style="color:rgba(255,212,0,0.5);font-style:normal;">[Replace with real project details]</em></p>
       </div>
     </div>
 
-    <!-- Project 4: Social Media -->
-    <div class="project-card reveal" style="transition-delay:0.1s">
+    <!-- 4: Social Media Design -->
+    <div class="project-card reveal" style="transition-delay:.08s">
       <div class="project-card__thumb">
         <img
           src="assets/images/project-social.jpg"
-          alt="Social Media Design project — replace with real project image"
+          alt="Social Media Design project"
           class="project-card__img"
           loading="lazy"
           decoding="async"
           onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.removeAttribute('hidden');"
         />
-        <div class="project-card__thumb-placeholder" hidden style="background:linear-gradient(135deg,#2b1700 0%,#0a0a0a 100%);">
-          <span class="project-card__replace-label">Add project-social.jpg</span>
+        <div class="project-card__thumb-placeholder" hidden style="background:radial-gradient(circle at 55% 35%,rgba(255,212,0,0.25),transparent 50%),linear-gradient(135deg,#201508,#0e0d0a);">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,212,0,0.4)" stroke-width="1" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span class="project-card__replace-label">Add project-social.jpg<br>to assets/images/</span>
         </div>
         <span class="project-card__cat">Social Media</span>
         <a href="pages/projects.html#social-media" class="project-card__arrow" aria-label="View Social Media Design project">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
       </div>
       <div class="project-card__info">
         <h3 class="project-card__title">Social Media Design</h3>
-        <p class="project-card__desc">Replace this description with the actual project name, client context, and what was delivered.</p>
+        <p class="project-card__desc">Scroll-stopping carousels, story templates and feed designs. <em style="color:rgba(255,212,0,0.5);font-style:normal;">[Replace with real project details]</em></p>
       </div>
     </div>
 
-    <!-- Project 5: Poster Design -->
-    <div class="project-card reveal" style="transition-delay:0.2s">
+    <!-- 5: Poster Design -->
+    <div class="project-card reveal" style="transition-delay:.16s">
       <div class="project-card__thumb">
         <img
           src="assets/images/project-poster.jpg"
-          alt="Poster Design project — replace with real project image"
+          alt="Poster Design project"
           class="project-card__img"
           loading="lazy"
           decoding="async"
           onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.removeAttribute('hidden');"
         />
-        <div class="project-card__thumb-placeholder" hidden style="background:linear-gradient(135deg,#2b0a3d 0%,#080808 100%);">
-          <span class="project-card__replace-label">Add project-poster.jpg</span>
+        <div class="project-card__thumb-placeholder" hidden style="background:radial-gradient(circle at 30% 70%,rgba(240,0,104,0.3),transparent 48%),linear-gradient(135deg,#200814,#0e0d0a);">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(240,0,104,0.5)" stroke-width="1" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+          <span class="project-card__replace-label">Add project-poster.jpg<br>to assets/images/</span>
         </div>
-        <span class="project-card__cat" style="background:var(--pink);color:white;">Poster</span>
+        <span class="project-card__cat" style="background:var(--pink);">Poster</span>
         <a href="pages/projects.html#poster-design" class="project-card__arrow" aria-label="View Poster Design project">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
       </div>
       <div class="project-card__info">
         <h3 class="project-card__title">Poster Design</h3>
-        <p class="project-card__desc">Replace this description with the actual project name, client context, and what was delivered.</p>
+        <p class="project-card__desc">Event posters, promotional flyers and editorial layouts with strong typographic compositions. <em style="color:rgba(255,212,0,0.5);font-style:normal;">[Replace with real project details]</em></p>
       </div>
     </div>
 
-    <!-- Project 6: Motion Graphics -->
-    <div class="project-card reveal" style="transition-delay:0.3s">
+    <!-- 6: Motion Graphics -->
+    <div class="project-card reveal" style="transition-delay:.24s">
       <div class="project-card__thumb">
         <img
           src="assets/images/project-motion.jpg"
-          alt="Motion Graphics project — replace with real project image"
+          alt="Motion Graphics project"
           class="project-card__img"
           loading="lazy"
           decoding="async"
           onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.removeAttribute('hidden');"
         />
-        <div class="project-card__thumb-placeholder" hidden style="background:linear-gradient(135deg,#001a30 0%,#080808 100%);">
-          <span class="project-card__replace-label">Add project-motion.jpg</span>
+        <div class="project-card__thumb-placeholder" hidden style="background:radial-gradient(circle at 50% 50%,rgba(37,138,203,0.25),transparent 50%),linear-gradient(135deg,#060e1c,#0e0d0a);">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(37,138,203,0.4)" stroke-width="1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          <span class="project-card__replace-label">Add project-motion.jpg<br>to assets/images/</span>
         </div>
-        <span class="project-card__cat" style="background:var(--blue);color:white;">Motion</span>
+        <span class="project-card__cat" style="background:var(--blue);">Motion</span>
         <a href="pages/projects.html#motion-graphics" class="project-card__arrow" aria-label="View Motion Graphics project">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
       </div>
       <div class="project-card__info">
         <h3 class="project-card__title">Motion Graphics</h3>
-        <p class="project-card__desc">Replace this description with the actual project name, client context, and what was delivered.</p>
+        <p class="project-card__desc">Animated intros, logo reveals and After Effects compositions. <em style="color:rgba(255,212,0,0.5);font-style:normal;">[Replace with real project details]</em></p>
       </div>
     </div>
 
-  </div>
+  </div><!-- /.projects__grid -->
 </section>
 
 
 <!-- ============================================================
-     SERVICES SECTION
+     F. SERVICES
 ============================================================ -->
-<section id="services" style="background:var(--bg-primary);">
+<section id="services" aria-labelledby="services-heading">
   <div class="services-section">
     <div class="services__header">
-      <span class="section-tag">What I Offer</span>
-      <h2 class="section-title">Services</h2>
+      <div>
+        <div class="section-tag" aria-hidden="true">What I Offer</div>
+        <h2 class="section-title" id="services-heading">Services</h2>
+      </div>
+      <a href="pages/services.html" class="projects__view-all">
+        All Services →
+      </a>
     </div>
 
     <div class="services__grid">
@@ -613,208 +657,207 @@
       <div class="service-card reveal">
         <div class="service-card__num">01</div>
         <div class="service-card__icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
         </div>
         <h3 class="service-card__title">Graphic Design</h3>
-        <p class="service-card__desc">Bold, eye-catching graphics for posters, flyers, social media, branding, and print. Every pixel intentional.</p>
+        <p class="service-card__desc">Bold, eye-catching graphics for posters, flyers, social media, branding and print. Every pixel intentional.</p>
         <div class="service-card__tags">
           <span class="service-tag">Poster Design</span>
           <span class="service-tag">Ad Design</span>
           <span class="service-tag">Flyers</span>
-          <span class="service-tag">Banners</span>
         </div>
       </div>
 
-      <div class="service-card reveal" style="transition-delay:0.1s">
+      <div class="service-card reveal" style="transition-delay:.08s">
         <div class="service-card__num">02</div>
         <div class="service-card__icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
         </div>
         <h3 class="service-card__title">Video Editing</h3>
-        <p class="service-card__desc">Professional video editing for YouTube, Instagram Reels, TikTok, promotional videos, and corporate content.</p>
+        <p class="service-card__desc">Professional editing for YouTube, Instagram Reels, promotional videos and corporate content.</p>
         <div class="service-card__tags">
           <span class="service-tag">YouTube</span>
           <span class="service-tag">Reels</span>
-          <span class="service-tag">Promo Videos</span>
           <span class="service-tag">Colour Grading</span>
         </div>
       </div>
 
-      <div class="service-card reveal" style="transition-delay:0.2s">
+      <div class="service-card reveal" style="transition-delay:.16s">
         <div class="service-card__num">03</div>
         <div class="service-card__icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
         </div>
         <h3 class="service-card__title">Motion Graphics</h3>
-        <p class="service-card__desc">Dynamic animations, logo reveals, kinetic typography, and After Effects compositions that bring visuals to life.</p>
+        <p class="service-card__desc">Dynamic animations — logo reveals, kinetic typography and After Effects compositions.</p>
         <div class="service-card__tags">
           <span class="service-tag">Logo Animation</span>
-          <span class="service-tag">Kinetic Type</span>
-          <span class="service-tag">Intros</span>
           <span class="service-tag">AE Templates</span>
         </div>
       </div>
 
-      <div class="service-card reveal" style="transition-delay:0.1s">
+      <div class="service-card reveal" style="transition-delay:.08s">
         <div class="service-card__num">04</div>
         <div class="service-card__icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
         </div>
         <h3 class="service-card__title">Brand Identity</h3>
-        <p class="service-card__desc">Complete brand systems — logo design, typography, color systems, guidelines, and visual language that speaks volumes.</p>
+        <p class="service-card__desc">Complete brand systems — logo design, colour palettes, typography and visual guidelines built to last.</p>
         <div class="service-card__tags">
           <span class="service-tag">Logo Design</span>
           <span class="service-tag">Brand Guide</span>
-          <span class="service-tag">Typography</span>
-          <span class="service-tag">Color Systems</span>
         </div>
       </div>
 
-      <div class="service-card reveal" style="transition-delay:0.2s">
+      <div class="service-card reveal" style="transition-delay:.16s">
         <div class="service-card__num">05</div>
         <div class="service-card__icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+        </div>
+        <h3 class="service-card__title">Packaging Design</h3>
+        <p class="service-card__desc">Bold product packaging — labels, boxes, bags and print-ready files built to stand out on shelf.</p>
+        <div class="service-card__tags">
+          <span class="service-tag">Box Design</span>
+          <span class="service-tag">Labels</span>
+          <span class="service-tag">Print Ready</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal" style="transition-delay:.24s">
+        <div class="service-card__num">06</div>
+        <div class="service-card__icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         </div>
         <h3 class="service-card__title">Social Media Design</h3>
-        <p class="service-card__desc">Scroll-stopping content — carousels, story templates, thumbnails, and cohesive feed aesthetics for maximum engagement.</p>
+        <p class="service-card__desc">Scroll-stopping content — carousels, story templates, thumbnails and feed graphics for maximum engagement.</p>
         <div class="service-card__tags">
           <span class="service-tag">Instagram</span>
-          <span class="service-tag">LinkedIn</span>
           <span class="service-tag">Thumbnails</span>
           <span class="service-tag">Carousels</span>
         </div>
       </div>
 
-      <div class="service-card reveal" style="transition-delay:0.3s">
-        <div class="service-card__num">06</div>
-        <div class="service-card__icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        </div>
-        <h3 class="service-card__title">Packaging Design</h3>
-        <p class="service-card__desc">Product packaging that stands out on shelf — labels, boxes, bags, and print-ready artwork built to impress.</p>
-        <div class="service-card__tags">
-          <span class="service-tag">Labels</span>
-          <span class="service-tag">Box Design</span>
-          <span class="service-tag">Print Ready</span>
-          <span class="service-tag">Mockups</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
+    </div><!-- /.services__grid -->
+  </div><!-- /.services-section -->
 </section>
 
 
 <!-- ============================================================
-     GALLERY SECTION
+     G. GALLERY PREVIEW
 ============================================================ -->
-<section id="gallery" class="gallery-section">
+<section id="gallery" class="gallery-section" aria-labelledby="gallery-heading">
   <div class="gallery__header">
-    <div class="paper-heading reveal-left">Gallery</div>
+    <div class="paper-heading reveal-left" id="gallery-heading">Gallery</div>
     <a href="pages/gallery.html" class="projects__view-all reveal-right">
       View All
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
     </a>
   </div>
 
+  <!--
+    ADD YOUR REAL GALLERY IMAGES HERE
+    Replace the gallery-item__visual divs with <img> tags pointing to
+    your exported design work. Suggested filenames:
+      gallery-poster-01.jpg, gallery-brand-01.jpg, gallery-social-01.jpg,
+      gallery-packaging-01.jpg, gallery-motion-01.jpg, gallery-video-01.jpg
+  -->
   <div class="gallery__grid">
 
-    <!-- Gallery items with SVG art placeholders -->
-    <div class="gallery-item gallery-item--tall reveal">
-      <div class="gallery-item__placeholder">
-        <svg width="60" height="60" viewBox="0 0 60 60" fill="none"><rect x="5" y="5" width="50" height="50" rx="4" fill="rgba(255,212,0,0.1)" stroke="rgba(255,212,0,0.2)" stroke-width="1.5"/><text x="30" y="35" text-anchor="middle" fill="rgba(255,212,0,0.4)" font-family="'Permanent Marker',cursive" font-size="10">PS</text></svg>
-        <span style="font-size:0.7rem;color:rgba(255,255,255,0.15);text-transform:uppercase;letter-spacing:0.08em;">Poster Design</span>
+    <div class="gallery-item gallery-item--tall reveal" aria-label="Gallery: Poster Design">
+      <div class="gallery-item__visual" style="background:radial-gradient(circle at 40% 30%,rgba(240,0,104,0.4),transparent 50%),linear-gradient(160deg,#2a0e1a,#090807);">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(240,0,104,0.4)" stroke-width="1" stroke-linecap="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1"/></svg>
+        <span>Poster Design</span>
       </div>
       <div class="gallery-item__overlay"><span class="gallery-item__label">Poster Design</span></div>
     </div>
 
-    <div class="gallery-item reveal">
-      <div class="gallery-item__placeholder" style="background:linear-gradient(135deg,#c43e1c22,#08080880)">
-        <svg width="50" height="50" viewBox="0 0 50 50" fill="none"><polygon points="25 5 48 45 2 45" fill="none" stroke="rgba(255,100,50,0.4)" stroke-width="1.5"/><circle cx="25" cy="25" r="8" fill="rgba(255,100,50,0.2)"/></svg>
-        <span style="font-size:0.7rem;color:rgba(255,255,255,0.15);text-transform:uppercase;letter-spacing:0.08em;">Branding</span>
+    <div class="gallery-item reveal" style="transition-delay:.06s" aria-label="Gallery: Brand Identity">
+      <div class="gallery-item__visual" style="background:radial-gradient(circle at 60% 40%,rgba(255,212,0,0.3),transparent 50%),linear-gradient(135deg,#201a06,#090807);">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,212,0,0.4)" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        <span>Brand Identity</span>
       </div>
       <div class="gallery-item__overlay"><span class="gallery-item__label">Brand Identity</span></div>
     </div>
 
-    <div class="gallery-item reveal">
-      <div class="gallery-item__placeholder" style="background:linear-gradient(135deg,#001e3622,#08080880)">
-        <svg width="50" height="50" viewBox="0 0 50 50" fill="none"><rect x="8" y="8" width="34" height="34" rx="4" fill="none" stroke="rgba(37,138,203,0.4)" stroke-width="1.5"/><circle cx="25" cy="25" r="10" fill="rgba(37,138,203,0.15)" stroke="rgba(37,138,203,0.3)" stroke-width="1"/></svg>
-        <span style="font-size:0.7rem;color:rgba(255,255,255,0.15);text-transform:uppercase;letter-spacing:0.08em;">Social</span>
+    <div class="gallery-item reveal" style="transition-delay:.12s" aria-label="Gallery: Social Media">
+      <div class="gallery-item__visual" style="background:radial-gradient(circle at 35% 65%,rgba(37,138,203,0.3),transparent 50%),linear-gradient(135deg,#061420,#090807);">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(37,138,203,0.4)" stroke-width="1" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>
+        <span>Social Media</span>
       </div>
       <div class="gallery-item__overlay"><span class="gallery-item__label">Social Media</span></div>
     </div>
 
-    <div class="gallery-item gallery-item--wide reveal">
-      <div class="gallery-item__placeholder" style="background:linear-gradient(135deg,#2b003d22,#08080880)">
-        <svg width="80" height="50" viewBox="0 0 80 50" fill="none"><rect x="5" y="5" width="70" height="40" rx="4" fill="none" stroke="rgba(255,0,107,0.3)" stroke-width="1.5"/><polygon points="30,15 55,25 30,35" fill="rgba(255,0,107,0.3)"/></svg>
-        <span style="font-size:0.7rem;color:rgba(255,255,255,0.15);text-transform:uppercase;letter-spacing:0.08em;">Video</span>
+    <div class="gallery-item gallery-item--wide reveal" style="transition-delay:.18s" aria-label="Gallery: Video Editing">
+      <div class="gallery-item__visual" style="background:radial-gradient(ellipse at 50% 50%,rgba(240,0,104,0.2),rgba(255,212,0,0.1),transparent 60%),linear-gradient(135deg,#180c0c,#090807);">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="rgba(240,0,104,0.3)" stroke-width="1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        <span>Video Editing</span>
       </div>
       <div class="gallery-item__overlay"><span class="gallery-item__label">Video Editing</span></div>
     </div>
 
-    <div class="gallery-item reveal">
-      <div class="gallery-item__placeholder" style="background:linear-gradient(135deg,#1a150022,#08080880)">
-        <svg width="50" height="50" viewBox="0 0 50 50" fill="none"><circle cx="25" cy="25" r="20" fill="none" stroke="rgba(255,212,0,0.3)" stroke-width="1.5"/><circle cx="25" cy="25" r="12" fill="none" stroke="rgba(255,212,0,0.2)" stroke-width="1"/><circle cx="25" cy="25" r="4" fill="rgba(255,212,0,0.4)"/></svg>
-        <span style="font-size:0.7rem;color:rgba(255,255,255,0.15);text-transform:uppercase;letter-spacing:0.08em;">Motion</span>
-      </div>
-      <div class="gallery-item__overlay"><span class="gallery-item__label">Motion Graphics</span></div>
-    </div>
-
-    <div class="gallery-item reveal">
-      <div class="gallery-item__placeholder" style="background:linear-gradient(135deg,#00180522,#08080880)">
-        <svg width="50" height="50" viewBox="0 0 50 50" fill="none"><rect x="12" y="5" width="26" height="40" rx="3" fill="none" stroke="rgba(34,197,94,0.4)" stroke-width="1.5"/><rect x="17" y="10" width="16" height="4" rx="1" fill="rgba(34,197,94,0.2)"/><rect x="17" y="18" width="16" height="4" rx="1" fill="rgba(34,197,94,0.15)"/><rect x="17" y="26" width="10" height="4" rx="1" fill="rgba(34,197,94,0.1)"/></svg>
-        <span style="font-size:0.7rem;color:rgba(255,255,255,0.15);text-transform:uppercase;letter-spacing:0.08em;">Print</span>
-      </div>
-      <div class="gallery-item__overlay"><span class="gallery-item__label">Print Design</span></div>
-    </div>
-
-    <div class="gallery-item gallery-item--tall reveal">
-      <div class="gallery-item__placeholder" style="background:linear-gradient(135deg,#2b170022,#08080880)">
-        <svg width="60" height="80" viewBox="0 0 60 80" fill="none"><rect x="5" y="5" width="50" height="70" rx="4" fill="none" stroke="rgba(255,154,0,0.3)" stroke-width="1.5"/><text x="30" y="45" text-anchor="middle" fill="rgba(255,154,0,0.4)" font-family="'Bebas Neue',sans-serif" font-size="12" letter-spacing="2">PACK</text></svg>
-        <span style="font-size:0.7rem;color:rgba(255,255,255,0.15);text-transform:uppercase;letter-spacing:0.08em;">Packaging</span>
+    <div class="gallery-item gallery-item--tall reveal" style="transition-delay:.24s" aria-label="Gallery: Packaging Design">
+      <div class="gallery-item__visual" style="background:radial-gradient(circle at 50% 40%,rgba(229,68,54,0.4),transparent 50%),linear-gradient(160deg,#200e08,#090807);">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(229,68,54,0.4)" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+        <span>Packaging</span>
       </div>
       <div class="gallery-item__overlay"><span class="gallery-item__label">Packaging Design</span></div>
     </div>
 
-    <div class="gallery-item reveal">
-      <div class="gallery-item__placeholder" style="background:linear-gradient(135deg,#00052b22,#08080880)">
-        <svg width="50" height="50" viewBox="0 0 50 50" fill="none"><rect x="8" y="12" width="34" height="26" rx="3" fill="none" stroke="rgba(37,138,203,0.3)" stroke-width="1.5"/><line x1="8" y1="20" x2="42" y2="20" stroke="rgba(37,138,203,0.2)" stroke-width="1"/><line x1="8" y1="28" x2="42" y2="28" stroke="rgba(37,138,203,0.15)" stroke-width="1"/></svg>
-        <span style="font-size:0.7rem;color:rgba(255,255,255,0.15);text-transform:uppercase;letter-spacing:0.08em;">Ad Design</span>
+    <div class="gallery-item reveal" style="transition-delay:.06s" aria-label="Gallery: Motion Graphics">
+      <div class="gallery-item__visual" style="background:radial-gradient(circle at 50% 50%,rgba(37,138,203,0.3),transparent 50%),linear-gradient(135deg,#060e1c,#090807);">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(37,138,203,0.4)" stroke-width="1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        <span>Motion Graphics</span>
       </div>
-      <div class="gallery-item__overlay"><span class="gallery-item__label">Ad Design</span></div>
+      <div class="gallery-item__overlay"><span class="gallery-item__label">Motion Graphics</span></div>
     </div>
 
-  </div>
+    <div class="gallery-item reveal" style="transition-delay:.12s" aria-label="Gallery: Illustration">
+      <div class="gallery-item__visual" style="background:radial-gradient(circle at 60% 30%,rgba(255,212,0,0.25),transparent 50%),linear-gradient(135deg,#1a160a,#090807);">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,212,0,0.35)" stroke-width="1" stroke-linecap="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span>Illustration</span>
+      </div>
+      <div class="gallery-item__overlay"><span class="gallery-item__label">Illustration</span></div>
+    </div>
+
+    <div class="gallery-item reveal" style="transition-delay:.18s" aria-label="Gallery: Print Design">
+      <div class="gallery-item__visual" style="background:radial-gradient(circle at 40% 60%,rgba(240,0,104,0.25),transparent 50%),linear-gradient(135deg,#1a0810,#090807);">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(240,0,104,0.35)" stroke-width="1" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="1"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
+        <span>Print Design</span>
+      </div>
+      <div class="gallery-item__overlay"><span class="gallery-item__label">Print Design</span></div>
+    </div>
+
+  </div><!-- /.gallery__grid -->
 </section>
 
 
 <!-- ============================================================
-     CONTACT SECTION
+     H. CONTACT
 ============================================================ -->
-<section id="contact" style="background:var(--bg-primary);">
-  <div class="contact-section">
+<div class="contact-wrap" id="contact">
+  <div class="contact-inner">
 
-    <div class="contact__left reveal-left">
-      <span class="section-tag">Get In Touch</span>
-      <h2 class="section-title">Let's Create<br><span style="color:var(--yellow)">Something Bold</span></h2>
+    <!-- Left: info -->
+    <div class="reveal-left">
+      <div class="section-tag" aria-hidden="true">Get In Touch</div>
+      <h2 class="contact__heading">Let's Create<br><span>Something Bold</span></h2>
       <p class="contact__desc">
         Have a project in mind? Want bold visuals for your brand? Let's talk. I'm always open to exciting new opportunities and collaborations.
       </p>
 
-      <div class="contact__info-items">
-        <div class="contact__info-item">
-          <div class="contact__info-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <div class="contact__info-items" role="list">
+        <div class="contact__info-item" role="listitem">
+          <div class="contact__info-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </div>
           <div>
             <span class="contact__info-label">Email</span>
-            <a href="mailto:spikeysiva@gmail.com" class="contact__info-value" style="color:var(--yellow)">spikeysiva@gmail.com</a>
+            <a href="mailto:spikeysiva@gmail.com" class="contact__info-value" style="color:var(--yellow);">spikeysiva@gmail.com</a>
           </div>
         </div>
 
-        <div class="contact__info-item">
-          <div class="contact__info-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="contact__info-item" role="listitem">
+          <div class="contact__info-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </div>
           <div>
             <span class="contact__info-label">Location</span>
@@ -822,160 +865,178 @@
           </div>
         </div>
 
-        <div class="contact__info-item">
-          <div class="contact__info-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 1.202.715 1.843 1.865 1.843.736 0 1.224-.368 1.472-1.146h2.37zm-5.401-4.502c.021-1.153-.601-1.887-1.729-1.887-1.064 0-1.75.75-1.826 1.887h3.555zm-13.253 0C6.666 11.714 8 10.571 8 8.5 8 6.342 6.619 5 4.5 5H0v14h4.5c2.1 0 4.03-1.129 4.03-3.6 0-1.414-.69-2.571-2.03-2.9h1.572zM2.5 7H4c.828 0 1.5.671 1.5 1.5S4.828 10 4 10H2.5V7zm0 5H4c1.105 0 2 .672 2 1.5S5.105 15 4 15H2.5v-3z"/></svg>
+        <div class="contact__info-item" role="listitem">
+          <div class="contact__info-icon" aria-hidden="true" style="color:#0073e6;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 1.202.715 1.843 1.865 1.843.736 0 1.224-.368 1.472-1.146h2.37zm-5.401-4.502c.021-1.153-.601-1.887-1.729-1.887-1.064 0-1.75.75-1.826 1.887h3.555zm-13.253 0C6.666 11.714 8 10.571 8 8.5 8 6.342 6.619 5 4.5 5H0v14h4.5c2.1 0 4.03-1.129 4.03-3.6 0-1.414-.69-2.571-2.03-2.9h1.572zM2.5 7H4c.828 0 1.5.671 1.5 1.5S4.828 10 4 10H2.5V7zm0 5H4c1.105 0 2 .672 2 1.5S5.105 15 4 15H2.5v-3z"/></svg>
           </div>
           <div>
             <span class="contact__info-label">Behance</span>
-            <a href="https://www.behance.net/spikeysiva" target="_blank" rel="noopener" class="contact__info-value" style="color:var(--blue)">behance.net/spikeysiva</a>
+            <a href="https://www.behance.net/spikeysiva" target="_blank" rel="noopener noreferrer" class="contact__info-value" style="color:var(--blue);">behance.net/spikeysiva</a>
           </div>
         </div>
 
-        <div class="contact__info-item">
-          <div class="contact__info-icon" style="background:rgba(37,138,203,0.1);color:var(--blue)">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        <div class="contact__info-item" role="listitem">
+          <div class="contact__info-icon" aria-hidden="true" style="color:#e1306c;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
           </div>
           <div>
-            <span class="contact__info-label">LinkedIn</span>
-            <a href="https://www.linkedin.com/in/spikeysiva" target="_blank" rel="noopener" class="contact__info-value" style="color:var(--blue)">linkedin.com/in/spikeysiva</a>
+            <span class="contact__info-label">Instagram</span>
+            <a href="https://www.instagram.com/spikeysiva" target="_blank" rel="noopener noreferrer" class="contact__info-value" style="color:#e1306c;">@spikeysiva</a>
           </div>
         </div>
-      </div>
+
+        <div class="contact__info-item" role="listitem">
+          <div class="contact__info-icon" aria-hidden="true" style="color:#ff0000;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+          </div>
+          <div>
+            <span class="contact__info-label">YouTube</span>
+            <a href="https://www.youtube.com/@spikeysiva" target="_blank" rel="noopener noreferrer" class="contact__info-value" style="color:#ff0000;">@spikeysiva</a>
+          </div>
+        </div>
+      </div><!-- /.contact__info-items -->
     </div>
 
-    <!-- Contact form -->
-    <div class="contact__form reveal-right">
-      <form id="contact-form" data-contact-form novalidate>
+    <!-- Right: Contact form — paper card -->
+    <div class="contact__form-wrap reveal-right">
+      <form id="contact-form" data-contact-form novalidate aria-label="Contact form">
         <div class="form-row">
           <div class="form-group">
-            <label for="form-name" class="form-label">Your Name</label>
-            <input type="text" id="form-name" name="name" class="form-input" placeholder="John Doe" required />
+            <label for="form-name" class="form-label">Your Name *</label>
+            <input type="text" id="form-name" name="name" class="form-input" placeholder="Your full name" required autocomplete="name" />
           </div>
           <div class="form-group">
-            <label for="form-email" class="form-label">Email Address</label>
-            <input type="email" id="form-email" name="email" class="form-input" placeholder="hello@example.com" required />
+            <label for="form-email" class="form-label">Email Address *</label>
+            <input type="email" id="form-email" name="email" class="form-input" placeholder="hello@example.com" required autocomplete="email" />
           </div>
         </div>
         <div class="form-group">
           <label for="form-subject" class="form-label">Subject</label>
-          <input type="text" id="form-subject" name="subject" class="form-input" placeholder="Project Inquiry – Brand Design" />
+          <input type="text" id="form-subject" name="subject" class="form-input" placeholder="Project Enquiry – Brand Design" autocomplete="off" />
         </div>
         <div class="form-group">
           <label for="form-service" class="form-label">Service Required</label>
           <select id="form-service" name="service" class="form-input" style="cursor:pointer;">
-            <option value="">Select a service...</option>
+            <option value="">Select a service…</option>
             <option>Graphic Design</option>
             <option>Video Editing</option>
             <option>Motion Graphics</option>
             <option>Brand Identity</option>
             <option>Social Media Design</option>
             <option>Packaging Design</option>
+            <option>Illustration</option>
+            <option>Print Design</option>
             <option>Other</option>
           </select>
         </div>
         <div class="form-group">
-          <label for="form-message" class="form-label">Message</label>
-          <textarea id="form-message" name="message" class="form-textarea" placeholder="Tell me about your project, timeline, and budget..." required></textarea>
+          <label for="form-message" class="form-label">Message *</label>
+          <textarea id="form-message" name="message" class="form-textarea" placeholder="Tell me about your project, timeline and budget…" required></textarea>
         </div>
         <button type="submit" class="form-submit">
           Send Message
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         </button>
       </form>
-
-      <div id="form-success" data-form-success tabindex="-1" style="display:none;padding:20px;font-size:0.88rem;color:var(--text-off-white);line-height:1.6;"></div>
+      <!-- Note shown after mailto: opens — honest, never claims delivery -->
+      <div id="form-success" data-form-success tabindex="-1" style="display:none;" role="status"></div>
     </div>
-  </div>
-</section>
+
+  </div><!-- /.contact-inner -->
+</div><!-- /.contact-wrap -->
 
 
-</main>
 <!-- ============================================================
-     FOOTER
+     I. FOOTER
 ============================================================ -->
-<footer class="footer">
+<footer class="footer" role="contentinfo">
   <div class="footer__inner">
     <div class="footer__top">
 
-      <!-- Brand column -->
+      <!-- Brand -->
       <div class="footer__brand">
-        <a href="index.html" class="nav__logo" style="margin-bottom:0;">
-          <span class="nav__logo-wordmark">SPIKEY<sup class="nav__logo-reg">®</sup></span>
-          <span class="nav__logo-badge">V3</span>
+        <a href="index.html" class="nav__logo" style="margin-bottom:0;" aria-label="Spikey Siva homepage">
+          <span class="nav__logo-wordmark">SPIKEY<sup class="nav__logo-reg" aria-hidden="true">®</sup></span>
+          <span class="nav__logo-badge" aria-label="Version 3">V3</span>
         </a>
-        <p class="footer__brand-desc">Graphic Designer & Visual Creator from Chennai, India. Turning ideas into bold visuals, engaging content, and memorable brand experiences.</p>
-        <div class="footer__socials">
-          <a href="https://www.behance.net/spikeysiva" target="_blank" rel="noopener" class="footer__social" aria-label="Behance">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 1.202.715 1.843 1.865 1.843.736 0 1.224-.368 1.472-1.146h2.37zm-5.401-4.502c.021-1.153-.601-1.887-1.729-1.887-1.064 0-1.75.75-1.826 1.887h3.555zm-13.253 0C6.666 11.714 8 10.571 8 8.5 8 6.342 6.619 5 4.5 5H0v14h4.5c2.1 0 4.03-1.129 4.03-3.6 0-1.414-.69-2.571-2.03-2.9h1.572zM2.5 7H4c.828 0 1.5.671 1.5 1.5S4.828 10 4 10H2.5V7zm0 5H4c1.105 0 2 .672 2 1.5S5.105 15 4 15H2.5v-3z"/></svg>
+        <p class="footer__brand-desc">Graphic Designer &amp; Visual Creator from Chennai, India. Turning ideas into bold visuals, engaging content and memorable brand experiences.</p>
+        <div class="footer__socials" aria-label="Social media links">
+          <a href="https://www.behance.net/spikeysiva"  target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="Behance">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 1.202.715 1.843 1.865 1.843.736 0 1.224-.368 1.472-1.146h2.37zm-5.401-4.502c.021-1.153-.601-1.887-1.729-1.887-1.064 0-1.75.75-1.826 1.887h3.555zm-13.253 0C6.666 11.714 8 10.571 8 8.5 8 6.342 6.619 5 4.5 5H0v14h4.5c2.1 0 4.03-1.129 4.03-3.6 0-1.414-.69-2.571-2.03-2.9h1.572zM2.5 7H4c.828 0 1.5.671 1.5 1.5S4.828 10 4 10H2.5V7zm0 5H4c1.105 0 2 .672 2 1.5S5.105 15 4 15H2.5v-3z"/></svg>
           </a>
-          <a href="https://www.instagram.com/spikeysiva" target="_blank" rel="noopener" class="footer__social" aria-label="Instagram">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          <a href="https://www.instagram.com/spikeysiva" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="Instagram">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
           </a>
-          <a href="https://www.youtube.com/@spikeysiva" target="_blank" rel="noopener" class="footer__social" aria-label="YouTube">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+          <a href="https://www.youtube.com/@spikeysiva"  target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="YouTube">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
           </a>
-          <a href="https://www.linkedin.com/in/spikeysiva" target="_blank" rel="noopener" class="footer__social" aria-label="LinkedIn">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          <a href="https://www.linkedin.com/in/spikeysiva" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="LinkedIn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           </a>
           <a href="mailto:spikeysiva@gmail.com" class="footer__social" aria-label="Email">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </a>
         </div>
       </div>
 
       <!-- Navigation -->
       <div>
-        <h4 class="footer__col-title">Navigation</h4>
-        <ul class="footer__links">
-          <li><a href="index.html" class="footer__link">Home</a></li>
-          <li><a href="pages/about.html" class="footer__link">About</a></li>
+        <h3 class="footer__col-title">Navigation</h3>
+        <ul class="footer__links" role="list">
+          <li><a href="index.html"          class="footer__link">Home</a></li>
+          <li><a href="pages/about.html"    class="footer__link">About</a></li>
           <li><a href="pages/projects.html" class="footer__link">Projects</a></li>
           <li><a href="pages/services.html" class="footer__link">Services</a></li>
-          <li><a href="pages/gallery.html" class="footer__link">Gallery</a></li>
-          <li><a href="pages/contact.html" class="footer__link">Contact</a></li>
+          <li><a href="pages/gallery.html"  class="footer__link">Gallery</a></li>
+          <li><a href="pages/contact.html"  class="footer__link">Contact</a></li>
         </ul>
       </div>
 
       <!-- Services -->
       <div>
-        <h4 class="footer__col-title">Services</h4>
-        <ul class="footer__links">
-          <li><a href="pages/services.html#graphic-design" class="footer__link">Graphic Design</a></li>
-          <li><a href="pages/services.html#video-editing" class="footer__link">Video Editing</a></li>
+        <h3 class="footer__col-title">Services</h3>
+        <ul class="footer__links" role="list">
+          <li><a href="pages/services.html#graphic-design"  class="footer__link">Graphic Design</a></li>
+          <li><a href="pages/services.html#video-editing"   class="footer__link">Video Editing</a></li>
           <li><a href="pages/services.html#motion-graphics" class="footer__link">Motion Graphics</a></li>
-          <li><a href="pages/services.html#brand-identity" class="footer__link">Brand Identity</a></li>
-          <li><a href="pages/services.html#social-media" class="footer__link">Social Media</a></li>
-          <li><a href="pages/services.html#packaging" class="footer__link">Packaging</a></li>
+          <li><a href="pages/services.html#brand-identity"  class="footer__link">Brand Identity</a></li>
+          <li><a href="pages/services.html#social-media"    class="footer__link">Social Media</a></li>
+          <li><a href="pages/services.html#packaging"       class="footer__link">Packaging</a></li>
         </ul>
       </div>
 
       <!-- Contact -->
       <div>
-        <h4 class="footer__col-title">Contact</h4>
-        <ul class="footer__links">
+        <h3 class="footer__col-title">Contact</h3>
+        <ul class="footer__links" role="list">
           <li><a href="mailto:spikeysiva@gmail.com" class="footer__link">spikeysiva@gmail.com</a></li>
-          <li><span class="footer__link" style="cursor:default;">Chennai, India</span></li>
-          <li><a href="https://www.behance.net/spikeysiva" target="_blank" class="footer__link">Behance</a></li>
-          <li><a href="https://www.instagram.com/spikeysiva" target="_blank" class="footer__link">Instagram</a></li>
-          <li><a href="https://www.youtube.com/@spikeysiva" target="_blank" class="footer__link">YouTube</a></li>
-          <li><a href="https://www.linkedin.com/in/spikeysiva" target="_blank" class="footer__link">LinkedIn</a></li>
+          <li><span class="footer__link" style="cursor:default;pointer-events:none;">Chennai, India</span></li>
+          <li><a href="https://www.behance.net/spikeysiva"   target="_blank" rel="noopener noreferrer" class="footer__link">Behance</a></li>
+          <li><a href="https://www.instagram.com/spikeysiva" target="_blank" rel="noopener noreferrer" class="footer__link">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@spikeysiva"  target="_blank" rel="noopener noreferrer" class="footer__link">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/in/spikeysiva" target="_blank" rel="noopener noreferrer" class="footer__link">LinkedIn</a></li>
         </ul>
       </div>
-    </div>
 
-    <!-- Bottom bar -->
+    </div><!-- /.footer__top -->
+
     <div class="footer__bottom">
       <p class="footer__copy">
-        © 2024 <span>Spikey Siva</span>. Designed & built with ♥ in Chennai.
+        &copy; 2024 <span>Spikey Siva</span>. Designed &amp; built with ♥ in Chennai.
       </p>
-      <button class="footer__back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <button class="footer__back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
         Back to top
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
       </button>
     </div>
-  </div>
+
+  </div><!-- /.footer__inner -->
 </footer>
+
+</main><!-- /#main-content -->
+
+<!-- Hidden utility class (screen-reader-only) -->
+<style>.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}</style>
 
 <script src="js/main.js"></script>
 </body>
