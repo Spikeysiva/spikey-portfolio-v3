@@ -1,0 +1,34 @@
+/* SPIKEY V3 — final poster hero */
+.hero--final-poster {
+  min-height: 0;
+  padding: calc(var(--nav-h, 76px) + clamp(18px, 3vw, 36px)) 20px clamp(38px, 6vw, 72px);
+  overflow: visible;
+  background:
+    radial-gradient(ellipse at 50% 22%, rgba(240, 0, 104, .13), transparent 42%),
+    #090807;
+}
+.hero-final__inner {
+  width: min(100%, 760px);
+  margin-inline: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.hero-final__poster {
+  display: block;
+  width: min(100%, 680px);
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 42px rgba(0, 0, 0, .42));
+}
+@media (max-width: 600px) {
+  .hero--final-poster {
+    padding: calc(var(--nav-h, 76px) + 12px) 10px 34px;
+  }
+  .hero-final__inner { width: 100%; }
+  .hero-final__poster { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-final__poster { scroll-behavior: auto; }
+}
