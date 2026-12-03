@@ -170,6 +170,11 @@
         emailEl && emailEl.focus();
         return;
       }
+      if (serviceEl && !serviceEl.value) {
+        showFormError(form, 'Please select the service you need.');
+        serviceEl.focus();
+        return;
+      }
       if (!message) {
         showFormError(form, 'Please enter your message.');
         messageEl && messageEl.focus();
