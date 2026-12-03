@@ -407,22 +407,9 @@
     });
   });
 })();
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', (e) => {
-    const target = document.querySelector(anchor.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 68;
-      const top = target.getBoundingClientRect().top + window.scrollY - navH;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-  });
-});
-
-
 /* ---- Cursor sparkle effect (optional delight) ------------ */
 (function initSparkle() {
-  if (window.matchMedia('(pointer: coarse)').matches) return; // Skip on touch devices
+  if (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // Skip touch and reduced-motion devices
 
   let sparkleCount = 0;
   document.addEventListener('mousemove', (e) => {
@@ -457,6 +444,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 /* ---- Page load animation --------------------------------- */
 (function initPageLoad() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.body.style.opacity = '0';
   document.body.style.transition = 'opacity 0.4s ease';
   window.addEventListener('load', () => {
@@ -474,7 +462,7 @@ document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
       e.preventDefault();
       var navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 68;
       var top = target.getBoundingClientRect().top + window.scrollY - navH;
-      window.scrollTo({ top: top, behavior: 'smooth' });
+      window.scrollTo({ top: top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
   });
 });
