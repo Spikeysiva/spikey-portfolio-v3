@@ -543,3 +543,142 @@ button,input,select,textarea{accent-color:var(--yellow)}
   .studio-statusbar #status-sel{max-width:36vw}
 }
 
+
+/* ── PHASE 23: focused workspace art direction ─────────────────
+   Clearer editorial hierarchy for the tool, canvas and layer zones.
+   Presentation-only: preserves all existing controls and behavior.
+*/
+.studio-shell{
+  grid-template-columns:76px minmax(0,1fr) 312px;
+}
+.studio-topbar{
+  min-height:64px;
+  padding-inline:18px;
+}
+.studio-topbar-logo{
+  font-size:1.22rem;
+  line-height:1;
+}
+.studio-topbar__actions .studio-btn{
+  min-height:34px;
+  padding-inline:11px;
+}
+.studio-topbar__actions #btn-export{
+  margin-left:4px;
+  padding-inline:15px;
+}
+.studio-rail{
+  gap:7px;
+  padding:18px 0;
+}
+.studio-tool{
+  width:52px;
+  height:50px;
+  gap:4px;
+  font-size:.58rem;
+  letter-spacing:.055em;
+}
+.studio-tool svg{
+  width:21px;
+  height:21px;
+}
+.studio-canvas-wrap{
+  isolation:isolate;
+}
+.studio-canvas-wrap::before{
+  content:"SPIKEY / CREATIVE WORKSPACE";
+  position:absolute;
+  top:15px;
+  left:18px;
+  z-index:0;
+  color:rgba(244,240,230,.32);
+  font:500 .56rem 'DM Mono',monospace;
+  letter-spacing:.16em;
+  pointer-events:none;
+}
+.studio-canvas-wrap::after{
+  content:"LIVE CANVAS";
+  position:absolute;
+  top:14px;
+  right:18px;
+  color:rgba(245,212,0,.55);
+  font:500 .55rem 'DM Mono',monospace;
+  letter-spacing:.14em;
+  pointer-events:none;
+}
+#studio-canvas{
+  position:relative;
+  z-index:1;
+  outline:1px solid rgba(244,240,230,.08);
+  outline-offset:7px;
+}
+.studio-panel{
+  border-left-color:rgba(245,212,0,.2);
+}
+.studio-panel-section:nth-child(1) .studio-panel-header::after{
+  content:"01 / TOOLS";
+}
+.studio-panel-section:nth-child(2) .studio-panel-header::after{
+  content:"02 / FORMAT";
+}
+.studio-panel-section:nth-child(3) .studio-panel-header::after{
+  content:"03 / STACK";
+}
+.studio-panel-header::after{
+  margin-left:auto;
+  color:rgba(244,240,230,.28);
+  font:500 .5rem 'DM Mono',monospace;
+  letter-spacing:.1em;
+  white-space:nowrap;
+}
+.studio-panel-header svg{
+  margin-left:10px;
+}
+.sp-label{
+  font-size:.6rem;
+  letter-spacing:.065em;
+}
+.sp-input{
+  min-height:32px;
+  padding:6px 9px;
+}
+.sp-color{
+  width:34px;
+  height:34px;
+}
+.layer-item{
+  min-height:44px;
+  padding:7px 9px;
+  background:rgba(244,240,230,.035);
+}
+.layer-item.selected{
+  background:linear-gradient(100deg,rgba(245,212,0,.16),rgba(240,0,104,.055) 90%);
+  border-color:rgba(245,212,0,.42);
+}
+.layer-item__icon{
+  width:30px;
+  height:30px;
+  color:var(--yellow);
+}
+.studio-statusbar{
+  min-height:32px;
+  letter-spacing:.035em;
+}
+@media(max-width:1200px){
+  .studio-shell{grid-template-columns:68px minmax(0,1fr) 288px}
+  .studio-topbar{padding-inline:12px}
+}
+@media(max-width:900px){
+  .studio-shell{grid-template-columns:60px minmax(0,1fr)}
+  .studio-panel-header::after{display:none}
+  .studio-canvas-wrap::before{left:12px;top:10px}
+  .studio-canvas-wrap::after{right:12px;top:10px}
+}
+@media(max-width:600px){
+  .studio-shell{grid-template-columns:minmax(0,1fr)}
+  .studio-topbar{min-height:54px}
+  .studio-topbar-logo{font-size:1rem}
+  .studio-canvas-wrap::before{font-size:.48rem;letter-spacing:.1em}
+  .studio-canvas-wrap::after{font-size:.48rem;letter-spacing:.1em}
+  #studio-canvas{outline-offset:4px}
+}
