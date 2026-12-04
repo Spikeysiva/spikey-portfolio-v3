@@ -1991,3 +1991,39 @@ input,select,textarea{font-family:inherit}
   .about-skills-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:12px}
   .about-skills-grid>div{min-height:98px;padding:10px 5px}
 }
+
+
+/* Interaction polish: keyboard parity, tactile hover and reduced motion */
+.svc-card,.gal-item,.proj-page-card,.stat-box,.about-history-grid>div{
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+.svc-card:hover,.svc-card:focus-visible{
+  transform:translateY(-6px) rotate(0);
+  box-shadow:6px 8px 0 rgba(43,31,17,.16),0 17px 28px rgba(43,31,17,.12);
+}
+.gal-item:hover,.gal-item:focus-visible{
+  transform:translateY(-5px) rotate(0);
+  box-shadow:6px 8px 0 rgba(43,31,17,.16),0 17px 28px rgba(43,31,17,.12);
+}
+.proj-page-card:focus-visible,.svc-card:focus-visible,.gal-item:focus-visible{
+  outline:3px solid #d92b1e;
+  outline-offset:5px;
+}
+.contact-channel.copyable{
+  cursor:pointer;
+  transition:background .18s ease,transform .18s ease;
+}
+.contact-channel.copyable:hover,.contact-channel.copyable:focus-visible{
+  background:rgba(255,230,0,.2);
+  transform:translateX(3px);
+}
+@media(prefers-reduced-motion:reduce){
+  .svc-card,.gal-item,.proj-page-card,.stat-box,.about-history-grid>div,
+  .contact-channel.copyable{
+    transition:none!important;
+  }
+  .svc-card:hover,.svc-card:focus-visible,.gal-item:hover,.gal-item:focus-visible,
+  .proj-page-card:hover,.contact-channel.copyable:hover{
+    transform:none!important;
+  }
+}
