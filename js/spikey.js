@@ -85,7 +85,7 @@ window.spkToast = showToast;
   on(window, 'scroll', () => nav.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
 
   // Active section tracking
-  const secs = $$('[id^="s-"]').filter(el => el.id !== 's-about');
+  const secs = $('[id^="s-"]');
   const allTabs = $$('.nav-tab, .mobile-link, .sp-dot');
   function setActive(id) {
     allTabs.forEach(el => {
@@ -108,9 +108,13 @@ window.spkToast = showToast;
   $$('.nav-tab, .mobile-link, .sp-dot').forEach(el => {
     on(el, 'click', e => {
       e.preventDefault();
-      const id = el.dataset.sec;
-      const target = document.getElementById(id);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (el.dataset.contact === 'true') {
+        openContact();
+      } else {
+        const id = el.dataset.sec;
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
       if (drawer.classList.contains('open')) closeDrawer();
     });
   });
