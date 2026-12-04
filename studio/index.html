@@ -52,6 +52,9 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 20H7L3 16l9-9 8 8-3.5 3.5"/><path d="M6.5 17.5l5-5"/></svg>Clear
       </button>
       <div class="studio-toolbar-sep" aria-hidden="true"></div>
+      <button class="studio-btn" id="btn-save-project" title="Save editable project (Ctrl+S)" aria-label="Save editable project">Save</button>
+      <button class="studio-btn" id="btn-open-project" title="Open editable project (Ctrl+O)" aria-label="Open editable project">Open</button>
+      <input type="file" id="project-import" accept=".spikey,.json,application/json" hidden aria-label="Choose SPIKEY Studio project file">
       <button class="studio-btn studio-btn--primary" id="btn-export" aria-label="Export as PNG">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export PNG
       </button>
@@ -672,6 +675,9 @@ function onPointerUp(e) {
 ══════════════════════════════════════════════════════════════ */
 function serialise() {
   return JSON.stringify({
+    version: 1,
+    canvasWidth: canvas.width,
+    canvasHeight: canvas.height,
     bgColor: doc.bgColor,
     selectedId,
     layers: doc.layers.map(L => {
@@ -687,8 +693,12 @@ function serialise() {
 
 function deserialise(json) {
   const d = JSON.parse(json);
-  doc.bgColor = d.bgColor;
-  selectedId  = d.selectedId;
+  if (Number.isInteger(d.canvasWidth) && Number.isInteger(d.canvasHeight)) {
+    canvas.width = d.canvasWidth;
+    canvas.height = d.canvasHeight;
+  }
+  doc.bgColor = d.bgColor || '#ffffff';
+  selectedId  = d.selectedId ?? null;
   doc.layers  = d.layers.map(L => {
     if (L.type === LT.RASTER) {
       const off = document.createElement('canvas');
@@ -710,6 +720,7 @@ function deserialise(json) {
     }
     return L;
   });
+  layerSeq = Math.max(layerSeq, ...doc.layers.map(L => Number(L.id) || 0), 0);
 }
 
 function pushUndo() {
@@ -718,6 +729,7 @@ function pushUndo() {
   redoStack = [];
   renderLayerList();
   composite();
+  persistAutosave();
 }
 
 function undo() {
@@ -726,6 +738,7 @@ function undo() {
   deserialise(undoStack[undoStack.length - 1]);
   renderLayerList();
   composite();
+  persistAutosave();
 }
 
 function redo() {
@@ -735,7 +748,91 @@ function redo() {
   deserialise(s);
   renderLayerList();
   composite();
+  persistAutosave();
 }
+
+/* ══════════════════════════════════════════════════════════════
+   PROJECT SAVE / LOAD — editable .spikey files + browser recovery
+══════════════════════════════════════════════════════════════ */
+const AUTOSAVE_KEY = 'spikey-studio-v3-autosave';
+let currentProjectName = 'Untitled design';
+
+function setProjectName(name) {
+  currentProjectName = name || 'Untitled design';
+  document.getElementById('studio-filename').textContent = currentProjectName;
+}
+
+function validateProjectDocument(json) {
+  const d = JSON.parse(json);
+  const validTypes = new Set(Object.values(LT));
+  if (!d || !Array.isArray(d.layers) || typeof d.bgColor !== 'string') throw new Error('Invalid SPIKEY Studio project.');
+  const w = Number(d.canvasWidth || canvas.width), h = Number(d.canvasHeight || canvas.height);
+  if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || w > 8192 || h > 8192 || w*h > 40000000) throw new Error('Unsupported canvas dimensions.');
+  if (d.layers.length > 500 || d.layers.some(L => !L || !validTypes.has(L.type))) throw new Error('Unsupported layer data in this project.');
+  return d;
+}
+
+function persistAutosave() {
+  try {
+    localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({
+      format:'spikey-studio-project', version:1, name:currentProjectName,
+      savedAt:new Date().toISOString(), document:serialise()
+    }));
+    const status=document.getElementById('status-tool');
+    if(status) status.textContent='Autosaved';
+  } catch(err) {
+    const status=document.getElementById('status-tool');
+    if(status) status.textContent='Autosave unavailable — use Save';
+  }
+}
+
+function saveProject() {
+  const suggested=currentProjectName==='Untitled design'?'My SPIKEY design':currentProjectName;
+  const entered=prompt('Project name:',suggested);
+  if(entered===null) return;
+  const name=entered.trim()||suggested;
+  const payload={format:'spikey-studio-project',version:1,name,savedAt:new Date().toISOString(),document:serialise()};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob), link=document.createElement('a');
+  const safe=name.replace(/[^a-z0-9_-]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()||'spikey-design';
+  link.href=url; link.download=safe+'.spikey'; link.click(); URL.revokeObjectURL(url);
+  setProjectName(name); persistAutosave();
+  document.getElementById('status-tool').textContent='Project saved';
+}
+
+function loadProjectText(text) {
+  const payload=JSON.parse(text);
+  if(!payload||payload.format!=='spikey-studio-project'||payload.version!==1||typeof payload.document!=='string') throw new Error('Choose a .spikey file exported by SPIKEY Studio.');
+  validateProjectDocument(payload.document);
+  deserialise(payload.document);
+  setProjectName(payload.name||'Imported design');
+  undoStack=[serialise()]; redoStack=[];
+  renderLayerList(); composite(); persistAutosave();
+  document.getElementById('status-tool').textContent='Project opened';
+}
+
+function restoreAutosave() {
+  try {
+    const raw=localStorage.getItem(AUTOSAVE_KEY);
+    if(!raw) return false;
+    const payload=JSON.parse(raw);
+    if(!payload||payload.format!=='spikey-studio-project'||typeof payload.document!=='string') return false;
+    validateProjectDocument(payload.document); deserialise(payload.document);
+    setProjectName(payload.name||'Recovered design');
+    undoStack=[serialise()]; redoStack=[];
+    return true;
+  } catch(err) { console.warn('SPIKEY Studio autosave could not be restored:',err); return false; }
+}
+
+document.getElementById('btn-save-project').addEventListener('click',saveProject);
+document.getElementById('btn-open-project').addEventListener('click',()=>document.getElementById('project-import').click());
+document.getElementById('project-import').addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=()=>{try{loadProjectText(String(reader.result||''));}catch(err){alert(err.message||'Unable to open project file.');}e.target.value='';};
+  reader.onerror=()=>{alert('The selected project file could not be read.');e.target.value='';};
+  reader.readAsText(file);
+});
 
 /* ══════════════════════════════════════════════════════════════
    LAYER LIST UI
@@ -1030,7 +1127,8 @@ document.addEventListener('keydown', e => {
   if ((e.ctrlKey||e.metaKey) && e.key==='z' && !e.shiftKey) { e.preventDefault(); undo(); return; }
   if ((e.ctrlKey||e.metaKey) && (e.key==='y' || (e.key==='z' && e.shiftKey))) { e.preventDefault(); redo(); return; }
   if ((e.ctrlKey||e.metaKey) && e.key==='d') { e.preventDefault(); document.getElementById('btn-duplicate').click(); return; }
-  if ((e.ctrlKey||e.metaKey) && e.key==='s') { e.preventDefault(); document.getElementById('btn-export').click(); return; }
+  if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='s') { e.preventDefault(); saveProject(); return; }
+  if ((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='o') { e.preventDefault(); document.getElementById('project-import').click(); return; }
   if ((e.key==='Delete'||e.key==='Backspace') && selectedId !== null) {
     document.getElementById('btn-delete-sel').click(); return;
   }
@@ -1086,16 +1184,17 @@ function updateStatusCursor(p) {
    INIT
 ══════════════════════════════════════════════════════════════ */
 (function init() {
+  const recovered = restoreAutosave();
   document.getElementById('status-canvas-size').textContent =
     canvas.width + ' × ' + canvas.height;
   composite();
-  pushUndo(); // push initial blank state
+  if (!recovered) pushUndo(); // start with recovered or blank state
   fitCanvas();
   renderLayerList();
   document.getElementById('fill-row').style.display   = 'none';
   document.getElementById('text-options').style.display = 'none';
   document.getElementById('sel-props').style.display    = 'none';
-  console.log('SPIKEY Creative Studio v3 — Phase 9 Object Layer Engine ✓');
+  console.log('SPIKEY Creative Studio v3 — Phase 10 Project Save/Load ✓');
 })();
 
 </script>
