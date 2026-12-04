@@ -183,6 +183,51 @@ ul{list-style:none}
   transition:transform var(--tr),box-shadow var(--tr);
 }
 .btn-yellow:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(0,0,0,.5);color:var(--text-black)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:12px 20px;border:2px solid var(--text-black);border-radius:4px;
+  font:700 .82rem 'Space Grotesk',sans-serif;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--text-black);transition:background var(--tr),transform var(--tr);
+}
+.btn-ghost:hover{background:rgba(0,0,0,.07);transform:translateY(-1px)}
+
+/* ── 5a. MOBILE-ONLY PORTRAIT THUMBNAIL ─────────────────────── */
+/* Hidden on desktop; shown beside hero name at ≤768px */
+.hero-mobile-portrait{display:none}
+.hero-mobile-portrait__card{
+  background:var(--paper-white);
+  padding:6px 6px 22px;
+  box-shadow:var(--shadow-paper);
+  transform:rotate(-2deg);
+}
+.hero-mobile-portrait__card img{
+  width:100%;aspect-ratio:3/4;
+  object-fit:cover;object-position:top center;
+  filter:grayscale(1) contrast(1.1);display:block;
+}
+
+/* ── 5b. MOBILE QUICK-JUMP GRID ──────────────────────────────── */
+/* Hidden on desktop; shown as 2×2 grid below CTAs at ≤768px */
+.hero-quick-jump{display:none}
+.qj-btn{
+  background:var(--paper-white);
+  border:1.5px solid rgba(0,0,0,.14);
+  box-shadow:var(--shadow-sm);
+  padding:12px 10px;border-radius:4px;
+  font:700 .78rem 'Space Grotesk',sans-serif;
+  letter-spacing:.05em;text-transform:uppercase;
+  color:var(--text-black);text-align:center;
+  transition:background var(--tr),transform var(--tr);
+}
+.qj-btn:hover,.qj-btn:focus-visible{
+  background:var(--accent-yellow);transform:translateY(-2px);
+  color:var(--text-black);
+}
+
+/* ── S-01. SCROLL-MARGIN for mobile quick-jump targets ───────── */
+#about,#experience,#education,#software{
+  scroll-margin-top:calc(var(--nav-h) + 20px);
+}
 
 /* ── 5. PAPER COMPONENT LIBRARY ─────────────────────────────── */
 
@@ -383,7 +428,7 @@ ul{list-style:none}
 
 /* Large cream sheet */
 .sb-sheet{
-  max-width:1360px;margin:0 auto;
+  max-width:var(--max-w);margin:0 auto;
   background:var(--paper-cream);
   position:relative;
   background-image:
@@ -422,14 +467,96 @@ ul{list-style:none}
 }
 
 /* ── 10. HERO COMPOSITION ────────────────────────────────────── */
-.hero-scrapbook{
+/* V2 reference: full three-column desktop composition
+   LEFT  — portrait, About, Experience, Education
+   CENTRE — hero, contact note, expertise, software skills
+   RIGHT — decorative elements, projects, CTA                        */
+.sb-grid-3{
   display:grid;
-  grid-template-columns:220px 1fr 260px;
-  gap:clamp(16px,2.5vw,32px);
-  padding:clamp(32px,4vw,56px) clamp(24px,4vw,56px) clamp(48px,5vw,72px);
+  grid-template-columns:300px minmax(0,1fr) 350px;
+  gap:clamp(18px,2.4vw,34px);
+  padding:clamp(28px,3.4vw,52px) clamp(20px,3.4vw,48px) clamp(44px,4.5vw,68px);
   align-items:start;
+}
+.sb-col{display:flex;flex-direction:column;gap:clamp(18px,2vw,26px);min-width:0}
+
+/* left column polaroid */
+.sb-portrait-card{
+  background:var(--paper-white);
+  padding:10px 10px 34px;
+  box-shadow:var(--shadow-paper);
+  transform:rotate(-2.5deg);
+  position:relative;
+  width:100%;
+}
+.sb-portrait-card img{
+  width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;
+  filter:grayscale(1) contrast(1.1);display:block;
+}
+.sb-portrait-card .hero-portrait__tape{position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:72px;height:18px;background:rgba(255,248,160,.6);
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0,rgba(255,255,255,.12) 2px,transparent 2px,transparent 8px);
+  z-index:2}
+.sb-portrait-card .hero-portrait__clip{position:absolute;top:-24px;right:12px;transform:rotate(5deg)}
+
+/* small sticky-note style section cards for the left column */
+.sb-card{
+  background:var(--paper-white);
+  padding:18px 20px 20px;
+  box-shadow:var(--shadow-paper);
   position:relative;
 }
+.sb-card--rot-l{transform:rotate(-.8deg)}
+.sb-card--rot-r{transform:rotate(.9deg)}
+.sb-card--aged{background:var(--paper-aged)}
+.sb-card__title{
+  font-family:'Bebas Neue',Impact,sans-serif;
+  font-size:1.35rem;letter-spacing:.04em;color:var(--text-black);
+  display:flex;align-items:center;gap:10px;margin-bottom:8px;
+}
+.sb-card__title .marker-red{font-size:1rem}
+
+/* the centre hero: stacked (portrait lives in the left column) */
+.hero-scrapbook{
+  position:relative;
+  padding:clamp(24px,3vw,40px) 0 clamp(8px,1.5vw,16px);
+}
+
+.sb-col--right .sb-projects{padding:0;border-top:none}
+.sb-col--right .sb-projects__grid{grid-template-columns:1fr;gap:18px}
+.sb-col--right .sb-projects__heading{font-size:1.9rem}
+.sb-col--right .sb-view-all{font-size:.62rem;padding:6px 10px}
+.sb-col--right .sb-projects__header{margin-bottom:14px}
+.sb-col--right .proj-card__title{font-size:.95rem}
+.sb-col--right .proj-card__desc{font-size:.76rem}
+
+/* centre column: bands become contained blocks */
+.sb-col--centre .sb-expertise,.sb-col--centre .sb-tools{padding-left:0;padding-right:0}
+.sb-col--right .sb-contact-cta{padding:0;border-top:none;flex-direction:column;align-items:flex-start;gap:10px}
+.sb-col--right .sb-contact-cta__text{font-size:1.7rem}
+.tool-bar{display:block}
+
+/* ── 10b. DECORATIVE OBJECTS (V2 reference) ──────────────────── */
+.deco{position:relative;display:block;flex:none}
+.deco svg{display:block;width:100%;height:auto;overflow:visible}
+.deco--megaphone{width:150px;transform:rotate(-8deg);margin:6px auto 0;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.18))}
+.deco--books{width:180px;transform:rotate(2deg);margin:4px auto;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.15))}
+.deco--pipe{width:120px;transform:rotate(-3deg);margin:10px auto 0;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.2))}
+.deco--hand{width:74px;transform:rotate(14deg);filter:drop-shadow(2px 2px 0 rgba(0,0,0,.15))}
+.deco--hand--left{transform:rotate(-160deg)}
+
+/* ── 10c. SOFTWARE TILES + PROFICIENCY BARS ───────────────────── */
+/* NOTE: .sb-tools__grid with display:grid is defined in section 14 */
+.tool-cell{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tool-cell .tool-icon{width:48px;height:48px}
+.tool-bar{width:100%;height:6px;background:rgba(9,9,9,.12);border-radius:3px;overflow:hidden;transform:rotate(-.4deg)}
+.tool-bar__fill{display:block;height:100%;background:var(--accent-yellow);border-radius:3px;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);transform-origin:left;animation:toolbar 1s ease both}
+.tool-bar__fill--red{background:var(--accent-red)}
+.tool-bar__fill--pink{background:var(--accent-pink)}
+@keyframes toolbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.tool-pct{font-family:'DM Mono',monospace;font-size:.6rem;color:#6b6355;letter-spacing:.02em}
+@media(prefers-reduced-motion:reduce){.tool-bar__fill{animation:none;transform:scaleX(1)}}
 
 /* Portrait column */
 .hero-portrait{
@@ -508,7 +635,7 @@ ul{list-style:none}
 .hero-bio{
   font:400 clamp(.85rem,1vw,.95rem)/1.75 'Space Grotesk',sans-serif;
   color:var(--text-black);
-  max-width:380px;
+  max-width:480px;
   margin-bottom:16px;
 }
 .hero-roles{
@@ -689,8 +816,8 @@ ul{list-style:none}
 
 /* ── 13. EXPERTISE COLLAGE ───────────────────────────────────── */
 .sb-expertise{
-  padding:clamp(20px,3vw,36px) clamp(24px,4vw,56px);
-  border-top:1.5px dashed rgba(0,0,0,.12);
+  padding:0;
+  border-top:none;
 }
 .sb-expertise__heading{
   font-family:'Bebas Neue',Impact,sans-serif;
@@ -730,8 +857,8 @@ ul{list-style:none}
 
 /* ── 14. SOFTWARE TOOLS GRID ─────────────────────────────────── */
 .sb-tools{
-  padding:clamp(20px,3vw,36px) clamp(24px,4vw,56px);
-  border-top:1.5px dashed rgba(0,0,0,.12);
+  padding:0;
+  border-top:none;
 }
 .sb-tools__heading{
   font-family:'Bebas Neue',Impact,sans-serif;
@@ -741,11 +868,11 @@ ul{list-style:none}
 }
 .sb-tools__grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(52px,1fr));
-  gap:10px;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
 }
 .tool-icon{
-  width:52px;height:52px;border-radius:10px;
+  width:48px;height:48px;border-radius:10px;
   display:flex;align-items:center;justify-content:center;
   font:800 .78rem 'Space Grotesk',sans-serif;color:white;
   transition:transform var(--tr);
@@ -765,6 +892,7 @@ ul{list-style:none}
 .t-capcut{background:#000;border:1px solid rgba(255,255,255,.12)}
 .t-figma{background:#1E1E1E}
 .t-canva{background:#00C4CC}
+.t-corel{background:#123B57;color:#8CE6B4;font-weight:800}
 
 /* ── 15. PROJECTS PREVIEW ────────────────────────────────────── */
 .sb-projects{
@@ -849,6 +977,8 @@ ul{list-style:none}
   display:flex;align-items:center;justify-content:space-between;
   flex-wrap:wrap;gap:20px;
 }
+/* deco row (books + pipe) — desktop */
+.sb-deco-row{display:flex;justify-content:space-evenly;align-items:center;gap:12px;padding:6px 0}
 .sb-contact-cta__text{
   font-family:'Bebas Neue',Impact,sans-serif;
   font-size:clamp(1.6rem,3vw,2.4rem);
@@ -1195,6 +1325,14 @@ ul{list-style:none}
 .footer-back-top:hover{color:var(--accent-yellow)}
 
 /* ── 24. RESPONSIVE ──────────────────────────────────────────── */
+/* V2 three-column desktop → tablet → composed mobile */
+@media(max-width:1280px){
+  .sb-grid-3{grid-template-columns:260px minmax(0,1fr) 300px;gap:16px}
+  .sb-tools__grid{grid-template-columns:repeat(4,1fr)}
+  .deco--megaphone{width:120px}
+  .deco--books{width:150px}
+  .deco--pipe{width:100px}
+}
 @media(max-width:1100px){
   .hero-scrapbook{grid-template-columns:180px 1fr 220px}
   .sb-projects__grid{grid-template-columns:repeat(2,1fr)}
@@ -1204,42 +1342,101 @@ ul{list-style:none}
   .about-layout{grid-template-columns:220px 1fr}
   .projects-masonry{grid-template-columns:repeat(2,1fr)}
 }
+/* Tablet: three columns become two — right column drops below */
+@media(max-width:1024px){
+  .sb-grid-3{grid-template-columns:240px minmax(0,1fr);gap:20px}
+  .sb-col--right{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:22px}
+  .sb-col--right>*{flex:1 1 300px;max-width:560px;margin-left:auto;margin-right:auto}
+  .sb-col--right .deco{flex:0 0 auto}
+  .sb-col--right .sb-projects{flex:1 1 100%;max-width:none}
+  .sb-deco-row{display:flex;justify-content:space-evenly;flex:1 1 100%;align-items:center}
+}
 @media(max-width:900px){
   .nav__links{display:none}
   .nav__cta{display:none}
   .nav__search{display:none}
   .nav__burger{display:flex}
 
-  .hero-scrapbook{
-    grid-template-columns:1fr;
-    text-align:center;
-  }
-  .hero-portrait{
-    display:flex;justify-content:center;
-    padding-top:0;
-  }
-  .hero-portrait__frame{
-    width:min(60%,200px);
-    transform:rotate(-2deg);
-  }
-  .hero-contact-note{margin-top:16px}
-  .hero-contact-note::before{display:none}
   .sb-about-band{grid-template-columns:1fr}
   .contact-pinboard{grid-template-columns:1fr}
   .process-steps{grid-template-columns:repeat(2,1fr)}
   .about-layout{grid-template-columns:1fr}
   .about-portrait-panel{position:static}
 }
+/* ── MOBILE COMPOSITION (768px and below) ─────────────────────
+   768px block MUST come before 680px so the cascade is correct:
+   at 681–768px wide, 768 rules apply, then 680 rules do NOT fire.
+   at ≤680px, both fire — 680 wins since it comes later.
+   ──────────────────────────────────────────────────────────── */
+@media(max-width:768px){
+  /* Three columns → single column stack.
+     Centre (hero) first, left (about/exp/edu) second, right (projects) third. */
+  .sb-grid-3{display:flex;flex-direction:column;gap:26px;padding:24px 18px 40px}
+  .sb-col{gap:26px}
+  .sb-col--left{order:2}
+  .sb-col--centre{order:1}
+  .sb-col--right{order:3;flex-direction:column}
+  .sb-col--right>*{max-width:none;margin:0}
+
+  /* hero padding reset (overrides any 680px leak) */
+  .hero-scrapbook{padding:14px 0 4px}
+
+  /* Portrait + name side-by-side at top of hero */
+  .hero-main{
+    display:flex;flex-wrap:wrap;
+    gap:14px;align-items:flex-start;
+  }
+  .hero-mobile-portrait{
+    display:block;
+    flex:0 0 110px;width:110px;
+    align-self:flex-start;
+  }
+  /* name + yellow pill stack beside portrait */
+  .hero-heading{
+    flex:1 1 auto!important;
+    font-size:clamp(2.6rem,11.5vw,4rem);
+    line-height:.9;
+  }
+  .hero-heading__siva{font-size:clamp(2.8rem,12.5vw,4.4rem)}
+  /* everything below portrait+name goes full-width */
+  .hero-cd-label{flex:1 1 100%;font-size:1rem}
+  .hero-roles{flex:1 1 100%;font-size:.74rem}
+  .hero-bio{flex:1 1 100%;font-size:.88rem;max-width:none}
+  .hero-socials{flex:1 1 100%}
+  .hero-main>div:last-of-type{flex:1 1 100%}  /* CTA buttons row */
+  .hero-deco-mark{display:none}  /* avoid z-fighting at small size */
+
+  /* Mobile quick-jump 2×2 grid */
+  .hero-quick-jump{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:10px;margin-top:20px;flex:1 1 100%;
+  }
+
+  /* contact note */
+  .hero-contact-note{margin:18px auto 0;max-width:360px}
+  .hero-contact-note::before{display:none}
+
+  /* software grid: 6 columns (2 rows × 6) */
+  .sb-tools__grid{grid-template-columns:repeat(6,1fr);gap:10px}
+  .tool-cell .tool-icon{width:42px;height:42px;border-radius:9px}
+  .tool-cell:nth-child(n+7) .tool-pct{display:none}
+
+  /* hide decorative decos */
+  .sb-deco-row{display:none}
+  .deco--megaphone{width:92px;margin:0}
+
+  /* left-col portrait (the full-size one) stays centred when it stacks */
+  .sb-portrait-card{max-width:300px;margin:0 auto}
+}
+
+/* ── 680px and below — additional overrides on top of 768 ──── */
 @media(max-width:680px){
-  .hero-scrapbook{padding:24px 20px 36px}
   .sb-projects__grid{grid-template-columns:1fr}
   .projects-masonry{grid-template-columns:1fr}
   .services-idea-board{grid-template-columns:1fr}
   .gallery-masonry{columns:2}
   .footer-top{grid-template-columns:1fr}
   .form-row{grid-template-columns:1fr}
-  .hero-heading{font-size:clamp(4rem,16vw,6rem)}
-  .hero-heading__siva{font-size:clamp(4.5rem,18vw,6.5rem)}
   .sb-tools__grid{grid-template-columns:repeat(5,1fr)}
   .expertise-strip--lg{font-size:clamp(1.1rem,4.5vw,1.5rem)}
   .process-steps{grid-template-columns:1fr}
@@ -1247,8 +1444,10 @@ ul{list-style:none}
 @media(max-width:420px){
   .gallery-masonry{columns:1}
   .sb-tools__grid{grid-template-columns:repeat(4,1fr)}
-  .hero-heading{font-size:clamp(3.5rem,17vw,5rem)}
-  .hero-heading__siva{font-size:clamp(4rem,19vw,5.5rem)}
+  .tool-cell:nth-child(n+7) .tool-pct{display:inline}
+  /* restore larger heading that 768bp reduced */
+  .hero-heading{font-size:clamp(2.4rem,15vw,3.8rem)}
+  .hero-heading__siva{font-size:clamp(2.6rem,16.5vw,4.2rem)}
 }
 
 /* ── 25. UTILITY / SHARED ────────────────────────────────────── */
