@@ -1,62 +1,61 @@
 /* ═══════════════════════════════════════════════════════
-   SPIKEY® — Interactive Portfolio JavaScript
+   SPIKEY V3 — Master Interactive JavaScript
    ═══════════════════════════════════════════════════════ */
 'use strict';
 
-// ── PROJECT DATA ───────────────────────────────────────
-const PROJECTS = {
-  brand: {
-    title: 'SPIKEY® Brand Identity',
-    category: 'brand',
-    catLabel: 'Brand Identity',
-    deliverables: ['Primary logo & logo variations','Brand color palette & typography system','Business card & stationery design','Social media templates & brand guide PDF'],
-    tools: ['Adobe Illustrator','Adobe Photoshop','Adobe InDesign'],
-    process: 'Started with deep brand discovery to understand the SPIKEY vision. Developed 3 concept directions, refined through client feedback, and delivered a full brand identity system ready for print and digital use.',
-    svgThumb: `<svg viewBox="0 0 400 240" width="100%"><rect width="400" height="240" fill="#1a1a2e"/><rect x="60" y="40" width="280" height="180" fill="#16213e"/><rect x="80" y="60" width="60" height="80" fill="#0f3460" opacity=".8"/><rect x="160" y="60" width="60" height="80" fill="#0f3460" opacity=".8"/><rect x="240" y="60" width="60" height="80" fill="#0f3460" opacity=".8"/><rect x="100" y="100" width="200" height="36" rx="4" fill="#111" opacity=".9"/><text x="200" y="124" text-anchor="middle" font-family="Anton,sans-serif" font-size="22" fill="#f5f0e5" letter-spacing="4">SPIKEY®</text><rect x="0" y="200" width="400" height="40" fill="#0d0d0d"/></svg>`
-  },
-  packaging: {
-    title: 'Packaging Design',
-    category: 'packaging',
-    catLabel: 'Packaging',
-    deliverables: ['Product box dieline & structural layout','Print-ready artwork files (CMYK, 300dpi)','Mockup photography composite','Label design variants for different SKUs'],
-    tools: ['Adobe Illustrator','Adobe Photoshop','CorelDRAW'],
-    process: 'Researched competitor packaging and retailer shelf aesthetics. Created structural dielines, then built the artwork in layers for clean production handoff. Final mockups delivered for client presentation.',
-    svgThumb: `<svg viewBox="0 0 400 240" width="100%"><rect width="400" height="240" fill="#f8f4f0"/><rect x="130" y="40" width="140" height="170" rx="8" fill="white" stroke="#e8e0d8" stroke-width="2"/><rect x="130" y="40" width="140" height="60" rx="8" fill="#e63928"/><text x="200" y="78" text-anchor="middle" font-family="Anton,sans-serif" font-size="14" fill="white" letter-spacing="2">SPIKEY®</text><ellipse cx="200" cy="150" rx="40" ry="30" fill="#f9d4e0" opacity=".8"/></svg>`
-  },
-  video: {
-    title: 'Video Editing',
-    category: 'video',
-    catLabel: 'Video Editing',
-    deliverables: ['YouTube long-form edit (10–20 min)','Instagram reels & YouTube Shorts (cut-downs)','Motion graphic title sequences','Color grading & audio sync'],
-    tools: ['Adobe Premiere Pro','Adobe After Effects','DaVinci Resolve','Filmora'],
-    process: 'Reviewed all raw footage and scripted a narrative arc. Built the edit in Premiere, added motion graphic elements in After Effects, then finalized color grading in DaVinci Resolve for a cinematic look.',
-    svgThumb: `<svg viewBox="0 0 400 240" width="100%"><rect width="400" height="240" fill="#0d1117"/><rect x="20" y="30" width="180" height="110" rx="6" fill="#161b22"/><rect x="210" y="20" width="170" height="130" rx="6" fill="#161b22"/><rect x="30" y="100" width="160" height="30" fill="#0a1628"/><rect x="35" y="104" width="40" height="4" rx="2" fill="#ffe600" opacity=".8"/><rect x="80" y="104" width="30" height="4" rx="2" fill="#e63928" opacity=".8"/><rect x="80" y="150" width="240" height="8" rx="4" fill="#222" opacity=".8"/></svg>`
-  }
+const $ = (s, ctx = document) => ctx.querySelector(s);
+const $$ = (s, ctx = document) => [...ctx.querySelectorAll(s)];
+const on = (el, ev, fn, opts) => el && el.addEventListener(ev, fn, opts);
+
+/* ── PROJECT DATA ─────────────────────────────────────── */
+const PROJ = {
+  pkg:     { title:'Product Packaging', cat:'Packaging Design', desc:'Custom product packaging with die-cut labels, vibrant colour treatment and print-ready dieline artwork.' },
+  poster:  { title:'Event Poster Series', cat:'Print Media', desc:'High-energy event posters designed for maximum visual impact — bold typography, vivid colours and layered textures.' },
+  video:   { title:'Promo Video Edit', cat:'Video Editing', desc:'Fast-cut promotional video edit with dynamic motion graphics, colour grading and branded lower thirds.' },
+  bloom:   { title:'Bloom Animation', cat:'2D Animation', desc:'Animated floral identity sequence created in After Effects — smooth organic motion and bright pastel palette.' },
+  bizcard: { title:'Business Card Identity', cat:'Business Card Design', desc:'Minimal dual-sided business card set with premium spot-UV treatment concept and clean typographic layout.' },
+  tote:    { title:'Tote Bag Print Design', cat:'Print Media', desc:'Eco-tote bag with screen-print-ready artwork — bold single-colour graphic with hand-drawn lettering.' },
+  social:  { title:'Social Media Campaign', cat:'Social Media Content', desc:'Cohesive 9-post Instagram grid campaign — consistent brand colours, templates and content calendar ready.' },
+  brand:   { title:'Complete Brand Identity', cat:'Brand Identity', desc:'Full brand identity system including logo, colour palette, typography, stationery and social media templates.' },
 };
 
-// ── DOM HELPERS ────────────────────────────────────────
-const $ = (sel, ctx = document) => ctx.querySelector(sel);
-const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
-const on = (el, ev, fn, opts) => el && el.addEventListener(ev, fn, opts);
-const off = (el, ev, fn) => el && el.removeEventListener(ev, fn);
+const LAB = {
+  checker:  { title:'SPIKEY® Checker', desc:'A bold black-and-white checkerboard pattern with the SPIKEY wordmark — exploring contrast and visual tension.' },
+  flow:     { title:'Flow Experiment', desc:'Organic wave forms layered over a warm gradient — exploring fluid motion and colour gradients in Illustrator.' },
+  messy:    { title:'Messy Experiment', desc:'Expressive text-based composition with intentional imperfection — a study in controlled chaos and bold typography.' },
+  floral:   { title:'Floral Experiment', desc:'Colourful petal-based illustration experiment — exploring layered vector shapes and vivid summer palettes.' },
+  identity: { title:'SPIKEY® Identity', desc:'A green-and-yellow identity exploration — testing clean, impactful wordmark treatments on a dark background.' },
+};
 
-// ── TOAST ──────────────────────────────────────────────
+/* ── TOAST ────────────────────────────────────────────── */
 let toastTimer;
-function showToast(msg, duration = 2200) {
+function showToast(msg, ms = 2400) {
   const t = $('#toast');
   clearTimeout(toastTimer);
   t.textContent = msg;
   t.setAttribute('aria-hidden', 'false');
   t.classList.add('show');
-  toastTimer = setTimeout(() => { t.classList.remove('show'); t.setAttribute('aria-hidden','true'); }, duration);
+  toastTimer = setTimeout(() => { t.classList.remove('show'); t.setAttribute('aria-hidden', 'true'); }, ms);
 }
 
-// ── NAV ────────────────────────────────────────────────
+/* ── THEME TOGGLE ─────────────────────────────────────── */
+(function initTheme() {
+  const btn = $('#themeToggle');
+  const root = document.documentElement;
+  const stored = localStorage.getItem('spk-theme');
+  if (stored) root.dataset.theme = stored;
+  const isDark = () => root.dataset.theme === 'dark';
+  function update() { btn.textContent = isDark() ? '☀️' : '🌙'; btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode'); }
+  update();
+  on(btn, 'click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; localStorage.setItem('spk-theme', root.dataset.theme); update(); });
+})();
+
+/* ── NAVIGATION ───────────────────────────────────────── */
 (function initNav() {
   const nav = $('#site-nav');
   const burger = $('#navBurger');
   const drawer = $('#mobileMenu');
-  const drawerClose = $('#drawerClose');
+  const closeBtn = $('#drawerClose');
   let lastFocus;
 
   function openDrawer() {
@@ -65,373 +64,291 @@ function showToast(msg, duration = 2200) {
     burger.setAttribute('aria-expanded', 'true');
     burger.classList.add('open');
     lastFocus = document.activeElement;
-    // Trap focus
-    const focusable = $$('button, a, [tabindex="0"]', drawer);
-    if (focusable[0]) focusable[0].focus();
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => { const f = $('a, button', drawer); if (f) f.focus(); }, 80);
   }
   function closeDrawer() {
     drawer.classList.remove('open');
     drawer.setAttribute('aria-hidden', 'true');
     burger.setAttribute('aria-expanded', 'false');
     burger.classList.remove('open');
+    document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
-
   on(burger, 'click', () => drawer.classList.contains('open') ? closeDrawer() : openDrawer());
-  on(drawerClose, 'click', closeDrawer);
+  on(closeBtn, 'click', closeDrawer);
   on(document, 'keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer(); });
 
-  // Scroll-based nav shadow
-  const scrollHandler = () => { nav.classList.toggle('scrolled', window.scrollY > 10); };
-  window.addEventListener('scroll', scrollHandler, { passive: true });
-  scrollHandler();
+  // Nav scroll shadow
+  on(window, 'scroll', () => nav.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
 
-  // Active tab tracking via IntersectionObserver
-  const sections = { home: $('#home'), about: $('#about'), projects: $('#projects'), services: $('#services'), contact: $('#contact') };
-  const allTabs = $$('.nav-tab, .mobile-link');
-
-  function setActiveTab(id) {
-    allTabs.forEach(t => {
-      const isActive = t.dataset.section === id;
-      t.classList.toggle('active', isActive);
-      if (isActive) t.setAttribute('aria-current', 'page');
-      else t.removeAttribute('aria-current');
+  // Active section tracking
+  const secs = $$('[id^="s-"]').filter(el => el.id !== 's-about');
+  const allTabs = $$('.nav-tab, .mobile-link, .sp-dot');
+  function setActive(id) {
+    allTabs.forEach(el => {
+      const isActive = el.dataset.sec === id;
+      el.classList.toggle('active', isActive);
+      if (el.classList.contains('nav-tab') || el.classList.contains('mobile-link')) {
+        if (isActive) el.setAttribute('aria-current', 'page');
+        else el.removeAttribute('aria-current');
+      }
     });
   }
-
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) setActiveTab(e.target.id); });
-    }, { rootMargin: `-${nav.offsetHeight + 10}px 0px -60% 0px` });
-    Object.values(sections).forEach(s => s && io.observe(s));
+      entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: `-${nav.offsetHeight + 20}px 0px -55% 0px` });
+    secs.forEach(s => io.observe(s));
   }
 
-  // Smooth scroll on tab/link click
-  $$('.nav-tab, .mobile-link').forEach(link => {
-    on(link, 'click', e => {
+  // Smooth scroll on click
+  $$('.nav-tab, .mobile-link, .sp-dot').forEach(el => {
+    on(el, 'click', e => {
       e.preventDefault();
-      const id = link.dataset.section;
+      const id = el.dataset.sec;
       const target = document.getElementById(id);
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (drawer.classList.contains('open')) closeDrawer();
     });
   });
+
+  // Back to top
+  const btt = $('#backTop');
+  on(window, 'scroll', () => btt.classList.toggle('show', window.scrollY > 500), { passive: true });
+  on(btt, 'click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 })();
 
-// ── CONTACT MODAL ──────────────────────────────────────
-(function initContactModal() {
-  const backdrop = $('#contactModalBackdrop');
-  const modal = $('#contactModal');
-  const closeBtn = $('#contactModalClose');
-  const form = $('#contactForm');
-  const success = $('#formSuccess');
-  const successClose = $('#successClose');
-  let lastFocus;
+/* ── MODAL HELPERS ────────────────────────────────────── */
+function openModal(backdropId, modalId) {
+  const bd = $('#' + backdropId), mo = $('#' + modalId);
+  bd.classList.add('open'); bd.setAttribute('aria-hidden', 'false');
+  mo.classList.add('open'); mo.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => { const f = $('button, [tabindex="0"]', mo); if (f) f.focus(); }, 100);
+}
+function closeModal(backdropId, modalId, lastFocus) {
+  const bd = $('#' + backdropId), mo = $('#' + modalId);
+  bd.classList.remove('open'); bd.setAttribute('aria-hidden', 'true');
+  mo.classList.remove('open'); mo.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  if (lastFocus) lastFocus.focus();
+}
+function setupModal(backdropId, modalId, closeBtnId) {
+  let lf;
+  const open = () => { lf = document.activeElement; openModal(backdropId, modalId); };
+  const close = () => closeModal(backdropId, modalId, lf);
+  on($('#' + closeBtnId), 'click', close);
+  on($('#' + backdropId), 'click', close);
+  on(document, 'keydown', e => { if (e.key === 'Escape' && $('#' + modalId).classList.contains('open')) close(); });
+  return { open, close };
+}
 
-  function openModal(prefillType) {
-    backdrop.classList.add('open');
-    backdrop.setAttribute('aria-hidden', 'false');
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
-    lastFocus = document.activeElement;
-    document.body.style.overflow = 'hidden';
-    if (prefillType) {
-      const sel = $('#cf-type');
-      if (sel) sel.value = prefillType;
-    }
-    setTimeout(() => { const f = $('input, select, textarea, button', modal); if (f) f.focus(); }, 100);
-  }
-  function closeModal() {
-    backdrop.classList.remove('open');
-    backdrop.setAttribute('aria-hidden', 'true');
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lastFocus) lastFocus.focus();
-    // Reset form after close
-    setTimeout(() => { form.style.display = ''; success.classList.remove('show'); success.setAttribute('aria-hidden','true'); form.reset(); }, 350);
-  }
+/* ── CONTACT MODAL ────────────────────────────────────── */
+const contactModal = setupModal('contactBackdrop', 'contactModal', 'contactClose');
 
-  // Triggers
-  on($('#navCta'), 'click', () => openModal());
-  on($('#mobileCtaBtn'), 'click', () => openModal());
-  on($('#messageMeBtn'), 'click', () => openModal());
-  on(closeBtn, 'click', closeModal);
-  on(backdrop, 'click', closeModal);
-  on(document, 'keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+function openContact(prefill) {
+  contactModal.open();
+  if (prefill) { const sel = $('#cf-type'); if (sel) sel.value = prefill; }
+}
 
-  // Form submit
-  on(form, 'submit', e => {
-    e.preventDefault();
-    const data = new FormData(form);
-    const name = data.get('name')?.trim();
-    const email = data.get('email')?.trim();
-    const type = data.get('type');
-    const brief = data.get('brief')?.trim();
-    if (!name || !email || !type || !brief) { showToast('Please fill in all fields.'); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Please enter a valid email.'); return; }
-    // Build mailto link as action
-    const subject = encodeURIComponent(`New project enquiry — ${type}`);
-    const body = encodeURIComponent(`Hi SPIKEY!\n\nName: ${name}\nEmail: ${email}\nProject type: ${type}\n\nBrief:\n${brief}`);
-    window.location.href = `mailto:official.spikey@gmail.com?subject=${subject}&body=${body}`;
-    // Show success
-    form.style.display = 'none';
-    success.classList.add('show');
-    success.setAttribute('aria-hidden', 'false');
-  });
-  on(successClose, 'click', closeModal);
+['navCta', 'mobileCtaBtn', 'messageMeBtn'].forEach(id => on($('#' + id), 'click', () => openContact()));
 
-  // Expose for other modules
-  window.openContactModal = openModal;
-})();
-
-// ── COPY TO CLIPBOARD ──────────────────────────────────
-$$('.copyable').forEach(el => {
-  const handler = async () => {
-    const text = el.dataset.copy;
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast(`Copied: ${text}`);
-    } catch {
-      // Fallback
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast(`Copied: ${text}`); } catch {}
-      document.body.removeChild(ta);
-    }
-  };
-  on(el, 'click', handler);
-  on(el, 'keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(); } });
+on($('#contactForm'), 'submit', e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const name = fd.get('name')?.trim(), email = fd.get('email')?.trim(), type = fd.get('type'), brief = fd.get('brief')?.trim();
+  if (!name || !email || !type || !brief) { showToast('Please fill in all fields.'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Please enter a valid email.'); return; }
+  const subj = encodeURIComponent(`New enquiry — ${type}`);
+  const body = encodeURIComponent(`Hi SPIKEY!\n\nName: ${name}\nEmail: ${email}\nType: ${type}\n\nBrief:\n${brief}`);
+  window.location.href = `mailto:official.spikey@gmail.com?subject=${subj}&body=${body}`;
+  $('#contactForm').style.display = 'none';
+  const suc = $('#formSuccess');
+  suc.classList.add('show'); suc.setAttribute('aria-hidden', 'false');
+});
+on($('#successClose'), 'click', () => {
+  contactModal.close();
+  setTimeout(() => { $('#contactForm').style.display = ''; $('#formSuccess').classList.remove('show'); $('#contactForm').reset(); }, 350);
 });
 
-// ── PROJECT MODAL ──────────────────────────────────────
-(function initProjectModal() {
-  const backdrop = $('#projectModalBackdrop');
-  const modal = $('#projectModal');
-  const closeBtn = $('#projectModalClose');
-  const titleEl = $('#projectModalTitle');
-  const bodyEl = $('#projectModalBody');
-  const reqBtn = $('#projectRequestBtn');
-  let currentProject = null;
-  let lastFocus;
-
-  function buildBody(proj) {
-    return `
-      <div class="proj-modal-section">
-        <div class="proj-placeholder" style="border-radius:8px;overflow:hidden;margin-bottom:16px;aspect-ratio:16/9">${proj.svgThumb}</div>
-        <div class="proj-tools">${proj.tools.map(t => `<span class="proj-tool-chip">${t}</span>`).join('')}</div>
-      </div>
-      <div class="proj-modal-section">
-        <h4>Deliverables</h4>
-        <ul>${proj.deliverables.map(d => `<li>${d}</li>`).join('')}</ul>
-      </div>
-      <div class="proj-modal-section">
-        <h4>Process</h4>
-        <p style="font:.85rem/1.7 'Space Grotesk',sans-serif;color:#333">${proj.process}</p>
-      </div>`;
+/* ── COPY TO CLIPBOARD ────────────────────────────────── */
+$$('.copyable').forEach(el => {
+  async function doCopy() {
+    const text = el.dataset.copy;
+    try { await navigator.clipboard.writeText(text); }
+    catch { const ta = Object.assign(document.createElement('textarea'), { value: text, style: 'position:fixed;opacity:0' }); document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
+    showToast(`Copied: ${text}`);
   }
+  on(el, 'click', doCopy);
+  on(el, 'keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doCopy(); } });
+});
 
-  function openProject(id) {
-    const proj = PROJECTS[id];
-    if (!proj) return;
-    currentProject = id;
-    titleEl.textContent = proj.title;
-    bodyEl.innerHTML = buildBody(proj);
-    backdrop.classList.add('open');
-    backdrop.setAttribute('aria-hidden', 'false');
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
-    lastFocus = document.activeElement;
-    document.body.style.overflow = 'hidden';
-    setTimeout(() => closeBtn.focus(), 100);
-  }
-  function closeProject() {
-    backdrop.classList.remove('open');
-    backdrop.setAttribute('aria-hidden', 'true');
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lastFocus) lastFocus.focus();
-  }
-
-  // Triggers — project cards and arrow buttons
-  $$('.proj-card, .proj-arrow-btn').forEach(el => {
-    on(el, 'click', e => {
-      const card = el.closest('.proj-card') || el.closest('[data-project]');
-      if (!card) return;
-      const id = card.dataset.project;
-      if (id) { e.stopPropagation(); openProject(id); }
+/* ── EXPERTISE CARDS ──────────────────────────────────── */
+$$('.exp-card').forEach(card => {
+  const tip = $('.exp-card__tip', card);
+  if (tip) {
+    on(card, 'mouseenter', () => {
+      const r = card.getBoundingClientRect();
+      tip.style.display = 'block';
+      tip.style.left = Math.min(r.left + r.width / 2 - tip.offsetWidth / 2, window.innerWidth - tip.offsetWidth - 6) + 'px';
+      tip.style.top = (r.top - tip.offsetHeight - 8) + 'px';
     });
-    on(el, 'keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+    on(card, 'mouseleave', () => { tip.style.display = 'none'; });
+  }
+  on(card, 'keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showToast(`${card.dataset.skill} — service category`); } });
+  on(card, 'click', () => openContact(card.dataset.skill));
+});
+
+/* ── PROJECT CAROUSEL + FILTER ────────────────────────── */
+(function initProjects() {
+  const grid = $('#projGrid');
+  const cards = $$('.proj-card', grid);
+  const dotsWrap = $('#carouselDots');
+  const COLS = () => window.innerWidth >= 1024 ? 4 : window.innerWidth >= 600 ? 2 : 1;
+  let currentFilter = 'all';
+  let page = 0;
+
+  function visibleCards() {
+    return cards.filter(c => !c.hidden && currentFilter === 'all' || c.dataset.cat === currentFilter || currentFilter === 'all');
+  }
+  function applyFilter(filter) {
+    currentFilter = filter;
+    page = 0;
+    cards.forEach(c => {
+      c.hidden = !(filter === 'all' || c.dataset.cat === filter);
     });
-  });
-
-  on(closeBtn, 'click', closeProject);
-  on(backdrop, 'click', closeProject);
-  on(document, 'keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeProject(); });
-
-  on(reqBtn, 'click', () => {
-    closeProject();
-    if (window.openContactModal) window.openContactModal(currentProject);
-  });
-})();
-
-// ── ALL PROJECTS MODAL ─────────────────────────────────
-(function initAllProjects() {
-  const backdrop = $('#allProjectsBackdrop');
-  const modal = $('#allProjectsModal');
-  const closeBtn = $('#allProjectsClose');
-  const grid = $('#allProjectsGrid');
-  const filterBtns = $$('.filter-btn');
-  let lastFocus;
-
-  function buildGrid() {
-    if (grid.children.length) return;
-    Object.entries(PROJECTS).forEach(([id, proj]) => {
-      const item = document.createElement('div');
-      item.className = 'all-proj-item';
-      item.dataset.cat = proj.category;
-      item.setAttribute('role', 'button');
-      item.setAttribute('tabindex', '0');
-      item.setAttribute('aria-label', proj.title);
-      item.innerHTML = `<div class="all-proj-thumb">${proj.svgThumb}</div><div class="all-proj-label">${proj.title}</div>`;
-      on(item, 'click', () => { closeAll(); if (window._openProject) window._openProject(id); });
-      on(item, 'keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.click(); } });
-      grid.appendChild(item);
+    renderPage();
+    buildDots();
+  }
+  function renderPage() {
+    const visible = cards.filter(c => !c.hidden);
+    const cols = COLS();
+    visible.forEach((c, i) => {
+      c.style.display = (i >= page * cols && i < (page + 1) * cols) ? '' : 'none';
     });
   }
-
-  function openAll() {
-    buildGrid();
-    backdrop.classList.add('open');
-    backdrop.setAttribute('aria-hidden', 'false');
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
-    lastFocus = document.activeElement;
-    document.body.style.overflow = 'hidden';
-    setTimeout(() => closeBtn.focus(), 100);
+  function totalPages() { return Math.ceil(cards.filter(c => !c.hidden).length / COLS()); }
+  function buildDots() {
+    dotsWrap.innerHTML = '';
+    const tp = totalPages();
+    if (tp <= 1) return;
+    for (let i = 0; i < tp; i++) {
+      const d = document.createElement('button');
+      d.className = 'c-dot' + (i === page ? ' active' : '');
+      d.setAttribute('aria-label', `Page ${i + 1}`);
+      on(d, 'click', () => { page = i; renderPage(); buildDots(); });
+      dotsWrap.appendChild(d);
+    }
   }
-  function closeAll() {
-    backdrop.classList.remove('open');
-    backdrop.setAttribute('aria-hidden', 'true');
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lastFocus) lastFocus.focus();
-  }
+  function prevPage() { if (page > 0) { page--; renderPage(); buildDots(); } }
+  function nextPage() { if (page < totalPages() - 1) { page++; renderPage(); buildDots(); } }
 
-  on($('#viewAllBtn'), 'click', openAll);
-  on(closeBtn, 'click', closeAll);
-  on(backdrop, 'click', closeAll);
-  on(document, 'keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeAll(); });
+  on($('#projPrev'), 'click', prevPage);
+  on($('#projNext'), 'click', nextPage);
+  on(window, 'resize', () => { page = 0; renderPage(); buildDots(); }, { passive: true });
 
-  // Filter
-  filterBtns.forEach(btn => {
+  // Filter buttons
+  $$('.filter-btn').forEach(btn => {
     on(btn, 'click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.dataset.filter;
-      $$('.all-proj-item', grid).forEach(item => {
-        const show = filter === 'all' || item.dataset.cat === filter;
-        item.hidden = !show;
-      });
+      $$('.filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true');
+      applyFilter(btn.dataset.filter);
     });
+  });
+
+  // Initial render
+  applyFilter('all');
+
+  // Project detail modal
+  const projModal = setupModal('projBackdrop', 'projModal', 'projClose');
+  cards.forEach(card => {
+    function openProjDetail(e) {
+      if (e.target.closest('.proj-card__footer') && !e.target.closest('.circle-arrow')) return;
+      const proj = PROJ[card.dataset.proj];
+      if (!proj) return;
+      $('#projModalTitle').textContent = proj.title;
+      $('#projModalTags').innerHTML = `<span class="proj-modal-tag">${proj.cat}</span>`;
+      $('#projModalDesc').textContent = proj.desc;
+      const img = $('#projModalImg');
+      const clone = $('.proj-card__img', card).cloneNode(true);
+      clone.style.cssText = '';
+      img.innerHTML = '';
+      img.appendChild(clone);
+      projModal.open();
+    }
+    on(card, 'click', openProjDetail);
+    on(card, 'keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProjDetail(e); } });
+  });
+  on($('#projRequestBtn'), 'click', () => {
+    projModal.close();
+    setTimeout(() => openContact(), 350);
   });
 })();
 
-// ── SCROLL REVEAL ──────────────────────────────────────
+/* ── TOOL TIPS ────────────────────────────────────────── */
+$$('.tool-item').forEach(item => {
+  const tip = $('.tool-tip', item);
+  if (!tip) return;
+  on(item, 'mouseenter', () => {
+    const r = item.getBoundingClientRect();
+    tip.style.display = 'block';
+    tip.style.left = Math.min(r.left + r.width / 2 - tip.offsetWidth / 2, window.innerWidth - tip.offsetWidth - 6) + 'px';
+    tip.style.top = (r.top - tip.offsetHeight - 8) + 'px';
+  });
+  on(item, 'mouseleave', () => { tip.style.display = 'none'; });
+  on(item, 'keydown', e => { if (e.key === 'Enter') showToast(item.dataset.tool + ' — ' + (tip.textContent || '')); });
+});
+
+/* ── LAB PANELS ───────────────────────────────────────── */
+(function initLab() {
+  const row = $('#labRow');
+  const labModal = setupModal('labBackdrop', 'labModal', 'labClose');
+
+  on($('#labPrev'), 'click', () => { row.scrollBy({ left: -220, behavior: 'smooth' }); });
+  on($('#labNext'), 'click', () => { row.scrollBy({ left: 220, behavior: 'smooth' }); });
+
+  $$('.lab-panel').forEach(panel => {
+    function openLabDetail() {
+      const lab = LAB[panel.dataset.lab];
+      if (!lab) return;
+      $('#labModalTitle').textContent = lab.title;
+      $('#labModalDesc').textContent = lab.desc;
+      const imgEl = $('#labModalImg');
+      const clone = $('.lab-ph', panel)?.cloneNode(true);
+      imgEl.innerHTML = '';
+      if (clone) {
+        clone.style.cssText = 'width:100%;height:100%;border-radius:12px;display:flex;align-items:center;justify-content:center';
+        imgEl.appendChild(clone);
+      }
+      labModal.open();
+    }
+    on(panel, 'click', openLabDetail);
+    on(panel, 'keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLabDetail(); } });
+  });
+})();
+
+/* ── SCROLL REVEAL ────────────────────────────────────── */
 (function initReveal() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const els = $$('.reveal, .reveal-left, .reveal-right');
   if (!els.length) return;
-  if (!('IntersectionObserver' in window)) {
-    els.forEach(el => el.classList.add('vis'));
-    return;
-  }
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) { els.forEach(el => el.classList.add('vis')); return; }
+  if (reduced || !('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('vis')); return; }
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   els.forEach(el => io.observe(el));
 })();
 
-// ── EXPERTISE TAG INTERACTION ──────────────────────────
-$$('.exp-tag').forEach(tag => {
-  on(tag, 'keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showToast(`${tag.dataset.skill || 'skill'} — click to explore related work`); } });
-});
-
-// ── PAPER TILT EFFECT ─────────────────────────────────
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!reduced) {
-  $$('.proj-card').forEach(card => {
-    on(card, 'mousemove', e => {
-      const r = card.getBoundingClientRect();
+/* ── PAPER TILT ───────────────────────────────────────── */
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  $$('.proj-card, .exp-card, .lab-panel').forEach(el => {
+    on(el, 'mousemove', e => {
+      const r = el.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `translateY(-6px) rotate(${x * 3}deg) rotateX(${-y * 4}deg)`;
+      const y = (e.clientY - r.top)  / r.height - 0.5;
+      el.style.transform = `translateY(-4px) rotate(${x * 3}deg) rotateX(${-y * 4}deg)`;
     });
-    on(card, 'mouseleave', () => { card.style.transform = ''; });
+    on(el, 'mouseleave', () => { el.style.transform = ''; });
   });
 }
-
-// ── GLOBAL PROJECT OPEN HOOK ───────────────────────────
-// So all-projects items can open the detail modal
-window._openProject = id => {
-  const backdrop = $('#projectModalBackdrop');
-  const modal = $('#projectModal');
-  const titleEl = $('#projectModalTitle');
-  const bodyEl = $('#projectModalBody');
-  const reqBtn = $('#projectRequestBtn');
-  const proj = PROJECTS[id];
-  if (!proj) return;
-  titleEl.textContent = proj.title;
-  bodyEl.innerHTML = `<div class="proj-modal-section"><div class="proj-placeholder" style="border-radius:8px;overflow:hidden;margin-bottom:16px;aspect-ratio:16/9">${proj.svgThumb}</div><div class="proj-tools">${proj.tools.map(t=>`<span class="proj-tool-chip">${t}</span>`).join('')}</div></div><div class="proj-modal-section"><h4>Deliverables</h4><ul>${proj.deliverables.map(d=>`<li>${d}</li>`).join('')}</ul></div><div class="proj-modal-section"><h4>Process</h4><p style="font:.85rem/1.7 'Space Grotesk',sans-serif;color:#333">${proj.process}</p></div>`;
-  backdrop.classList.add('open');
-  backdrop.setAttribute('aria-hidden', 'false');
-  modal.classList.add('open');
-  modal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-};
-
-// ── TOOLTIP / POPUP POSITIONING ──────────────────────
-// Position tooltips dynamically so they never overflow the viewport
-(function initTooltips() {
-  function positionTooltip(anchor, tooltip) {
-    const r = anchor.getBoundingClientRect();
-    tooltip.style.display = 'block';
-    const tw = tooltip.offsetWidth;
-    const th = tooltip.offsetHeight;
-    let left = r.left + r.width / 2 - tw / 2;
-    let top = r.top - th - 10;
-    // Clamp to viewport
-    if (left < 6) left = 6;
-    if (left + tw > window.innerWidth - 6) left = window.innerWidth - tw - 6;
-    if (top < 6) top = r.bottom + 8;
-    tooltip.style.left = left + 'px';
-    tooltip.style.top = top + 'px';
-  }
-
-  $$('.exp-tag').forEach(tag => {
-    const tip = $('.exp-tooltip', tag);
-    if (!tip) return;
-    on(tag, 'mouseenter', () => positionTooltip(tag, tip));
-    on(tag, 'mouseleave', () => { tip.style.display = 'none'; });
-    on(tag, 'focus', () => positionTooltip(tag, tip));
-    on(tag, 'blur', () => { tip.style.display = 'none'; });
-  });
-
-  $$('.skill-tile').forEach(tile => {
-    const pop = $('.skill-popup', tile);
-    if (!pop) return;
-    on(tile, 'mouseenter', () => positionTooltip(tile, pop));
-    on(tile, 'mouseleave', () => { if (!tile.classList.contains('active')) pop.style.display = 'none'; });
-    on(tile, 'click', () => {
-      const wasActive = tile.classList.contains('active');
-      $$('.skill-tile').forEach(t => { t.classList.remove('active'); const p = $('.skill-popup', t); if (p) p.style.display = 'none'; });
-      if (!wasActive) { tile.classList.add('active'); positionTooltip(tile, pop); }
-    });
-    on(tile, 'keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tile.click(); } });
-  });
-})();
