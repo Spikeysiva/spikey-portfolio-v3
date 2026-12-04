@@ -177,6 +177,14 @@
             <span class="sp-label" style="margin-left:4px">H</span>
             <input type="number" class="sp-input" id="sel-h" style="width:60px" aria-label="Height">
           </div>
+          <div id="sel-filter-tools" style="border-top:1px solid var(--line);padding-top:10px;margin-top:4px">
+            <div class="sp-row"><span class="sp-label">Image & layer adjustments</span><button class="studio-btn" type="button" id="sel-filters-reset">Reset</button></div>
+            <div class="sp-row"><span class="sp-label">Brightness</span><input id="sel-filter-brightness" type="range" min="0" max="200" value="100" style="flex:1"><span class="sp-label" id="sel-filter-brightness-val">100%</span></div>
+            <div class="sp-row"><span class="sp-label">Contrast</span><input id="sel-filter-contrast" type="range" min="0" max="200" value="100" style="flex:1"><span class="sp-label" id="sel-filter-contrast-val">100%</span></div>
+            <div class="sp-row"><span class="sp-label">Saturation</span><input id="sel-filter-saturate" type="range" min="0" max="200" value="100" style="flex:1"><span class="sp-label" id="sel-filter-saturate-val">100%</span></div>
+            <div class="sp-row"><span class="sp-label">Grayscale</span><input id="sel-filter-grayscale" type="range" min="0" max="100" value="0" style="flex:1"><span class="sp-label" id="sel-filter-grayscale-val">0%</span></div>
+            <div class="sp-row"><span class="sp-label">Blur</span><input id="sel-filter-blur" type="range" min="0" max="20" value="0" style="flex:1"><span class="sp-label" id="sel-filter-blur-val">0px</span></div>
+          </div>
           <div id="sel-align-tools" style="border-top:1px solid var(--line);padding-top:10px;margin-top:4px">
             <div class="sp-row"><span class="sp-label">Align to canvas</span></div>
             <div class="sp-row" style="gap:5px;flex-wrap:wrap">
@@ -418,6 +426,8 @@ function composite() {
     const blendModes = new Set(['source-over','multiply','screen','overlay','darken','lighten','color-dodge','color-burn','difference','exclusion']);
     ctx.globalAlpha = Math.max(0, Math.min(1, Number.isFinite(Number(L.opacity)) ? Number(L.opacity) : 1));
     ctx.globalCompositeOperation = blendModes.has(L.blendMode) ? L.blendMode : 'source-over';
+    const fx = L.filters || {};
+    ctx.filter = 'brightness('+(fx.brightness ?? 100)+'%) contrast('+(fx.contrast ?? 100)+'%) saturate('+(fx.saturate ?? 100)+'%) grayscale('+(fx.grayscale ?? 0)+'%) blur('+(fx.blur ?? 0)+'px)';
     if (L.shadowEnabled) {
       ctx.shadowColor = L.shadowColor || '#000000';
       ctx.shadowBlur = Math.max(0, Math.min(100, Number(L.shadowBlur) || 0));
@@ -1064,13 +1074,19 @@ document.querySelectorAll('[data-align]').forEach(button => {
     if (action === 'hcenter') L.x = (canvas.width - w) / 2;
     if (action === 'right') L.x = canvas.width - w;
     if (action === 'top') L.y = 0;
-    if (action === 'vcenter') L.y = (canvas.height + h) / 2;
-    if (action === 'bottom') L.y = canvas.height;
+    if (action === 'vcenter') L.y = (canvas.height - h) / 2;
+    if (action === 'bottom') L.y = canvas.height - h;
     refreshSelProps(L); composite(); pushUndo();
   });
 });
 const BLEND_MODES = new Set(['source-over','multiply','screen','overlay','darken','lighten','color-dodge','color-burn','difference','exclusion']);
 function refreshLayerEffects(L) {
+  const fx = L.filters || {};
+  [['brightness',100],['contrast',100],['saturate',100],['grayscale',0],['blur',0]].forEach(([key,def]) => {
+    const value = Number.isFinite(Number(fx[key])) ? Number(fx[key]) : def;
+    document.getElementById('sel-filter-'+key).value = value;
+    document.getElementById('sel-filter-'+key+'-val').textContent = value + (key === 'blur' ? 'px' : '%');
+  });
   const opacity = Math.round(Math.max(0, Math.min(1, Number.isFinite(Number(L.opacity)) ? Number(L.opacity) : 1)) * 100);
   document.getElementById('sel-layer-opacity').value = opacity;
   document.getElementById('sel-layer-opacity-value').textContent = opacity + '%';
@@ -1089,6 +1105,26 @@ function updateSelectedEffect(property, value) {
   composite();
   if (property === 'opacity') document.getElementById('sel-layer-opacity-value').textContent = Math.round(value * 100) + '%';
 }
+const FILTER_DEFAULTS = {brightness:100,contrast:100,saturate:100,grayscale:0,blur:0};
+Object.keys(FILTER_DEFAULTS).forEach(key => {
+  const el = document.getElementById('sel-filter-'+key);
+  el.addEventListener('input', () => {
+    if (selectedId === null) return;
+    const L = doc.layers.find(layer => layer.id === selectedId);
+    if (!L) return;
+    L.filters = {...FILTER_DEFAULTS,...(L.filters||{}),[key]:Number(el.value)};
+    document.getElementById('sel-filter-'+key+'-val').textContent = el.value + (key === 'blur' ? 'px' : '%');
+    composite();
+  });
+  el.addEventListener('change', () => { if (selectedId !== null) pushUndo(); });
+});
+document.getElementById('sel-filters-reset').addEventListener('click', () => {
+  if (selectedId === null) return;
+  const L = doc.layers.find(layer => layer.id === selectedId);
+  if (!L) return;
+  L.filters = {...FILTER_DEFAULTS};
+  refreshLayerEffects(L); composite(); pushUndo();
+});
 [
   ['sel-layer-opacity','opacity',e => Number(e.target.value)/100],
   ['sel-layer-blend','blendMode',e => e.target.value],
