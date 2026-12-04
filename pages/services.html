@@ -1,213 +1,173 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Services offered by Spikey Siva — Graphic Design, Video Editing, Motion Graphics, Brand Identity, Social Media Design and Packaging.">
-  <title>Services — Spikey Siva® Creative Designer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@400;600;700&family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/scrapbook.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Services by SPIKEY® — Logo Design, Brand Identity, Video Editing, Packaging and more.">
+<title>Services — SPIKEY® Creative Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@400;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/spikey.css">
 </head>
 <body>
-<a href="#main-content" class="skip-link">Skip to main content</a>
+<a href="#main" class="skip-link">Skip to main content</a>
 
-<nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
-  <div class="nav__inner">
-    <a href="../index.html" class="nav__logo"><span class="nav__logo-wordmark">SPIKEY<sup class="nav__logo-reg">®</sup></span><span class="nav__logo-badge">V2</span></a>
-    <ul class="nav__links" role="list">
-      <li><a href="../index.html"  class="nav__link">Home</a></li>
-      <li><a href="about.html"    class="nav__link">About</a></li>
-      <li><a href="projects.html" class="nav__link">Projects</a></li>
-      <li><a href="services.html" class="nav__link active" aria-current="page">Services</a></li>
-      <li><a href="gallery.html"  class="nav__link">Gallery</a></li>
-      <li><a href="contact.html"  class="nav__link">Contact</a></li>
-    </ul>
-    <div class="nav__actions">
-      <button class="nav__search" aria-label="Search site"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
-      <a href="contact.html" class="nav__cta">Let's Talk <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
-      <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+<header class="site-nav" id="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo"><span class="nav-logo__word">SPIKEY<sup>®</sup></span><span class="nav-badge">V2</span></a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-tabs" role="list">
+        <li><a href="../index.html" class="nav-tab">Home</a></li>
+        <li><a href="about.html"    class="nav-tab">About</a></li>
+        <li><a href="projects.html" class="nav-tab">Projects</a></li>
+        <li><a href="services.html" class="nav-tab active" aria-current="page">Services</a></li>
+        <li><a href="contact.html"  class="nav-tab">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <a href="contact.html" class="nav-cta">Let's Talk ↗</a>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>
   </div>
-</nav>
-<div class="nav__mobile" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
+</header>
+<div class="mobile-drawer" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true">
+  <button class="drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
   <ul role="list">
-    <li><a href="../index.html"  class="nav__mobile-link">Home</a></li>
-    <li><a href="about.html"    class="nav__mobile-link">About</a></li>
-    <li><a href="projects.html" class="nav__mobile-link">Projects</a></li>
-    <li><a href="services.html" class="nav__mobile-link active" aria-current="page">Services</a></li>
-    <li><a href="gallery.html"  class="nav__mobile-link">Gallery</a></li>
-    <li><a href="contact.html"  class="nav__mobile-link">Contact</a></li>
+    <li><a href="../index.html" class="mobile-link">Home</a></li>
+    <li><a href="about.html"    class="mobile-link">About</a></li>
+    <li><a href="projects.html" class="mobile-link">Projects</a></li>
+    <li><a href="services.html" class="mobile-link active">Services</a></li>
+    <li><a href="contact.html"  class="mobile-link">Contact</a></li>
   </ul>
-  <a href="contact.html" class="nav__mobile-cta">Let's Talk ↗</a>
+  <a href="contact.html" class="nav-cta" style="margin-top:2rem">Let's Talk ↗</a>
 </div>
 
-<main id="main-content" tabindex="-1">
-<div class="sb-page">
-<div class="sb-sheet">
+<div class="toast" id="toast" role="alert" aria-live="polite" aria-hidden="true"></div>
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
 
-  <div class="page-header">
-    <div class="page-header__eyebrow">What I Do</div>
-    <h1 class="page-header__title">Services</h1>
-    <p class="page-header__sub">Bold creative services to build your brand, tell your story and make your audience stop scrolling.</p>
+<main id="main" class="int-page" tabindex="-1">
+<div style="padding-top:var(--nav-h);overflow-x:hidden">
+<div class="int-canvas">
+  <div class="int-holes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+  <div class="page-header reveal">
+    <div class="page-eyebrow">● WHAT I DO</div>
+    <h1 class="page-title">My <span class="accent">Services</span></h1>
+    <p class="page-desc">Bold, memorable creative work across 12 categories. Every project gets the same care and craft.</p>
   </div>
 
-  <div class="sb-section">
-    <div class="services-idea-board">
+  <div class="services-grid">
 
-      <div class="svc-paper reveal" id="logo-design">
-        <div class="svc-paper__num">01</div>
-        <div class="svc-paper__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
-        <h3 class="svc-paper__title">Logo Design</h3>
-        <p class="svc-paper__desc">Distinctive logo marks that express a brand's character — wordmarks, lettermarks, icons and combination marks.</p>
-        <div class="svc-paper__tags"><span class="svc-tag">Wordmark</span><span class="svc-tag">Emblem</span><span class="svc-tag">Icon Mark</span></div>
-      </div>
-
-      <div class="svc-paper svc-paper--aged reveal" id="branding" style="transition-delay:.06s">
-        <div class="svc-paper__num">02</div>
-        <div class="svc-paper__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
-        <h3 class="svc-paper__title">Branding</h3>
-        <p class="svc-paper__desc">Complete brand identity systems — colour palette, typography, guidelines and visual language across all touchpoints.</p>
-        <div class="svc-paper__tags"><span class="svc-tag">Brand Guide</span><span class="svc-tag">Typography</span><span class="svc-tag">Colour System</span></div>
-      </div>
-
-      <div class="svc-paper reveal" id="business-cards" style="transition-delay:.12s">
-        <div class="svc-paper__num">03</div>
-        <div class="svc-paper__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="6" y1="15" x2="8" y2="15"/></svg></div>
-        <h3 class="svc-paper__title">Business Cards</h3>
-        <p class="svc-paper__desc">Premium business card designs — single and double-sided, spot UV, foil and special finish concepts.</p>
-        <div class="svc-paper__tags"><span class="svc-tag">Print Ready</span><span class="svc-tag">Special Finishes</span></div>
-      </div>
-
-      <div class="svc-paper svc-paper--aged reveal" id="brochures">
-        <div class="svc-paper__num">04</div>
-        <div class="svc-paper__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="1"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg></div>
-        <h3 class="svc-paper__title">Brochures</h3>
-        <p class="svc-paper__desc">Bi-fold, tri-fold and multi-page brochure layouts that communicate clearly and look extraordinary in print and digital.</p>
-        <div class="svc-paper__tags"><span class="svc-tag">Tri-fold</span><span class="svc-tag">Bi-fold</span><span class="svc-tag">Digital PDF</span></div>
-      </div>
-
-      <div class="svc-paper reveal" id="pamphlets" style="transition-delay:.06s">
-        <div class="svc-paper__num">05</div>
-        <div class="svc-paper__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-        <h3 class="svc-paper__title">Pamphlets</h3>
-        <p class="svc-paper__desc">Single-sheet informational pamphlets designed for maximum impact at minimum size — events, campaigns and announcements.</p>
-        <div class="svc-paper__tags"><span class="svc-tag">A4 / A5</span><span class="svc-tag">Events</span></div>
-      </div>
-
-      <div class="svc-paper svc-paper--aged reveal" id="catalogues" style="transition-delay:.12s">
-        <div class="svc-paper__num">06</div>
-        <div class="svc-paper__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
-        <h3 class="svc-paper__title">Catalogues</h3>
-        <p class="svc-paper__desc">Product and service catalogues with clean grid layouts, editorial photography framing and consistent brand application.</p>
-        <div class="svc-paper__tags"><span class="svc-tag">Product Catalogue</span><span class="svc-tag">Lookbook</span></div>
-      </div>
-
-      <div class="svc-paper reveal" id="packaging">
-        <div class="svc-paper__num">07</div>
-        <div class="svc-paper__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
-        <h3 class="svc-paper__title">Packaging Design</h3>
-        <p class="svc-paper__desc">Bold product packaging — boxes, bags, labels, pouches. Die-line creation and print-ready files for real production.</p>
-        <div class="svc-paper__tags"><span class="svc-tag">Box Design</span><span class="svc-tag">Labels</span><span class="svc-tag">Dieline</span></div>
-      </div>
-
-      <div class="svc-paper svc-paper--aged reveal" id="product-design" style="transition-delay:.06s">
-        <div class="svc-paper__num">08</div>
-        <div class="svc-paper__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></div>
-        <h3 class="svc-paper__title">Product Design</h3>
-        <p class="svc-paper__desc">Visual product identity — 3D mockups, product presentation renders and lifestyle compositions.</p>
-        <div class="svc-paper__tags"><span class="svc-tag">3D Mockups</span><span class="svc-tag">Renders</span></div>
-      </div>
-
-      <div class="svc-paper reveal" id="illustration" style="transition-delay:.12s">
-        <div class="svc-paper__num">09</div>
-        <div class="svc-paper__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
-        <h3 class="svc-paper__title">Illustration</h3>
-        <p class="svc-paper__desc">Custom digital illustrations — editorial, character, conceptual and decorative — for print and digital use.</p>
-        <div class="svc-paper__tags"><span class="svc-tag">Digital Art</span><span class="svc-tag">Editorial</span><span class="svc-tag">Character</span></div>
-      </div>
-
-      <div class="svc-paper svc-paper--aged reveal" id="social-media">
-        <div class="svc-paper__num">10</div>
-        <div class="svc-paper__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-        <h3 class="svc-paper__title">Social Media Design</h3>
-        <p class="svc-paper__desc">Scroll-stopping carousels, story templates, thumbnails and feed graphics that build a recognisable presence.</p>
-        <div class="svc-paper__tags"><span class="svc-tag">Instagram</span><span class="svc-tag">Thumbnails</span><span class="svc-tag">Carousels</span></div>
-      </div>
-
-      <div class="svc-paper reveal" id="video-editing" style="transition-delay:.06s">
-        <div class="svc-paper__num">11</div>
-        <div class="svc-paper__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
-        <h3 class="svc-paper__title">Video Editing</h3>
-        <p class="svc-paper__desc">Professional editing — YouTube long-form, Reels, TikTok, promotional content, colour grading and motion titles.</p>
-        <div class="svc-paper__tags"><span class="svc-tag">YouTube</span><span class="svc-tag">Reels</span><span class="svc-tag">Colour Grading</span></div>
-      </div>
-
-      <div class="svc-paper svc-paper--aged reveal" id="2d-animation" style="transition-delay:.12s">
-        <div class="svc-paper__num">12</div>
-        <div class="svc-paper__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></div>
-        <h3 class="svc-paper__title">2D Animation</h3>
-        <p class="svc-paper__desc">Engaging 2D animations — explainers, character animations, animated stickers and social content.</p>
-        <div class="svc-paper__tags"><span class="svc-tag">Explainer</span><span class="svc-tag">Character</span><span class="svc-tag">Stickers</span></div>
-      </div>
-
-      <div class="svc-paper reveal" id="motion-graphics" style="transition-delay:.18s">
-        <div class="svc-paper__num">13</div>
-        <div class="svc-paper__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
-        <h3 class="svc-paper__title">Motion Graphics</h3>
-        <p class="svc-paper__desc">Dynamic After Effects compositions — logo reveals, kinetic typography, animated lower thirds and broadcast-quality motion design.</p>
-        <div class="svc-paper__tags"><span class="svc-tag">Logo Animation</span><span class="svc-tag">AE Templates</span><span class="svc-tag">Kinetic Type</span></div>
-      </div>
-
-    </div><!-- /.services-idea-board -->
-
-    <div style="text-align:center;margin-top:48px">
-      <a href="contact.html" class="btn-yellow">Start a Project ↗</a>
+    <div class="svc-card paper-card--yellow reveal" tabindex="0">
+      <div class="svc-card__tape tape" style="background:var(--tape-y)"></div>
+      <span class="svc-card__num">01</span>
+      <span class="svc-card__icon">✏️</span>
+      <div class="svc-card__title">Logo Design</div>
+      <div class="svc-card__desc">Custom logomarks, wordmarks and symbol marks that make brands instantly recognisable.</div>
     </div>
-  </div>
 
-  <!-- Process section -->
-  <div class="process-section">
-    <div style="max-width:1200px;margin:0 auto">
-      <h2 class="sb-section-heading">How We Work Together</h2>
-      <div class="process-steps">
-        <div class="process-step reveal">
-          <div class="process-step__num">01</div>
-          <div class="process-step__title">Discovery</div>
-          <p class="process-step__desc">We discuss your project goals, timeline and budget. I ask all the right questions.</p>
-        </div>
-        <div class="process-step reveal" style="transition-delay:.08s">
-          <div class="process-step__num">02</div>
-          <div class="process-step__title">Concept</div>
-          <p class="process-step__desc">I develop 2–3 initial concepts for you to review and give feedback on direction.</p>
-        </div>
-        <div class="process-step reveal" style="transition-delay:.16s">
-          <div class="process-step__num">03</div>
-          <div class="process-step__title">Refine</div>
-          <p class="process-step__desc">We iterate on the chosen concept with revision rounds until it's perfect.</p>
-        </div>
-        <div class="process-step reveal" style="transition-delay:.24s">
-          <div class="process-step__num">04</div>
-          <div class="process-step__title">Deliver</div>
-          <p class="process-step__desc">Final files delivered in all formats you need. Source files always included.</p>
-        </div>
-      </div>
+    <div class="svc-card paper-card--pink reveal" tabindex="0" style="transition-delay:.04s">
+      <div class="svc-card__tape tape" style="background:var(--tape-p)"></div>
+      <span class="svc-card__num">02</span>
+      <span class="svc-card__icon">🎨</span>
+      <div class="svc-card__title">Brand Identity</div>
+      <div class="svc-card__desc">Full brand systems — colour palette, typography, logos, guidelines and all brand assets.</div>
     </div>
+
+    <div class="svc-card paper-card--blue reveal" tabindex="0" style="transition-delay:.08s">
+      <div class="svc-card__tape tape" style="background:var(--tape-b)"></div>
+      <span class="svc-card__num">03</span>
+      <span class="svc-card__icon">💳</span>
+      <div class="svc-card__title">Business Card Design</div>
+      <div class="svc-card__desc">Print-ready business card designs that make a lasting first impression.</div>
+    </div>
+
+    <div class="svc-card paper-card--green reveal" tabindex="0" style="transition-delay:.12s">
+      <div class="svc-card__tape tape" style="background:var(--tape-t)"></div>
+      <span class="svc-card__num">04</span>
+      <span class="svc-card__icon">📄</span>
+      <div class="svc-card__title">Brochures &amp; Pamphlets</div>
+      <div class="svc-card__desc">Compelling multi-page print layouts for products, services and events.</div>
+    </div>
+
+    <div class="svc-card paper-card--orange reveal" tabindex="0" style="transition-delay:.16s">
+      <div class="svc-card__tape tape" style="background:var(--tape-y)"></div>
+      <span class="svc-card__num">05</span>
+      <span class="svc-card__icon">📗</span>
+      <div class="svc-card__title">Catalog Design</div>
+      <div class="svc-card__desc">Product catalogs and editorial layouts that drive engagement and sales.</div>
+    </div>
+
+    <div class="svc-card paper-card--purple reveal" tabindex="0" style="transition-delay:.20s">
+      <div class="svc-card__tape tape" style="background:var(--tape-p)"></div>
+      <span class="svc-card__num">06</span>
+      <span class="svc-card__icon">🎬</span>
+      <div class="svc-card__title">Video Editing</div>
+      <div class="svc-card__desc">YouTube edits, promotional videos, reels, colour grading and motion sequences.</div>
+    </div>
+
+    <div class="svc-card paper-card--teal reveal" tabindex="0" style="transition-delay:.24s">
+      <div class="svc-card__tape tape" style="background:var(--tape-b)"></div>
+      <span class="svc-card__num">07</span>
+      <span class="svc-card__icon">✨</span>
+      <div class="svc-card__title">2D Animation</div>
+      <div class="svc-card__desc">Animated logos, motion graphics, explainer videos and kinetic typography.</div>
+    </div>
+
+    <div class="svc-card paper-card--peach reveal" tabindex="0" style="transition-delay:.28s">
+      <div class="svc-card__tape tape" style="background:var(--tape-t)"></div>
+      <span class="svc-card__num">08</span>
+      <span class="svc-card__icon">🖌️</span>
+      <div class="svc-card__title">Illustration</div>
+      <div class="svc-card__desc">Digital illustrations, character art and custom artwork for brands and campaigns.</div>
+    </div>
+
+    <div class="svc-card paper-card--rose reveal" tabindex="0" style="transition-delay:.32s">
+      <div class="svc-card__tape tape" style="background:var(--tape-p)"></div>
+      <span class="svc-card__num">09</span>
+      <span class="svc-card__icon">📦</span>
+      <div class="svc-card__title">Packaging Design</div>
+      <div class="svc-card__desc">Product packaging with structural dielines, vibrant artwork and print-ready files.</div>
+    </div>
+
+    <div class="svc-card paper-card--lime reveal" tabindex="0" style="transition-delay:.36s">
+      <div class="svc-card__tape tape" style="background:var(--tape-y)"></div>
+      <span class="svc-card__num">10</span>
+      <span class="svc-card__icon">🎁</span>
+      <div class="svc-card__title">Product Design</div>
+      <div class="svc-card__desc">3D mockups, product visualisations and concept design for physical goods.</div>
+    </div>
+
+    <div class="svc-card paper-card--blue reveal" tabindex="0" style="transition-delay:.40s">
+      <div class="svc-card__tape tape" style="background:var(--tape-b)"></div>
+      <span class="svc-card__num">11</span>
+      <span class="svc-card__icon">📱</span>
+      <div class="svc-card__title">Social Media Content</div>
+      <div class="svc-card__desc">On-brand posts, carousels, reels and content calendars for Instagram, YouTube and beyond.</div>
+    </div>
+
+    <div class="svc-card paper-card--kraft reveal" tabindex="0" style="transition-delay:.44s">
+      <div class="svc-card__tape tape" style="background:var(--tape-t)"></div>
+      <span class="svc-card__num">12</span>
+      <span class="svc-card__icon">🖨️</span>
+      <div class="svc-card__title">Print Media</div>
+      <div class="svc-card__desc">Posters, banners, flyers and large-format print layouts with professional output.</div>
+    </div>
+
+  </div><!-- /.services-grid -->
+
+  <div class="svc-cta reveal">
+    <h2 class="heading-md" style="margin-bottom:12px">Ready to Start?</h2>
+    <p style="font:.88rem/1.6 'Space Grotesk',sans-serif;color:var(--muted);margin-bottom:20px;max-width:420px;margin-inline:auto">Tell me about your project and let's create something remarkable together.</p>
+    <a href="contact.html" class="btn-yellow">Request a Project ↗</a>
   </div>
 
-</div><!-- /.sb-sheet -->
-</div><!-- /.sb-page -->
+</div>
+</div>
 </main>
-
-<footer class="site-footer" role="contentinfo">
-  <div class="footer-inner">
-    <div class="footer-bottom">
-      <p class="footer-copy">&copy; 2024 <span>Spikey Siva</span>. Designed &amp; built with ♥ in Chennai.</p>
-      <button class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
-    </div>
-  </div>
-</footer>
-<script src="../js/main.js"></script>
+<script src="../js/spikey.js"></script>
+<script src="../js/interior.js"></script>
 </body>
 </html>
