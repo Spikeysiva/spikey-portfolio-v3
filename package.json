@@ -1,0 +1,13 @@
+{
+  "name": "spikey-portfolio-v3",
+  "version": "1.0.0",
+  "description": "SPIKEY® Portfolio V3 — Full-stack Node.js server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev":   "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
