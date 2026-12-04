@@ -1173,3 +1173,8 @@ button{cursor:pointer;font-family:inherit;border:none}
 .social-link{border:1px solid rgba(20,16,12,.12);background:var(--paper-white)}
 @media(max-width:900px){.contact-page-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.contact-page-grid .form-row{grid-template-columns:1fr!important}.contact-form-card{padding:20px 15px}.contact-info-col{padding:22px 15px}}
+
+@media(max-width:768px){
+  .int-canvas>.reveal[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
+  .int-canvas .form-row{grid-template-columns:1fr!important}
+}
