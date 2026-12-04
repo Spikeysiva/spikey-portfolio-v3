@@ -1044,6 +1044,43 @@ html{scroll-padding-top:calc(var(--nav-h)+8px)}
   .studio-statusbar{grid-row:5}
 }
 
+/* ── STUDIO PHASE 18: responsive workspace polish ─────────── */
+.studio-btn:focus-visible,.studio-tool:focus-visible,.studio-panel-header:focus-visible,
+.studio-panel input:focus-visible,.studio-panel select:focus-visible,.studio-panel textarea:focus-visible{
+  outline:2px solid var(--yellow);outline-offset:2px;
+}
+@media(max-width:1200px) and (min-width:901px){
+  .studio-shell{grid-template-columns:68px minmax(0,1fr) 280px}
+  .studio-topbar{padding:0 12px;gap:8px}
+  .studio-btn{padding:6px 9px}
+  .studio-panel-body{padding-left:10px;padding-right:10px}
+}
+@media(max-width:900px){
+  .studio-panel{max-height:230px;grid-template-columns:repeat(3,minmax(220px,1fr));overscroll-behavior:contain}
+  .studio-panel-section{min-width:0}
+  .studio-statusbar{gap:10px;padding:0 10px;white-space:nowrap;overflow-x:auto}
+  .studio-statusbar span+span::before{margin-right:10px}
+}
+@media(max-width:600px){
+  .studio-shell{grid-template-rows:54px 46px minmax(180px,1fr) 210px 30px}
+  .studio-topbar{padding:0 8px;gap:6px}
+  .studio-topbar-logo{font-size:.95rem}
+  .studio-topbar__actions{gap:4px}
+  .studio-topbar__actions .studio-btn{padding:6px 8px;font-size:.62rem;white-space:nowrap}
+  .studio-topbar__actions .studio-toolbar-sep{display:none}
+  .studio-filename,.studio-topbar>.studio-toolbar-sep{display:none}
+  .studio-rail{gap:2px}
+  .studio-tool{width:44px;height:42px;flex:0 0 44px}
+  .studio-panel{grid-template-columns:repeat(3,minmax(240px,1fr));max-height:210px;overflow:auto}
+  .studio-panel-section{border-right:1px solid rgba(244,240,230,.08);border-bottom:0}
+  .studio-statusbar{font-size:.54rem;gap:8px}
+  .studio-statusbar span+span::before{margin-right:8px}
+  #studio-canvas{max-width:calc(100vw - 24px);max-height:calc(100% - 24px);object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){
+  .studio-shell *,#studio-canvas{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
 /* ── SERVICES responsive ─────────────────────────────────────── */
 @media(max-width:1100px){
   .services-full-grid{grid-template-columns:repeat(2,1fr)}
