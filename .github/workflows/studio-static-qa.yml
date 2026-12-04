@@ -110,9 +110,10 @@ jobs:
             const shapes = await page.locator('.layer-item').count();
             if (shapes !== 1) throw new Error('Rectangle tool did not create one layer; found ' + shapes);
 
-            await page.once('dialog', dialog => dialog.accept('QA heading'));
+            await page.evaluate(() => { window.prompt = () => 'QA heading'; });
             await page.locator('[data-tool="text"]').click();
             await page.mouse.click(box.x + box.width * 0.35, box.y + box.height * 0.65);
+            await page.waitForFunction(() => document.querySelectorAll('.layer-item').length === 2, { timeout: 3000 });
             const layers = await page.locator('.layer-item').count();
             if (layers !== 2) throw new Error('Text tool did not create a second layer; found ' + layers);
             if (errors.length) throw new Error('Uncaught browser errors: ' + errors.join(' | '));
