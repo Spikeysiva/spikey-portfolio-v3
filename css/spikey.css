@@ -425,7 +425,7 @@ input,select,textarea{font-family:inherit}
 /* Sections on the paper */
 .section{padding:clamp(24px,4vw,56px) clamp(16px,4vw,52px)}
 .section--hero{background:transparent;padding:0}
-.section--expertise{background:var(--cream)}
+.section--expertise{background:transparent}
 .section--projects{background:var(--cream2)}
 .section--lab{background:var(--cream3)}
 .section--toolbox{background:var(--cream2)}
