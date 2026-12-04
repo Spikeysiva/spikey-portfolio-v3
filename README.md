@@ -1,4 +1,4 @@
-# SPIKEY V3
+# SPIKEY V3 — V2 visual reference reconstruction
 
 A complete redesign of the SPIKEY graphic design portfolio.
 
