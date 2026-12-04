@@ -177,6 +177,17 @@
             <span class="sp-label" style="margin-left:4px">H</span>
             <input type="number" class="sp-input" id="sel-h" style="width:60px" aria-label="Height">
           </div>
+          <div id="sel-align-tools" style="border-top:1px solid var(--line);padding-top:10px;margin-top:4px">
+            <div class="sp-row"><span class="sp-label">Align to canvas</span></div>
+            <div class="sp-row" style="gap:5px;flex-wrap:wrap">
+              <button class="studio-btn" type="button" data-align="left">Left</button>
+              <button class="studio-btn" type="button" data-align="hcenter">H-Center</button>
+              <button class="studio-btn" type="button" data-align="right">Right</button>
+              <button class="studio-btn" type="button" data-align="top">Top</button>
+              <button class="studio-btn" type="button" data-align="vcenter">V-Center</button>
+              <button class="studio-btn" type="button" data-align="bottom">Bottom</button>
+            </div>
+          </div>
           <div id="sel-effects" style="border-top:1px solid var(--line);padding-top:10px;margin-top:4px">
             <div class="sp-row"><span class="sp-label">Layer effects</span></div>
             <div class="sp-row"><span class="sp-label">Opacity</span><input id="sel-layer-opacity" type="range" min="0" max="100" value="100" style="flex:1" aria-label="Layer opacity"><span id="sel-layer-opacity-value" class="sp-label">100%</span></div>
@@ -1042,6 +1053,22 @@ function refreshSelProps(L) {
   refreshImageProps(L);
 }
 
+document.querySelectorAll('[data-align]').forEach(button => {
+  button.addEventListener('click', () => {
+    if (selectedId === null) return;
+    const L = doc.layers.find(layer => layer.id === selectedId);
+    if (!L) return;
+    const w = Math.abs(L.w), h = Math.abs(L.h);
+    const action = button.dataset.align;
+    if (action === 'left') L.x = 0;
+    if (action === 'hcenter') L.x = (canvas.width - w) / 2;
+    if (action === 'right') L.x = canvas.width - w;
+    if (action === 'top') L.y = 0;
+    if (action === 'vcenter') L.y = (canvas.height + h) / 2;
+    if (action === 'bottom') L.y = canvas.height;
+    refreshSelProps(L); composite(); pushUndo();
+  });
+});
 const BLEND_MODES = new Set(['source-over','multiply','screen','overlay','darken','lighten','color-dodge','color-burn','difference','exclusion']);
 function refreshLayerEffects(L) {
   const opacity = Math.round(Math.max(0, Math.min(1, Number.isFinite(Number(L.opacity)) ? Number(L.opacity) : 1)) * 100);
