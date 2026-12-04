@@ -838,3 +838,151 @@ button,input,select,textarea{accent-color:var(--yellow)}
   .studio-shell{grid-template-columns:minmax(0,1fr)}
   .studio-panel{border-top:2px solid #f5d400}
 }
+
+/* ── PHASE 25: command bar + tool dock art direction ───────────
+   New visual direction for the editor's navigation chrome:
+   warm paper command bar, ink controls, and a vivid tool dock.
+*/
+.studio-topbar{
+  min-height:68px;
+  padding:0 22px;
+  gap:14px;
+  color:#171612;
+  background:
+    linear-gradient(100deg,rgba(245,212,0,.16),transparent 36%),
+    #f4eedf;
+  border-bottom:3px solid #f5d400;
+  box-shadow:0 5px 20px rgba(0,0,0,.2);
+}
+.studio-topbar::after{
+  left:0;
+  bottom:-3px;
+  width:112px;
+  height:3px;
+  background:#f00068;
+}
+.studio-topbar-logo{
+  color:#171612;
+  font-size:1.3rem;
+  text-shadow:2px 2px 0 rgba(240,0,104,.22);
+}
+.studio-topbar-logo span{
+  color:#6c6253!important;
+}
+.studio-topbar .studio-toolbar-sep{
+  background:rgba(23,22,18,.2);
+}
+.studio-topbar__actions{
+  gap:5px;
+}
+.studio-topbar__actions .studio-btn,
+.studio-topbar > .studio-btn{
+  min-height:35px;
+  padding:7px 11px;
+  color:#f4eedf;
+  background:#201e19;
+  border:1px solid #201e19;
+  border-radius:2px;
+  box-shadow:2px 2px 0 rgba(23,22,18,.16);
+  font-weight:500;
+}
+.studio-topbar__actions .studio-btn:hover,
+.studio-topbar > .studio-btn:hover{
+  color:#171612;
+  background:#f5d400;
+  border-color:#c4a600;
+  box-shadow:3px 3px 0 rgba(240,0,104,.22);
+}
+.studio-topbar__actions #btn-export{
+  color:#171612;
+  background:#f5d400;
+  border-color:#c4a600;
+  box-shadow:3px 3px 0 rgba(240,0,104,.28);
+  font-weight:700;
+}
+.studio-topbar__actions #btn-export:hover{
+  color:#fff8e8;
+  background:#f00068;
+  border-color:#c90057;
+}
+.studio-filename{
+  color:#625b50;
+  font-size:.66rem;
+  font-weight:500;
+}
+.studio-rail{
+  position:relative;
+  gap:9px;
+  padding:18px 0;
+  background:
+    linear-gradient(180deg,rgba(240,0,104,.08),transparent 42%),
+    #171613;
+  border-right:1px solid rgba(245,212,0,.28);
+}
+.studio-rail::before{
+  content:"TOOLS";
+  position:absolute;
+  top:8px;
+  left:0;
+  right:0;
+  color:rgba(244,238,223,.34);
+  text-align:center;
+  font:500 .46rem 'DM Mono',monospace;
+  letter-spacing:.18em;
+}
+.studio-tool{
+  width:54px;
+  height:52px;
+  margin-top:2px;
+  color:#a8a194;
+  border:1px solid transparent;
+  border-radius:3px;
+  transition:background .16s ease,color .16s ease,transform .16s ease,border-color .16s ease;
+}
+.studio-tool:hover{
+  color:#fff8e8;
+  background:rgba(244,238,223,.09);
+  border-color:rgba(244,238,223,.14);
+  transform:translateX(2px);
+}
+.studio-tool.active{
+  color:#171612;
+  background:#f5d400;
+  border:1px solid #f5d400;
+  box-shadow:3px 3px 0 #f00068;
+}
+.studio-tool.active::after{
+  content:none;
+}
+.studio-tool.active svg{
+  filter:none;
+}
+.studio-tool span{
+  font-size:.55rem;
+  font-weight:600;
+  letter-spacing:.035em;
+}
+.studio-panel-header::after{
+  color:rgba(23,22,18,.42);
+}
+@media(max-width:900px){
+  .studio-topbar{min-height:60px;padding-inline:12px}
+  .studio-rail{
+    padding:6px 10px;
+    gap:5px;
+    background:#171613;
+    border-right:0;
+    border-bottom:2px solid #f5d400;
+  }
+  .studio-rail::before{display:none}
+  .studio-tool{margin:0;width:50px;height:42px;flex:0 0 50px}
+  .studio-tool:hover{transform:translateY(-1px)}
+}
+@media(max-width:600px){
+  .studio-topbar{min-height:54px;padding-inline:8px;gap:7px}
+  .studio-topbar-logo{font-size:1rem}
+  .studio-topbar__actions .studio-btn,
+  .studio-topbar > .studio-btn{min-height:32px;padding:6px 8px;font-size:.6rem}
+  .studio-tool{width:46px;height:40px;flex-basis:46px}
+  .studio-tool svg{width:19px;height:19px}
+}
