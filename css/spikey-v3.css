@@ -1048,11 +1048,8 @@ html{scroll-padding-top:calc(var(--nav-h)+8px)}
 @media(max-width:1100px){
   .services-full-grid{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:768px){
+@media(max-width:600px){
   .services-full-grid{grid-template-columns:1fr}
-}
-@media(max-width:900px){
-  .services-full-grid{grid-template-columns:repeat(2,1fr)}
 }
 
 /* ── SCROLL REVEAL for spec additions ───────────────────────── */
@@ -1060,4 +1057,138 @@ html{scroll-padding-top:calc(var(--nav-h)+8px)}
 .service-card-full.reveal.visible{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
   .service-card-full.reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ── BATCH A ADDITIONS ───────────────────────────────────────── */
+
+/* About Preview section (home page, between stats and projects) */
+.about-preview{
+  padding:var(--sec) var(--pad);
+  background:var(--bg);
+  position:relative;
+}
+.about-preview__inner{
+  max-width:var(--max-w);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(32px,5vw,80px);
+  align-items:center;
+}
+.about-preview__label{
+  font:.7rem 'DM Mono',monospace;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:var(--yellow);margin-bottom:12px;
+  display:flex;align-items:center;gap:10px;
+}
+.about-preview__label::before{
+  content:'';width:26px;height:3px;background:var(--pink);display:inline-block;
+}
+.about-preview__title{
+  font:clamp(2.8rem,5.5vw,5rem) 'Bebas Neue',Impact,sans-serif;
+  line-height:.9;letter-spacing:.02em;color:var(--white);
+  margin-bottom:20px;
+}
+.about-preview__title span{color:var(--yellow)}
+.about-preview__body{
+  font:clamp(.9rem,1.1vw,1.05rem)/1.8 'Space Grotesk',sans-serif;
+  color:var(--muted);max-width:480px;margin-bottom:28px;
+}
+.about-preview__cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--yellow);color:var(--bg);
+  font:800 .82rem 'Space Grotesk',sans-serif;
+  letter-spacing:.07em;text-transform:uppercase;
+  padding:14px 26px;border-radius:3px;
+  box-shadow:4px 4px 0 var(--pink);
+  transition:transform var(--tr),box-shadow var(--tr);
+}
+.about-preview__cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--pink);color:var(--bg)}
+.about-preview__cta-sec{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--yellow);
+  font:600 .82rem 'Space Grotesk',sans-serif;
+  letter-spacing:.07em;text-transform:uppercase;
+  border:1px solid rgba(245,212,0,.35);
+  padding:13px 20px;border-radius:3px;
+  transition:background var(--tr),color var(--tr);
+}
+.about-preview__cta-sec:hover{background:var(--yellow);color:var(--bg)}
+
+/* About visual side */
+.about-preview__visual{
+  position:relative;
+  display:flex;align-items:flex-end;justify-content:center;
+  min-height:420px;
+}
+.about-preview__blob{
+  position:absolute;
+  width:min(80%,340px);height:min(80%,340px);
+  background:var(--pink);border-radius:50%;
+  box-shadow:0 0 0 14px rgba(240,0,104,.1),0 0 80px rgba(240,0,104,.22);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+}
+.about-preview__portrait{
+  position:relative;z-index:2;
+  width:min(100%,320px);height:min(420px,60vw);
+  object-fit:contain;object-position:center bottom;
+  filter:none;mix-blend-mode:normal;
+  display:block;
+}
+
+/* Stats bar — animated variant */
+.stat-item__num{font:clamp(2.2rem,5vw,3.6rem) 'Bebas Neue',sans-serif;color:white;line-height:1}
+.stat-item__num span{color:var(--yellow)}
+/* Re-apply counter colours — pink bar needs white nums */
+.stats-bar .stat-item__num{text-shadow:2px 2px 0 rgba(0,0,0,.3)}
+
+/* Improved gallery lightbox accessibility */
+.lightbox{
+  position:fixed;inset:0;background:rgba(0,0,0,.96);
+  z-index:10000;display:none;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .28s;
+}
+.lightbox.open{display:flex;opacity:1}
+.lightbox-close{
+  position:absolute;top:20px;right:24px;background:none;border:none;
+  color:var(--white);font-size:1.8rem;cursor:pointer;
+  line-height:1;padding:4px 8px;transition:color var(--tr);
+}
+.lightbox-close:hover{color:var(--yellow)}
+.lightbox-content{max-width:90vw;max-height:85vh;border-radius:4px;overflow:hidden;text-align:center}
+.lightbox-info{margin-top:16px}
+.lightbox-info h3{font:1.3rem 'Bebas Neue',sans-serif;letter-spacing:.04em;color:var(--white)}
+.lightbox-info p{font:.82rem 'DM Mono',monospace;color:rgba(255,255,255,.5);margin-top:4px}
+
+/* Better hero bg-strokes opacity */
+.hero__bg-strokes{opacity:.12}
+
+/* Footer links on inner pages */
+.footer__top{
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:44px;padding-bottom:44px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  margin-bottom:28px;
+}
+@media(max-width:1100px){.footer__top{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:768px){.footer__top{grid-template-columns:1fr;gap:24px}}
+
+/* Studio save/load button */
+.studio-btn--success{background:rgba(34,197,94,.2);border-color:rgba(34,197,94,.4);color:#22c55e}
+.studio-btn--success:hover{background:rgba(34,197,94,.3)}
+
+/* Stat counter targets */
+#stat-projects,#stat-clients,#stat-years{display:inline}
+
+/* Responsive about preview */
+@media(max-width:900px){
+  .about-preview__inner{grid-template-columns:1fr;gap:32px;text-align:center}
+  .about-preview__body{max-width:100%}
+  .about-preview__visual{min-height:300px}
+  .about-preview__portrait{width:min(100%,260px);height:min(340px,50vw)}
+}
+@media(max-width:600px){
+  .about-preview__visual{min-height:240px}
+  .about-preview__portrait{width:min(100%,220px);height:280px}
 }
