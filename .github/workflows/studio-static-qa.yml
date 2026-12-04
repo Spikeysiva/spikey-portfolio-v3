@@ -64,7 +64,7 @@ jobs:
           NODE
 
   browser-smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: static-qa
     timeout-minutes: 12
     steps:
