@@ -1,251 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Services offered by Spikey Siva — Graphic Design, Video Editing, Motion Graphics, Brand Identity, Social Media Design, and Packaging." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Services offered by Spikey Siva — Graphic Design, Video Editing, Motion Graphics, Brand Identity, Social Media Design and Packaging.">
   <title>Services — Spikey Siva® Creative Designer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@400;600;700&family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/design-system.css" />
-  <link rel="stylesheet" href="../css/nav.css" />
-  <link rel="stylesheet" href="../css/sections.css" />
-  <link rel="stylesheet" href="../css/visual-refinement.css" />
-  <style>
-    .services-page-wrap {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: calc(var(--nav-h) + 60px) 24px var(--section-pad);
-    }
-    .services-page-header {
-      text-align: center;
-      margin-bottom: 64px;
-    }
-    .services-page-header .section-title { margin-bottom: 12px; }
-    .services-page-header p {
-      color: var(--text-off-white);
-      font-size: 1rem;
-      max-width: 500px;
-      margin: 0 auto;
-    }
-    /* Extended service cards */
-    .service-card-ext {
-      background: var(--bg-secondary);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 8px;
-      padding: 40px 36px;
-      display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: 48px;
-      align-items: start;
-      margin-bottom: 24px;
-      transition: var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-    .service-card-ext:hover {
-      border-color: rgba(255,212,0,0.15);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
-    }
-    .service-card-ext::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 3px;
-      background: var(--yellow);
-      transform: scaleY(0);
-      transition: var(--transition);
-      transform-origin: bottom;
-    }
-    .service-card-ext:hover::before { transform: scaleY(1); }
-
-    .service-ext-num {
-      font-family: var(--font-heading);
-      font-size: 5rem;
-      color: rgba(255,255,255,0.04);
-      line-height: 1;
-      letter-spacing: 0.05em;
-      position: absolute;
-      top: 20px;
-      right: 32px;
-    }
-    .service-ext-icon {
-      width: 64px; height: 64px;
-      background: rgba(255,212,0,0.1);
-      border-radius: 14px;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--yellow);
-      margin-bottom: 20px;
-      transition: var(--transition);
-      font-size: 1.6rem;
-    }
-    .service-card-ext:hover .service-ext-icon {
-      background: var(--yellow);
-      color: var(--text-dark);
-      transform: rotate(-5deg);
-    }
-    .service-ext-title {
-      font-family: var(--font-heading);
-      font-size: 1.8rem;
-      letter-spacing: 0.04em;
-      color: var(--text-white);
-      margin-bottom: 12px;
-    }
-    .service-ext-short {
-      font-size: 0.95rem;
-      color: var(--text-off-white);
-      line-height: 1.65;
-    }
-    .service-ext-right h4 {
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--yellow);
-      margin-bottom: 12px;
-    }
-    .service-ext-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 16px;
-      margin-bottom: 24px;
-    }
-    .service-ext-list li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      color: var(--text-off-white);
-    }
-    .service-ext-list li::before {
-      content: '✦';
-      color: var(--yellow);
-      font-size: 0.6rem;
-      flex-shrink: 0;
-    }
-    .service-ext-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 20px;
-    }
-    .service-ext-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--yellow);
-      color: var(--text-dark);
-      font-family: var(--font-body);
-      font-size: 0.82rem;
-      font-weight: 800;
-      padding: 10px 20px;
-      border-radius: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      transition: var(--transition);
-    }
-    .service-ext-cta:hover {
-      background: var(--yellow-light);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(255,212,0,0.3);
-    }
-
-    /* Process section */
-    .process-section {
-      background: var(--paper-primary);
-      padding: 60px 24px;
-      margin: 60px 0;
-      border-radius: 8px;
-      position: relative;
-      overflow: hidden;
-    }
-    .process-section::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
-      pointer-events: none;
-    }
-    .process-title {
-      font-family: var(--font-script);
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      text-align: center;
-      margin-bottom: 48px;
-    }
-    .process-steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-    .process-step {
-      text-align: center;
-      position: relative;
-    }
-    .process-step:not(:last-child)::after {
-      content: '→';
-      position: absolute;
-      right: -16px;
-      top: 24px;
-      font-size: 1.2rem;
-      color: var(--text-muted);
-    }
-    .process-step-num {
-      width: 52px; height: 52px;
-      background: var(--text-dark);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-heading);
-      font-size: 1.4rem;
-      color: var(--paper-primary);
-      margin: 0 auto 16px;
-    }
-    .process-step-title {
-      font-family: var(--font-script);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 6px;
-    }
-    .process-step-desc {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    @media (max-width: 900px) {
-      .service-card-ext {
-        grid-template-columns: 1fr;
-        gap: 24px;
-        padding: 28px 24px;
-      }
-      .process-steps { grid-template-columns: repeat(2, 1fr); }
-      .process-step::after { display: none; }
-      .service-ext-list { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 600px) {
-      .process-steps { grid-template-columns: 1fr; }
-    }
-  </style>
-  <link rel="stylesheet" href="../css/complete-design.css" />
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@400;600;700&family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/spikey-v3.css">
+  <style>.services-wrap{max-width:1420px;margin:0 auto;padding:0 var(--pad) var(--sec)}</style>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
-
-<!-- Navigation -->
-<nav class="nav" id="nav">
+<nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
   <div class="nav__inner">
-    <a href="../index.html" class="nav__logo">
-      <span class="nav__logo-wordmark">SPIKEY<sup class="nav__logo-reg">®</sup></span>
-      <span class="nav__logo-badge">V3</span>
-    </a>
-    <ul class="nav__links">
+    <a href="../index.html" class="nav__logo"><span class="nav__logo-wordmark">SPIKEY<sup class="nav__logo-reg">®</sup></span><span class="nav__logo-badge">V3</span></a>
+    <ul class="nav__links" role="list">
       <li><a href="../index.html" class="nav__link">Home</a></li>
       <li><a href="about.html" class="nav__link">About</a></li>
       <li><a href="projects.html" class="nav__link">Projects</a></li>
@@ -254,13 +25,14 @@
       <li><a href="contact.html" class="nav__link">Contact</a></li>
     </ul>
     <div class="nav__actions">
-      <a href="contact.html" class="nav__cta">Let's Talk <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
-      <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <button class="nav__search" aria-label="Search site"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      <a href="contact.html" class="nav__cta">Let's Talk <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
-<div class="nav__mobile" id="mobile-menu">
-  <ul>
+<div class="nav__mobile" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
+  <ul role="list">
     <li><a href="../index.html" class="nav__mobile-link">Home</a></li>
     <li><a href="about.html" class="nav__mobile-link">About</a></li>
     <li><a href="projects.html" class="nav__mobile-link">Projects</a></li>
@@ -268,241 +40,182 @@
     <li><a href="gallery.html" class="nav__mobile-link">Gallery</a></li>
     <li><a href="contact.html" class="nav__mobile-link">Contact</a></li>
   </ul>
-  <a href="contact.html" class="btn-yellow nav__mobile-cta">Let's Talk ↗</a>
+  <a href="contact.html" class="nav__mobile-cta">Let's Talk →</a>
 </div>
 
-<div class="services-page-wrap" id="main-content" tabindex="-1">
-  <div class="services-page-header">
-    <span class="section-tag">What I Do</span>
-    <h1 class="section-title">Services</h1>
-    <p>Bold creative services to build your brand, tell your story, and make your audience stop scrolling.</p>
-  </div>
+<main id="main-content" tabindex="-1">
+<div class="page-hero">
+  <div class="section-tag" aria-hidden="true">What I Do</div>
+  <h1 class="section-title">Services</h1>
+  <p>Bold creative services to build your brand, tell your story and make your audience stop scrolling.</p>
+</div>
 
-  <!-- Service: Graphic Design -->
+<div class="services-wrap">
+
   <div class="service-card-ext reveal" id="graphic-design">
-    <div class="service-card-ext__left">
-      <div class="service-ext-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-      </div>
-      <div class="service-ext-num">01</div>
-      <h2 class="service-ext-title">Graphic Design</h2>
-      <p class="service-ext-short">Eye-catching graphics for every touchpoint — posters, banners, social graphics, presentations, and print. Every pixel purposeful.</p>
+    <div>
+      <div style="font:.68rem 'DM Mono',monospace;color:var(--pink)">01 / GRAPHIC DESIGN</div>
+      <h2 class="service-ext-title" style="font:2.2rem 'Bebas Neue',sans-serif;color:var(--white);margin:12px 0;">Graphic Design</h2>
+      <p class="service-ext-short">Eye-catching graphics for every touchpoint — posters, banners, social graphics, presentations and print. Every pixel purposeful.</p>
     </div>
-    <div class="service-ext-right">
-      <h4>What's Included</h4>
+    <div>
+      <h4 style="font:.7rem 'DM Mono',monospace;color:var(--yellow);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;">What's Included</h4>
       <ul class="service-ext-list">
-        <li>Poster & Flyer Design</li>
-        <li>Social Media Graphics</li>
-        <li>Banner Design</li>
-        <li>Presentation Design</li>
-        <li>Digital Ad Creatives</li>
-        <li>Infographic Design</li>
-        <li>Menu & Brochure Design</li>
-        <li>Certificate Design</li>
+        <li>Poster &amp; Flyer Design</li><li>Social Media Graphics</li><li>Banner Design</li>
+        <li>Presentation Design</li><li>Digital Ad Creatives</li><li>Infographic Design</li>
       </ul>
-      <div class="service-ext-tags">
-        <span class="service-tag">Photoshop</span>
-        <span class="service-tag">Illustrator</span>
-        <span class="service-tag">Canva</span>
-        <span class="service-tag">Figma</span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px;">
+        <span class="service-tag">Photoshop</span><span class="service-tag">Illustrator</span><span class="service-tag">Canva</span><span class="service-tag">Figma</span>
       </div>
       <a href="contact.html?service=graphic-design" class="service-ext-cta">Get a Quote ↗</a>
     </div>
   </div>
 
-  <!-- Service: Video Editing -->
-  <div class="service-card-ext reveal" id="video-editing" style="transition-delay:0.1s">
-    <div class="service-card-ext__left">
-      <div class="service-ext-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-      </div>
-      <div class="service-ext-num">02</div>
-      <h2 class="service-ext-title">Video Editing</h2>
-      <p class="service-ext-short">Professional video editing that keeps viewers watching. Clean cuts, colour grading, sound design, and motion titles that elevate any video.</p>
+  <div class="service-card-ext reveal" id="video-editing">
+    <div>
+      <div style="font:.68rem 'DM Mono',monospace;color:var(--pink)">02 / VIDEO EDITING</div>
+      <h2 class="service-ext-title" style="font:2.2rem 'Bebas Neue',sans-serif;color:var(--white);margin:12px 0;">Video Editing</h2>
+      <p class="service-ext-short">Professional video editing that keeps viewers watching — clean cuts, colour grading, sound design and motion titles.</p>
     </div>
-    <div class="service-ext-right">
-      <h4>What's Included</h4>
+    <div>
+      <h4 style="font:.7rem 'DM Mono',monospace;color:var(--yellow);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;">What's Included</h4>
       <ul class="service-ext-list">
-        <li>YouTube Long-Form Videos</li>
-        <li>Instagram Reels / TikToks</li>
-        <li>Promo & Commercial Videos</li>
-        <li>Corporate Videos</li>
-        <li>Colour Grading</li>
-        <li>Sound Design & Mixing</li>
-        <li>Motion Text & Titles</li>
-        <li>Transitions & VFX</li>
+        <li>YouTube Long-Form Videos</li><li>Instagram Reels / TikToks</li><li>Promo &amp; Commercial Videos</li>
+        <li>Colour Grading</li><li>Sound Design &amp; Mixing</li><li>Motion Text &amp; Titles</li>
       </ul>
-      <div class="service-ext-tags">
-        <span class="service-tag">Premiere Pro</span>
-        <span class="service-tag">DaVinci Resolve</span>
-        <span class="service-tag">CapCut</span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px;">
+        <span class="service-tag">Premiere Pro</span><span class="service-tag">DaVinci Resolve</span><span class="service-tag">CapCut</span>
       </div>
       <a href="contact.html?service=video-editing" class="service-ext-cta">Get a Quote ↗</a>
     </div>
   </div>
 
-  <!-- Service: Motion Graphics -->
-  <div class="service-card-ext reveal" id="motion-graphics" style="transition-delay:0.2s">
-    <div class="service-card-ext__left">
-      <div class="service-ext-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-      </div>
-      <div class="service-ext-num">03</div>
-      <h2 class="service-ext-title">Motion Graphics</h2>
-      <p class="service-ext-short">Dynamic animations that bring your brand to life. Logo reveals, kinetic typography, animated social posts — movement with purpose.</p>
+  <div class="service-card-ext reveal" id="motion-graphics">
+    <div>
+      <div style="font:.68rem 'DM Mono',monospace;color:var(--pink)">03 / MOTION GRAPHICS</div>
+      <h2 class="service-ext-title" style="font:2.2rem 'Bebas Neue',sans-serif;color:var(--white);margin:12px 0;">Motion Graphics</h2>
+      <p class="service-ext-short">Dynamic animations that bring your brand to life — logo reveals, kinetic typography, animated social posts.</p>
     </div>
-    <div class="service-ext-right">
-      <h4>What's Included</h4>
+    <div>
+      <h4 style="font:.7rem 'DM Mono',monospace;color:var(--yellow);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;">What's Included</h4>
       <ul class="service-ext-list">
-        <li>Logo Reveal Animations</li>
-        <li>Kinetic Typography</li>
-        <li>Animated Lower Thirds</li>
-        <li>Intro & Outro Animations</li>
-        <li>Animated Social Posts</li>
-        <li>Story Animations</li>
-        <li>Explainer Animations</li>
-        <li>Title Sequences</li>
+        <li>Logo Reveal Animations</li><li>Kinetic Typography</li><li>Animated Lower Thirds</li>
+        <li>Intro &amp; Outro Animations</li><li>Animated Social Posts</li><li>Explainer Animations</li>
       </ul>
-      <div class="service-ext-tags">
-        <span class="service-tag">After Effects</span>
-        <span class="service-tag">Premiere Pro</span>
-        <span class="service-tag">Lottie</span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px;">
+        <span class="service-tag">After Effects</span><span class="service-tag">Premiere Pro</span>
       </div>
       <a href="contact.html?service=motion-graphics" class="service-ext-cta">Get a Quote ↗</a>
     </div>
   </div>
 
-  <!-- Service: Brand Identity -->
   <div class="service-card-ext reveal" id="brand-identity">
-    <div class="service-card-ext__left">
-      <div class="service-ext-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-      </div>
-      <div class="service-ext-num">04</div>
-      <h2 class="service-ext-title">Brand Identity</h2>
-      <p class="service-ext-short">Complete brand systems that speak volumes. From logo concept to full brand guidelines — visual language built to last.</p>
+    <div>
+      <div style="font:.68rem 'DM Mono',monospace;color:var(--pink)">04 / BRAND IDENTITY</div>
+      <h2 class="service-ext-title" style="font:2.2rem 'Bebas Neue',sans-serif;color:var(--white);margin:12px 0;">Brand Identity</h2>
+      <p class="service-ext-short">Complete brand systems from logo concept to full brand guidelines — visual language built to last.</p>
     </div>
-    <div class="service-ext-right">
-      <h4>What's Included</h4>
+    <div>
+      <h4 style="font:.7rem 'DM Mono',monospace;color:var(--yellow);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;">What's Included</h4>
       <ul class="service-ext-list">
-        <li>Logo Design (3 concepts)</li>
-        <li>Color Palette System</li>
-        <li>Typography System</li>
-        <li>Brand Guidelines PDF</li>
-        <li>Business Card Design</li>
-        <li>Letterhead Design</li>
-        <li>Social Media Kit</li>
-        <li>Brand Mockups</li>
+        <li>Logo Design (3 concepts)</li><li>Color Palette System</li><li>Typography System</li>
+        <li>Brand Guidelines PDF</li><li>Business Card Design</li><li>Social Media Kit</li>
       </ul>
-      <div class="service-ext-tags">
-        <span class="service-tag">Illustrator</span>
-        <span class="service-tag">Photoshop</span>
-        <span class="service-tag">Figma</span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px;">
+        <span class="service-tag">Illustrator</span><span class="service-tag">Photoshop</span><span class="service-tag">Figma</span>
       </div>
       <a href="contact.html?service=brand-identity" class="service-ext-cta">Get a Quote ↗</a>
     </div>
   </div>
 
-  <!-- Service: Social Media -->
-  <div class="service-card-ext reveal" id="social-media" style="transition-delay:0.1s">
-    <div class="service-card-ext__left">
-      <div class="service-ext-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-      </div>
-      <div class="service-ext-num">05</div>
-      <h2 class="service-ext-title">Social Media Design</h2>
-      <p class="service-ext-short">Content that earns the scroll-stop. Carousels, stories, thumbnails, and feed graphics that build a recognisable presence.</p>
+  <div class="service-card-ext reveal" id="social-media">
+    <div>
+      <div style="font:.68rem 'DM Mono',monospace;color:var(--pink)">05 / SOCIAL MEDIA</div>
+      <h2 class="service-ext-title" style="font:2.2rem 'Bebas Neue',sans-serif;color:var(--white);margin:12px 0;">Social Media Design</h2>
+      <p class="service-ext-short">Content that earns the scroll-stop — carousels, stories, thumbnails and feed graphics.</p>
     </div>
-    <div class="service-ext-right">
-      <h4>What's Included</h4>
+    <div>
+      <h4 style="font:.7rem 'DM Mono',monospace;color:var(--yellow);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;">What's Included</h4>
       <ul class="service-ext-list">
-        <li>Instagram Post Design</li>
-        <li>Carousel Post Design</li>
-        <li>Story Templates</li>
-        <li>YouTube Thumbnails</li>
-        <li>LinkedIn Graphics</li>
-        <li>Twitter / X Banners</li>
-        <li>Facebook Cover Photos</li>
-        <li>Content Calendar Design</li>
+        <li>Instagram Post Design</li><li>Carousel Post Design</li><li>Story Templates</li>
+        <li>YouTube Thumbnails</li><li>LinkedIn Graphics</li><li>Facebook Cover Photos</li>
       </ul>
-      <div class="service-ext-tags">
-        <span class="service-tag">Instagram</span>
-        <span class="service-tag">LinkedIn</span>
-        <span class="service-tag">YouTube</span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px;">
+        <span class="service-tag">Instagram</span><span class="service-tag">LinkedIn</span><span class="service-tag">YouTube</span>
       </div>
       <a href="contact.html?service=social-media" class="service-ext-cta">Get a Quote ↗</a>
     </div>
   </div>
 
-  <!-- Service: Packaging Design -->
-  <div class="service-card-ext reveal" id="packaging" style="transition-delay:0.2s">
-    <div class="service-card-ext__left">
-      <div class="service-ext-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
-      </div>
-      <div class="service-ext-num">06</div>
-      <h2 class="service-ext-title">Packaging Design</h2>
-      <p class="service-ext-short">Packaging that gets picked off the shelf. Die-cut layouts, vibrant labels, and print-ready files built for real-world production.</p>
+  <div class="service-card-ext reveal" id="packaging">
+    <div>
+      <div style="font:.68rem 'DM Mono',monospace;color:var(--pink)">06 / PACKAGING</div>
+      <h2 class="service-ext-title" style="font:2.2rem 'Bebas Neue',sans-serif;color:var(--white);margin:12px 0;">Packaging Design</h2>
+      <p class="service-ext-short">Packaging that gets picked off the shelf — die-cut layouts, vibrant labels and print-ready files built for real-world production.</p>
     </div>
-    <div class="service-ext-right">
-      <h4>What's Included</h4>
+    <div>
+      <h4 style="font:.7rem 'DM Mono',monospace;color:var(--yellow);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;">What's Included</h4>
       <ul class="service-ext-list">
-        <li>Box & Carton Design</li>
-        <li>Label & Sticker Design</li>
-        <li>Bag & Pouch Design</li>
-        <li>Dieline Creation</li>
-        <li>Print-Ready Files</li>
-        <li>Mockup Presentation</li>
-        <li>Multiple Size Variants</li>
-        <li>Source Files Included</li>
+        <li>Box &amp; Carton Design</li><li>Label &amp; Sticker Design</li><li>Bag &amp; Pouch Design</li>
+        <li>Dieline Creation</li><li>Print-Ready Files</li><li>Mockup Presentation</li>
       </ul>
-      <div class="service-ext-tags">
-        <span class="service-tag">Illustrator</span>
-        <span class="service-tag">Photoshop</span>
-        <span class="service-tag">InDesign</span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px;">
+        <span class="service-tag">Illustrator</span><span class="service-tag">Photoshop</span><span class="service-tag">InDesign</span>
       </div>
       <a href="contact.html?service=packaging" class="service-ext-cta">Get a Quote ↗</a>
     </div>
   </div>
 
-  <!-- Process Section -->
-  <div class="process-section reveal">
+</div>
+
+<!-- Process section -->
+<div class="process-section">
+  <div style="max-width:1200px;margin:0 auto;">
     <h2 class="process-title">How We Work Together</h2>
     <div class="process-steps">
-      <div class="process-step">
+      <div class="process-step reveal">
         <div class="process-step-num">01</div>
         <div class="process-step-title">Discovery</div>
-        <p class="process-step-desc">We discuss your project goals, timeline, and budget. I ask all the right questions.</p>
+        <p class="process-step-desc">We discuss your project goals, timeline and budget. I ask all the right questions.</p>
       </div>
-      <div class="process-step">
+      <div class="process-step reveal" style="transition-delay:.08s">
         <div class="process-step-num">02</div>
         <div class="process-step-title">Concept</div>
         <p class="process-step-desc">I develop 2–3 initial concepts for you to review and give feedback on direction.</p>
       </div>
-      <div class="process-step">
+      <div class="process-step reveal" style="transition-delay:.16s">
         <div class="process-step-num">03</div>
         <div class="process-step-title">Refine</div>
         <p class="process-step-desc">We iterate on the chosen concept with revision rounds until it's perfect.</p>
       </div>
-      <div class="process-step">
+      <div class="process-step reveal" style="transition-delay:.24s">
         <div class="process-step-num">04</div>
         <div class="process-step-title">Deliver</div>
-        <p class="process-step-desc">Final files delivered in all formats you need. Source files included.</p>
+        <p class="process-step-desc">Final files delivered in all formats you need. Source files always included.</p>
       </div>
     </div>
   </div>
-
 </div>
 
-<footer class="footer">
+</main>
+
+<footer class="footer" role="contentinfo">
   <div class="footer__inner">
     <div class="footer__bottom">
-      <p class="footer__copy">© 2024 <span>Spikey Siva</span>. Designed & built with ♥ in Chennai.</p>
+      <p class="footer__copy">&copy; 2024 <span>Spikey Siva</span>. Designed &amp; built with ♥ in Chennai.</p>
       <button class="footer__back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
     </div>
   </div>
 </footer>
-
 <script src="../js/main.js"></script>
+<script>
+  // Pre-select service from URL param
+  var params = new URLSearchParams(window.location.search);
+  var svc = params.get('service');
+  if(svc){
+    var el = document.querySelector('[name="service"]');
+    if(el){ Array.from(el.options).forEach(function(o){ if(o.value.toLowerCase().replace(/-/g,' ')===svc.replace(/-/g,' ')){ o.selected=true; } }); }
+  }
+</script>
 </body>
 </html>
