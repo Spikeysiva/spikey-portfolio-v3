@@ -1011,7 +1011,7 @@ function escHtml(s) {
 /* ── Selection property panel ────────────────────────────── */
 function refreshSelProps(L) {
   const sp = document.getElementById('sel-props');
-  if (!L) { sp.style.display = 'none'; refreshTextProps(null); return; }
+  if (!L) { sp.style.display = 'none'; refreshTextProps(null); refreshImageProps(null); return; }
   sp.style.display = 'grid';
   document.getElementById('sel-x').value = Math.round(L.x);
   document.getElementById('sel-y').value = Math.round(L.y);
