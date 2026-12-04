@@ -1076,12 +1076,21 @@ document.querySelectorAll('[data-align]').forEach(button => {
     if (!L) return;
     const w = Math.abs(L.w), h = Math.abs(L.h);
     const action = button.dataset.align;
-    if (action === 'left') L.x = 0;
-    if (action === 'hcenter') L.x = (canvas.width - w) / 2;
-    if (action === 'right') L.x = canvas.width - w;
-    if (action === 'top') L.y = 0;
-    if (action === 'vcenter') L.y = (canvas.height - h) / 2;
-    if (action === 'bottom') L.y = canvas.height - h;
+    if (L.type === LT.TEXT) {
+      if (action === 'left') { L.textAlign = 'left'; L.x = 0; }
+      if (action === 'hcenter') { L.textAlign = 'center'; L.x = canvas.width / 2; }
+      if (action === 'right') { L.textAlign = 'right'; L.x = canvas.width; }
+      if (action === 'top') L.y = L.size;
+      if (action === 'vcenter') L.y = (canvas.height + L.size) / 2;
+      if (action === 'bottom') L.y = canvas.height;
+    } else {
+      if (action === 'left') L.x = 0;
+      if (action === 'hcenter') L.x = (canvas.width - w) / 2;
+      if (action === 'right') L.x = canvas.width - w;
+      if (action === 'top') L.y = 0;
+      if (action === 'vcenter') L.y = (canvas.height - h) / 2;
+      if (action === 'bottom') L.y = canvas.height - h;
+    }
     refreshSelProps(L); composite(); pushUndo();
   });
 });
@@ -1474,6 +1483,7 @@ document.addEventListener('keydown', e => {
     if (e.key==='ArrowDown')  L.y += d;
     refreshSelProps(L);
     composite();
+    pushUndo();
   }
 });
 
