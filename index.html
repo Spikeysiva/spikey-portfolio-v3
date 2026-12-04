@@ -65,6 +65,8 @@
 
   <!-- MAIN PAPER SHEET -->
   <article class="paper-sheet" aria-label="Portfolio scrapbook">
+    <!-- Edge vignette overlay for paper depth -->
+    <div class="paper-sheet__vignette" aria-hidden="true"></div>
 
     <!-- ══════════════════════════════════════
          TOP ROW: Portrait | Hero | Contact
@@ -237,6 +239,7 @@
         <!-- Expertise collage tags -->
         <div class="expertise-collage">
 
+          <div class="expertise-row">
           <div class="exp-tag exp-tag--kraft exp-tag--main" data-skill="poster" role="button" tabindex="0" aria-label="Poster Design — view details">
             <div class="tape tape--yellow" aria-hidden="true"></div>
             <div class="tag-paperclip" aria-hidden="true">
@@ -259,7 +262,9 @@
             </div>
             <div class="exp-tooltip" role="tooltip">After Effects animations, logo motion, reels</div>
           </div>
+          </div><!-- /.expertise-row -->
 
+          <div class="expertise-row">
           <div class="exp-tag exp-tag--cream" data-skill="carousel" role="button" tabindex="0" aria-label="Carousel Design — view details">
             <div class="tape tape--tan" aria-hidden="true"></div>
             <span>Carousel Design</span>
@@ -271,6 +276,7 @@
             <span>Promotional Design</span>
             <div class="exp-tooltip" role="tooltip">Flyers, banners, digital ads, event graphics</div>
           </div>
+          </div><!-- /.expertise-row -->
 
         </div>
       </section><!-- /.expertise-section -->

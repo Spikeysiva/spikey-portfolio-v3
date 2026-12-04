@@ -24,7 +24,7 @@
   --nav-h: 68px;
   --sheet-radius: 6px;
   --tr: .22s ease;
-  --shadow-paper: 0 8px 40px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.35);
+  --shadow-paper: 0 2px 0 rgba(255,255,255,.04) inset, 0 12px 48px rgba(0,0,0,.65), 0 4px 12px rgba(0,0,0,.45), 2px 2px 0 rgba(255,255,255,.06) inset;
   --shadow-card: 2px 4px 16px rgba(0,0,0,.18);
 }
 
@@ -150,37 +150,54 @@ button{cursor:pointer;font-family:inherit}
   padding:clamp(20px,3vw,40px) clamp(20px,3.5vw,52px) clamp(32px,4vw,56px);
   position:relative;
   box-shadow:var(--shadow-paper);
-  /* Subtle paper texture */
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23p)' opacity='.055'/%3E%3C/svg%3E");
+  /* Rich layered paper texture: coarser grain + faint fibre lines */
+  background-image:
+    /* fibre grain overlay */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)' opacity='.09'/%3E%3C/svg%3E"),
+    /* coarser crinkle layer */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='turbulence' baseFrequency='.04' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23c)' opacity='.04'/%3E%3C/svg%3E"),
+    /* base tint — very slightly warm */
+    linear-gradient(160deg,#f9f4e8 0%,#f3edd8 60%,#ede5cf 100%);
 }
-/* Torn top edge */
+/* edge vignette: subtle darkening at all 4 paper edges */
+.paper-sheet__vignette{
+  position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(ellipse 90% 90% at 50% 50%,transparent 55%,rgba(140,110,60,.07) 100%);
+  mix-blend-mode:multiply;
+  z-index:1;
+}
+/* all direct children sit above vignette */
+.paper-sheet > *{position:relative;z-index:2}
+/* Torn top edge — deeper + shadow under it */
 .paper-sheet::before{
-  content:'';position:absolute;top:-18px;left:0;right:0;height:22px;
+  content:'';position:absolute;top:-24px;left:0;right:0;height:28px;
   background:var(--paper);
   clip-path:polygon(
-    0 100%,0.8% 30%,2% 90%,3.5% 15%,5% 80%,6.5% 10%,8% 85%,9.5% 25%,
-    11% 90%,13% 20%,15% 80%,17% 8%,19% 85%,21% 30%,23% 90%,25% 12%,
-    27% 78%,29% 18%,31% 88%,33% 28%,35% 82%,37% 10%,39% 88%,41% 22%,
-    43% 80%,45% 8%,47% 85%,49% 28%,51% 88%,53% 16%,55% 78%,57% 10%,
-    59% 88%,61% 28%,63% 78%,65% 8%,67% 85%,69% 22%,71% 90%,73% 12%,
-    75% 78%,77% 28%,79% 92%,81% 18%,83% 82%,85% 10%,87% 80%,89% 22%,
-    91% 90%,93% 12%,95% 85%,97% 22%,98.5% 70%,100% 100%
+    0 100%,0.6% 22%,1.6% 88%,3% 12%,4.5% 82%,6% 8%,7.5% 86%,9% 20%,
+    10.5% 92%,12.5% 16%,14.5% 82%,16.5% 6%,18.5% 86%,20.5% 26%,22.5% 92%,24.5% 10%,
+    26.5% 80%,28.5% 14%,30.5% 90%,32.5% 24%,34.5% 84%,36.5% 8%,38.5% 90%,40.5% 20%,
+    42.5% 82%,44.5% 6%,46.5% 86%,48.5% 24%,50.5% 90%,52.5% 14%,54.5% 80%,56.5% 8%,
+    58.5% 90%,60.5% 24%,62.5% 80%,64.5% 6%,66.5% 86%,68.5% 20%,70.5% 92%,72.5% 10%,
+    74.5% 80%,76.5% 24%,78.5% 94%,80.5% 16%,82.5% 84%,84.5% 8%,86.5% 82%,88.5% 20%,
+    90.5% 92%,92.5% 10%,94.5% 86%,96.5% 20%,98.5% 72%,100% 100%
   );
+  filter:drop-shadow(0 -4px 6px rgba(0,0,0,.3));
   pointer-events:none;
 }
 /* Torn bottom edge */
 .paper-sheet::after{
-  content:'';position:absolute;bottom:-18px;left:0;right:0;height:22px;
+  content:'';position:absolute;bottom:-24px;left:0;right:0;height:28px;
   background:var(--paper);
   clip-path:polygon(
-    0 0,2% 65%,4% 12%,6% 82%,8% 18%,10% 78%,12% 5%,14% 88%,16% 24%,
-    18% 78%,20% 10%,22% 85%,24% 20%,26% 78%,28% 10%,30% 88%,32% 25%,
-    34% 68%,36% 5%,38% 82%,40% 25%,42% 78%,44% 14%,46% 90%,48% 25%,
-    50% 78%,52% 5%,54% 85%,56% 20%,58% 75%,60% 10%,62% 88%,64% 20%,
-    66% 78%,68% 5%,70% 82%,72% 25%,74% 80%,76% 10%,78% 88%,80% 20%,
-    82% 80%,84% 10%,86% 90%,88% 25%,90% 72%,92% 10%,94% 82%,96% 20%,
-    98% 78%,100% 52%,100% 0
+    0 0,1.5% 68%,3.5% 10%,5.5% 84%,7.5% 16%,9.5% 80%,11.5% 4%,13.5% 90%,15.5% 22%,
+    17.5% 80%,19.5% 8%,21.5% 86%,23.5% 18%,25.5% 80%,27.5% 8%,29.5% 90%,31.5% 22%,
+    33.5% 70%,35.5% 4%,37.5% 84%,39.5% 22%,41.5% 80%,43.5% 12%,45.5% 92%,47.5% 22%,
+    49.5% 80%,51.5% 4%,53.5% 86%,55.5% 18%,57.5% 76%,59.5% 8%,61.5% 90%,63.5% 18%,
+    65.5% 80%,67.5% 4%,69.5% 84%,71.5% 22%,73.5% 82%,75.5% 8%,77.5% 90%,79.5% 18%,
+    81.5% 82%,83.5% 8%,85.5% 92%,87.5% 22%,89.5% 74%,91.5% 8%,93.5% 84%,95.5% 18%,
+    97.5% 80%,100% 54%,100% 0
   );
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.3));
   pointer-events:none;
 }
 
@@ -211,9 +228,40 @@ button{cursor:pointer;font-family:inherit}
 
 /* ── 10. HERO BLOCK ─────────────────────────────────────── */
 .hero-block{display:flex;flex-direction:column;gap:14px;padding-top:8px}
-.hero-paper{position:relative;padding:clamp(16px,2vw,24px);background:var(--white);box-shadow:var(--shadow-card);transform:rotate(-.6deg)}
-/* Tape on hero paper */
-.hero-paper::before{content:'';position:absolute;top:-9px;left:40px;width:80px;height:16px;background:rgba(255,230,0,.55);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.15) 0,rgba(255,255,255,.15) 2px,transparent 2px,transparent 8px);border-radius:2px}
+.hero-paper{
+  position:relative;
+  padding:clamp(18px,2.2vw,28px) clamp(18px,2.5vw,32px);
+  background:var(--white);
+  /* Crinkled hero patch — slightly warmer than sheet */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='h'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23h)' opacity='.07'/%3E%3C/svg%3E"),
+  linear-gradient(145deg,#ffffff 0%,#faf6ed 50%,#f4eed8 100%);
+  /* Multi-shadow: lift + subtle left dark edge (crumple depth) */
+  box-shadow:
+    3px 5px 18px rgba(0,0,0,.22),
+    -1px 0 0 rgba(0,0,0,.06),
+    inset 0 0 0 1px rgba(0,0,0,.04),
+    inset -4px 0 8px rgba(0,0,0,.03);
+  transform:rotate(-.8deg);
+  /* Torn-looking right edge via border-radius asymmetry */
+  border-radius:2px 4px 3px 2px;
+}
+/* Yellow tape strip on hero */
+.hero-paper::before{
+  content:'';position:absolute;top:-10px;left:44px;width:88px;height:17px;
+  background:rgba(255,230,0,.62);
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0,rgba(255,255,255,.18) 2px,transparent 2px,transparent 8px);
+  border-radius:2px;transform:rotate(-2deg);
+  box-shadow:0 2px 4px rgba(0,0,0,.12);
+}
+/* Red accent doodle marks — top-right corner */
+.hero-paper::after{
+  content:'';position:absolute;top:12px;right:14px;
+  width:36px;height:24px;
+  background-image:
+    linear-gradient(45deg,transparent 0%,transparent 40%,#d92b1e 40%,#d92b1e 44%,transparent 44%),
+    linear-gradient(45deg,transparent 20%,transparent 55%,#d92b1e 55%,#d92b1e 59%,transparent 59%);
+  opacity:.7;pointer-events:none;
+}
 
 .sparkle{position:absolute;top:-20px;right:clamp(16px,3vw,40px);animation:sparkle-spin 4s linear infinite}
 @keyframes sparkle-spin{0%,100%{transform:rotate(0deg) scale(1)} 50%{transform:rotate(180deg) scale(1.1)}}
@@ -236,11 +284,18 @@ button{cursor:pointer;font-family:inherit}
   font-family:'Caveat','Comic Sans MS',cursive;
   font-size:clamp(1.1rem,2vw,1.5rem);
   font-weight:700;
-  padding:5px 16px 7px;
-  transform:rotate(-.8deg);
-  margin:10px 0 14px;
-  box-shadow:2px 2px 0 rgba(0,0,0,.2);
+  padding:4px 18px 7px;
+  transform:rotate(-.9deg);
+  margin:12px 0 16px;
+  /* Offset shadow mimics marker brush edge */
+  box-shadow:3px 3px 0 rgba(0,0,0,.18), inset 0 -3px 0 rgba(0,0,0,.12);
+  position:relative;
+  letter-spacing:.01em;
 }
+/* Rough left edge highlight (marker bleed) */
+.creative-badge::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:rgba(255,255,255,.25);border-radius:2px 0 0 2px}
+/* Rough right edge shadow */
+.creative-badge::after{content:'';position:absolute;right:0;top:0;bottom:0;width:3px;background:rgba(0,0,0,.08)}
 .hero-bio{font:400 clamp(.85rem,.95vw,.95rem)/1.75 'Space Grotesk',sans-serif;color:#2a2a2a;max-width:400px;margin-bottom:6px}
 .red-underline{margin-top:4px}
 
@@ -319,9 +374,25 @@ button{cursor:pointer;font-family:inherit}
 .tl-list li{margin-bottom:1px}
 
 /* Decorations */
-.deco-megaphone{position:absolute;left:-64px;top:0;opacity:.9;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.2));pointer-events:none}
-.deco-books{align-self:flex-start;margin-left:-4px;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.18));opacity:.9;pointer-events:none}
-.deco-pipe{align-self:flex-start;margin-top:8px;filter:drop-shadow(2px 4px 0 rgba(0,0,0,.2));pointer-events:none}
+.deco-megaphone{
+  /* At desktop: float left of the left column */
+  position:absolute;left:-72px;top:0;
+  opacity:.92;
+  filter:drop-shadow(2px 3px 0 rgba(0,0,0,.2));
+  pointer-events:none;
+  /* Prevent it from creating overflow */
+  overflow:visible;
+}
+.deco-books{
+  align-self:flex-start;margin-left:-4px;
+  filter:drop-shadow(2px 3px 0 rgba(0,0,0,.18));
+  opacity:.92;pointer-events:none;
+}
+.deco-pipe{
+  align-self:flex-start;margin-top:6px;
+  filter:drop-shadow(2px 4px 0 rgba(0,0,0,.2));
+  pointer-events:none;
+}
 
 /* ── 14. EXPERTISE SECTION ──────────────────────────────── */
 .expertise-section{position:relative;padding-top:4px}
@@ -329,24 +400,52 @@ button{cursor:pointer;font-family:inherit}
 
 .deco-hand{position:absolute;left:-54px;top:40px;opacity:.85;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.12));pointer-events:none}
 
-.expertise-collage{position:relative;min-height:220px;padding:8px 0}
+.expertise-collage{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:14px 4px 8px;
+}
 .exp-tag{
   position:relative;display:inline-flex;flex-direction:column;
-  padding:10px 14px 12px;
+  padding:12px 16px 14px;
   cursor:pointer;
-  transition:transform var(--tr),box-shadow var(--tr);
-  box-shadow:2px 3px 10px rgba(0,0,0,.18);
+  /* Layered shadow: flat then ambient */
+  box-shadow:2px 3px 0 rgba(0,0,0,.18), 3px 5px 12px rgba(0,0,0,.14);
   user-select:none;
+  /* Torn-edge feel: very slight border-radius variation */
+  border-radius:1px 3px 2px 1px;
+  transition:transform var(--tr),box-shadow var(--tr);
+  align-self:flex-start;
 }
-.exp-tag:hover,.exp-tag:focus-visible{transform:translateY(-3px) rotate(0deg)!important;box-shadow:4px 6px 18px rgba(0,0,0,.25);z-index:5}
-.exp-tag--kraft{background:var(--kraft);transform:rotate(-1.5deg)}
-.exp-tag--torn{background:var(--paper3);transform:rotate(2deg);margin-top:12px}
-.exp-tag--cream{background:var(--paper);transform:rotate(-2.5deg);margin-left:16px}
-.exp-tag--aged{background:var(--paper2);transform:rotate(1.5deg)}
+.exp-tag:hover,.exp-tag:focus-visible{
+  transform:translateY(-4px) rotate(0deg)!important;
+  box-shadow:3px 7px 0 rgba(0,0,0,.2), 5px 10px 20px rgba(0,0,0,.2);
+  z-index:5;
+}
+/* Torn paper fibre texture on each tag */
+.exp-tag::after{
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23t)' opacity='.06'/%3E%3C/svg%3E");
+  opacity:.6;
+}
+.exp-tag--kraft{background:linear-gradient(135deg,#c8a97a 0%,#b89060 60%,#c4a070 100%);transform:rotate(-1.5deg)}
+.exp-tag--torn{background:linear-gradient(135deg,#ddd4ba 0%,#e2d9c5 70%);transform:rotate(2.2deg)}
+.exp-tag--cream{background:linear-gradient(135deg,#f9f4ea 0%,#f0eada 80%);transform:rotate(-2.6deg)}
+.exp-tag--aged{background:linear-gradient(135deg,#ece6d5 0%,#e4dcc8 80%);transform:rotate(1.8deg)}
 .exp-tag--main{min-width:160px}
+/* Make the two main expertise tags side-by-side */
+.expertise-row{display:flex;gap:12px;flex-wrap:wrap}
 
-/* Tape strips */
-.tape{position:absolute;width:52px;height:14px;border-radius:2px;opacity:.8;top:-8px;left:50%;transform:translateX(-50%) rotate(-2deg);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0,rgba(255,255,255,.18) 2px,transparent 2px,transparent 8px)}
+/* Tape strips — translucent with gloss */
+.tape{
+  position:absolute;width:56px;height:16px;border-radius:3px;
+  opacity:.82;top:-9px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0,rgba(255,255,255,.22) 2px,transparent 2px,transparent 8px);
+  /* gloss line */
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(0,0,0,.08), 0 1px 3px rgba(0,0,0,.14);
+}
 .tape--yellow{background:#ffe600}
 .tape--blue{background:#5ba4ff}
 .tape--tan{background:#cfa874}
@@ -404,14 +503,26 @@ button{cursor:pointer;font-family:inherit}
   flex-shrink:0;overflow:hidden;
 }
 .skill-name{font:.62rem 'Space Grotesk',sans-serif;color:#444;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
-.skill-bar{width:100%;height:5px;background:rgba(0,0,0,.12);border-radius:3px;overflow:hidden;transform:rotate(-.3deg)}
+/* Proficiency bar: 7px track, high-contrast fill, offset shadow for depth */
+.skill-bar{
+  width:calc(100% - 4px);margin:0 2px;
+  height:7px;
+  background:rgba(0,0,0,.18);
+  border-radius:4px;
+  overflow:hidden;
+  /* Very slight tilt for hand-drawn feel */
+  transform:rotate(-.4deg);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.2);
+}
 .skill-fill{
   height:100%;
   width:var(--w);
   background:var(--c);
-  border-radius:3px;
+  border-radius:4px;
   transform-origin:left;
-  animation:barfill .9s ease both;
+  animation:barfill 1s cubic-bezier(.22,.61,.36,1) both;
+  /* Gloss highlight on fill */
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(0,0,0,.2);
 }
 @keyframes barfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.skill-fill{animation:none;transform:scaleX(1)}}
@@ -456,13 +567,17 @@ button{cursor:pointer;font-family:inherit}
   background:var(--white);
   border-radius:10px;
   overflow:hidden;
-  box-shadow:var(--shadow-card);
+  /* Layered shadow with offset bottom for polaroid feel */
+  box-shadow:2px 4px 0 rgba(0,0,0,.12), 3px 8px 20px rgba(0,0,0,.18);
   transition:transform var(--tr),box-shadow var(--tr);
   cursor:pointer;
   position:relative;
 }
-.proj-card:hover,.proj-card:focus-visible{transform:translateY(-6px) rotate(-.3deg);box-shadow:4px 12px 32px rgba(0,0,0,.35)}
-.proj-card:active{transform:translateY(-2px);box-shadow:2px 6px 16px rgba(0,0,0,.3)}
+.proj-card:hover,.proj-card:focus-visible{
+  transform:translateY(-7px) rotate(-.4deg);
+  box-shadow:4px 12px 0 rgba(0,0,0,.14), 6px 18px 32px rgba(0,0,0,.35);
+}
+.proj-card:active{transform:translateY(-2px);box-shadow:1px 4px 12px rgba(0,0,0,.2)}
 .proj-card__img{position:relative;aspect-ratio:16/10;overflow:hidden}
 .proj-placeholder{width:100%;height:100%}
 .proj-placeholder svg{width:100%;height:100%;object-fit:cover}
@@ -580,11 +695,18 @@ button{cursor:pointer;font-family:inherit}
 .toast.show{opacity:1;transform:translateY(0)}
 
 /* ── 20. RESPONSIVE ─────────────────────────────────────── */
+/* At widths where the absolute left decorations have room, show them */
+@media(min-width:1380px){
+  .left-col{padding-left:0}
+  .deco-megaphone{display:block}
+}
+@media(max-width:1380px){
+  .deco-megaphone{display:none}
+  .deco-hand{display:none}
+}
 @media(max-width:1200px){
   .top-row{grid-template-columns:200px 1fr 240px}
   .mid-row{grid-template-columns:200px 1fr 280px}
-  .deco-megaphone{display:none}
-  .deco-hand{display:none}
 }
 @media(max-width:1024px){
   .nav-tabs{display:none}
