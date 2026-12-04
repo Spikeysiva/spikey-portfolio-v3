@@ -1083,3 +1083,80 @@ button,input,select,textarea{accent-color:var(--yellow)}
     min-width:72px;
   }
 }
+
+/* ── PHASE 27: production status strip + workspace finish ────── */
+.studio-statusbar{
+  position:relative;
+  z-index:3;
+  min-height:34px;
+  padding:0 18px;
+  gap:18px;
+  color:#bcb4a5;
+  background:#11100e;
+  border-top:1px solid rgba(245,212,0,.28);
+  font-size:.58rem;
+  letter-spacing:.075em;
+}
+.studio-statusbar::before{
+  content:"READY";
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:#f5d400;
+  font:600 .55rem 'DM Mono',monospace;
+  letter-spacing:.16em;
+}
+.studio-statusbar::after{
+  content:"";
+  position:absolute;
+  left:0;
+  top:-1px;
+  width:54px;
+  height:2px;
+  background:#f00068;
+}
+.studio-statusbar span{
+  display:inline-flex;
+  align-items:center;
+  min-width:0;
+}
+.studio-statusbar span+span::before{
+  color:#f00068;
+  margin-right:18px;
+}
+#status-tool{
+  color:#f4eedf;
+  font-weight:500;
+}
+#status-cursor,#status-canvas-size,#status-layers{
+  color:#999184;
+}
+#status-sel{
+  margin-left:auto;
+  color:#f5d400;
+  text-align:right;
+}
+.studio-statusbar span{
+  line-height:1;
+}
+@media(max-width:900px){
+  .studio-statusbar{
+    min-height:32px;
+    padding:0 10px;
+    gap:10px;
+  }
+  .studio-statusbar::before{font-size:.5rem}
+  .studio-statusbar span+span::before{margin-right:10px}
+}
+@media(max-width:600px){
+  .studio-statusbar{
+    min-height:30px;
+    padding:0 8px;
+    gap:8px;
+    font-size:.5rem;
+  }
+  .studio-statusbar::before{content:"●";font-size:.6rem}
+  #status-cursor{display:none}
+  #status-sel{max-width:32vw}
+  .studio-statusbar span+span::before{margin-right:8px}
+}
