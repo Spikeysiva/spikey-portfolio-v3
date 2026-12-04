@@ -37,6 +37,8 @@ function showToast(msg, ms = 2400) {
   t.classList.add('show');
   toastTimer = setTimeout(() => { t.classList.remove('show'); t.setAttribute('aria-hidden', 'true'); }, ms);
 }
+// Expose on window so interior.js helpers can call it without re-declaring
+window.spkToast = showToast;
 
 /* ── THEME TOGGLE ─────────────────────────────────────── */
 (function initTheme() {
