@@ -1103,3 +1103,18 @@ button{cursor:pointer;font-family:inherit;border:none}
 .gal-item__overlay{background:rgba(17,15,13,.46);backdrop-filter:blur(2px)}
 .gal-item__overlay .expand-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.7);border-radius:50%;font-size:2rem}
 @media(max-width:640px){.gallery-intro-note{align-items:flex-start}.gallery-count{display:none}.gal-item{border-width:5px;border-bottom-width:19px}.gal-item__label{font-size:.78rem}}
+
+
+/* ── Projects page: editorial case-study rows ───────────── */
+.proj-page-grid{grid-template-columns:1fr;gap:clamp(16px,2.2vw,26px);max-width:1080px;margin-inline:auto}
+.proj-page-card{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(260px,.92fr);min-height:250px;background:#17151a;border:1.5px solid var(--pink);border-radius:3px;overflow:hidden;box-shadow:0 0 0 3px rgba(255,0,107,.07),5px 8px 0 rgba(0,0,0,.16),0 12px 28px rgba(0,0,0,.18);transition:transform .25s ease,box-shadow .25s ease}
+.proj-page-card:hover,.proj-page-card:focus-visible{transform:translateY(-4px);box-shadow:0 0 0 4px rgba(255,0,107,.13),7px 12px 0 rgba(0,0,0,.14),0 18px 34px rgba(0,0,0,.24);outline:2px solid var(--pink);outline-offset:3px}
+.proj-page-card__img{min-height:250px;aspect-ratio:auto;position:relative;background:#211d22}
+.proj-page-card__img .proj-ph{height:100%;min-height:250px}
+.proj-page-card__img svg{width:100%;height:100%;display:block;object-fit:cover}
+.proj-page-card__cat{top:14px;left:14px;background:var(--yellow);color:#15120d;font-weight:700;padding:5px 10px;border-radius:2px}
+.proj-page-card__body{position:relative;padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;background:linear-gradient(145deg,#211d24,#111014);border-left:1px solid rgba(255,0,107,.38)}
+.proj-page-card__title{font:clamp(1.45rem,2.4vw,2.15rem)/1.02 'Anton',Impact,sans-serif;letter-spacing:.025em;color:#fff;max-width:15ch;text-transform:uppercase}
+.proj-page-card__body::after{content:'SELECTED WORK  /  SPIKEY®';font:.58rem 'DM Mono',monospace;letter-spacing:.14em;color:rgba(255,255,255,.45);order:2}
+.proj-page-card__body .circle-arrow{position:absolute;right:clamp(18px,2vw,28px);bottom:clamp(18px,2vw,28px);width:42px;height:42px;border:1px solid var(--pink);background:var(--pink);color:#fff;box-shadow:3px 3px 0 rgba(255,0,107,.25)}
+@media(max-width:640px){.proj-page-card{grid-template-columns:1fr;min-height:0}.proj-page-card__img,.proj-page-card__img .proj-ph{min-height:210px}.proj-page-card__body{min-height:142px;border-left:0;border-top:1px solid rgba(255,0,107,.38);padding:20px}.proj-page-card__title{font-size:1.55rem}}
