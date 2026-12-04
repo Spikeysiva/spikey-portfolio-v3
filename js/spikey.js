@@ -83,7 +83,7 @@ window.spkToast = showToast;
     if (!drawer.classList.contains('open')) return;
     if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); return; }
     if (e.key === 'Tab') {
-      const focusable = $('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', drawer)
+      const focusable = $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', drawer)
         .filter(el => el.getClientRects().length);
       if (!focusable.length) return;
       const first = focusable[0], last = focusable[focusable.length - 1];
@@ -99,7 +99,7 @@ window.spkToast = showToast;
   on(window, 'scroll', () => nav.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
 
   // Active section tracking
-  const secs = $('[id^="s-"]');
+  const secs = $$('[id^="s-"]');
   const allTabs = $$('.nav-tab, .mobile-link, .sp-dot');
   function setActive(id) {
     allTabs.forEach(el => {
