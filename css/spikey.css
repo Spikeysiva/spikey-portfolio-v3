@@ -1329,3 +1329,75 @@ input,select,textarea{font-family:inherit}
   .exp-card{min-height:86px}
   .expertise-heading-text{font-size:1.65rem}
 }
+
+
+/* ── SPIKEY reference-led selected projects + lab ───────────── */
+.projects-section{padding:clamp(22px,2.8vw,40px) clamp(16px,3vw,42px)}
+.projects-top{align-items:center}
+.projects-title{font-size:clamp(2.8rem,5.5vw,5.3rem);text-shadow:2px 3px 0 rgba(0,0,0,.1)}
+.projects-desc{color:#332d28;font-size:.82rem;line-height:1.5}
+.filter-bar{gap:8px;margin-bottom:clamp(18px,2vw,26px)}
+.filter-btn{
+  background:linear-gradient(180deg,#fffdf6,#e8e0d3);
+  border:1px solid rgba(0,0,0,.2);
+  box-shadow:1px 2px 0 rgba(0,0,0,.13);
+  color:#171411;padding:6px 13px;
+  font-size:.67rem;letter-spacing:0;text-transform:none;
+  transform:rotate(-.4deg);
+}
+.filter-btn:nth-child(even){transform:rotate(.45deg)}
+.filter-btn:hover{background:#fff;color:#111;transform:translateY(-2px)}
+.filter-btn.active{background:var(--pink);color:#fff;border-color:#d50059;box-shadow:1px 3px 0 rgba(0,0,0,.2)}
+.proj-carousel{gap:clamp(10px,1.2vw,16px)}
+.proj-card{
+  background:#111;border:2px solid var(--pink);
+  border-radius:15px;overflow:hidden;
+  box-shadow:2px 4px 0 rgba(0,0,0,.17),3px 8px 15px rgba(0,0,0,.2);
+}
+.proj-card__img{aspect-ratio:16/10;background:#171717}
+.proj-card__img img{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.proj-card:hover .proj-card__img img{transform:scale(1.045)}
+.proj-card__cat{
+  top:auto;bottom:9px;left:10px;
+  background:var(--pink);color:#fff;
+  font:700 .58rem 'Space Grotesk',sans-serif;
+  letter-spacing:0;text-transform:none;
+  padding:4px 9px;border-radius:20px;
+  box-shadow:0 2px 5px rgba(0,0,0,.22);
+}
+.proj-card__footer{
+  padding:8px 10px 10px;
+  background:#151515;border-top:1px solid rgba(255,255,255,.12);
+}
+.proj-card__title{font-size:.9rem;color:#fff;letter-spacing:0}
+.proj-card__footer svg,.proj-card__footer .arrow{color:#fff}
+.carousel-nav{
+  background:var(--pink);border:2px solid rgba(255,255,255,.85);
+  box-shadow:2px 4px 0 rgba(0,0,0,.24);
+}
+.carousel-dots{margin-top:16px}
+.view-more-wrap{margin-top:clamp(18px,2.5vw,30px)}
+.view-more-wrap .btn{
+  background:var(--yellow);color:#111;border:1px solid #d3b900;
+  border-radius:40px;padding:10px 28px;
+  box-shadow:2px 4px 0 rgba(0,0,0,.2);
+  font-weight:800;transform:rotate(-.5deg);
+}
+.lab-section{padding:clamp(22px,2.8vw,40px) clamp(16px,3vw,42px)}
+.lab-top p{color:#332d28;font-size:.82rem;line-height:1.5}
+.lab-panel{
+  border:2px solid #fff;
+  border-radius:16px;
+  box-shadow:2px 4px 0 rgba(0,0,0,.18),3px 8px 16px rgba(0,0,0,.2);
+  transform:rotate(-.6deg);
+}
+.lab-panel:nth-child(even){transform:rotate(.8deg)}
+.lab-panel:hover{transform:translateY(-5px) rotate(0deg) scale(1.02)}
+@media(max-width:768px){
+  .proj-carousel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .projects-top{align-items:flex-start}
+}
+@media(max-width:480px){
+  .proj-carousel{grid-template-columns:1fr}
+  .proj-card__img{aspect-ratio:16/10}
+}
