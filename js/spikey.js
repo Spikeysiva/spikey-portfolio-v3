@@ -160,7 +160,22 @@ function setupModal(backdropId, modalId, closeBtnId) {
   const close = () => closeModal(backdropId, modalId, lf);
   on($('#' + closeBtnId), 'click', close);
   on($('#' + backdropId), 'click', close);
-  on(document, 'keydown', e => { if (e.key === 'Escape' && $('#' + modalId).classList.contains('open')) close(); });
+  on(document, 'keydown', e => {
+    const mo = $('#' + modalId);
+    if (!mo || !mo.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Tab') {
+      const focusable = $('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', mo)
+        .filter(el => el.getClientRects().length);
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !mo.contains(document.activeElement))) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !mo.contains(document.activeElement))) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
   return { open, close };
 }
 
