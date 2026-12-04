@@ -202,6 +202,28 @@
               <label class="sp-label" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="sel-text-italic"> Italic</label>
             </div>
           </div>
+          <div id="sel-image-options" style="display:none;border-top:1px solid var(--line);padding-top:10px;margin-top:4px">
+            <div class="sp-row"><span class="sp-label">Image transform</span></div>
+            <div class="sp-row" style="gap:5px;flex-wrap:wrap">
+              <button class="studio-btn" id="img-rotate-left" type="button">↶ 90°</button>
+              <button class="studio-btn" id="img-rotate-right" type="button">↷ 90°</button>
+              <button class="studio-btn" id="img-flip-x" type="button">Flip H</button>
+              <button class="studio-btn" id="img-flip-y" type="button">Flip V</button>
+            </div>
+            <div class="sp-row"><span class="sp-label">Crop insets (source px)</span></div>
+            <div class="sp-row">
+              <span class="sp-label">L</span><input class="sp-input" type="number" id="img-crop-left" min="0" style="width:54px">
+              <span class="sp-label">T</span><input class="sp-input" type="number" id="img-crop-top" min="0" style="width:54px">
+            </div>
+            <div class="sp-row">
+              <span class="sp-label">R</span><input class="sp-input" type="number" id="img-crop-right" min="0" style="width:54px">
+              <span class="sp-label">B</span><input class="sp-input" type="number" id="img-crop-bottom" min="0" style="width:54px">
+            </div>
+            <div class="sp-row">
+              <button class="studio-btn" id="img-apply-crop" type="button">Apply crop</button>
+              <button class="studio-btn" id="img-reset-crop" type="button">Reset crop</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -412,7 +434,16 @@ function composite() {
       ctx.stroke();
     } else if (L.type === LT.IMAGE) {
       if (L._img && L._img.complete && L._img.naturalWidth) {
-        ctx.drawImage(L._img, L.x, L.y, L.w, L.h);
+        const crop = L.crop || { left:0, top:0, right:0, bottom:0 };
+        const sx = Math.max(0, Math.min(L._img.naturalWidth - 1, crop.left || 0));
+        const sy = Math.max(0, Math.min(L._img.naturalHeight - 1, crop.top || 0));
+        const sw = Math.max(1, L._img.naturalWidth - sx - (crop.right || 0));
+        const sh = Math.max(1, L._img.naturalHeight - sy - (crop.bottom || 0));
+        const cx = L.x + L.w/2, cy = L.y + L.h/2;
+        ctx.translate(cx, cy);
+        ctx.rotate((L.rotation || 0) * Math.PI / 180);
+        ctx.scale(L.flipX ? -1 : 1, L.flipY ? -1 : 1);
+        ctx.drawImage(L._img, sx, sy, sw, sh, -L.w/2, -L.h/2, L.w, L.h);
       }
     }
     ctx.restore();
@@ -989,6 +1020,7 @@ function refreshSelProps(L) {
   document.getElementById('status-sel').textContent =
     `${escHtml(L.name)}  x:${Math.round(L.x)} y:${Math.round(L.y)} ${Math.round(Math.abs(L.w))}×${Math.round(Math.abs(L.h))}`;
   refreshTextProps(L);
+  refreshImageProps(L);
 }
 
 ['sel-x','sel-y','sel-w','sel-h'].forEach(id => {
@@ -1061,6 +1093,53 @@ document.getElementById('shape-filled').addEventListener('change',e=>{ tool.fill
 document.getElementById('text-font').addEventListener('change', e=>{ tool.textFont = e.target.value; });
 document.getElementById('text-bold').addEventListener('change', e=>{ tool.textBold = e.target.checked; });
 document.getElementById('text-italic').addEventListener('change', e=>{ tool.textItalic = e.target.checked; });
+
+function selectedImageLayer() {
+  return selectedId === null ? null : doc.layers.find(L => L.id === selectedId && L.type === LT.IMAGE);
+}
+function refreshImageProps(L) {
+  const panel = document.getElementById('sel-image-options');
+  panel.style.display = L && L.type === LT.IMAGE ? 'block' : 'none';
+  if (!L || L.type !== LT.IMAGE) return;
+  const c = L.crop || {left:0,top:0,right:0,bottom:0};
+  ['left','top','right','bottom'].forEach(side => {
+    document.getElementById('img-crop-'+side).value = c[side] || 0;
+  });
+}
+function transformSelectedImage(action) {
+  const L = selectedImageLayer();
+  if (!L) return;
+  if (action === 'rotate-left' || action === 'rotate-right') {
+    const cx = L.x + L.w/2, cy = L.y + L.h/2;
+    L.rotation = ((L.rotation || 0) + (action === 'rotate-right' ? 90 : -90) + 360) % 360;
+    [L.w,L.h] = [L.h,L.w];
+    L.x = cx - L.w/2; L.y = cy - L.h/2;
+  } else if (action === 'flip-x') L.flipX = !L.flipX;
+  else if (action === 'flip-y') L.flipY = !L.flipY;
+  composite(); refreshSelProps(L); pushUndo();
+}
+['rotate-left','rotate-right','flip-x','flip-y'].forEach(action => {
+  document.getElementById('img-'+action).addEventListener('click', () => transformSelectedImage(action));
+});
+document.getElementById('img-apply-crop').addEventListener('click', () => {
+  const L = selectedImageLayer();
+  if (!L || !L._img || !L._img.naturalWidth) return;
+  const c = {};
+  ['left','top','right','bottom'].forEach(side => {
+    c[side] = Math.max(0, Math.floor(Number(document.getElementById('img-crop-'+side).value) || 0));
+  });
+  if (c.left + c.right >= L._img.naturalWidth || c.top + c.bottom >= L._img.naturalHeight) {
+    alert('Crop insets must leave at least one source pixel visible.');
+    refreshImageProps(L); return;
+  }
+  L.crop = c; composite(); pushUndo();
+});
+document.getElementById('img-reset-crop').addEventListener('click', () => {
+  const L = selectedImageLayer();
+  if (!L) return;
+  L.crop = {left:0,top:0,right:0,bottom:0};
+  composite(); refreshImageProps(L); pushUndo();
+});
 
 function selectedTextLayer() {
   return selectedId === null ? null : doc.layers.find(L => L.id === selectedId && L.type === LT.TEXT);
@@ -1308,7 +1387,7 @@ function updateStatusCursor(p) {
   document.getElementById('text-options').style.display = 'none';
   document.getElementById('brush-hardness-row').style.display = 'flex';
   document.getElementById('sel-props').style.display    = 'none';
-  console.log('SPIKEY Creative Studio v3 — Phase 12 Brush Controls ✓');
+  console.log('SPIKEY Creative Studio v3 — Phase 13 Crop & Object Transformations ✓');
 })();
 
 </script>
