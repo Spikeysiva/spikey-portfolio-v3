@@ -1178,3 +1178,9 @@ button{cursor:pointer;font-family:inherit;border:none}
   .int-canvas>.reveal[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
   .int-canvas .form-row{grid-template-columns:1fr!important}
 }
+
+
+/* Gallery discovery link on the projects index */
+.gallery-jump-wrap{margin:10px 0 0;text-align:center}
+.gallery-jump{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper-white);color:var(--ink);font:700 .78rem/1.2 'Space Grotesk',sans-serif;text-decoration:none;box-shadow:2px 3px 0 var(--ink);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.gallery-jump:hover,.gallery-jump:focus-visible{background:var(--yellow);transform:translateY(-2px);box-shadow:2px 5px 0 var(--ink);outline-offset:3px}
