@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>SPIKEY Creative Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Permanent+Marker&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/studio.css">
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="../index.html">SPIKEY<span>®</span><b>V3</b></a>
+<div class="doc-title"><span class="live-dot"></span> CREATIVE STUDIO <small> BETA</small></div>
+<div class="top-actions">
+<button id="undoBtn" class="quiet" title="Undo (Ctrl+Z)">↶</button><button id="redoBtn" class="quiet" title="Redo (Ctrl+Y)">↷</button>
+<button id="importBtn" class="quiet" onclick="document.getElementById(\'importImage\').click()">Import image</button><input id="importImage" type="file" accept="image/*" hidden><button id="exportBtn" class="primary">Export PNG ↗</button>
+</div>
+</header>
+<main class="studio-shell">
+<aside class="tool-rail" aria-label="Design tools">
+<button class="tool active" data-tool="select" title="Select / move">✥<small>Move</small></button>
+<button class="tool" data-tool="brush" title="Brush">✎<small>Brush</small></button>
+<button class="tool" data-tool="eraser" title="Eraser">◩<small>Eraser</small></button>
+<button class="tool" data-tool="text" title="Add text">T<small>Text</small></button>
+<button class="tool" data-tool="rect" title="Rectangle">▱<small>Shape</small></button>
+<button class="tool" data-tool="ellipse" title="Ellipse">◯<small>Circle</small></button>
+<button class="tool" data-tool="crop" title="Crop canvas">⌗<small>Crop</small></button>
+<div class="rail-spacer"></div><a class="tool back" href="../index.html" title="Back to portfolio">⌂<small>Home</small></a>
+</aside>
+<section class="work-area">
+<div class="canvas-toolbar">
+<div class="canvas-name">UNTITLED DESIGN <span id="dirtyFlag">• SAVED LOCALLY</span></div>
+<div class="canvas-actions"><button id="fitBtn" class="quiet">Fit canvas</button><button id="clearBtn" class="quiet danger">Clear</button></div>
+</div>
+<div class="canvas-stage" id="stage">
+<div class="canvas-wrap" id="canvasWrap"><canvas id="designCanvas" width="1080" height="1080" aria-label="Design canvas"></canvas></div>
+<div class="stage-hint" id="stageHint">Choose a tool and start creating</div>
+</div>
+<div class="statusbar"><span id="toolStatus">SELECT TOOL</span><span id="canvasStatus">1080 × 1080 px</span><span id="pointerStatus">X: — Y: —</span></div>
+</section>
+<aside class="properties">
+<section class="panel">
+<div class="panel-head">TOOL OPTIONS <span class="panel-mark">01</span></div>
+<div class="field"><label for="toolSearch">FIND A TOOL</label><input id="toolSearch" type="search" placeholder="Search brush, text, shape…"></div>
+<div class="field"><label for="brushSize">BRUSH SIZE <output id="sizeOut">18 px</output></label><input id="brushSize" type="range" min="1" max="160" value="18"></div>
+<div class="field"><label for="hardness">HARDNESS <output id="hardnessOut">75%</output></label><input id="hardness" type="range" min="1" max="100" value="75"></div>
+<div class="field"><label for="opacity">OPACITY <output id="opacityOut">100%</output></label><input id="opacity" type="range" min="5" max="100" value="100"></div>
+<div class="field"><label for="brushColor">COLOR</label><div class="color-row"><input id="brushColor" type="color" value="#f5d400"><span id="colorHex">#F5D400</span></div></div>
+<div class="field"><label for="fillMode">SHAPE STYLE</label><select id="fillMode"><option value="stroke">Outline</option><option value="fill">Filled</option></select></div>
+</section>
+<section class="panel">
+<div class="panel-head">CANVAS SIZE <span class="panel-mark">02</span></div>
+<div class="preset-grid">
+<button data-size="1080,1080">Square<br><small>1080 × 1080</small></button><button data-size="1080,1350">Portrait<br><small>1080 × 1350</small></button>
+<button data-size="1080,1920">Story<br><small>1080 × 1920</small></button><button data-size="1920,1080">Landscape<br><small>1920 × 1080</small></button>
+</div>
+<div class="dimensions"><div class="field"><label for="canvasW">WIDTH</label><input id="canvasW" type="number" min="100" max="4000" value="1080"></div><div class="field"><label for="canvasH">HEIGHT</label><input id="canvasH" type="number" min="100" max="4000" value="1080"></div></div>
+<button id="resizeBtn" class="wide-btn">Apply dimensions</button>
+</section>
+<section class="panel layer-panel">
+<div class="panel-head">LAYERS <span class="panel-mark">03</span></div>
+<div id="layerList" class="layer-list"><p class="panel-note">No object layers yet. Add text or a shape to begin.</p></div>
+<p class="panel-note">Select a layer to edit it. Drag to move, use the corner handle to resize, or press Delete to remove.</p>
+</section>
+<div class="studio-note">A LITTLE SPACE TO MAKE<br><strong>SOMETHING BOLD.</strong><span>SPIKEY STUDIO / V3</span></div>
+</aside>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../js/studio.js"></script>
+</body></html>
