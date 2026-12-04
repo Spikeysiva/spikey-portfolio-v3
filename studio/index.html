@@ -177,6 +177,16 @@
             <span class="sp-label" style="margin-left:4px">H</span>
             <input type="number" class="sp-input" id="sel-h" style="width:60px" aria-label="Height">
           </div>
+          <div id="sel-effects" style="border-top:1px solid var(--line);padding-top:10px;margin-top:4px">
+            <div class="sp-row"><span class="sp-label">Layer effects</span></div>
+            <div class="sp-row"><span class="sp-label">Opacity</span><input id="sel-layer-opacity" type="range" min="0" max="100" value="100" style="flex:1" aria-label="Layer opacity"><span id="sel-layer-opacity-value" class="sp-label">100%</span></div>
+            <div class="sp-row"><span class="sp-label">Blend</span><select id="sel-layer-blend" class="sp-input" style="flex:1" aria-label="Layer blend mode">
+              <option value="source-over">Normal</option><option value="multiply">Multiply</option><option value="screen">Screen</option><option value="overlay">Overlay</option><option value="darken">Darken</option><option value="lighten">Lighten</option><option value="color-dodge">Color Dodge</option><option value="color-burn">Color Burn</option><option value="difference">Difference</option><option value="exclusion">Exclusion</option>
+            </select></div>
+            <div class="sp-row"><label class="sp-label" style="display:flex;align-items:center;gap:6px"><input id="sel-shadow-enabled" type="checkbox"> Drop shadow</label></div>
+            <div class="sp-row"><span class="sp-label">Color</span><input id="sel-shadow-color" type="color" value="#000000" aria-label="Shadow color"><span class="sp-label">Blur</span><input id="sel-shadow-blur" class="sp-input" type="number" min="0" max="100" value="12" style="width:55px"></div>
+            <div class="sp-row"><span class="sp-label">X</span><input id="sel-shadow-x" class="sp-input" type="number" min="-200" max="200" value="4" style="width:55px"><span class="sp-label">Y</span><input id="sel-shadow-y" class="sp-input" type="number" min="-200" max="200" value="4" style="width:55px"></div>
+          </div>
           <div id="sel-text-options" style="display:none;border-top:1px solid var(--line);padding-top:10px;margin-top:4px">
             <div class="sp-row"><span class="sp-label">Text</span></div>
             <textarea id="sel-text-content" class="sp-input" rows="3" aria-label="Edit selected text" style="width:100%;resize:vertical"></textarea>
@@ -394,7 +404,15 @@ function composite() {
   for (const L of doc.layers) {
     if (!L.visible) continue;
     ctx.save();
-    ctx.globalAlpha = Math.max(0, Math.min(1, L.opacity));
+    const blendModes = new Set(['source-over','multiply','screen','overlay','darken','lighten','color-dodge','color-burn','difference','exclusion']);
+    ctx.globalAlpha = Math.max(0, Math.min(1, Number.isFinite(Number(L.opacity)) ? Number(L.opacity) : 1));
+    ctx.globalCompositeOperation = blendModes.has(L.blendMode) ? L.blendMode : 'source-over';
+    if (L.shadowEnabled) {
+      ctx.shadowColor = L.shadowColor || '#000000';
+      ctx.shadowBlur = Math.max(0, Math.min(100, Number(L.shadowBlur) || 0));
+      ctx.shadowOffsetX = Math.max(-200, Math.min(200, Number(L.shadowX) || 0));
+      ctx.shadowOffsetY = Math.max(-200, Math.min(200, Number(L.shadowY) || 0));
+    }
 
     if (L.type === LT.RASTER) {
       ctx.drawImage(L.off, L.x, L.y);
@@ -1017,11 +1035,46 @@ function refreshSelProps(L) {
   document.getElementById('sel-y').value = Math.round(L.y);
   document.getElementById('sel-w').value = Math.round(Math.abs(L.w));
   document.getElementById('sel-h').value = Math.round(Math.abs(L.h));
+  refreshLayerEffects(L);
   document.getElementById('status-sel').textContent =
     `${escHtml(L.name)}  x:${Math.round(L.x)} y:${Math.round(L.y)} ${Math.round(Math.abs(L.w))}×${Math.round(Math.abs(L.h))}`;
   refreshTextProps(L);
   refreshImageProps(L);
 }
+
+const BLEND_MODES = new Set(['source-over','multiply','screen','overlay','darken','lighten','color-dodge','color-burn','difference','exclusion']);
+function refreshLayerEffects(L) {
+  const opacity = Math.round(Math.max(0, Math.min(1, Number.isFinite(Number(L.opacity)) ? Number(L.opacity) : 1)) * 100);
+  document.getElementById('sel-layer-opacity').value = opacity;
+  document.getElementById('sel-layer-opacity-value').textContent = opacity + '%';
+  document.getElementById('sel-layer-blend').value = BLEND_MODES.has(L.blendMode) ? L.blendMode : 'source-over';
+  document.getElementById('sel-shadow-enabled').checked = !!L.shadowEnabled;
+  document.getElementById('sel-shadow-color').value = /^#[0-9a-f]{6}$/i.test(L.shadowColor || '') ? L.shadowColor : '#000000';
+  document.getElementById('sel-shadow-blur').value = Number(L.shadowBlur) || 12;
+  document.getElementById('sel-shadow-x').value = Number.isFinite(Number(L.shadowX)) ? Number(L.shadowX) : 4;
+  document.getElementById('sel-shadow-y').value = Number.isFinite(Number(L.shadowY)) ? Number(L.shadowY) : 4;
+}
+function updateSelectedEffect(property, value) {
+  if (selectedId === null) return;
+  const L = doc.layers.find(layer => layer.id === selectedId);
+  if (!L) return;
+  L[property] = value;
+  composite();
+  if (property === 'opacity') document.getElementById('sel-layer-opacity-value').textContent = Math.round(value * 100) + '%';
+}
+[
+  ['sel-layer-opacity','opacity',e => Number(e.target.value)/100],
+  ['sel-layer-blend','blendMode',e => e.target.value],
+  ['sel-shadow-enabled','shadowEnabled',e => e.target.checked],
+  ['sel-shadow-color','shadowColor',e => e.target.value],
+  ['sel-shadow-blur','shadowBlur',e => Math.max(0,Math.min(100,Number(e.target.value)||0))],
+  ['sel-shadow-x','shadowX',e => Math.max(-200,Math.min(200,Number(e.target.value)||0))],
+  ['sel-shadow-y','shadowY',e => Math.max(-200,Math.min(200,Number(e.target.value)||0))],
+].forEach(([id,property,getValue]) => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', e => updateSelectedEffect(property,getValue(e)));
+  el.addEventListener('change', () => { if (selectedId !== null) pushUndo(); });
+});
 
 ['sel-x','sel-y','sel-w','sel-h'].forEach(id => {
   document.getElementById(id).addEventListener('change', () => {
