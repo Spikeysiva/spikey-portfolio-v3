@@ -524,6 +524,9 @@ function drawSelectionBox(L) {
 
 /* ── Handles for a layer's bounding box ─────────────────── */
 function handlePositions(L) {
+  // Text sizing is controlled by its font-size property; avoid misleading
+  // resize handles that would only mutate width/height and be overwritten by measureText.
+  if (L.type === LT.TEXT) return [];
   const { x, y, w, h } = normRect(L);
   const cx = x + w/2, cy = y + h/2;
   return [
@@ -540,10 +543,16 @@ function handlePositions(L) {
 const HANDLE_NAMES = ['tl','tc','tr','ml','mr','bl','bc','br'];
 
 function normRect(L) {
-  const x = L.w >= 0 ? L.x : L.x + L.w;
-  const y = L.h >= 0 ? L.y : L.y + L.h;
   const w = Math.abs(L.w);
   const h = Math.abs(L.h);
+  if (L.type === LT.TEXT) {
+    // Text uses an alphabetic baseline and may be center/right anchored.
+    const align = ['left','center','right'].includes(L.textAlign) ? L.textAlign : 'left';
+    const x = L.x - (align === 'center' ? w / 2 : (align === 'right' ? w : 0));
+    return { x, y: L.y - Math.max(1, Number(L.size) || h), w, h: Math.max(1, Number(L.size) || h) };
+  }
+  const x = L.w >= 0 ? L.x : L.x + L.w;
+  const y = L.h >= 0 ? L.y : L.y + L.h;
   return { x, y, w, h };
 }
 
