@@ -1,0 +1,36 @@
+(() => {
+const canvas=document.getElementById('designCanvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+const $=id=>document.getElementById(id);
+let tool='select',drawing=false,start=null,last=null,preview=null,undoStack=[],redoStack=[],toastTimer;
+const state={size:18,hardness:75,opacity:100,color:'#f5d400',fill:'stroke'};
+function notify(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1900)}
+function snapshot(){undoStack.push(ctx.getImageData(0,0,canvas.width,canvas.height));if(undoStack.length>35)undoStack.shift();redoStack=[]; $('dirtyFlag').textContent='• UNSAVED CHANGES'}
+function restore(img){ctx.putImageData(img,0,0)}
+function setTool(next){tool=next;document.querySelectorAll('.tool[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));$('toolStatus').textContent=tool.toUpperCase()+' TOOL';canvas.style.cursor=tool==='text'?'text':tool==='select'?'default':tool==='crop'?'crosshair':'crosshair';$('stageHint').textContent=tool==='select'?'Choose a tool and start creating':tool==='crop'?'Drag an area to crop the canvas':tool==='text'?'Click the canvas to add text':tool.toUpperCase()+' — drag on the canvas'}
+function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+function applyBrush(){ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=state.size;ctx.globalAlpha=state.opacity/100;if(tool==='eraser'){ctx.globalCompositeOperation='destination-out';ctx.strokeStyle='rgba(0,0,0,1)'}else{ctx.globalCompositeOperation='source-over';ctx.strokeStyle=state.color}}
+function drawLine(a,b){applyBrush();ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
+function previewShape(p){restore(preview);ctx.globalAlpha=state.opacity/100;ctx.lineWidth=state.size;ctx.strokeStyle=state.color;ctx.fillStyle=state.color;ctx.beginPath();if(tool==='rect')ctx.rect(start.x,start.y,p.x-start.x,p.y-start.y);else if(tool==='ellipse')ctx.ellipse((start.x+p.x)/2,(start.y+p.y)/2,Math.abs(p.x-start.x)/2,Math.abs(p.y-start.y)/2,0,0,Math.PI*2);if(state.fill==='fill')ctx.fill();else ctx.stroke();ctx.globalAlpha=1}
+canvas.addEventListener('pointerdown',e=>{const p=point(e);if(tool==='select'){notify('Choose Brush, Text or Shape to edit the canvas');return}if(tool==='text'){const value=prompt('Enter your text:');if(value){snapshot();ctx.globalAlpha=state.opacity/100;ctx.fillStyle=state.color;ctx.font='bold '+Math.max(18,state.size*2)+'px Space Grotesk, sans-serif';ctx.fillText(value,p.x,p.y);ctx.globalAlpha=1;notify('Text added')}return}drawing=true;start=p;last=p;canvas.setPointerCapture(e.pointerId);snapshot();if(tool==='brush'||tool==='eraser'){drawLine(p,{x:p.x+.01,y:p.y+.01})}else preview=ctx.getImageData(0,0,canvas.width,canvas.height)});
+canvas.addEventListener('pointermove',e=>{const p=point(e);$('pointerStatus').textContent='X: '+Math.round(p.x)+' Y: '+Math.round(p.y);if(!drawing)return;if(tool==='brush'||tool==='eraser'){drawLine(last,p);last=p}else if(tool==='rect'||tool==='ellipse')previewShape(p);else if(tool==='crop'){restore(preview);ctx.save();ctx.strokeStyle='#f00068';ctx.lineWidth=Math.max(2,canvas.width/500);ctx.setLineDash([10,7]);ctx.strokeRect(start.x,start.y,p.x-start.x,p.y-start.y);ctx.restore()}});
+function finish(e){if(!drawing)return;drawing=false;const p=point(e);if(tool==='rect'||tool==='ellipse')previewShape(p);if(tool==='crop'){restore(preview);const x=Math.max(0,Math.min(start.x,p.x)),y=Math.max(0,Math.min(start.y,p.y)),w=Math.min(canvas.width-x,Math.abs(p.x-start.x)),h=Math.min(canvas.height-y,Math.abs(p.y-start.y));if(w>12&&h>12){const data=ctx.getImageData(x,y,w,h);canvas.width=Math.round(w);canvas.height=Math.round(h);ctx.putImageData(data,0,0);syncDimensions();notify('Canvas cropped')}else{undoStack.pop();notify('Crop area too small')}}preview=null}
+canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);
+$('brushSize').addEventListener('input',e=>{state.size=+e.target.value;$('sizeOut').textContent=state.size+' px'});
+$('hardness').addEventListener('input',e=>{state.hardness=+e.target.value;$('hardnessOut').textContent=state.hardness+'%'});
+$('opacity').addEventListener('input',e=>{state.opacity=+e.target.value;$('opacityOut').textContent=state.opacity+'%'});
+$('brushColor').addEventListener('input',e=>{state.color=e.target.value;$('colorHex').textContent=state.color.toUpperCase()});
+$('fillMode').addEventListener('change',e=>state.fill=e.target.value);
+document.querySelectorAll('.tool[data-tool]').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
+$('toolSearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.tool[data-tool]').forEach(b=>{b.hidden=!((b.dataset.tool+' '+b.title).toLowerCase().includes(q))})});
+function syncDimensions(){$('canvasW').value=canvas.width;$('canvasH').value=canvas.height;$('canvasStatus').textContent=canvas.width+' × '+canvas.height+' px'}
+function resize(w,h){w=Math.max(100,Math.min(4000,Math.round(w)));h=Math.max(100,Math.min(4000,Math.round(h)));snapshot();const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;old.getContext('2d').drawImage(canvas,0,0);canvas.width=w;canvas.height=h;ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);ctx.drawImage(old,0,0,Math.min(w,old.width),Math.min(h,old.height));syncDimensions();notify('Canvas resized to '+w+' × '+h)}
+document.querySelectorAll('[data-size]').forEach(b=>b.addEventListener('click',()=>{const [w,h]=b.dataset.size.split(',').map(Number);resize(w,h)}));
+$('resizeBtn').addEventListener('click',()=>resize(+$('canvasW').value, +$('canvasH').value));
+$('clearBtn').addEventListener('click',()=>{if(confirm('Clear the entire canvas?')){snapshot();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);notify('Canvas cleared')}});
+$('exportBtn').addEventListener('click',()=>{const a=document.createElement('a');a.download='spikey-design-'+Date.now()+'.png';a.href=canvas.toDataURL('image/png');a.click();$('dirtyFlag').textContent='• EXPORTED';notify('PNG exported successfully')});
+$('fitBtn').addEventListener('click',()=>{canvas.style.maxWidth='100%';canvas.style.maxHeight=window.innerWidth<560?'55vh':'calc(100vh - 190px)';notify('Canvas fitted to workspace')});
+$('undoBtn').addEventListener('click',()=>{if(!undoStack.length)return;redoStack.push(ctx.getImageData(0,0,canvas.width,canvas.height));restore(undoStack.pop());notify('Undo')});
+$('redoBtn').addEventListener('click',()=>{if(!redoStack.length)return;undoStack.push(ctx.getImageData(0,0,canvas.width,canvas.height));restore(redoStack.pop());notify('Redo')});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('undoBtn').click()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();$('redoBtn').click()}});
+ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);syncDimensions();setTool('select');
+})();
