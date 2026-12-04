@@ -151,6 +151,10 @@
             <input type="range" id="text-size" class="sp-range" min="8" max="300" value="48" aria-label="Font size">
             <input type="number" class="sp-input" id="text-size-num" value="48" min="8" max="300" style="width:44px" aria-label="Font size value">
           </div>
+          <div class="sp-row">
+            <label class="sp-label" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="text-bold"> Bold</label>
+            <label class="sp-label" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="text-italic"> Italic</label>
+          </div>
         </div>
         <!-- Selection properties — shown when object selected -->
         <div id="sel-props" style="display:none">
@@ -165,6 +169,31 @@
             <input type="number" class="sp-input" id="sel-w" style="width:60px" aria-label="Width">
             <span class="sp-label" style="margin-left:4px">H</span>
             <input type="number" class="sp-input" id="sel-h" style="width:60px" aria-label="Height">
+          </div>
+          <div id="sel-text-options" style="display:none;border-top:1px solid var(--line);padding-top:10px;margin-top:4px">
+            <div class="sp-row"><span class="sp-label">Text</span></div>
+            <textarea id="sel-text-content" class="sp-input" rows="3" aria-label="Edit selected text" style="width:100%;resize:vertical"></textarea>
+            <div class="sp-row">
+              <span class="sp-label">Font</span>
+              <select class="sp-input" id="sel-text-font" aria-label="Selected text font">
+                <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+                <option value="'Permanent Marker', cursive">Permanent Marker</option>
+                <option value="'DM Mono', monospace">DM Mono</option>
+                <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="Georgia, serif">Georgia</option>
+              </select>
+            </div>
+            <div class="sp-row">
+              <span class="sp-label">Size</span>
+              <input type="number" class="sp-input" id="sel-text-size" min="8" max="300" style="width:70px" aria-label="Selected text size">
+              <span class="sp-label">Color</span>
+              <input type="color" id="sel-text-color" aria-label="Selected text color">
+            </div>
+            <div class="sp-row">
+              <label class="sp-label" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="sel-text-bold"> Bold</label>
+              <label class="sp-label" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="sel-text-italic"> Italic</label>
+            </div>
           </div>
         </div>
       </div>
@@ -270,6 +299,8 @@ const tool = {
   filled:    true,
   textFont:  "'Space Grotesk', sans-serif",
   textSize:  48,
+  textBold:  false,
+  textItalic:false,
 };
 
 /* ── INTERACTION STATE ────────────────────────────────────── */
@@ -303,7 +334,7 @@ function mkText(x, y, text) {
   return { id: ++layerSeq, type: LT.TEXT, visible: true, name: text.slice(0,16) || 'Text',
            x, y, w: 0, h: 0,  // w/h computed on composite
            text, color: tool.color, font: tool.textFont, size: tool.textSize,
-           opacity: tool.opacity };
+           bold: tool.textBold, italic: tool.textItalic, opacity: tool.opacity };
 }
 function mkShape(type, x, y, w, h) {
   return { id: ++layerSeq, type, visible: true, name: type,
@@ -339,7 +370,8 @@ function composite() {
       ctx.drawImage(L.off, L.x, L.y);
     } else if (L.type === LT.TEXT) {
       ctx.fillStyle = L.color;
-      ctx.font = L.size + 'px ' + L.font;
+      ctx.font = [L.italic ? 'italic' : '', L.bold ? 'bold' : '', L.size + 'px', L.font].filter(Boolean).join(' ');
+      ctx.textBaseline = 'alphabetic';
       ctx.fillText(L.text, L.x, L.y);
       // Update measured bounds
       const m = ctx.measureText(L.text);
@@ -920,7 +952,7 @@ function escHtml(s) {
 /* ── Selection property panel ────────────────────────────── */
 function refreshSelProps(L) {
   const sp = document.getElementById('sel-props');
-  if (!L) { sp.style.display = 'none'; return; }
+  if (!L) { sp.style.display = 'none'; refreshTextProps(null); return; }
   sp.style.display = 'grid';
   document.getElementById('sel-x').value = Math.round(L.x);
   document.getElementById('sel-y').value = Math.round(L.y);
@@ -928,6 +960,7 @@ function refreshSelProps(L) {
   document.getElementById('sel-h').value = Math.round(Math.abs(L.h));
   document.getElementById('status-sel').textContent =
     `${escHtml(L.name)}  x:${Math.round(L.x)} y:${Math.round(L.y)} ${Math.round(Math.abs(L.w))}×${Math.round(Math.abs(L.h))}`;
+  refreshTextProps(L);
 }
 
 ['sel-x','sel-y','sel-w','sel-h'].forEach(id => {
@@ -986,7 +1019,48 @@ syncPair('text-size',    'text-size-num',    v => { tool.textSize = v; });
 document.getElementById('tool-color').addEventListener('input',  e => { tool.color = e.target.value; });
 document.getElementById('fill-color').addEventListener('input',  e => { tool.fillColor = e.target.value; });
 document.getElementById('shape-filled').addEventListener('change',e=>{ tool.filled = e.target.checked; });
-document.getElementById('text-font').addEventListener('change',   e=>{ tool.textFont = e.target.value; });
+document.getElementById('text-font').addEventListener('change', e=>{ tool.textFont = e.target.value; });
+document.getElementById('text-bold').addEventListener('change', e=>{ tool.textBold = e.target.checked; });
+document.getElementById('text-italic').addEventListener('change', e=>{ tool.textItalic = e.target.checked; });
+
+function selectedTextLayer() {
+  return selectedId === null ? null : doc.layers.find(L => L.id === selectedId && L.type === LT.TEXT);
+}
+function refreshTextProps(L) {
+  const panel = document.getElementById('sel-text-options');
+  panel.style.display = L && L.type === LT.TEXT ? 'block' : 'none';
+  if (!L || L.type !== LT.TEXT) return;
+  document.getElementById('sel-text-content').value = L.text;
+  document.getElementById('sel-text-font').value = L.font;
+  document.getElementById('sel-text-size').value = L.size;
+  document.getElementById('sel-text-color').value = L.color;
+  document.getElementById('sel-text-bold').checked = !!L.bold;
+  document.getElementById('sel-text-italic').checked = !!L.italic;
+}
+function updateSelectedText(property, value) {
+  const L = selectedTextLayer();
+  if (!L) return;
+  L[property] = value;
+  if (property === 'text') L.name = value.trim().slice(0,16) || 'Text';
+  composite();
+  renderLayerList();
+  refreshSelProps(L);
+}
+const selectedTextContent = document.getElementById('sel-text-content');
+selectedTextContent.addEventListener('input', e => updateSelectedText('text', e.target.value));
+selectedTextContent.addEventListener('change', () => { if (selectedTextLayer()) pushUndo(); });
+[
+  ['sel-text-font','font',e=>e.target.value],
+  ['sel-text-size','size',e=>Math.max(8,Math.min(300,Number(e.target.value)||48))],
+  ['sel-text-color','color',e=>e.target.value],
+  ['sel-text-bold','bold',e=>e.target.checked],
+  ['sel-text-italic','italic',e=>e.target.checked],
+].forEach(([id,property,getValue]) => {
+  document.getElementById(id).addEventListener('change', e => {
+    updateSelectedText(property,getValue(e));
+    pushUndo();
+  });
+});
 
 /* Canvas settings */
 document.getElementById('canvas-bg').addEventListener('input', e => {
@@ -1194,7 +1268,7 @@ function updateStatusCursor(p) {
   document.getElementById('fill-row').style.display   = 'none';
   document.getElementById('text-options').style.display = 'none';
   document.getElementById('sel-props').style.display    = 'none';
-  console.log('SPIKEY Creative Studio v3 — Phase 10 Project Save/Load ✓');
+  console.log('SPIKEY Creative Studio v3 — Phase 11 Text Editing ✓');
 })();
 
 </script>
