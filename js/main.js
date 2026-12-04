@@ -341,7 +341,6 @@
     { label: 'Packaging Design',  url: (window.location.pathname.includes('/pages/') ? '' : 'pages/') + 'services.html#packaging',      desc: 'Service: labels, boxes, print-ready' },
     { label: 'Work Experience',   url: (window.location.pathname.includes('/pages/') ? '' : 'pages/') + 'about.html#experience',        desc: 'Freelance on Fiverr' },
     { label: 'Education',         url: (window.location.pathname.includes('/pages/') ? '' : 'pages/') + 'about.html#education',         desc: 'Self-taught via YouTube' },
-    { label: 'Creative Studio',   url: (window.location.pathname.includes('/pages/') || window.location.pathname.includes('/studio/') ? (window.location.pathname.includes('/studio/') ? '' : '../') : '') + 'studio/index.html', desc: 'Browser-based design canvas — draw, shapes, text, import images' },
   ];
 
   var input   = overlay.querySelector('#search-input');
