@@ -990,7 +990,7 @@ function renderLayerList() {
   document.getElementById('status-layers').textContent = doc.layers.length + ' layers';
 
   if (!doc.layers.length) {
-    list.innerHTML = '<p id="layers-empty" style="font:.65rem \'DM Mono\',monospace;color:var(--muted);padding:8px 14px">No layers yet.</p>';
+    list.innerHTML = '<p class="layers-empty" style="font:.65rem \'DM Mono\',monospace;color:var(--muted);padding:8px 14px">No layers yet.</p>';
     return;
   }
 
