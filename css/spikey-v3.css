@@ -722,3 +722,9 @@ ul{list-style:none}
   .gallery-item--tall{grid-row:span 1}
   .hero__social-email{display:none}
 }
+
+
+/* Creative Studio navigation accent */
+.nav__link--studio{color:var(--yellow)!important;font-weight:700;position:relative}
+.nav__link--studio::after{content:'NEW';font:8px 'DM Mono',monospace;letter-spacing:.5px;color:#111;background:var(--yellow);padding:2px 4px;border-radius:2px;margin-left:5px;vertical-align:middle}
+.nav__mobile-link--studio{color:var(--yellow)!important;font-weight:700}
