@@ -121,10 +121,14 @@ jobs:
               position: { x: Math.round(canvasBox.width * 0.35), y: Math.round(canvasBox.height * 0.65) }
             });
             await page.waitForFunction(() => window.__qaPromptCalled === true);
-            await page.waitForFunction(() => document.querySelectorAll('.layer-item').length === 2);
-            const layers = await page.locator('.layer-item').count();
-            if (layers !== 2) throw new Error('Text tool did not create a second layer; found ' + layers);
-            if (errors.length) throw new Error('Uncaught browser errors: ' + errors.join(' | '));
+            await page.waitForTimeout(150);
+            const layerState = await page.evaluate(() => ({
+              items: document.querySelectorAll('.layer-item').length,
+              count: document.querySelector('#layer-count')?.textContent,
+              status: document.querySelector('#status-layers')?.textContent
+            }));
+            if (errors.length) throw new Error('Browser errors after text prompt: ' + errors.join(' | ') + '; layer state: ' + JSON.stringify(layerState));
+            if (layerState.items !== 2 || layerState.count !== '2') throw new Error('Text tool did not add a layer; state: ' + JSON.stringify(layerState));
 
             await page.setViewportSize({ width: 390, height: 844 });
             await page.waitForTimeout(250);
