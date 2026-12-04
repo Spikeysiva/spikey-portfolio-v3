@@ -226,6 +226,8 @@
               <span class="sp-label">Color</span>
               <input type="color" id="sel-text-color" aria-label="Selected text color">
             </div>
+            <div class="sp-row"><span class="sp-label">Align</span><select id="sel-text-align" class="sp-input" style="flex:1"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select><span class="sp-label">Case</span><select id="sel-text-transform" class="sp-input"><option value="none">Aa</option><option value="uppercase">AA</option><option value="lowercase">aa</option></select></div>
+            <div class="sp-row"><span class="sp-label">Letter spacing</span><input id="sel-text-spacing" class="sp-input" type="number" min="-10" max="50" step="0.5" value="0" style="width:65px"><span class="sp-label">Outline</span><input id="sel-text-stroke-width" class="sp-input" type="number" min="0" max="30" value="0" style="width:55px"><input id="sel-text-stroke-color" type="color" value="#000000" aria-label="Text outline color"></div>
             <div class="sp-row">
               <label class="sp-label" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="sel-text-bold"> Bold</label>
               <label class="sp-label" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="sel-text-italic"> Italic</label>
@@ -438,12 +440,16 @@ function composite() {
     if (L.type === LT.RASTER) {
       ctx.drawImage(L.off, L.x, L.y);
     } else if (L.type === LT.TEXT) {
+      const displayText = L.textTransform === 'uppercase' ? L.text.toUpperCase() : (L.textTransform === 'lowercase' ? L.text.toLowerCase() : L.text);
       ctx.fillStyle = L.color;
       ctx.font = [L.italic ? 'italic' : '', L.bold ? 'bold' : '', L.size + 'px', L.font].filter(Boolean).join(' ');
       ctx.textBaseline = 'alphabetic';
-      ctx.fillText(L.text, L.x, L.y);
-      // Update measured bounds
-      const m = ctx.measureText(L.text);
+      ctx.textAlign = ['left','center','right'].includes(L.textAlign) ? L.textAlign : 'left';
+      if ('letterSpacing' in ctx) ctx.letterSpacing = (Number(L.letterSpacing) || 0) + 'px';
+      const outlineWidth = Math.max(0, Math.min(30, Number(L.strokeWidth) || 0));
+      if (outlineWidth > 0) { ctx.strokeStyle = L.strokeColor || '#000000'; ctx.lineWidth = outlineWidth; ctx.lineJoin = 'round'; ctx.strokeText(displayText, L.x, L.y); }
+      ctx.fillText(displayText, L.x, L.y);
+      const m = ctx.measureText(displayText);
       L.w = m.width;
       L.h = L.size;
     } else if (L.type === LT.RECT) {
@@ -1264,8 +1270,13 @@ function refreshTextProps(L) {
   const panel = document.getElementById('sel-text-options');
   panel.style.display = L && L.type === LT.TEXT ? 'block' : 'none';
   if (!L || L.type !== LT.TEXT) return;
-  document.getElementById('sel-text-content').value = L.text;
+  if (document.activeElement !== document.getElementById('sel-text-content')) document.getElementById('sel-text-content').value = L.text;
   document.getElementById('sel-text-font').value = L.font;
+  document.getElementById('sel-text-align').value = L.textAlign || 'left';
+  document.getElementById('sel-text-transform').value = L.textTransform || 'none';
+  document.getElementById('sel-text-spacing').value = Number(L.letterSpacing) || 0;
+  document.getElementById('sel-text-stroke-width').value = Number(L.strokeWidth) || 0;
+  document.getElementById('sel-text-stroke-color').value = L.strokeColor || '#000000';
   document.getElementById('sel-text-size').value = L.size;
   document.getElementById('sel-text-color').value = L.color;
   document.getElementById('sel-text-bold').checked = !!L.bold;
@@ -1283,6 +1294,17 @@ function updateSelectedText(property, value) {
 const selectedTextContent = document.getElementById('sel-text-content');
 selectedTextContent.addEventListener('input', e => updateSelectedText('text', e.target.value));
 selectedTextContent.addEventListener('change', () => { if (selectedTextLayer()) pushUndo(); });
+[
+  ['sel-text-align','textAlign',e=>e.target.value],
+  ['sel-text-transform','textTransform',e=>e.target.value],
+  ['sel-text-spacing','letterSpacing',e=>Math.max(-10,Math.min(50,Number(e.target.value)||0))],
+  ['sel-text-stroke-width','strokeWidth',e=>Math.max(0,Math.min(30,Number(e.target.value)||0))],
+  ['sel-text-stroke-color','strokeColor',e=>e.target.value],
+].forEach(([id,property,getValue]) => {
+  document.getElementById(id).addEventListener('change', e => {
+    updateSelectedText(property,getValue(e)); pushUndo();
+  });
+});
 [
   ['sel-text-font','font',e=>e.target.value],
   ['sel-text-size','size',e=>Math.max(8,Math.min(300,Number(e.target.value)||48))],
