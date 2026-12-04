@@ -469,3 +469,77 @@ button,input,select,textarea{accent-color:var(--yellow)}
   .studio-statusbar{overscroll-behavior-x:contain}
 }
 
+/* ── PHASE 22: layer clarity + tactile control states ───────── */
+#layer-count{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:22px;
+  height:20px;
+  padding:0 6px;
+  border:1px solid rgba(245,212,0,.25);
+  border-radius:2px;
+  background:rgba(245,212,0,.08);
+  color:var(--yellow)!important;
+  font-size:.58rem!important;
+  line-height:1;
+}
+.layer-item__name{min-width:0}
+.layer-item.selected .layer-item__name{color:var(--yellow)}
+.layer-item__actions{
+  opacity:1;
+  gap:2px;
+  flex:0 0 auto;
+}
+.layer-action{
+  width:24px;height:24px;
+  border:1px solid transparent;
+  font-size:.58rem;
+}
+.layer-action:hover{
+  border-color:rgba(244,240,230,.16);
+}
+.layer-action.danger:hover{
+  background:rgba(240,0,104,.12);
+}
+.studio-panel-body > .sp-row:last-child{margin-bottom:2px}
+.studio-panel-body > [style*="border-top"]{
+  border-top-color:rgba(245,212,0,.16)!important;
+}
+.studio-panel-body button.studio-btn{
+  justify-content:center;
+  min-height:30px;
+  padding:5px 9px;
+}
+.studio-panel-body button.studio-btn:hover{
+  border-color:rgba(245,212,0,.42);
+}
+.studio-panel-body input[type="checkbox"]{
+  width:14px;height:14px;
+  accent-color:var(--yellow);
+}
+.studio-panel-body input[type="range"]{
+  min-width:44px;
+  height:18px;
+}
+#status-sel{
+  min-width:0;
+  max-width:min(42vw,420px);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+@media(max-width:900px){
+  .layer-item__actions{gap:4px}
+  .layer-action{width:28px;height:28px}
+  .studio-panel-header{font-size:.66rem}
+}
+@media(max-width:600px){
+  .layer-item{min-height:44px;padding:7px 8px}
+  .layer-item__icon{width:30px;height:30px}
+  .layer-action{width:30px;height:30px}
+  .studio-panel-body button.studio-btn{min-height:34px}
+  .studio-panel-body input[type="range"]{height:24px}
+  .studio-statusbar #status-sel{max-width:36vw}
+}
+
