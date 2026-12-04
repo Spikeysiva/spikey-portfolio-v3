@@ -165,7 +165,7 @@ function setupModal(backdropId, modalId, closeBtnId) {
     if (!mo || !mo.classList.contains('open')) return;
     if (e.key === 'Escape') { e.preventDefault(); close(); return; }
     if (e.key === 'Tab') {
-      const focusable = $('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', mo)
+      const focusable = $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', mo)
         .filter(el => el.getClientRects().length);
       if (!focusable.length) return;
       const first = focusable[0], last = focusable[focusable.length - 1];
