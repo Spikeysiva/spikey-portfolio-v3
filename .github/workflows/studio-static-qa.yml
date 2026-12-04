@@ -35,18 +35,18 @@ jobs:
 
           const htmlPath = path.join('studio', 'index.html');
           const html = fs.readFileSync(htmlPath, 'utf8');
-          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(m => m[1]);
+          const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
           const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
           if (duplicates.length) throw new Error('Duplicate IDs: ' + [...new Set(duplicates)].join(', '));
 
-          const refs = [...html.matchAll(/getElementById\\(['"]([^'"]+)['"]\\)/g)].map(m => m[1]);
+          const refs = [...html.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g)].map(m => m[1]);
           const missing = [...new Set(refs.filter(id => !ids.includes(id)))];
           if (missing.length) throw new Error('Missing DOM IDs: ' + missing.join(', '));
 
           const stylesheet = path.resolve('studio', '../css/studio.css');
           if (!fs.existsSync(stylesheet)) throw new Error('Studio stylesheet missing: ' + stylesheet);
 
-          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
             .map(m => m[1]).filter(s => s.trim());
           if (!scripts.length) throw new Error('No inline Studio JavaScript found');
 
