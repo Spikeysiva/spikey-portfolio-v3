@@ -682,3 +682,159 @@ button,input,select,textarea{accent-color:var(--yellow)}
   .studio-canvas-wrap::after{font-size:.48rem;letter-spacing:.1em}
   #studio-canvas{outline-offset:4px}
 }
+
+/* ── PHASE 24: scrapbook inspector redesign ────────────────────
+   A distinct visual pass: the inspector becomes a warm paper
+   workbench against the dark canvas, rather than another dark panel.
+   Existing control IDs and behavior remain unchanged.
+*/
+.studio-shell{
+  grid-template-columns:76px minmax(0,1fr) 326px;
+}
+.studio-panel{
+  color:#171612;
+  background:
+    radial-gradient(circle at 12px 12px,rgba(22,20,16,.055) .7px,transparent .9px),
+    linear-gradient(180deg,#f6f0e3 0%,#eee5d4 100%);
+  background-size:12px 12px,100% 100%;
+  border-left:1px solid rgba(245,212,0,.65);
+  box-shadow:-12px 0 32px rgba(0,0,0,.22);
+}
+.studio-panel-section{
+  border-bottom:1px dashed rgba(23,22,18,.22);
+}
+.studio-panel-header{
+  min-height:43px;
+  padding:12px 15px 10px;
+  color:#211f1a;
+  font:700 .66rem 'DM Mono',monospace;
+  letter-spacing:.11em;
+}
+.studio-panel-header::before{
+  width:7px;height:7px;
+  background:#f00068;
+  box-shadow:2px 2px 0 #f5d400;
+}
+.studio-panel-header svg{
+  color:#6b6255;
+}
+.studio-panel-body{
+  padding:2px 15px 15px;
+}
+.studio-panel .sp-label{
+  color:#625b50;
+  font-weight:500;
+}
+.studio-panel .sp-input{
+  color:#1b1915;
+  background:rgba(255,255,255,.7);
+  border:1px solid rgba(23,22,18,.2);
+  border-radius:2px;
+  box-shadow:inset 0 1px 2px rgba(23,22,18,.045);
+}
+.studio-panel .sp-input:focus{
+  border-color:#c79f00;
+  outline:2px solid rgba(245,212,0,.28);
+  outline-offset:1px;
+}
+.studio-panel .sp-range{accent-color:#d5ad00}
+.studio-panel .sp-color{
+  border:1px solid rgba(23,22,18,.25);
+  background:#fffdf7;
+}
+.studio-panel input[type="checkbox"]{accent-color:#f00068}
+.studio-panel input[type="number"]{color:#1b1915}
+.studio-panel select option{
+  color:#171612;
+  background:#f4eedf;
+}
+.studio-panel .studio-btn{
+  color:#211f1a;
+  background:rgba(255,255,255,.58);
+  border:1px solid rgba(23,22,18,.2);
+  border-radius:2px;
+  box-shadow:2px 2px 0 rgba(23,22,18,.09);
+}
+.studio-panel .studio-btn:hover{
+  color:#111;
+  background:#f5d400;
+  border-color:#c5a800;
+}
+.studio-panel .studio-btn--primary{
+  background:#f5d400;
+  border-color:#c5a800;
+}
+.studio-panel .studio-panel-header:focus-visible,
+.studio-panel button:focus-visible,
+.studio-panel input:focus-visible,
+.studio-panel select:focus-visible,
+.studio-panel textarea:focus-visible{
+  outline:2px solid #f00068;
+  outline-offset:2px;
+}
+.studio-panel .layers-list{
+  padding:2px 12px 14px;
+  gap:6px;
+}
+.studio-panel .layer-item{
+  min-height:46px;
+  color:#211f1a;
+  background:rgba(255,255,255,.54);
+  border:1px solid rgba(23,22,18,.13);
+  border-radius:2px;
+  box-shadow:2px 2px 0 rgba(23,22,18,.07);
+}
+.studio-panel .layer-item:hover{
+  background:#fffaf0;
+  border-color:rgba(23,22,18,.3);
+}
+.studio-panel .layer-item.selected{
+  color:#171612;
+  background:linear-gradient(100deg,rgba(245,212,0,.55),rgba(245,212,0,.2));
+  border:1px solid #c5a800;
+  box-shadow:3px 3px 0 rgba(240,0,104,.18);
+}
+.studio-panel .layer-item__icon{
+  color:#211f1a;
+  background:rgba(23,22,18,.08);
+  border:1px solid rgba(23,22,18,.12);
+  border-radius:2px;
+}
+.studio-panel .layer-action{color:#6b6255}
+.studio-panel .layer-action:hover{
+  color:#f00068;
+  background:rgba(240,0,104,.09);
+}
+.studio-panel #layer-count{
+  color:#f00068!important;
+  background:#fff8e8;
+  border:1px solid rgba(23,22,18,.18);
+  padding:2px 6px;
+}
+.studio-panel #layers-empty{
+  color:#756d60!important;
+  border:1px dashed rgba(23,22,18,.22);
+  background:rgba(255,255,255,.35);
+  padding:12px!important;
+}
+.studio-panel .studio-panel-section:nth-child(1) .studio-panel-header{
+  background:linear-gradient(90deg,rgba(245,212,0,.2),transparent 75%);
+}
+.studio-panel .studio-panel-section:nth-child(2) .studio-panel-header{
+  background:linear-gradient(90deg,rgba(240,0,104,.075),transparent 75%);
+}
+.studio-panel .studio-panel-section:nth-child(3) .studio-panel-header{
+  background:linear-gradient(90deg,rgba(23,22,18,.055),transparent 75%);
+}
+@media(max-width:900px){
+  .studio-shell{grid-template-columns:60px minmax(0,1fr)}
+  .studio-panel{
+    border-left:0;
+    border-top:2px solid #f5d400;
+    box-shadow:0 -8px 24px rgba(0,0,0,.18);
+  }
+}
+@media(max-width:600px){
+  .studio-shell{grid-template-columns:minmax(0,1fr)}
+  .studio-panel{border-top:2px solid #f5d400}
+}
