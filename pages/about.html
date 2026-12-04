@@ -8,21 +8,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Caveat:wght@400;600;700&family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/spikey-v3.css">
+  <link rel="stylesheet" href="../css/scrapbook.css">
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
+
 <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
   <div class="nav__inner">
     <a href="../index.html" class="nav__logo"><span class="nav__logo-wordmark">SPIKEY<sup class="nav__logo-reg">®</sup></span><span class="nav__logo-badge">V3</span></a>
     <ul class="nav__links" role="list">
-      <li><a href="../index.html" class="nav__link">Home</a></li>
-      <li><a href="about.html" class="nav__link active" aria-current="page">About</a></li>
+      <li><a href="../index.html"  class="nav__link">Home</a></li>
+      <li><a href="about.html"    class="nav__link active" aria-current="page">About</a></li>
       <li><a href="projects.html" class="nav__link">Projects</a></li>
       <li><a href="services.html" class="nav__link">Services</a></li>
-      <li><a href="gallery.html" class="nav__link">Gallery</a></li>
-      <li><a href="contact.html" class="nav__link">Contact</a></li>
-      <li><a href="../studio/index.html" class="nav__link nav__link--studio">Studio ↗</a></li>
+      <li><a href="gallery.html"  class="nav__link">Gallery</a></li>
+      <li><a href="contact.html"  class="nav__link">Contact</a></li>
     </ul>
     <div class="nav__actions">
       <button class="nav__search" aria-label="Search site"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
@@ -33,220 +33,184 @@
 </nav>
 <div class="nav__mobile" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
   <ul role="list">
-    <li><a href="../index.html" class="nav__mobile-link">Home</a></li>
-    <li><a href="about.html" class="nav__mobile-link active" aria-current="page">About</a></li>
+    <li><a href="../index.html"  class="nav__mobile-link">Home</a></li>
+    <li><a href="about.html"    class="nav__mobile-link active" aria-current="page">About</a></li>
     <li><a href="projects.html" class="nav__mobile-link">Projects</a></li>
     <li><a href="services.html" class="nav__mobile-link">Services</a></li>
-    <li><a href="gallery.html" class="nav__mobile-link">Gallery</a></li>
-    <li><a href="contact.html" class="nav__mobile-link">Contact</a></li>
-    <li><a href="../studio/index.html" class="nav__mobile-link nav__mobile-link--studio">Creative Studio ↗</a></li>
+    <li><a href="gallery.html"  class="nav__mobile-link">Gallery</a></li>
+    <li><a href="contact.html"  class="nav__mobile-link">Contact</a></li>
   </ul>
-  <a href="contact.html" class="nav__mobile-cta">Let's Talk →</a>
+  <a href="contact.html" class="nav__mobile-cta">Let's Talk ↗</a>
 </div>
 
 <main id="main-content" tabindex="-1">
+<div class="sb-page">
+<div class="sb-sheet">
 
-<div class="page-hero">
-  <div class="section-tag" aria-hidden="true">The person behind the work</div>
-  <h1 class="section-title">About Me</h1>
-  <p>Graphic Designer, Video Editor and Visual Creator from Chennai, India — turning ideas into bold visuals and memorable brand experiences.</p>
-</div>
+  <div class="page-header">
+    <div class="page-header__eyebrow">The person behind the work</div>
+    <h1 class="page-header__title">About Me</h1>
+    <p class="page-header__sub">Graphic Designer, Video Editor and Visual Creator from Chennai, India — turning ideas into bold visuals and memorable brand experiences.</p>
+  </div>
 
-<div class="about-page-grid">
-  <!-- Left: sticky portrait card -->
-  <div class="about-sticky-portrait reveal-left">
-    <div class="about-portrait-card">
-      <div class="about-portrait-visual">
-        <img src="../assets/images/spikey-portrait-cutout.png" alt="Spikey Siva"
-          onerror="this.onerror=null;this.style.display='none';">
-      </div>
-      <div class="about-portrait-info">
-        <div class="about-portrait-name">Spikey Siva</div>
-        <div class="about-portrait-role">Graphic Designer &amp; Visual Creator</div>
-        <div class="about-portrait-tags">
-          <span class="about-portrait-tag">Chennai, India</span>
-          <span class="about-portrait-tag">Fiverr</span>
-          <span class="about-portrait-tag">3+ Years</span>
+  <!-- Portrait + bio layout -->
+  <div class="sb-section">
+    <div class="about-layout">
+
+      <!-- Left: sticky portrait -->
+      <div class="about-portrait-panel reveal-left">
+        <div class="about-portrait-frame">
+          <div style="position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);width:68px;height:16px;background:rgba(255,248,160,.65);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0,rgba(255,255,255,.12) 2px,transparent 2px,transparent 8px)" aria-hidden="true"></div>
+          <img src="../assets/images/spikey-portrait-cutout.png"
+               alt="Spikey Siva"
+               onerror="this.onerror=null;this.style.background='#c8a882';this.style.minHeight='300px'">
+        </div>
+        <div class="about-badge" style="margin-top:16px">
+          <span class="about-badge__dot"></span>
+          <span class="about-badge__text">Available for projects</span>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <a href="contact.html" class="btn-yellow" style="font-size:.78rem;padding:10px 18px">Work With Me ↗</a>
+          <a href="projects.html" style="display:inline-flex;align-items:center;gap:5px;padding:9px 15px;border:2px solid var(--text-black);border-radius:4px;font:700 .74rem 'Space Grotesk',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--text-black)">See Work →</a>
         </div>
       </div>
-    </div>
-    <div style="margin-top:16px;display:flex;align-items:center;gap:10px;background:#15120f;border:1px solid rgba(34,197,94,.3);border-radius:6px;padding:12px 16px;">
-      <span class="avail-dot"></span>
-      <span style="font:.82rem 'Space Grotesk',sans-serif;font-weight:600;color:#22c55e;">Available for new projects</span>
-    </div>
-    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
-      <a href="contact.html" class="btn-yellow" style="font-size:.82rem;padding:11px 20px;">Start a Project ↗</a>
-      <a href="projects.html" style="display:inline-flex;align-items:center;gap:6px;color:var(--yellow);border:1px solid var(--yellow);padding:10px 16px;border-radius:3px;font:.72rem 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;transition:background .22s,color .22s;" onmouseover="this.style.background='var(--yellow)';this.style.color='var(--ink)'" onmouseout="this.style.background='';this.style.color='var(--yellow)'">View Work →</a>
+
+      <!-- Right: content blocks -->
+      <div>
+        <!-- Who I am -->
+        <div class="reveal" id="about-bio">
+          <h2 class="sb-section-heading">
+            <span class="hl-yellow">Who I Am</span>
+          </h2>
+          <div style="width:60px;height:3px;background:var(--accent-red);margin-bottom:16px;transform:rotate(-.3deg)"></div>
+          <p style="font:.9rem/1.8 'Space Grotesk',sans-serif;color:#444;margin-bottom:14px">
+            Hello! I'm Spikey Siva, a passionate Graphic Designer and Visual Creator based in Chennai, Tamil Nadu, India. With over 3 years of hands-on experience, I specialise in creating bold, eye-catching visuals that communicate and connect.
+          </p>
+          <p style="font:.9rem/1.8 'Space Grotesk',sans-serif;color:#444;margin-bottom:14px">
+            My journey started on YouTube — I taught myself Photoshop, Illustrator, After Effects and Premiere Pro through tutorials and relentless practice. That self-taught foundation gave me a deep appreciation for craft and a hunger to constantly improve.
+          </p>
+          <p style="font:.9rem/1.8 'Space Grotesk',sans-serif;color:#444">
+            Today I work full-time as a freelance creative on Fiverr, helping businesses and creators bring their ideas to life through thoughtful design and storytelling.
+          </p>
+        </div>
+
+        <!-- Skills -->
+        <div class="reveal" id="skills" style="margin-top:28px">
+          <h2 class="sb-section-heading">Skills</h2>
+          <div class="skill-bar reveal">
+            <div class="skill-bar-header"><span>Graphic Design</span><span>95%</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="95"></div></div>
+          </div>
+          <div class="skill-bar reveal">
+            <div class="skill-bar-header"><span>Video Editing</span><span>90%</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+          </div>
+          <div class="skill-bar reveal">
+            <div class="skill-bar-header"><span>Motion Graphics (After Effects)</span><span>80%</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
+          </div>
+          <div class="skill-bar reveal">
+            <div class="skill-bar-header"><span>Brand Identity Design</span><span>88%</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
+          </div>
+          <div class="skill-bar reveal">
+            <div class="skill-bar-header"><span>Social Media Content</span><span>92%</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="92"></div></div>
+          </div>
+        </div>
+
+        <!-- Work Experience timeline -->
+        <div class="reveal" id="experience" style="margin-top:28px">
+          <h2 class="sb-section-heading">Work Experience</h2>
+          <div style="width:50px;height:3px;background:var(--accent-red);margin-bottom:20px;transform:rotate(-.3deg)"></div>
+          <div class="sb-timeline__list">
+            <div class="sb-timeline__item">
+              <div class="sb-timeline__date">2024 – Present</div>
+              <div class="sb-timeline__role sb-timeline__role--link">Freelance Graphic Designer</div>
+              <div class="sb-timeline__desc" style="font-weight:600">Fiverr — Full Time</div>
+              <div class="sb-timeline__desc">Delivering high-quality graphic design, video editing and branding services to global clients. Consistently maintaining 5-star ratings.</div>
+            </div>
+            <div class="sb-timeline__item">
+              <div class="sb-timeline__date">2022 – 2024</div>
+              <div class="sb-timeline__role">Visual Content Creator</div>
+              <div class="sb-timeline__desc" style="font-weight:600">Freelance — Various Clients</div>
+              <div class="sb-timeline__desc">Creating social media graphics, YouTube thumbnails, poster designs and motion content for clients across India and internationally.</div>
+            </div>
+            <div class="sb-timeline__item">
+              <div class="sb-timeline__date">2021 – 2022</div>
+              <div class="sb-timeline__role">Self-Study &amp; Portfolio Building</div>
+              <div class="sb-timeline__desc">YouTube &amp; Online Learning — Mastered Adobe Creative Suite through dedicated self-study and practice.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="reveal" id="education" style="margin-top:28px">
+          <h2 class="sb-section-heading">Education</h2>
+          <div style="width:50px;height:3px;background:var(--accent-red);margin-bottom:20px;transform:rotate(-.3deg)"></div>
+          <div class="sb-timeline__list">
+            <div class="sb-timeline__item">
+              <div class="sb-timeline__date">2019 – 2024</div>
+              <div class="sb-timeline__role sb-timeline__role--link">Self-Taught Design Education</div>
+              <div class="sb-timeline__desc" style="font-weight:600">YouTube &amp; Online Resources</div>
+              <div class="sb-timeline__desc">Acquired comprehensive design skills through YouTube tutorials, online courses and consistent practice — covering Adobe Photoshop, Illustrator, After Effects, Premiere Pro and more.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Software tools -->
+        <div class="reveal sb-tools" id="software" style="border-top:none;padding:28px 0 0">
+          <div class="sb-tools__heading">Software &amp; Tools</div>
+          <div class="sb-tools__grid">
+            <div class="tool-icon t-ps" title="Photoshop" role="img" aria-label="Adobe Photoshop">Ps</div>
+            <div class="tool-icon t-ai" title="Illustrator" role="img" aria-label="Adobe Illustrator">Ai</div>
+            <div class="tool-icon t-ae" title="After Effects" role="img" aria-label="Adobe After Effects">Ae</div>
+            <div class="tool-icon t-pr" title="Premiere Pro" role="img" aria-label="Adobe Premiere Pro">Pr</div>
+            <div class="tool-icon t-lr" title="Lightroom" role="img" aria-label="Adobe Lightroom">Lr</div>
+            <div class="tool-icon t-id" title="InDesign" role="img" aria-label="Adobe InDesign">Id</div>
+            <div class="tool-icon t-blender" title="Blender" role="img" aria-label="Blender"><svg width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12.51 13.214c.046-.8.438-1.538 1.075-2.028l6.722-5.133.254-.173.09-.051c1.6-.9 3.616-.402 4.552 1.153a3.28 3.28 0 01-.978 4.498l-.656.49c-.866.65-1.303 1.753-1.126 2.84l-.031.021c-.082-.02-.163-.046-.242-.074-1.595-.6-3.374.067-4.249 1.564l-.023.038c-.882-1.498-2.661-2.165-4.258-1.565a4.73 4.73 0 00-.254.1zM9.044 8.03a4.573 4.573 0 100 9.146 4.573 4.573 0 000-9.146zM12.51 13.214a4.573 4.573 0 00.03-.611 4.573 4.573 0 00-4.573-4.573 4.573 4.573 0 00-3.467 1.59L.455 6.63C-.398 5.864-.05 4.455 1.079 4.17l14.72-3.804c.906-.234 1.843.202 2.286 1.016l.023.04c.44.812.293 1.819-.361 2.467L15.46 7.19c-.653.646-.822 1.63-.459 2.455a4.566 4.566 0 00-2.49 3.569z"/></svg></div>
+            <div class="tool-icon t-davinci" title="DaVinci Resolve" role="img" aria-label="DaVinci Resolve" style="font-size:.55rem;text-align:center;line-height:1.1">Da<br>Vinci</div>
+            <div class="tool-icon t-capcut" title="CapCut" role="img" aria-label="CapCut" style="color:white"><svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-5 14H8v-2h6v2zm2-4H8v-2h8v2zm0-4H8V7h8v2z"/></svg></div>
+            <div class="tool-icon t-figma" title="Figma" role="img" aria-label="Figma"><svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M5 5.5A3.5 3.5 0 018.5 2H12v7H8.5A3.5 3.5 0 015 5.5zM12 2h3.5a3.5 3.5 0 110 7H12V2zm-6.5 7H12v7H8.5a3.5 3.5 0 010-7zM15.5 9a3.5 3.5 0 110 7 3.5 3.5 0 010-7zM8.5 16H12v3.5a3.5 3.5 0 11-3.5-3.5z"/></svg></div>
+            <div class="tool-icon t-canva" title="Canva" role="img" aria-label="Canva" style="font-size:.8rem;font-weight:800">Ca</div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="reveal" style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap">
+          <a href="contact.html" class="btn-yellow">Work With Me ↗</a>
+          <a href="projects.html" style="display:inline-flex;align-items:center;gap:5px;padding:12px 20px;border:2px solid var(--text-black);border-radius:4px;font:700 .82rem 'Space Grotesk',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--text-black)">See My Work →</a>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Right: content blocks -->
-  <div>
-    <div class="about-content-block reveal" id="about">
-      <h2>Who I Am</h2>
-      <p>Hello! I'm Spikey Siva, a passionate Graphic Designer and Visual Creator based in Chennai, Tamil Nadu, India. With over 3 years of hands-on experience, I specialise in creating bold, eye-catching visuals that communicate and connect.</p>
-      <p style="margin-top:14px;">My journey started on YouTube — I taught myself Photoshop, Illustrator, After Effects and Premiere Pro through tutorials and relentless practice. That self-taught foundation gave me a deep appreciation for craft and a hunger to constantly improve.</p>
-      <p style="margin-top:14px;">Today I work full-time as a freelance creative on Fiverr, helping businesses and creators bring their ideas to life through thoughtful design and storytelling.</p>
-    </div>
-
-    <div class="about-content-block reveal" id="skills">
-      <h2>Skills</h2>
-      <div class="skill-bar reveal">
-        <div class="skill-bar-header"><span>Graphic Design</span><span>95%</span></div>
-        <div class="skill-track"><div class="skill-fill" data-width="95"></div></div>
-      </div>
-      <div class="skill-bar reveal">
-        <div class="skill-bar-header"><span>Video Editing</span><span>90%</span></div>
-        <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
-      </div>
-      <div class="skill-bar reveal">
-        <div class="skill-bar-header"><span>Motion Graphics (After Effects)</span><span>80%</span></div>
-        <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
-      </div>
-      <div class="skill-bar reveal">
-        <div class="skill-bar-header"><span>Brand Identity Design</span><span>88%</span></div>
-        <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
-      </div>
-      <div class="skill-bar reveal">
-        <div class="skill-bar-header"><span>Social Media Content</span><span>92%</span></div>
-        <div class="skill-track"><div class="skill-fill" data-width="92"></div></div>
-      </div>
-    </div>
-
-    <div class="about-content-block reveal" id="experience">
-      <h2>Work Experience</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-date">2024 – Present</div>
-          <div class="timeline-title">Freelance Graphic Designer</div>
-          <div class="timeline-company">Fiverr — Full Time</div>
-          <p class="timeline-desc">Delivering graphic design, video editing and branding services to global clients. Consistently maintaining 5-star ratings.</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-date">2022 – 2024</div>
-          <div class="timeline-title">Visual Content Creator</div>
-          <div class="timeline-company">Freelance — Various Clients</div>
-          <p class="timeline-desc">Creating social media graphics, YouTube thumbnails, poster designs and motion content for clients across India and internationally.</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-date">2021 – 2022</div>
-          <div class="timeline-title">Self-Study &amp; Portfolio Building</div>
-          <div class="timeline-company">YouTube &amp; Online Learning</div>
-          <p class="timeline-desc">Mastered Adobe Creative Suite through dedicated self-study, building a strong portfolio from personal and pro-bono work.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="about-content-block reveal" id="education">
-      <h2>Education</h2>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-date">2019 – 2024</div>
-          <div class="timeline-title">Self-Taught Design Education</div>
-          <div class="timeline-company">YouTube &amp; Online Resources</div>
-          <p class="timeline-desc">Acquired comprehensive design skills through YouTube tutorials, online courses and consistent practice — covering Adobe Photoshop, Illustrator, After Effects, Premiere Pro and more.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="about-content-block reveal" id="software" style="margin-top:0;">
-      <h2>Software &amp; Tools</h2>
-      <div class="software-grid" style="margin-top:18px;">
-        <div class="software-icon"><div class="software-icon-box sic-ps" role="img" aria-label="Photoshop">Ps</div><span class="software-icon-label">Photoshop</span></div>
-        <div class="software-icon"><div class="software-icon-box sic-ai" role="img" aria-label="Illustrator">Ai</div><span class="software-icon-label">Illustrator</span></div>
-        <div class="software-icon"><div class="software-icon-box sic-ae" role="img" aria-label="After Effects">Ae</div><span class="software-icon-label">After Effects</span></div>
-        <div class="software-icon"><div class="software-icon-box sic-pr" role="img" aria-label="Premiere Pro">Pr</div><span class="software-icon-label">Premiere Pro</span></div>
-        <div class="software-icon"><div class="software-icon-box sic-lr" role="img" aria-label="Lightroom">Lr</div><span class="software-icon-label">Lightroom</span></div>
-        <div class="software-icon"><div class="software-icon-box sic-id" role="img" aria-label="InDesign">Id</div><span class="software-icon-label">InDesign</span></div>
-        <div class="software-icon"><div class="software-icon-box sic-blender" role="img" aria-label="Blender"><svg width="24" height="24" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12.51 13.214c.046-.8.438-1.538 1.075-2.028l6.722-5.133c.08-.06.166-.12.254-.173l.09-.051c1.6-.9 3.616-.402 4.552 1.153a3.28 3.28 0 01-.978 4.498l-.656.49c-.866.65-1.303 1.753-1.126 2.84l-.031.021c-.082-.02-.163-.046-.242-.074-1.595-.6-3.374.067-4.249 1.564l-.023.038c-.882-1.498-2.661-2.165-4.258-1.565a4.73 4.73 0 00-.254.1zM9.044 8.03a4.573 4.573 0 00-4.573 4.573 4.573 4.573 0 004.573 4.573 4.573 4.573 0 004.573-4.573A4.573 4.573 0 009.044 8.03z"/></svg></div><span class="software-icon-label">Blender</span></div>
-        <div class="software-icon"><div class="software-icon-box sic-davinci" role="img" aria-label="DaVinci Resolve">Da<br>Vinci</div><span class="software-icon-label">DaVinci</span></div>
-        <div class="software-icon"><div class="software-icon-box sic-capcut" role="img" aria-label="CapCut"><svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-5 14H8v-2h6v2zm2-4H8v-2h8v2zm0-4H8V7h8v2z"/></svg></div><span class="software-icon-label">CapCut</span></div>
-        <div class="software-icon"><div class="software-icon-box sic-figma" role="img" aria-label="Figma"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M5 5.5A3.5 3.5 0 018.5 2H12v7H8.5A3.5 3.5 0 015 5.5zM12 2h3.5a3.5 3.5 0 110 7H12V2zm-6.5 7H12v7H8.5a3.5 3.5 0 010-7zM15.5 9a3.5 3.5 0 110 7 3.5 3.5 0 010-7zM8.5 16H12v3.5a3.5 3.5 0 11-3.5-3.5z"/></svg></div><span class="software-icon-label">Figma</span></div>
-        <div class="software-icon"><div class="software-icon-box sic-canva" role="img" aria-label="Canva" style="font-size:.8rem;font-weight:800;">Ca</div><span class="software-icon-label">Canva</span></div>
-      </div>
-    </div>
-
-    <div class="reveal" style="display:flex;gap:16px;flex-wrap:wrap;padding-top:8px;">
-      <a href="contact.html" class="btn-yellow">Work With Me ↗</a>
-      <a href="projects.html" style="display:inline-flex;align-items:center;gap:6px;color:var(--yellow);border:1px solid var(--yellow);padding:12px 20px;border-radius:3px;font:.72rem 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;transition:background .22s,color .22s;" onmouseover="this.style.background='var(--yellow)';this.style.color='var(--ink)'" onmouseout="this.style.background='';this.style.color='var(--yellow)'">See My Work →</a>
-    </div>
-  </div>
-</div>
-
+</div><!-- /.sb-sheet -->
+</div><!-- /.sb-page -->
 </main>
 
-<footer class="footer" role="contentinfo">
-  <div class="footer__inner">
-    <div class="footer__top">
-      <div>
-        <a href="../index.html" class="nav__logo" style="margin-bottom:0" aria-label="Spikey Siva homepage">
-          <span class="nav__logo-wordmark">SPIKEY<sup class="nav__logo-reg">®</sup></span>
-          <span class="nav__logo-badge">V3</span>
-        </a>
-        <p class="footer__brand-desc">Graphic Designer &amp; Visual Creator from Chennai, India.</p>
-        <div class="footer__socials" style="display:flex;gap:10px;margin-top:16px;">
-          <a href="https://www.behance.net/spikeysiva" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="Behance"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 1.202.715 1.843 1.865 1.843.736 0 1.224-.368 1.472-1.146h2.37zm-5.401-4.502c.021-1.153-.601-1.887-1.729-1.887-1.064 0-1.75.75-1.826 1.887h3.555zm-13.253 0C6.666 11.714 8 10.571 8 8.5 8 6.342 6.619 5 4.5 5H0v14h4.5c2.1 0 4.03-1.129 4.03-3.6 0-1.414-.69-2.571-2.03-2.9h1.572zM2.5 7H4c.828 0 1.5.671 1.5 1.5S4.828 10 4 10H2.5V7zm0 5H4c1.105 0 2 .672 2 1.5S5.105 15 4 15H2.5v-3z"/></svg></a>
-          <a href="https://www.instagram.com/spikeysiva" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="Instagram"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
-          <a href="https://www.youtube.com/@spikeysiva" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="YouTube"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></a>
-          <a href="https://www.linkedin.com/in/spikeysiva" target="_blank" rel="noopener noreferrer" class="footer__social" aria-label="LinkedIn"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-          <a href="mailto:spikeysiva@gmail.com" class="footer__social" aria-label="Email"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
-        </div>
-      </div>
-      <div>
-        <h3 class="footer__col-title">Pages</h3>
-        <ul class="footer__links" role="list">
-          <li><a href="../index.html" class="footer__link">Home</a></li>
-          <li><a href="about.html" class="footer__link">About</a></li>
-          <li><a href="projects.html" class="footer__link">Projects</a></li>
-          <li><a href="services.html" class="footer__link">Services</a></li>
-          <li><a href="gallery.html" class="footer__link">Gallery</a></li>
-          <li><a href="contact.html" class="footer__link">Contact</a></li>
-          <li><a href="../studio/index.html" class="footer__link" style="color:var(--yellow)">Studio ↗</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="footer__col-title">Services</h3>
-        <ul class="footer__links" role="list">
-          <li><a href="services.html#logo-design" class="footer__link">Logo Design</a></li>
-          <li><a href="services.html#branding" class="footer__link">Branding</a></li>
-          <li><a href="services.html#packaging" class="footer__link">Packaging</a></li>
-          <li><a href="services.html#illustration" class="footer__link">Illustration</a></li>
-          <li><a href="services.html#social-media" class="footer__link">Social Media</a></li>
-          <li><a href="services.html#video-editing" class="footer__link">Video Editing</a></li>
-          <li><a href="services.html#motion-graphics" class="footer__link">Motion Graphics</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="footer__col-title">Contact</h3>
-        <ul class="footer__links" role="list">
-          <li><a href="mailto:spikeysiva@gmail.com" class="footer__link">spikeysiva@gmail.com</a></li>
-          <li><span class="footer__link" style="cursor:default;pointer-events:none;">Chennai, India</span></li>
-          <li><a href="https://www.behance.net/spikeysiva" target="_blank" rel="noopener noreferrer" class="footer__link">Behance</a></li>
-          <li><a href="https://www.instagram.com/spikeysiva" target="_blank" rel="noopener noreferrer" class="footer__link">Instagram</a></li>
-          <li><a href="https://www.youtube.com/@spikeysiva" target="_blank" rel="noopener noreferrer" class="footer__link">YouTube</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <p class="footer__copy">&copy; 2024 <span>Spikey Siva</span>. Designed &amp; built with ♥ in Chennai.</p>
-      <button class="footer__back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">Back to top ↑</button>
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2024 <span>Spikey Siva</span>. Designed &amp; built with ♥ in Chennai.</p>
+      <button class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
     </div>
   </div>
 </footer>
 
 <script src="../js/main.js"></script>
 <script>
-  // Animate skill bars on scroll
+  // Animate skill bars
   var fills = document.querySelectorAll('.skill-fill');
   var skillObs = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){
-        e.target.style.width = e.target.dataset.width + '%';
-        skillObs.unobserve(e.target);
-      }
-    });
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.style.width=e.target.dataset.width+'%'; skillObs.unobserve(e.target); }});
   },{threshold:.4});
   fills.forEach(function(f){skillObs.observe(f)});
+  // FAQ accordion (if present)
+  document.querySelectorAll('.faq-question').forEach(function(q){
+    q.addEventListener('click',function(){var item=q.closest('.faq-item');var isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open')});if(!isOpen)item.classList.add('open');});
+    q.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();q.click();}});
+  });
 </script>
 </body>
 </html>
