@@ -3,8 +3,8 @@
    ═══════════════════════════════════════════════════════ */
 'use strict';
 
-const $ = (s, ctx = document) => ctx.querySelector(s);
-const $$ = (s, ctx = document) => [...ctx.querySelectorAll(s)];
+const $ = (s, ctx = document) => ctx && ctx.querySelector(s);
+const $$ = (s, ctx = document) => ctx ? [...ctx.querySelectorAll(s)] : [];
 const on = (el, ev, fn, opts) => el && el.addEventListener(ev, fn, opts);
 
 /* ── PROJECT DATA ─────────────────────────────────────── */
@@ -203,6 +203,7 @@ $$('.exp-card').forEach(card => {
 /* ── PROJECT CAROUSEL + FILTER ────────────────────────── */
 (function initProjects() {
   const grid = $('#projGrid');
+  if (!grid) return; // not on homepage
   const cards = $$('.proj-card', grid);
   const dotsWrap = $('#carouselDots');
   const COLS = () => window.innerWidth >= 1024 ? 4 : window.innerWidth >= 600 ? 2 : 1;
@@ -303,6 +304,7 @@ $$('.tool-item').forEach(item => {
 /* ── LAB PANELS ───────────────────────────────────────── */
 (function initLab() {
   const row = $('#labRow');
+  if (!row) return; // not on homepage
   const labModal = setupModal('labBackdrop', 'labModal', 'labClose');
 
   on($('#labPrev'), 'click', () => { row.scrollBy({ left: -220, behavior: 'smooth' }); });

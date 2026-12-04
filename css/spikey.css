@@ -953,3 +953,132 @@ button{cursor:pointer;font-family:inherit;border:none}
   .expertise-grid{grid-template-columns:repeat(2,1fr)}
   .hero-title{font-size:clamp(2.4rem,16vw,3.6rem)}
 }
+
+/* ═══════════════════════════════════════════════════════════
+   INTERIOR PAGES — Shared styles for About/Projects/Services
+   Gallery/Contact pages (use same spikey.css)
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Page wrapper ───────────────────────────────────────── */
+.int-page{padding-top:var(--nav-h);min-height:100vh;overflow-x:hidden}
+.int-canvas{
+  background:var(--paper);
+  background-image:var(--grain),
+    linear-gradient(170deg,var(--paper-white) 0%,var(--paper) 40%,var(--paper2) 100%);
+  position:relative;
+  margin:clamp(10px,1.5vw,24px) auto;
+  width:min(var(--max-w),calc(100vw - clamp(28px,4vw,72px)));
+  box-shadow:var(--shadow-paper);
+  padding:clamp(24px,3.5vw,52px) clamp(16px,4vw,56px) clamp(44px,5vw,72px);
+}
+.int-canvas::before{
+  content:'';position:absolute;top:-20px;left:0;right:0;height:24px;
+  background:var(--paper);
+  clip-path:polygon(0 100%,.6% 20%,1.6% 88%,3% 10%,4.5% 82%,6% 6%,7.5% 86%,9% 18%,10.5% 90%,12.5% 16%,14.5% 82%,16.5% 6%,18.5% 86%,20.5% 26%,22.5% 92%,24.5% 10%,26.5% 80%,28.5% 14%,30.5% 90%,32.5% 24%,34.5% 84%,36.5% 8%,38.5% 90%,40.5% 20%,42.5% 82%,44.5% 6%,46.5% 86%,48.5% 24%,50.5% 90%,52.5% 14%,54.5% 80%,56.5% 8%,58.5% 90%,60.5% 24%,62.5% 80%,64.5% 6%,66.5% 86%,68.5% 20%,70.5% 92%,72.5% 10%,74.5% 80%,76.5% 24%,78.5% 94%,80.5% 16%,82.5% 84%,84.5% 8%,86.5% 82%,88.5% 20%,90.5% 92%,92.5% 10%,94.5% 86%,96.5% 20%,98.5% 72%,100% 100%);
+  filter:drop-shadow(0 -4px 7px rgba(0,0,0,.3));pointer-events:none;
+}
+.int-canvas::after{
+  content:'';position:absolute;bottom:-20px;left:0;right:0;height:24px;
+  background:var(--paper2);
+  clip-path:polygon(0 0,1.5% 68%,3.5% 10%,5.5% 84%,7.5% 16%,9.5% 80%,11.5% 4%,13.5% 90%,15.5% 22%,17.5% 80%,19.5% 8%,21.5% 86%,23.5% 18%,25.5% 80%,27.5% 8%,29.5% 90%,31.5% 22%,33.5% 70%,35.5% 4%,37.5% 84%,39.5% 22%,41.5% 80%,43.5% 12%,45.5% 92%,47.5% 22%,49.5% 80%,51.5% 4%,53.5% 86%,55.5% 18%,57.5% 76%,59.5% 8%,61.5% 90%,63.5% 18%,65.5% 80%,67.5% 4%,69.5% 84%,71.5% 22%,73.5% 82%,75.5% 8%,77.5% 90%,79.5% 18%,81.5% 82%,83.5% 8%,85.5% 92%,87.5% 22%,89.5% 74%,91.5% 8%,93.5% 84%,95.5% 18%,97.5% 80%,100% 54%,100% 0);
+  filter:drop-shadow(0 4px 7px rgba(0,0,0,.3));pointer-events:none;
+}
+
+/* ── Page header ────────────────────────────────────────── */
+.page-header{margin-bottom:clamp(24px,3.5vw,44px);position:relative}
+.page-eyebrow{display:inline-flex;align-items:center;gap:5px;background:var(--pink);color:var(--white);font:700 .58rem 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:50px;margin-bottom:12px}
+.page-title{font-family:'Anton',Impact,sans-serif;font-size:clamp(2.2rem,5.5vw,4.5rem);letter-spacing:.01em;line-height:.9;color:var(--ink);margin-bottom:10px}
+.page-title .accent{color:var(--pink);font-style:italic}
+.page-desc{font:.9rem/1.7 'Space Grotesk',sans-serif;color:var(--muted);max-width:520px}
+
+/* ── Interior torn section divider ─────────────────────── */
+.int-divider{height:20px;position:relative;overflow:visible;margin:clamp(20px,3vw,36px) -40px}
+.int-divider::before{content:'';position:absolute;left:-4%;right:-4%;top:0;height:20px;background:var(--paper2);clip-path:polygon(0 0,.5% 55%,2% 5%,3.5% 70%,5% 8%,6.5% 65%,8% 5%,10% 72%,12% 10%,14% 68%,16% 2%,18% 75%,20% 14%,22% 70%,24% 5%,26% 72%,28% 14%,30% 65%,32% 8%,34% 72%,36% 14%,38% 68%,40% 5%,42% 75%,44% 12%,46% 70%,48% 8%,50% 72%,52% 14%,54% 68%,56% 4%,58% 72%,60% 14%,62% 68%,64% 5%,66% 72%,68% 15%,70% 65%,72% 8%,74% 72%,76% 14%,78% 65%,80% 5%,82% 72%,84% 14%,86% 68%,88% 5%,90% 70%,92% 14%,94% 68%,96% 5%,98% 65%,100% 20%,100% 0)}
+
+/* ── About page ─────────────────────────────────────────── */
+.about-hero-grid{display:grid;grid-template-columns:260px 1fr;gap:clamp(20px,3vw,48px);align-items:start}
+.about-portrait-col{position:relative}
+.about-skills-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.about-skills-grid .tool-icon{width:48px;height:48px;border-radius:10px;font:900 1rem 'Anton',Impact,sans-serif;color:white;box-shadow:2px 3px 0 rgba(0,0,0,.28)}
+.stat-row{display:flex;gap:clamp(12px,2vw,24px);flex-wrap:wrap;margin:clamp(16px,2.5vw,28px) 0}
+.stat-box{background:var(--paper2);padding:14px 18px;border-radius:4px;box-shadow:var(--shadow-card);position:relative;text-align:center;min-width:100px}
+.stat-box__num{font-family:'Anton',Impact,sans-serif;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--pink);line-height:1}
+.stat-box__label{font:.7rem 'Space Grotesk',sans-serif;color:var(--muted);margin-top:3px}
+
+/* ── Projects page ──────────────────────────────────────── */
+.proj-page-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,22px);margin-top:clamp(16px,2.5vw,28px)}
+.proj-page-card{background:var(--white);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-card);cursor:pointer;transition:transform var(--tr),box-shadow var(--tr)}
+.proj-page-card:hover{transform:translateY(-5px) rotate(-.2deg);box-shadow:3px 10px 0 rgba(0,0,0,.12),5px 16px 28px rgba(0,0,0,.28)}
+.proj-page-card[hidden]{display:none}
+.proj-page-card__img{aspect-ratio:4/3;overflow:hidden;position:relative}
+.proj-page-card__img img,.proj-page-card__img .proj-ph{width:100%;height:100%;object-fit:cover;display:block}
+.proj-page-card__cat{position:absolute;top:10px;left:10px;background:var(--pink);color:white;font:.58rem 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:50px}
+.proj-page-card__body{padding:12px 14px 14px;display:flex;align-items:center;justify-content:space-between}
+.proj-page-card__title{font:.9rem 'Anton',Impact,sans-serif;letter-spacing:.03em;color:var(--ink)}
+@media(max-width:900px){.proj-page-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.proj-page-grid{grid-template-columns:1fr}}
+
+/* ── Services page ──────────────────────────────────────── */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.8vw,20px);margin-top:clamp(16px,2.5vw,28px)}
+.svc-card{padding:clamp(14px,2vw,22px);border-radius:3px;box-shadow:var(--shadow-card);cursor:pointer;transition:transform var(--tr),box-shadow var(--tr);position:relative;background-image:var(--grain)}
+.svc-card:hover{transform:translateY(-5px) rotate(-.3deg);box-shadow:3px 8px 0 rgba(0,0,0,.14),4px 14px 24px rgba(0,0,0,.2);z-index:2}
+.svc-card__tape{position:absolute;top:-8px;left:50%;transform:translateX(-50%) rotate(-2deg);height:15px;width:52px;border-radius:3px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.2) 2px,transparent 2px,transparent 8px)}
+.svc-card__num{font:.64rem 'DM Mono',monospace;color:var(--muted);letter-spacing:.07em;margin-bottom:6px;display:block}
+.svc-card__icon{font-size:1.6rem;margin-bottom:8px;display:block}
+.svc-card__title{font-family:'Anton',Impact,sans-serif;font-size:1rem;letter-spacing:.03em;color:var(--ink);margin-bottom:5px}
+.svc-card__desc{font:.76rem/1.65 'Space Grotesk',sans-serif;color:#444}
+.svc-cta{text-align:center;margin-top:clamp(24px,3.5vw,44px)}
+@media(max-width:900px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.services-grid{grid-template-columns:1fr}}
+
+/* ── Gallery page ───────────────────────────────────────── */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.8vw,18px);margin-top:clamp(16px,2.5vw,28px)}
+.gal-item{border-radius:10px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow-card);position:relative;transition:transform var(--tr)}
+.gal-item:hover{transform:scale(1.03)}
+.gal-item__thumb{aspect-ratio:4/3;overflow:hidden;position:relative}
+.gal-item__thumb img,.gal-ph{width:100%;height:100%;object-fit:cover;display:block}
+.gal-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.gal-item__overlay{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .22s;display:flex;align-items:center;justify-content:center}
+.gal-item:hover .gal-item__overlay{opacity:1}
+.gal-item__overlay .expand-icon{color:white;font-size:1.8rem}
+.gal-item__label{padding:7px 10px;background:var(--paper-white);font:.8rem 'Space Grotesk',sans-serif;font-weight:700;color:var(--ink)}
+.gal-item__cat{font:.58rem 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-top:2px}
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:2000;display:none;align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lightbox__inner{position:relative;max-width:min(90vw,900px);max-height:90vh}
+.lightbox__img{max-width:100%;max-height:85vh;border-radius:8px;display:block;object-fit:contain}
+.lightbox__close{position:absolute;top:-40px;right:0;background:none;border:none;color:white;font-size:2rem;cursor:pointer;padding:4px}
+.lightbox__prev,.lightbox__next{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);color:white;width:46px;height:46px;border-radius:50%;font-size:1.4rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background var(--tr)}
+.lightbox__prev:hover,.lightbox__next:hover{background:rgba(255,255,255,.25)}
+.lightbox__prev{left:clamp(8px,2vw,24px)}
+.lightbox__next{right:clamp(8px,2vw,24px)}
+.lightbox__caption{text-align:center;color:rgba(255,255,255,.8);margin-top:12px;font:.85rem 'Space Grotesk',sans-serif}
+@media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.gallery-grid{grid-template-columns:1fr}}
+
+/* ── Contact page ───────────────────────────────────────── */
+.contact-page-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,3.5vw,56px);align-items:start}
+.contact-info-col{}
+.contact-channels{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.contact-channel{display:flex;align-items:center;gap:14px;background:var(--paper2);padding:12px 16px;box-shadow:var(--shadow-sm,2px 3px 10px rgba(0,0,0,.12));border-radius:4px;transition:transform var(--tr)}
+.contact-channel:hover{transform:translateX(5px)}
+.contact-channel__icon{width:36px;height:36px;border-radius:8px;background:var(--paper3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-channel__label{font:.62rem 'DM Mono',monospace;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:2px}
+.contact-channel__val{font:.82rem 'Space Grotesk',sans-serif;color:var(--ink);font-weight:600}
+.social-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.social-link{display:flex;align-items:center;gap:7px;background:var(--paper2);border:1.5px solid rgba(0,0,0,.12);padding:8px 14px;border-radius:50px;font:.74rem 'Space Grotesk',sans-serif;font-weight:700;color:var(--ink);transition:background var(--tr),transform var(--tr)}
+.social-link:hover{background:var(--ink);color:var(--white);transform:translateY(-2px)}
+.contact-form-card{background:var(--paper-white);padding:clamp(20px,3vw,36px);box-shadow:var(--shadow-card);position:relative;background-image:var(--grain)}
+.contact-form-card::before{content:'';position:absolute;top:-9px;left:40px;width:80px;height:16px;background:var(--tape-y);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0,rgba(255,255,255,.18) 2px,transparent 2px,transparent 8px);border-radius:2px}
+.cf-submit-note{font:.7rem 'Space Grotesk',sans-serif;color:var(--muted);margin-top:8px;font-style:italic}
+@media(max-width:768px){.contact-page-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.about-hero-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.about-skills-grid{grid-template-columns:repeat(5,1fr)}}
+
+/* ── Interior punch holes ───────────────────────────────── */
+.int-holes{position:absolute;left:clamp(6px,1.5vw,18px);top:60px;display:flex;flex-direction:column;gap:clamp(28px,5vh,52px);pointer-events:none}
+.int-holes span{display:block;width:clamp(12px,1.6vw,20px);height:clamp(12px,1.6vw,20px);border-radius:50%;background:var(--canvas);border:2px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 3px rgba(0,0,0,.8)}
+
+/* ── Interior nav (same as homepage but import-friendly) ── */
+.int-page .site-nav{position:fixed}
