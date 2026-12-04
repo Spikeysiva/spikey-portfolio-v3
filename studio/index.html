@@ -13,6 +13,7 @@
     html,body{height:100%;overflow:hidden;margin:0;padding:0;background:#090909}
     .studio-shell{height:100dvh;position:fixed;inset:0}
     #studio-canvas{touch-action:none;display:block}
+    #brush-cursor-preview{position:fixed;left:0;top:0;display:none;pointer-events:none;z-index:9999;border:1px solid #f5d400;border-radius:50%;transform:translate(-50%,-50%);background:rgba(245,212,0,.07);box-shadow:0 0 0 1px rgba(0,0,0,.55)}
     /* selection handles */
     .sel-handle{position:absolute;width:10px;height:10px;background:#F5D400;border:1.5px solid #090909;border-radius:2px;pointer-events:all;z-index:50}
     .sel-box{position:absolute;border:2px solid #F5D400;pointer-events:none;z-index:49;box-sizing:border-box}
@@ -98,6 +99,7 @@
       role="img" aria-label="Design canvas">
       Canvas not supported.
     </canvas>
+    <div id="brush-cursor-preview" aria-hidden="true"></div>
     <div class="studio-zoom-info" id="studio-zoom-info" aria-live="polite">100%</div>
   </main>
 
@@ -126,6 +128,11 @@
           <span class="sp-label">Opacity</span>
           <input type="range" id="tool-opacity" class="sp-range" min="1" max="100" value="100" aria-label="Opacity">
           <input type="number" class="sp-input" id="tool-opacity-num" value="100" min="1" max="100" style="width:44px" aria-label="Opacity value">
+        </div>
+        <div class="sp-row" id="brush-hardness-row">
+          <span class="sp-label">Hardness</span>
+          <input type="range" id="brush-hardness" class="sp-range" min="0" max="100" value="100" aria-label="Brush edge hardness">
+          <input type="number" class="sp-input" id="brush-hardness-num" value="100" min="0" max="100" style="width:44px" aria-label="Hardness value">
         </div>
         <div class="sp-row" id="fill-row" style="display:none">
           <span class="sp-label">Fill</span>
@@ -296,6 +303,7 @@ const tool = {
   fillColor: '#F5D400',
   size:      8,
   opacity:   1,
+  hardness:  100,
   filled:    true,
   textFont:  "'Space Grotesk', sans-serif",
   textSize:  48,
@@ -578,6 +586,9 @@ function onPointerDown(e) {
     offCtx.strokeStyle = tool.active === 'eraser' ? 'rgba(0,0,0,0)' : tool.color;
     offCtx.lineWidth = tool.size;
     offCtx.lineCap = 'round'; offCtx.lineJoin = 'round';
+    offCtx.globalAlpha = tool.opacity;
+    offCtx.shadowBlur = (100 - tool.hardness) / 100 * tool.size * 0.6;
+    offCtx.shadowColor = tool.active === 'eraser' ? 'rgba(0,0,0,1)' : tool.color;
     if (tool.active === 'eraser') offCtx.globalCompositeOperation = 'destination-out';
     offCtx.beginPath();
     offCtx.moveTo(p.x, p.y);
@@ -591,9 +602,26 @@ function onPointerDown(e) {
            startX: p.x, startY: p.y };
 }
 
+function updateBrushCursor(e) {
+  const preview = document.getElementById('brush-cursor-preview');
+  const visible = tool.active === 'brush' || tool.active === 'eraser';
+  if (!visible || e.touches) { preview.style.display = 'none'; return; }
+  preview.style.display = 'block';
+  preview.style.left = e.clientX + 'px';
+  preview.style.top = e.clientY + 'px';
+  const diameter = Math.max(2, tool.size * zoom);
+  preview.style.width = diameter + 'px';
+  preview.style.height = diameter + 'px';
+  preview.style.borderColor = tool.active === 'eraser' ? '#f5f5f5' : tool.color;
+  preview.style.background = tool.active === 'eraser' ? 'rgba(255,255,255,.06)' : 'rgba(245,212,0,.06)';
+}
+canvas.addEventListener('mouseenter', e => updateBrushCursor(e));
+canvas.addEventListener('mouseleave', () => { document.getElementById('brush-cursor-preview').style.display = 'none'; });
+
 function onPointerMove(e) {
   const p = getCanvasPos(e);
   updateStatusCursor(p);
+  updateBrushCursor(e);
   if (!drag) return;
 
   if (drag.mode === 'draw') {
@@ -991,7 +1019,8 @@ document.querySelectorAll('.studio-tool').forEach(btn => {
     tool.active = btn.dataset.tool;
     const cursors = {select:'default',brush:'crosshair',eraser:'cell',
                      text:'text',rect:'crosshair',ellipse:'crosshair',line:'crosshair'};
-    canvas.style.cursor = cursors[tool.active] || 'crosshair';
+    canvas.style.cursor = (tool.active === 'brush' || tool.active === 'eraser') ? 'none' : (cursors[tool.active] || 'crosshair');
+    if (tool.active !== 'brush' && tool.active !== 'eraser') document.getElementById('brush-cursor-preview').style.display = 'none';
     document.getElementById('status-tool').textContent = btn.querySelector('span').textContent;
     // Show/hide context panels
     document.getElementById('fill-row').style.display =
@@ -1013,10 +1042,20 @@ function syncPair(rangeId, numberId, setter) {
   range.addEventListener('input', () => { num.value = range.value; setter(parseFloat(range.value)); });
   num.addEventListener('input',   () => { range.value = num.value; setter(parseFloat(num.value)); });
 }
-syncPair('tool-size',    'tool-size-num',    v => { tool.size = v; });
+syncPair('tool-size',    'tool-size-num',    v => { tool.size = v; updateBrushCursorFromState(); });
+syncPair('brush-hardness','brush-hardness-num',v => { tool.hardness = Math.max(0,Math.min(100,v)); });
 syncPair('tool-opacity', 'tool-opacity-num', v => { tool.opacity = v / 100; });
 syncPair('text-size',    'text-size-num',    v => { tool.textSize = v; });
-document.getElementById('tool-color').addEventListener('input',  e => { tool.color = e.target.value; });
+function updateBrushCursorFromState() {
+  const preview = document.getElementById('brush-cursor-preview');
+  if (preview.style.display === 'block') {
+    const diameter = Math.max(2, tool.size * zoom);
+    preview.style.width = diameter + 'px';
+    preview.style.height = diameter + 'px';
+    preview.style.borderColor = tool.active === 'eraser' ? '#f5f5f5' : tool.color;
+  }
+}
+document.getElementById('tool-color').addEventListener('input', e => { tool.color = e.target.value; updateBrushCursorFromState(); });
 document.getElementById('fill-color').addEventListener('input',  e => { tool.fillColor = e.target.value; });
 document.getElementById('shape-filled').addEventListener('change',e=>{ tool.filled = e.target.checked; });
 document.getElementById('text-font').addEventListener('change', e=>{ tool.textFont = e.target.value; });
@@ -1267,8 +1306,9 @@ function updateStatusCursor(p) {
   renderLayerList();
   document.getElementById('fill-row').style.display   = 'none';
   document.getElementById('text-options').style.display = 'none';
+  document.getElementById('brush-hardness-row').style.display = 'flex';
   document.getElementById('sel-props').style.display    = 'none';
-  console.log('SPIKEY Creative Studio v3 — Phase 11 Text Editing ✓');
+  console.log('SPIKEY Creative Studio v3 — Phase 12 Brush Controls ✓');
 })();
 
 </script>
