@@ -110,10 +110,18 @@ jobs:
             const shapes = await page.locator('.layer-item').count();
             if (shapes !== 1) throw new Error('Rectangle tool did not create one layer; found ' + shapes);
 
-            await page.evaluate(() => { window.prompt = () => 'QA heading'; });
+            let promptCalled = false;
+            await page.evaluate(() => {
+              window.__qaPromptCalled = false;
+              window.prompt = () => { window.__qaPromptCalled = true; return 'QA heading'; };
+            });
             await page.locator('[data-tool="text"]').click();
-            await page.mouse.click(box.x + box.width * 0.35, box.y + box.height * 0.65);
-            await page.waitForFunction(() => document.querySelectorAll('.layer-item').length === 2, { timeout: 3000 });
+            const canvasBox = await page.locator('#studio-canvas').boundingBox();
+            await page.locator('#studio-canvas').click({
+              position: { x: Math.round(canvasBox.width * 0.35), y: Math.round(canvasBox.height * 0.65) }
+            });
+            await page.waitForFunction(() => window.__qaPromptCalled === true);
+            await page.waitForFunction(() => document.querySelectorAll('.layer-item').length === 2);
             const layers = await page.locator('.layer-item').count();
             if (layers !== 2) throw new Error('Text tool did not create a second layer; found ' + layers);
             if (errors.length) throw new Error('Uncaught browser errors: ' + errors.join(' | '));
