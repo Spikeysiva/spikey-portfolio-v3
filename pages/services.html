@@ -23,6 +23,7 @@
       <li><a href="services.html" class="nav__link active" aria-current="page">Services</a></li>
       <li><a href="gallery.html" class="nav__link">Gallery</a></li>
       <li><a href="contact.html" class="nav__link">Contact</a></li>
+      <li><a href="../studio/index.html" class="nav__link nav__link--studio">Studio ↗</a></li>
     </ul>
     <div class="nav__actions">
       <button class="nav__search" aria-label="Search site"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
@@ -39,6 +40,7 @@
     <li><a href="services.html" class="nav__mobile-link active" aria-current="page">Services</a></li>
     <li><a href="gallery.html" class="nav__mobile-link">Gallery</a></li>
     <li><a href="contact.html" class="nav__mobile-link">Contact</a></li>
+    <li><a href="../studio/index.html" class="nav__mobile-link nav__mobile-link--studio">Creative Studio ↗</a></li>
   </ul>
   <a href="contact.html" class="nav__mobile-cta">Let's Talk →</a>
 </div>
@@ -51,119 +53,116 @@
 </div>
 
 <div class="services-wrap">
+  <div class="services-full-grid">
 
-  <div class="service-card-ext reveal" id="graphic-design">
-    <div>
-      <div style="font:.68rem 'DM Mono',monospace;color:var(--pink)">01 / GRAPHIC DESIGN</div>
-      <h2 class="service-ext-title" style="font:2.2rem 'Bebas Neue',sans-serif;color:var(--white);margin:12px 0;">Graphic Design</h2>
-      <p class="service-ext-short">Eye-catching graphics for every touchpoint — posters, banners, social graphics, presentations and print. Every pixel purposeful.</p>
+    <div class="service-card-full reveal" id="logo-design">
+      <span class="service-card-full__num">01 / LOGO DESIGN</span>
+      <div class="service-card-full__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+      <h3 class="service-card-full__title">Logo Design</h3>
+      <p class="service-card-full__desc">Distinctive logo marks that express a brand's character — wordmarks, lettermarks, icons and combination marks.</p>
+      <div class="service-card-full__tags"><span class="service-tag">Wordmark</span><span class="service-tag">Emblem</span><span class="service-tag">Icon Mark</span></div>
     </div>
-    <div>
-      <h4 style="font:.7rem 'DM Mono',monospace;color:var(--yellow);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;">What's Included</h4>
-      <ul class="service-ext-list">
-        <li>Poster &amp; Flyer Design</li><li>Social Media Graphics</li><li>Banner Design</li>
-        <li>Presentation Design</li><li>Digital Ad Creatives</li><li>Infographic Design</li>
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px;">
-        <span class="service-tag">Photoshop</span><span class="service-tag">Illustrator</span><span class="service-tag">Canva</span><span class="service-tag">Figma</span>
-      </div>
-      <a href="contact.html?service=graphic-design" class="service-ext-cta">Get a Quote ↗</a>
+
+    <div class="service-card-full reveal" id="branding" style="transition-delay:.06s">
+      <span class="service-card-full__num">02 / BRANDING</span>
+      <div class="service-card-full__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <h3 class="service-card-full__title">Branding</h3>
+      <p class="service-card-full__desc">Complete brand identity systems — colour palette, typography, guidelines and visual language across all touchpoints.</p>
+      <div class="service-card-full__tags"><span class="service-tag">Brand Guide</span><span class="service-tag">Typography</span><span class="service-tag">Colour System</span></div>
     </div>
+
+    <div class="service-card-full reveal" id="business-cards" style="transition-delay:.12s">
+      <span class="service-card-full__num">03 / BUSINESS CARDS</span>
+      <div class="service-card-full__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="6" y1="15" x2="8" y2="15"/></svg></div>
+      <h3 class="service-card-full__title">Business Cards</h3>
+      <p class="service-card-full__desc">Premium business card designs — single and double-sided, spot UV, foil and special finish concepts.</p>
+      <div class="service-card-full__tags"><span class="service-tag">Print Ready</span><span class="service-tag">Special Finishes</span></div>
+    </div>
+
+    <div class="service-card-full reveal" id="brochures" style="transition-delay:.06s">
+      <span class="service-card-full__num">04 / BROCHURES</span>
+      <div class="service-card-full__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="1"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg></div>
+      <h3 class="service-card-full__title">Brochures</h3>
+      <p class="service-card-full__desc">Bi-fold, tri-fold and multi-page brochure layouts that communicate clearly and look extraordinary in print and digital.</p>
+      <div class="service-card-full__tags"><span class="service-tag">Tri-fold</span><span class="service-tag">Bi-fold</span><span class="service-tag">Digital PDF</span></div>
+    </div>
+
+    <div class="service-card-full reveal" id="pamphlets" style="transition-delay:.12s">
+      <span class="service-card-full__num">05 / PAMPHLETS</span>
+      <div class="service-card-full__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <h3 class="service-card-full__title">Pamphlets</h3>
+      <p class="service-card-full__desc">Single-sheet informational pamphlets designed for maximum impact at minimum size — events, campaigns and announcements.</p>
+      <div class="service-card-full__tags"><span class="service-tag">A4 / A5</span><span class="service-tag">Events</span><span class="service-tag">Announcements</span></div>
+    </div>
+
+    <div class="service-card-full reveal" id="catalogues" style="transition-delay:.18s">
+      <span class="service-card-full__num">06 / CATALOGUES</span>
+      <div class="service-card-full__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
+      <h3 class="service-card-full__title">Catalogues</h3>
+      <p class="service-card-full__desc">Product and service catalogues with clean grid layouts, editorial photography framing and consistent brand application.</p>
+      <div class="service-card-full__tags"><span class="service-tag">Product Catalogue</span><span class="service-tag">Lookbook</span></div>
+    </div>
+
+    <div class="service-card-full reveal" id="packaging">
+      <span class="service-card-full__num">07 / PACKAGING</span>
+      <div class="service-card-full__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+      <h3 class="service-card-full__title">Packaging Design</h3>
+      <p class="service-card-full__desc">Bold product packaging — boxes, bags, labels, pouches. Die-line creation and print-ready files for real production.</p>
+      <div class="service-card-full__tags"><span class="service-tag">Box Design</span><span class="service-tag">Labels</span><span class="service-tag">Dieline</span></div>
+    </div>
+
+    <div class="service-card-full reveal" id="product-design" style="transition-delay:.06s">
+      <span class="service-card-full__num">08 / PRODUCT DESIGN</span>
+      <div class="service-card-full__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M4.93 19.07l1.41-1.41M19.07 19.07l-1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></div>
+      <h3 class="service-card-full__title">Product Design</h3>
+      <p class="service-card-full__desc">Visual product identity — 3D mockups, product presentation renders, lifestyle compositions and commercial photography direction.</p>
+      <div class="service-card-full__tags"><span class="service-tag">3D Mockups</span><span class="service-tag">Renders</span><span class="service-tag">Presentation</span></div>
+    </div>
+
+    <div class="service-card-full reveal" id="illustration" style="transition-delay:.12s">
+      <span class="service-card-full__num">09 / ILLUSTRATION</span>
+      <div class="service-card-full__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+      <h3 class="service-card-full__title">Illustration</h3>
+      <p class="service-card-full__desc">Custom hand-crafted digital illustrations — editorial, character, conceptual and decorative — for print and digital use.</p>
+      <div class="service-card-full__tags"><span class="service-tag">Digital Art</span><span class="service-tag">Editorial</span><span class="service-tag">Character</span></div>
+    </div>
+
+    <div class="service-card-full reveal" id="social-media">
+      <span class="service-card-full__num">10 / SOCIAL MEDIA</span>
+      <div class="service-card-full__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <h3 class="service-card-full__title">Social Media Design</h3>
+      <p class="service-card-full__desc">Scroll-stopping carousels, story templates, thumbnails and feed graphics that build a recognisable presence across platforms.</p>
+      <div class="service-card-full__tags"><span class="service-tag">Instagram</span><span class="service-tag">Thumbnails</span><span class="service-tag">Carousels</span></div>
+    </div>
+
+    <div class="service-card-full reveal" id="video-editing" style="transition-delay:.06s">
+      <span class="service-card-full__num">11 / VIDEO EDITING</span>
+      <div class="service-card-full__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+      <h3 class="service-card-full__title">Video Editing</h3>
+      <p class="service-card-full__desc">Professional editing — YouTube long-form, Reels, TikTok, promotional content, colour grading, sound design and motion titles.</p>
+      <div class="service-card-full__tags"><span class="service-tag">YouTube</span><span class="service-tag">Reels</span><span class="service-tag">Colour Grading</span></div>
+    </div>
+
+    <div class="service-card-full reveal" id="2d-animation" style="transition-delay:.12s">
+      <span class="service-card-full__num">12 / 2D ANIMATION</span>
+      <div class="service-card-full__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></div>
+      <h3 class="service-card-full__title">2D Animation</h3>
+      <p class="service-card-full__desc">Engaging frame-by-frame and keyframe 2D animations — explainers, character animations, animated stickers and social content.</p>
+      <div class="service-card-full__tags"><span class="service-tag">Explainer</span><span class="service-tag">Character</span><span class="service-tag">Stickers</span></div>
+    </div>
+
+    <div class="service-card-full reveal" id="motion-graphics" style="transition-delay:.18s">
+      <span class="service-card-full__num">13 / MOTION GRAPHICS</span>
+      <div class="service-card-full__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+      <h3 class="service-card-full__title">Motion Graphics</h3>
+      <p class="service-card-full__desc">Dynamic After Effects compositions — logo reveals, kinetic typography, animated lower thirds and broadcast-quality motion design.</p>
+      <div class="service-card-full__tags"><span class="service-tag">Logo Animation</span><span class="service-tag">AE Templates</span><span class="service-tag">Kinetic Type</span></div>
+    </div>
+
   </div>
 
-  <div class="service-card-ext reveal" id="video-editing">
-    <div>
-      <div style="font:.68rem 'DM Mono',monospace;color:var(--pink)">02 / VIDEO EDITING</div>
-      <h2 class="service-ext-title" style="font:2.2rem 'Bebas Neue',sans-serif;color:var(--white);margin:12px 0;">Video Editing</h2>
-      <p class="service-ext-short">Professional video editing that keeps viewers watching — clean cuts, colour grading, sound design and motion titles.</p>
-    </div>
-    <div>
-      <h4 style="font:.7rem 'DM Mono',monospace;color:var(--yellow);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;">What's Included</h4>
-      <ul class="service-ext-list">
-        <li>YouTube Long-Form Videos</li><li>Instagram Reels / TikToks</li><li>Promo &amp; Commercial Videos</li>
-        <li>Colour Grading</li><li>Sound Design &amp; Mixing</li><li>Motion Text &amp; Titles</li>
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px;">
-        <span class="service-tag">Premiere Pro</span><span class="service-tag">DaVinci Resolve</span><span class="service-tag">CapCut</span>
-      </div>
-      <a href="contact.html?service=video-editing" class="service-ext-cta">Get a Quote ↗</a>
-    </div>
-  </div>
-
-  <div class="service-card-ext reveal" id="motion-graphics">
-    <div>
-      <div style="font:.68rem 'DM Mono',monospace;color:var(--pink)">03 / MOTION GRAPHICS</div>
-      <h2 class="service-ext-title" style="font:2.2rem 'Bebas Neue',sans-serif;color:var(--white);margin:12px 0;">Motion Graphics</h2>
-      <p class="service-ext-short">Dynamic animations that bring your brand to life — logo reveals, kinetic typography, animated social posts.</p>
-    </div>
-    <div>
-      <h4 style="font:.7rem 'DM Mono',monospace;color:var(--yellow);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;">What's Included</h4>
-      <ul class="service-ext-list">
-        <li>Logo Reveal Animations</li><li>Kinetic Typography</li><li>Animated Lower Thirds</li>
-        <li>Intro &amp; Outro Animations</li><li>Animated Social Posts</li><li>Explainer Animations</li>
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px;">
-        <span class="service-tag">After Effects</span><span class="service-tag">Premiere Pro</span>
-      </div>
-      <a href="contact.html?service=motion-graphics" class="service-ext-cta">Get a Quote ↗</a>
-    </div>
-  </div>
-
-  <div class="service-card-ext reveal" id="brand-identity">
-    <div>
-      <div style="font:.68rem 'DM Mono',monospace;color:var(--pink)">04 / BRAND IDENTITY</div>
-      <h2 class="service-ext-title" style="font:2.2rem 'Bebas Neue',sans-serif;color:var(--white);margin:12px 0;">Brand Identity</h2>
-      <p class="service-ext-short">Complete brand systems from logo concept to full brand guidelines — visual language built to last.</p>
-    </div>
-    <div>
-      <h4 style="font:.7rem 'DM Mono',monospace;color:var(--yellow);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;">What's Included</h4>
-      <ul class="service-ext-list">
-        <li>Logo Design (3 concepts)</li><li>Color Palette System</li><li>Typography System</li>
-        <li>Brand Guidelines PDF</li><li>Business Card Design</li><li>Social Media Kit</li>
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px;">
-        <span class="service-tag">Illustrator</span><span class="service-tag">Photoshop</span><span class="service-tag">Figma</span>
-      </div>
-      <a href="contact.html?service=brand-identity" class="service-ext-cta">Get a Quote ↗</a>
-    </div>
-  </div>
-
-  <div class="service-card-ext reveal" id="social-media">
-    <div>
-      <div style="font:.68rem 'DM Mono',monospace;color:var(--pink)">05 / SOCIAL MEDIA</div>
-      <h2 class="service-ext-title" style="font:2.2rem 'Bebas Neue',sans-serif;color:var(--white);margin:12px 0;">Social Media Design</h2>
-      <p class="service-ext-short">Content that earns the scroll-stop — carousels, stories, thumbnails and feed graphics.</p>
-    </div>
-    <div>
-      <h4 style="font:.7rem 'DM Mono',monospace;color:var(--yellow);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;">What's Included</h4>
-      <ul class="service-ext-list">
-        <li>Instagram Post Design</li><li>Carousel Post Design</li><li>Story Templates</li>
-        <li>YouTube Thumbnails</li><li>LinkedIn Graphics</li><li>Facebook Cover Photos</li>
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px;">
-        <span class="service-tag">Instagram</span><span class="service-tag">LinkedIn</span><span class="service-tag">YouTube</span>
-      </div>
-      <a href="contact.html?service=social-media" class="service-ext-cta">Get a Quote ↗</a>
-    </div>
-  </div>
-
-  <div class="service-card-ext reveal" id="packaging">
-    <div>
-      <div style="font:.68rem 'DM Mono',monospace;color:var(--pink)">06 / PACKAGING</div>
-      <h2 class="service-ext-title" style="font:2.2rem 'Bebas Neue',sans-serif;color:var(--white);margin:12px 0;">Packaging Design</h2>
-      <p class="service-ext-short">Packaging that gets picked off the shelf — die-cut layouts, vibrant labels and print-ready files built for real-world production.</p>
-    </div>
-    <div>
-      <h4 style="font:.7rem 'DM Mono',monospace;color:var(--yellow);letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;">What's Included</h4>
-      <ul class="service-ext-list">
-        <li>Box &amp; Carton Design</li><li>Label &amp; Sticker Design</li><li>Bag &amp; Pouch Design</li>
-        <li>Dieline Creation</li><li>Print-Ready Files</li><li>Mockup Presentation</li>
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px;">
-        <span class="service-tag">Illustrator</span><span class="service-tag">Photoshop</span><span class="service-tag">InDesign</span>
-      </div>
-      <a href="contact.html?service=packaging" class="service-ext-cta">Get a Quote ↗</a>
-    </div>
+  <div style="text-align:center;margin-top:48px;">
+    <a href="contact.html" class="btn-yellow" style="font-size:.88rem;padding:14px 32px;">Start a Project ↗</a>
   </div>
 
 </div>
