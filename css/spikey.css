@@ -1082,3 +1082,24 @@ button{cursor:pointer;font-family:inherit;border:none}
 
 /* ── Interior nav (same as homepage but import-friendly) ── */
 .int-page .site-nav{position:fixed}
+
+
+/* ── Gallery art direction: curated scrapbook archive ───── */
+.gallery-intro-note{display:flex;align-items:center;gap:14px;padding:13px 16px;margin:0 0 20px;background:var(--paper2);border:1px dashed rgba(30,25,18,.28);box-shadow:2px 3px 0 rgba(0,0,0,.08);transform:rotate(-.25deg)}
+.gallery-intro-note>span:first-child{font-size:1.5rem;color:var(--pink);flex:0 0 auto}
+.gallery-intro-note p{font:.78rem/1.55 'Space Grotesk',sans-serif;color:var(--muted);margin:0;flex:1}
+.gallery-intro-note strong{font:700 .66rem 'DM Mono',monospace;letter-spacing:.1em;color:var(--ink)}
+.gallery-count{font:.58rem 'DM Mono',monospace;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.gallery-grid{align-items:start;gap:clamp(14px,2vw,24px)}
+.gal-item{border:7px solid var(--paper-white);border-bottom-width:24px;border-radius:2px;background:var(--paper-white);box-shadow:2px 4px 0 rgba(0,0,0,.12),4px 10px 20px rgba(0,0,0,.14);transform:rotate(var(--tilt,0deg));transition:transform .28s ease,box-shadow .28s ease}
+.gal-item:nth-child(3n+1){--tilt:-1deg}
+.gal-item:nth-child(3n+2){--tilt:.7deg}
+.gal-item:nth-child(3n){--tilt:-.45deg}
+.gal-item:hover,.gal-item:focus-visible{transform:translateY(-7px) rotate(0deg) scale(1.015);box-shadow:4px 12px 0 rgba(0,0,0,.1),8px 18px 28px rgba(0,0,0,.2);outline:2px solid var(--pink);outline-offset:4px;z-index:2}
+.gal-item__thumb{aspect-ratio:4/3;background:#1a1714}
+.gal-item__label{padding:10px 5px 0;background:var(--paper-white);font:.84rem 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.gal-item__cat{font:.57rem 'DM Mono',monospace;letter-spacing:.09em}
+.gal-item:nth-child(4n+1)::before,.gal-item:nth-child(4n+3)::before{content:'';position:absolute;z-index:3;top:-10px;left:calc(50% - 34px);width:68px;height:17px;background:var(--tape-y);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.gal-item__overlay{background:rgba(17,15,13,.46);backdrop-filter:blur(2px)}
+.gal-item__overlay .expand-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.7);border-radius:50%;font-size:2rem}
+@media(max-width:640px){.gallery-intro-note{align-items:flex-start}.gallery-count{display:none}.gal-item{border-width:5px;border-bottom-width:19px}.gal-item__label{font-size:.78rem}}
