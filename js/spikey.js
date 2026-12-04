@@ -79,7 +79,21 @@ window.spkToast = showToast;
   }
   on(burger, 'click', () => drawer.classList.contains('open') ? closeDrawer() : openDrawer());
   on(closeBtn, 'click', closeDrawer);
-  on(document, 'keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer(); });
+  on(document, 'keydown', e => {
+    if (!drawer.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); return; }
+    if (e.key === 'Tab') {
+      const focusable = $('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', drawer)
+        .filter(el => el.getClientRects().length);
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !drawer.contains(document.activeElement))) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !drawer.contains(document.activeElement))) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
 
   // Nav scroll shadow
   on(window, 'scroll', () => nav.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
