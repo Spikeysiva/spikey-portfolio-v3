@@ -414,11 +414,18 @@ button{cursor:pointer;font-family:inherit;border:none}
 /* ── S1. Layout grid ────────────────────────────────────── */
 .hero-grid{
   display:grid;
-  grid-template-columns:260px 1fr 300px;
+  grid-template-columns:minmax(210px,260px) minmax(0,1fr) minmax(250px,300px);
+  grid-template-rows:auto auto;
   gap:clamp(14px,2.5vw,32px);
   padding:clamp(24px,3.5vw,44px) clamp(16px,3.5vw,48px);
   align-items:start;
 }
+.profile-col{grid-column:1;grid-row:1 / span 2}
+.hero-col{grid-column:2;grid-row:1;min-width:0}
+.contact-col{grid-column:3;grid-row:1;min-width:0}
+.hero-grid>.section--expertise{grid-column:2 / 4;grid-row:2;min-width:0;order:initial}
+.hero-grid>.section--expertise .expertise-section{padding:clamp(12px,1.8vw,22px) 0 clamp(8px,1.2vw,14px)}
+
 
 /* ── S1a. Portrait column ───────────────────────────────── */
 .profile-col{display:flex;flex-direction:column;gap:18px;padding-top:16px}
@@ -918,10 +925,12 @@ button{cursor:pointer;font-family:inherit;border:none}
   .tools-grid{grid-template-columns:repeat(5,1fr)}
 }
 @media(max-width:768px){
-  .hero-grid{grid-template-columns:1fr;gap:16px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:16px}
+  .hero-grid>.profile-col,.hero-grid>.hero-col,.hero-grid>.contact-col,.hero-grid>.section--expertise{grid-column:1;grid-row:auto}
   .contact-col{order:-1}
-  .profile-col{order:3}
   .hero-col{order:1}
+  .hero-grid>.section--expertise{order:2}
+  .profile-col{order:3}
   .expertise-grid{grid-template-columns:repeat(3,1fr)}
   .expertise-collage-center{grid-column:1/3;grid-row:1/2}
   .proj-carousel{grid-template-columns:repeat(2,1fr)}
