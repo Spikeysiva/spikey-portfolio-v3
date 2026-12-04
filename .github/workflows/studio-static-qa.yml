@@ -1,0 +1,64 @@
+name: Studio static QA
+
+on:
+  pull_request:
+    paths:
+      - "studio/**"
+      - "css/studio.css"
+      - ".github/workflows/studio-static-qa.yml"
+  push:
+    branches:
+      - main
+      - feat/studio-clean-integration
+    paths:
+      - "studio/**"
+      - "css/studio.css"
+      - ".github/workflows/studio-static-qa.yml"
+
+jobs:
+  static-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate Studio HTML references and JavaScript syntax
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const os = require('node:os');
+          const { spawnSync } = require('node:child_process');
+
+          const htmlPath = path.join('studio', 'index.html');
+          const html = fs.readFileSync(htmlPath, 'utf8');
+          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(m => m[1]);
+          const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
+          if (duplicates.length) throw new Error('Duplicate IDs: ' + [...new Set(duplicates)].join(', '));
+
+          const refs = [...html.matchAll(/getElementById\\(['"]([^'"]+)['"]\\)/g)].map(m => m[1]);
+          const missing = [...new Set(refs.filter(id => !ids.includes(id)))];
+          if (missing.length) throw new Error('Missing DOM IDs: ' + missing.join(', '));
+
+          const stylesheet = path.resolve('studio', '../css/studio.css');
+          if (!fs.existsSync(stylesheet)) throw new Error('Studio stylesheet missing: ' + stylesheet);
+
+          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+            .map(m => m[1]).filter(s => s.trim());
+          if (!scripts.length) throw new Error('No inline Studio JavaScript found');
+
+          const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'spikey-studio-'));
+          for (let i = 0; i < scripts.length; i++) {
+            const file = path.join(dir, 'inline-' + i + '.js');
+            fs.writeFileSync(file, scripts[i]);
+            const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
+            if (result.status !== 0) {
+              process.stderr.write(result.stderr || result.stdout);
+              process.exit(result.status || 1);
+            }
+          }
+          console.log('Studio static QA passed: unique IDs, DOM references, stylesheet path, and ' + scripts.length + ' inline script(s).');
+          NODE
