@@ -1,75 +1,76 @@
 /**
- * Screenshot capture script for SPIKEY V3
- * Uses playwright from playwright/mcp node_modules
+ * Portable Playwright screenshot capture for SPIKEY V3.
+ *
+ * Usage:
+ *   npm install --save-dev playwright
+ *   npx playwright install chromium
+ *   # In another terminal, serve the repo root:
+ *   python -m http.server 3000
+ *   # Then:
+ *   node artifacts/screenshots/capture.js
+ *
+ * Override the local site URL with BASE_URL if needed.
  */
-const playwright = require('/root/.nvm/versions/node/v22.23.4/lib/node_modules/@playwright/mcp/node_modules/playwright');
-const fs = require('fs');
-const path = require('path');
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const path = require('node:path');
 
-const HTML_FILE = '/projects/sandbox/.kiro/artifacts/screenshots/fast-track-preview.html';
-const OUT_DIR   = '/projects/sandbox/spikey-portfolio-v3/artifacts/screenshots';
-
+const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:3000';
+const OUT_DIR = __dirname;
 const VIEWPORTS = [
-  { name: 'desktop-1920x1080', width: 1920, height: 1080 },
-  { name: 'desktop-1440x900',  width: 1440, height: 900  },
-  { name: 'mobile-390x844',    width: 390,  height: 844  },
-  { name: 'mobile-375x812',    width: 375,  height: 812  },
+  { name: 'desktop-1920x1080', width: 1920, height: 1080, fullPage: true },
+  { name: 'desktop-1440x900', width: 1440, height: 900, fullPage: true },
+  { name: 'mobile-390x844', width: 390, height: 844, fullPage: true },
+  { name: 'mobile-375x812', width: 375, height: 812, fullPage: false },
 ];
 
 async function main() {
-  const html = fs.readFileSync(HTML_FILE, 'utf8');
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  const browser = await chromium.launch({ headless: true });
 
-  const browser = await playwright.chromium.launch({
-    executablePath: '/inner_container/opt/playwright/chromium-1232/chrome-linux64/chrome',
-    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--single-process'],
-  });
+  try {
+    for (const vp of VIEWPORTS) {
+      const page = await browser.newPage({
+        viewport: { width: vp.width, height: vp.height },
+        deviceScaleFactor: 1,
+      });
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
 
-  for (const vp of VIEWPORTS) {
-    console.log(`\n── ${vp.name} ──`);
-    const context = await browser.newContext({
-      viewport: { width: vp.width, height: vp.height },
-      deviceScaleFactor: 1,
-    });
-    const page = await context.newPage();
-    await page.setContent(html, { waitUntil: 'domcontentloaded', timeout: 20000 });
-    await page.waitForTimeout(600);
+      const response = await page.goto(BASE_URL, { waitUntil: 'networkidle', timeout: 30000 });
+      if (!response || !response.ok()) {
+        throw new Error(`Unable to load ${BASE_URL} (${response ? response.status() : 'no response'})`);
+      }
 
-    // Viewport shot
-    const vpFile = path.join(OUT_DIR, `${vp.name}-viewport.jpeg`);
-    await page.screenshot({ path: vpFile, type: 'jpeg', quality: 92 });
-    console.log(`  ✓ viewport: ${vpFile}`);
+      await page.screenshot({
+        path: path.join(OUT_DIR, `${vp.name}-viewport.jpeg`),
+        type: 'jpeg',
+        quality: 92,
+      });
+      if (vp.fullPage) {
+        await page.screenshot({
+          path: path.join(OUT_DIR, `${vp.name}-fullpage.jpeg`),
+          type: 'jpeg',
+          quality: 85,
+          fullPage: true,
+        });
+      }
 
-    // Full-page shot (desktop only to keep size reasonable)
-    if (vp.width >= 1440) {
-      const fpFile = path.join(OUT_DIR, `${vp.name}-fullpage.jpeg`);
-      await page.screenshot({ path: fpFile, type: 'jpeg', quality: 85, fullPage: true });
-      console.log(`  ✓ fullpage: ${fpFile}`);
+      const overflow = await page.evaluate(() => ({
+        bodyWidth: document.body.scrollWidth,
+        viewportWidth: window.innerWidth,
+      }));
+      console.log(`${vp.name}: ${overflow.bodyWidth > overflow.viewportWidth + 2 ? 'OVERFLOW' : 'no horizontal overflow'}; page errors: ${errors.length}`);
+      if (errors.length) console.log(errors);
+      await page.close();
     }
-
-    // Mobile full-page
-    if (vp.width <= 390) {
-      const fpFile = path.join(OUT_DIR, `${vp.name}-fullpage.jpeg`);
-      await page.screenshot({ path: fpFile, type: 'jpeg', quality: 85, fullPage: true });
-      console.log(`  ✓ fullpage: ${fpFile}`);
-    }
-
-    // Check for horizontal overflow
-    const overflow = await page.evaluate(() => ({
-      bodyScrollW: document.body.scrollWidth,
-      viewportW:   window.innerWidth,
-      overflows:   document.body.scrollWidth > window.innerWidth + 2,
-    }));
-    const badge = overflow.overflows ? '⚠ OVERFLOW' : '✓ no overflow';
-    console.log(`  ${badge}  (body=${overflow.bodyScrollW}px, viewport=${overflow.viewportW}px)`);
-
-    await context.close();
+  } finally {
+    await browser.close();
   }
-
-  await browser.close();
-  console.log('\n✅ All screenshots saved to:', OUT_DIR);
+  console.log(`Screenshots saved in ${OUT_DIR}`);
 }
 
-main().catch(err => {
-  console.error('Screenshot error:', err.message);
-  process.exit(1);
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
 });
