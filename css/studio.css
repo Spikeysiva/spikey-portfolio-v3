@@ -1160,3 +1160,128 @@ button,input,select,textarea{accent-color:var(--yellow)}
   #status-sel{max-width:32vw}
   .studio-statusbar span+span::before{margin-right:8px}
 }
+
+/* ── PHASE 29: inspector control system ────────────────────────
+   Give the tool and canvas controls a coherent tactile control
+   language: labeled rows, calibrated sliders, numeric fields,
+   grouped adjustment blocks and compact alignment actions.
+*/
+.studio-panel .studio-panel-section:first-child .studio-panel-body{
+  padding-top:7px;
+}
+.studio-panel .studio-panel-body .sp-row{
+  min-height:34px;
+  margin:0 0 7px;
+  padding:4px 6px;
+  gap:8px;
+  border:1px solid rgba(23,22,18,.075);
+  background:rgba(255,255,255,.28);
+}
+.studio-panel .studio-panel-body .sp-row:focus-within{
+  border-color:rgba(197,168,0,.55);
+  background:rgba(255,255,255,.68);
+}
+.studio-panel .sp-label{
+  min-width:58px;
+  font-size:.57rem;
+  letter-spacing:.045em;
+}
+.studio-panel .sp-range{
+  min-width:48px;
+  accent-color:#d4ae00;
+  cursor:ew-resize;
+}
+.studio-panel input[type="range"]{
+  height:18px;
+}
+.studio-panel input[type="range"]::-webkit-slider-thumb{
+  cursor:grab;
+}
+.studio-panel input[type="range"]::-moz-range-thumb{
+  cursor:grab;
+}
+.studio-panel .sp-input{
+  min-height:29px;
+  padding:5px 7px;
+  font-size:.66rem;
+}
+.studio-panel .sp-color{
+  flex:0 0 32px;
+  width:32px;
+  height:30px;
+  padding:3px;
+}
+.studio-panel .studio-panel-body button.studio-btn{
+  min-height:29px;
+  padding:5px 8px;
+  font-size:.59rem;
+  letter-spacing:.015em;
+}
+.studio-panel #sel-filter-tools,
+.studio-panel #sel-align-tools,
+.studio-panel #sel-effects,
+.studio-panel #sel-text-options,
+.studio-panel #sel-image-options{
+  margin-top:10px!important;
+  padding:10px 7px 5px!important;
+  border:1px dashed rgba(23,22,18,.2)!important;
+  background:rgba(255,255,255,.22);
+}
+.studio-panel #sel-filter-tools > .sp-row:first-child,
+.studio-panel #sel-align-tools > .sp-row:first-child,
+.studio-panel #sel-effects > .sp-row:first-child,
+.studio-panel #sel-text-options > .sp-row:first-child,
+.studio-panel #sel-image-options > .sp-row:first-child{
+  border:0;
+  background:transparent;
+  color:#f00068;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.studio-panel #sel-align-tools [data-align]{
+  flex:1 1 28%;
+  min-width:58px;
+}
+.studio-panel #sel-image-options button,
+.studio-panel #sel-effects button{
+  flex:1 1 auto;
+}
+.studio-panel #sel-text-content{
+  min-height:64px;
+  background:rgba(255,255,255,.82);
+  line-height:1.45;
+}
+.studio-panel #panel-canvas-body .sp-row{
+  min-height:38px;
+}
+.studio-panel #panel-canvas-body .sp-row:nth-child(2){
+  align-items:center;
+}
+.studio-panel #panel-canvas-body #zoom-label{
+  color:#211f1a;
+  font-weight:700;
+  border-color:rgba(23,22,18,.18);
+}
+.studio-panel .layers-list{
+  flex:1 1 auto;
+  min-height:76px;
+  max-height:none;
+  background:rgba(23,22,18,.035);
+}
+.studio-panel .layer-item__name{
+  font-size:.64rem;
+  font-weight:600;
+}
+@media(max-width:900px){
+  .studio-panel .studio-panel-body .sp-row{
+    min-height:32px;
+    padding:3px 5px;
+  }
+  .studio-panel #sel-align-tools [data-align]{min-width:54px}
+}
+@media(max-width:600px){
+  .studio-panel .studio-panel-body .sp-row{min-height:34px}
+  .studio-panel .studio-panel-header{min-height:40px}
+  .studio-panel .sp-label{min-width:54px}
+}
