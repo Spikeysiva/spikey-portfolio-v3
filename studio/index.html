@@ -986,16 +986,13 @@ const ICONS = { raster:'✏️', text:'T', rect:'▭', ellipse:'◯', line:'╲'
 
 function renderLayerList() {
   const list = document.getElementById('layers-list');
-  const empty = document.getElementById('layers-empty');
   document.getElementById('layer-count').textContent = doc.layers.length;
   document.getElementById('status-layers').textContent = doc.layers.length + ' layers';
 
   if (!doc.layers.length) {
-    list.innerHTML = '';
-    list.appendChild(empty);
+    list.innerHTML = '<p id="layers-empty" style="font:.65rem \'DM Mono\',monospace;color:var(--muted);padding:8px 14px">No layers yet.</p>';
     return;
   }
-  if (empty.parentNode === list) list.removeChild(empty);
 
   // Build from top (last index) to bottom
   list.innerHTML = '';
