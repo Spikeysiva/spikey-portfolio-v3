@@ -27,6 +27,7 @@ const MIME = {
 };
 const VIEWPORTS = [
   { name: 'desktop-1440', width: 1440, height: 900 },
+  { name: 'tablet-768', width: 768, height: 1024 },
   { name: 'mobile-390', width: 390, height: 844 }
 ];
 const PAGES = [
@@ -79,6 +80,12 @@ async function inspectPage(browser, viewport, pageInfo) {
   const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  page.on('requestfailed', request => {
+    const url = request.url();
+    if (!/fonts\\.googleapis\\.com|fonts\\.gstatic\\.com/.test(url)) {
+      errors.push('Request failed: ' + url);
+    }
+  });
   await page.goto('http://127.0.0.1:' + PORT + '/' + pageInfo.file, { waitUntil: 'load', timeout: 30000 });
   await page.waitForTimeout(350);
   const metrics = await page.evaluate(() => ({
@@ -110,6 +117,13 @@ async function runInteractionChecks(browser) {
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await mobile.goto('http://127.0.0.1:' + PORT + '/index.html', { waitUntil: 'load' });
   await mobile.locator('#navBurger').click();
+  await mobile.waitForFunction(() => document.getElementById('mobileMenu')?.classList.contains('open'));
+  await mobile.keyboard.press('Shift+Tab');
+  const drawerFocus = await mobile.evaluate(() => document.getElementById('mobileMenu')?.contains(document.activeElement));
+  if (!drawerFocus) failures.push('Mobile drawer focus escaped when cycling with Shift+Tab.');
+  await mobile.keyboard.press('Escape');
+  if (await mobile.locator('#mobileMenu.open').count()) failures.push('Mobile drawer did not close on Escape.');
+  await mobile.locator('#navBurger').click();
   await mobile.locator('#mobileMenu a[href="pages/projects.html"]').click();
   await mobile.waitForURL('**/pages/projects.html');
   if (!mobile.url().endsWith('/pages/projects.html')) failures.push('Mobile drawer did not open Projects.');
@@ -120,17 +134,28 @@ async function runInteractionChecks(browser) {
   await projects.locator('.filter-btn[data-filter="Video Editing"]').click();
   const visibleCards = await projects.locator('.proj-page-card:not([hidden])').count();
   if (visibleCards !== 1) failures.push('Project category filter expected 1 visible video-edit concept, found ' + visibleCards + '.');
-  await projects.locator('.proj-page-card:not([hidden])').click();
-  if (!(await projects.locator('#projMo.open').count())) failures.push('Project detail modal did not open.');
+  const projectCard = projects.locator('.proj-page-card:not([hidden])');
+  await projectCard.focus();
+  await projects.keyboard.press('Enter');
+  if (!(await projects.locator('#projMo.open').count())) failures.push('Project detail modal did not open from keyboard.');
+  await projects.waitForTimeout(120);
+  await projects.keyboard.press('Shift+Tab');
+  const modalFocus = await projects.locator('#projMo').evaluate(modal => modal.contains(document.activeElement));
+  if (!modalFocus) failures.push('Project modal focus escaped when cycling with Shift+Tab.');
   await projects.keyboard.press('Escape');
   if (await projects.locator('#projMo.open').count()) failures.push('Project detail modal did not close on Escape.');
   await projects.close();
 
   const gallery = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await gallery.goto('http://127.0.0.1:' + PORT + '/pages/gallery.html', { waitUntil: 'load' });
-  await gallery.locator('.gal-item').first().click();
-  if (!(await gallery.locator('#lightbox.open').count())) failures.push('Gallery lightbox did not open.');
+  const firstGalleryItem = gallery.locator('.gal-item').first();
+  await firstGalleryItem.focus();
+  await gallery.keyboard.press('Enter');
+  if (!(await gallery.locator('#lightbox.open').count())) failures.push('Gallery lightbox did not open from keyboard.');
   await gallery.keyboard.press('ArrowRight');
+  await gallery.keyboard.press('Shift+Tab');
+  const lightboxFocus = await gallery.locator('#lightbox').evaluate(lightbox => lightbox.contains(document.activeElement));
+  if (!lightboxFocus) failures.push('Gallery lightbox focus escaped when cycling with Shift+Tab.');
   await gallery.keyboard.press('Escape');
   if (await gallery.locator('#lightbox.open').count()) failures.push('Gallery lightbox did not close on Escape.');
   await gallery.close();
