@@ -1338,3 +1338,33 @@ body::-webkit-scrollbar-thumb{
   .mobile-link,.drawer-close,.nav-burger{transition:none!important}
   .mobile-link:hover,.drawer-close:hover,.nav-burger:hover{transform:none!important}
 }
+
+
+/* ── Reference match pass 10: mobile-first hero + expertise order ────── */
+/* Give the main identity and service offer priority on narrow screens. */
+@media(max-width:768px){
+  .hero-grid{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:16px;
+  }
+  /* Let profile children join the mobile stack so the portrait and
+     biography can be positioned independently without altering markup. */
+  .profile-col{display:contents}
+  .hero-col{order:1;width:100%}
+  .hero-grid>.section--expertise{order:2;width:100%}
+  .profile-col>.polaroid-wrap{
+    order:3;
+    width:min(100%,310px);
+    max-width:310px;
+    margin:8px auto 0;
+    padding-top:24px;
+  }
+  .contact-col{order:4;width:100%;padding-top:12px}
+  .profile-col>.about-block{order:5;width:100%}
+  .profile-col>div:nth-child(3){order:6;width:100%}
+  .profile-col>div:nth-child(4){order:7;width:100%}
+  .profile-col>.deco-megaphone{order:8}
+  .profile-col>.deco-books{order:9}
+}
