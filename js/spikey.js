@@ -122,7 +122,8 @@ window.spkToast = showToast;
       entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
     }, { rootMargin: `-${nav.offsetHeight + 20}px 0px -55% 0px` });
     secs.forEach(s => io.observe(s));
-    setActive(window.scrollY < 80 ? 's-hero' : 's-projects');
+  }
+  if (window.scrollY < 80) setActive('s-hero');
   }
 
   // Smooth scroll on click
