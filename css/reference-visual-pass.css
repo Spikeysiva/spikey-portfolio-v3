@@ -4027,3 +4027,171 @@ body::-webkit-scrollbar-thumb{
   .proj-card,.lab-panel,.process-step,.filter-btn{transition:none!important}
 }
 
+
+
+/* ── Full-page proportion correction at the reference's 1100px width ─── */
+@media(min-width:1025px) and (max-width:1200px){
+  /* The left CV rail should end level with the lower collage cards. */
+  .profile-col>.polaroid-wrap{
+    padding-top:7px;
+  }
+  .polaroid{
+    width:clamp(150px,14.5vw,166px);
+    max-width:166px;
+    padding:6px 6px 23px;
+  }
+  .polaroid-portrait{aspect-ratio:1/1}
+  .profile-details{
+    margin-top:-23px!important;
+    gap:5px;
+  }
+  .profile-details .about-block{padding-bottom:2px}
+  .profile-details .section-heading{font-size:1rem;margin-bottom:2px}
+  .profile-details .about-block p{font-size:.6rem;line-height:1.12}
+  .profile-details .timeline{gap:1px;padding-left:9px}
+  .profile-details .tl-item{padding:0 2px 1px 6px}
+  .profile-details .tl-date{font-size:.52rem;line-height:1.02}
+  .profile-details .tl-role{font-size:.61rem;line-height:1.02}
+  .profile-details .tl-desc,.profile-details .tl-sub{font-size:.51rem;line-height:1.04}
+  .profile-details .tl-list{display:none}
+
+  /* Keep the collage loose, but stop its four rows becoming oversized. */
+  .expertise-heading{margin-bottom:10px}
+  .expertise-grid{
+    grid-template-rows:repeat(4,minmax(64px,auto));
+    margin-top:0!important;
+    gap:6px;
+  }
+  .expertise-grid>.exp-card{
+    min-height:70px;
+    padding:7px 7px 8px;
+  }
+  .expertise-grid>.exp-card .exp-card__num{font-size:.78rem}
+  .expertise-grid>.exp-card .exp-card__title{font-size:.72rem;line-height:.98}
+  .expertise-grid>.exp-card .exp-card__icon svg{width:23px;height:23px}
+  .expertise-grid>.expertise-collage-center{min-height:150px}
+  .exp-center-camera svg{width:50px}
+  .exp-poster-label{font-size:1.18rem}
+  .exp-ad-label{font-size:1rem}
+}
+
+/* The generic section wrappers were adding 44px above and below each
+   lower band. The continuous paper sheet uses only the short torn seams. */
+#s-projects.section--projects,
+#s-lab.section--lab,
+#s-toolbox.section--toolbox,
+#s-process.section--process{
+  padding:0!important;
+  margin:0!important;
+}
+.section-tear{height:13px!important;min-height:13px!important}
+.section-tear::before{height:13px!important}
+
+/* Projects: compact four-by-two thumbnail wall. */
+.projects-section{
+  padding:14px clamp(22px,3.6vw,48px) 20px;
+  row-gap:7px;
+}
+.projects-top{align-self:start}
+.filter-bar{align-self:center;max-height:84px;overflow:visible}
+.proj-carousel{gap:8px}
+.proj-card__img{aspect-ratio:2.2/1}
+.proj-card__footer{min-height:30px;padding:4px 7px 5px}
+.proj-card__title{font-size:clamp(.66rem,.78vw,.82rem)}
+.circle-arrow{width:21px;height:21px;flex-basis:21px}
+.view-more-wrap{margin-top:5px}
+.view-more-btn{min-height:34px;padding:6px 18px;font-size:.76rem}
+
+/* Lab: keep the five panels on one row and match the small left headline. */
+.lab-section{
+  padding:12px clamp(22px,3.6vw,48px);
+  gap:clamp(14px,2vw,26px);
+}
+.lab-top{gap:5px}
+.lab-top h2{
+  font-size:clamp(2rem,3.2vw,2.8rem);
+  line-height:.88;
+}
+.lab-top p{
+  max-width:29ch;
+  font-size:.67rem;
+  line-height:1.18;
+}
+.lab-row{padding:6px 3px 8px;gap:9px}
+.lab-panel{
+  flex-basis:clamp(105px,11.5vw,136px);
+  aspect-ratio:1.02/1;
+  border-width:3px;
+}
+
+/* Toolbox: put the laptop beside the text, not below it. */
+.toolbox-section{padding:12px clamp(22px,3.6vw,48px)}
+.toolbox-grid{
+  gap:clamp(14px,2vw,26px)!important;
+  align-items:center!important;
+}
+.toolbox-left{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 138px;
+  grid-template-rows:auto auto auto;
+  align-items:center;
+  gap:4px 9px;
+  min-width:0;
+}
+.toolbox-left>.section-label{grid-column:1/-1;grid-row:1}
+.toolbox-left h2{
+  grid-column:1;grid-row:2;
+  font-size:clamp(2.15rem,3.2vw,2.75rem);
+  line-height:.88;
+}
+.toolbox-left p{
+  grid-column:1;grid-row:3;
+  margin:0;
+  font-size:.66rem;
+  line-height:1.2;
+}
+.laptop-wrap{
+  grid-column:2;
+  grid-row:2/span 2;
+  width:138px;
+  max-width:138px;
+  margin:0;
+}
+.tools-grid{
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:4px 7px;
+}
+.tool-item{gap:3px;padding:3px 2px 4px}
+.tool-icon{width:43px;height:43px;border-radius:8px}
+.tool-name{font-size:.61rem;line-height:1.02;padding:2px 4px}
+
+/* Process strip: short paper cards, readable body copy, less blank space. */
+.process-section{padding:14px clamp(22px,3.6vw,48px) 18px}
+.process-grid{gap:clamp(13px,2vw,24px)}
+.process-left h2{
+  font-size:clamp(2.05rem,3vw,2.7rem);
+  line-height:.88;
+}
+.process-left p{font-size:.66rem;line-height:1.2;margin-top:5px}
+.process-step{
+  min-height:clamp(116px,10.8vw,138px);
+  padding:8px 8px 10px;
+}
+.process-step__num{font-size:.86rem;margin-bottom:3px}
+.process-step__icon{min-height:22px;margin-bottom:3px}
+.process-step__icon svg{width:25px!important;height:25px!important}
+.process-step__title{font-size:.9rem!important;margin-bottom:4px}
+.process-step__desc{font-size:.61rem;line-height:1.15}
+
+@media(max-width:1024px){
+  #s-projects.section--projects,
+  #s-lab.section--lab,
+  #s-toolbox.section--toolbox,
+  #s-process.section--process{padding:0!important}
+}
+@media(max-width:700px){
+  .lab-section,.toolbox-section,.process-section{padding:18px 16px}
+  .toolbox-left{grid-template-columns:minmax(0,1fr) 115px}
+  .laptop-wrap{width:115px;max-width:115px}
+  .process-step{min-height:130px}
+}
