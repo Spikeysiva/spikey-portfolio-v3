@@ -2972,3 +2972,24 @@ body::-webkit-scrollbar-thumb{
     transform:rotate(4deg);
   }
 }
+
+
+/* ── Reference fidelity pass 22: vertical balance and CV readability ── */
+@media(min-width:769px) and (max-width:1024px){
+  .motion-lines{display:none!important}
+  .hero-grid>.section--expertise{margin-top:-117px}
+  .expertise-grid{margin-top:-7px}
+  .expertise-collage-center{transform:translateY(30px)}
+  .profile-details{
+    margin-top:-38px;
+    gap:8px;
+  }
+  .profile-details .timeline{gap:2px}
+  .profile-details .tl-item{padding-bottom:2px}
+  .profile-details .tl-date{font-size:.54rem;line-height:1.06}
+  .profile-details .tl-role{font-size:.64rem;line-height:1.04}
+  .profile-details .tl-desc,.profile-details .tl-sub{
+    font-size:.54rem;
+    line-height:1.08;
+  }
+}
