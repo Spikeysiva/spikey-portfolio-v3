@@ -1368,3 +1368,21 @@ body::-webkit-scrollbar-thumb{
   .profile-col>.deco-megaphone{order:8}
   .profile-col>.deco-books{order:9}
 }
+
+
+/* ── Reference match pass 11: project category badge sizing fix ──────── */
+/* The original top anchor combined with the new bottom anchor stretched
+   the absolute badge to the full image height. Keep it as a compact label. */
+.proj-card__cat{
+  top:auto;
+  bottom:9px;
+  left:10px;
+  right:auto;
+  display:inline-block;
+  width:max-content;
+  max-width:calc(100% - 20px);
+  height:auto;
+  min-height:0;
+  line-height:1.2;
+  white-space:normal;
+}
