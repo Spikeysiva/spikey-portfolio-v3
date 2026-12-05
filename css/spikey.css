@@ -2153,3 +2153,24 @@ input,select,textarea{font-family:inherit}
 @media(max-width:360px){
   .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Homepage concept-preview and keyboard affordances */
+.projects-concept-note{
+  max-width:560px;margin-top:9px;padding:8px 11px;
+  border-left:3px solid #d92b1e;background:rgba(255,230,0,.2);
+  color:#423729;font:.7rem/1.55 'Space Grotesk',sans-serif;
+}
+.proj-card:focus-visible,.exp-card:focus-visible,.lab-panel:focus-visible{
+  outline:3px solid #d92b1e;outline-offset:4px;
+}
+.proj-card__img{position:relative}
+.proj-card__img::after{
+  content:"CONCEPT STUDY";position:absolute;right:10px;bottom:9px;
+  padding:4px 7px;background:#ffe600;color:#171411;
+  border:1px solid rgba(23,20,17,.75);
+  font:700 .52rem 'DM Mono',monospace;letter-spacing:.08em;
+  transform:rotate(1deg);pointer-events:none;
+}
+@media(max-width:640px){
+  .projects-concept-note{font-size:.68rem}
+}
