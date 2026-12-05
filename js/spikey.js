@@ -9,14 +9,14 @@ const on = (el, ev, fn, opts) => el && el.addEventListener(ev, fn, opts);
 
 /* ── PROJECT DATA ─────────────────────────────────────── */
 const PROJ = {
-  pkg:     { title:'Product Packaging', cat:'Packaging Design', desc:'Custom product packaging with die-cut labels, vibrant colour treatment and print-ready dieline artwork.' },
-  poster:  { title:'Event Poster Series', cat:'Print Media', desc:'High-energy event posters designed for maximum visual impact — bold typography, vivid colours and layered textures.' },
-  video:   { title:'Promo Video Edit', cat:'Video Editing', desc:'Fast-cut promotional video edit with dynamic motion graphics, colour grading and branded lower thirds.' },
-  bloom:   { title:'Bloom Animation', cat:'2D Animation', desc:'Animated floral identity sequence created in After Effects — smooth organic motion and bright pastel palette.' },
-  bizcard: { title:'Business Card Identity', cat:'Business Card Design', desc:'Minimal dual-sided business card set with premium spot-UV treatment concept and clean typographic layout.' },
-  tote:    { title:'Tote Bag Print Design', cat:'Print Media', desc:'Eco-tote bag with screen-print-ready artwork — bold single-colour graphic with hand-drawn lettering.' },
-  social:  { title:'Social Media Campaign', cat:'Social Media Content', desc:'Cohesive 9-post Instagram grid campaign — consistent brand colours, templates and content calendar ready.' },
-  brand:   { title:'Complete Brand Identity', cat:'Brand Identity', desc:'Full brand identity system including logo, colour palette, typography, stationery and social media templates.' },
+  pkg:     { title:'Product Packaging', cat:'Packaging Design', desc:'Packaging concept exploring label hierarchy, clear typography and a bold colour system.' },
+  poster:  { title:'Event Poster Series', cat:'Print Media', desc:'Poster concept exploring oversized type, strong contrast and layered graphic texture.' },
+  video:   { title:'Promo Video Edit', cat:'Video Editing', desc:'Motion-edit concept exploring rhythmic cuts, colour treatment and animated graphic overlays.' },
+  bloom:   { title:'Bloom Animation', cat:'2D Animation', desc:'Animation study exploring organic movement, layered shapes and a bright pastel palette.' },
+  bizcard: { title:'Business Card Identity', cat:'Business Card Design', desc:'Stationery concept exploring compact information hierarchy and a restrained typographic system.' },
+  tote:    { title:'Tote Bag Print Design', cat:'Print Media', desc:'Tote graphic concept using a simple silhouette, bold lettering and a limited print palette.' },
+  social:  { title:'Social Media Campaign', cat:'Social Media Content', desc:'Social content concept exploring a consistent colour system and a modular post layout.' },
+  brand:   { title:'Complete Brand Identity', cat:'Brand Identity', desc:'Identity concept exploring a wordmark, colour palette, typography and supporting brand applications.' },
 };
 
 const LAB = {
