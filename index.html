@@ -34,7 +34,7 @@
     </nav>
     <div class="nav-actions">
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
-      <button class="nav-cta" id="navCta">Let's Talk ↗</button>
+      <button class="nav-cta" id="navCta">Let's Talk <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 8L8 2M8 2H3M8 2V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
@@ -52,7 +52,7 @@
     <li><a href="#s-expertise" class="mobile-link" data-sec="s-expertise">Services</a></li>
     <li><a href="#contactModal" class="mobile-link" data-contact="true">Contact</a></li>
   </ul>
-  <button class="nav-cta" id="mobileCtaBtn" style="margin-top:2rem">Let's Talk ↗</button>
+  <button class="nav-cta" id="mobileCtaBtn" style="margin-top:2rem">Let's Talk <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 8L8 2M8 2H3M8 2V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 
 <!-- Notebook punch holes -->
@@ -98,7 +98,9 @@
         </div>
         <figure class="polaroid">
           <div class="tape-y tape" style="position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-2.5deg)"></div>
-          <img src="assets/images/spikey-portrait-cutout.png" alt="Spikey Siva — Graphic Designer" loading="eager" fetchpriority="high" width="220" height="293" onerror="this.onerror=null;this.closest('figure').classList.add('polaroid--empty')">
+          <div class="polaroid-portrait" aria-label="Spikey Siva portrait">
+            <img src="assets/images/spikey-portrait-cutout.png" alt="Spikey Siva — Graphic Designer" loading="eager" fetchpriority="high" width="220" height="293">
+          </div>
         </figure>
         <div class="red-strokes" aria-hidden="true">
           <svg width="90" height="18" viewBox="0 0 90 18"><path d="M4 10 Q22 4 46 12 Q68 4 86 9" fill="none" stroke="#d92b1e" stroke-width="2.5" stroke-linecap="round"/><path d="M8 16 Q32 8 58 15" fill="none" stroke="#d92b1e" stroke-width="1.8" stroke-linecap="round" opacity=".6"/></svg>
@@ -234,7 +236,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           <span>official.spikey@gmail.com</span>
         </div>
-        <button class="btn-yellow msg-btn" id="messageMeBtn" aria-label="Open contact form">MESSAGE ME ↗</button>
+        <button class="btn-yellow msg-btn" id="messageMeBtn" aria-label="Open contact form">MESSAGE ME <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true" style="flex-shrink:0"><path d="M2 9L9 2M9 2H3.5M9 2V7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
 
@@ -565,7 +567,7 @@
     <!-- View More -->
     <div class="view-more-wrap">
       <a href="pages/projects.html" class="btn-yellow view-more-btn">
-        View More Projects ↗
+        View More Projects <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true" style="flex-shrink:0"><path d="M2 9L9 2M9 2H3.5M9 2V7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="view-more-cursor" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M6 2 L6 16 L10 12 L12 18 L14.5 17 L12.5 11 L17 11 Z" fill="#111" stroke="#111" stroke-width=".5" stroke-linejoin="round"/></svg>
         </span>
@@ -602,8 +604,7 @@
 
         <!-- Panel 1: Checker -->
         <div class="lab-panel" data-lab="checker" role="listitem button" tabindex="0" aria-label="SPIKEY Checker experiment">
-          <img src="assets/images/lab/lab-checker.jpg" alt="SPIKEY Checker" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="lab-ph lab-ph--checker" style="display:none">
+          <div class="lab-ph lab-ph--checker">
             <span style="font-size:1.6rem;font-weight:900;font-family:'Anton',sans-serif;letter-spacing:.05em">SPIKEY®</span>
           </div>
           <div class="lab-overlay">
@@ -614,8 +615,7 @@
 
         <!-- Panel 2: Flow -->
         <div class="lab-panel" data-lab="flow" role="listitem button" tabindex="0" aria-label="Flow wave experiment">
-          <img src="assets/images/lab/lab-flow.jpg" alt="Flow Experiment" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="lab-ph lab-ph--flow" style="display:none">
+          <div class="lab-ph lab-ph--flow">
             <span style="font-size:2.2rem;font-weight:900;font-family:'Space Grotesk',sans-serif;color:#fff">flow.</span>
           </div>
           <div class="lab-overlay">
@@ -626,8 +626,7 @@
 
         <!-- Panel 3: Messy -->
         <div class="lab-panel" data-lab="messy" role="listitem button" tabindex="0" aria-label="Messy purple experiment">
-          <img src="assets/images/lab/lab-messy.jpg" alt="Messy Experiment" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="lab-ph lab-ph--messy" style="display:none">
+          <div class="lab-ph lab-ph--messy">
             <span style="font-size:2rem;font-weight:900;font-family:'Space Grotesk',sans-serif;color:#fff;transform:rotate(-10deg);display:block">messy</span>
           </div>
           <div class="lab-overlay">
@@ -638,8 +637,7 @@
 
         <!-- Panel 4: Floral -->
         <div class="lab-panel" data-lab="floral" role="listitem button" tabindex="0" aria-label="Floral colourful experiment">
-          <img src="assets/images/lab/lab-floral.jpg" alt="Floral Experiment" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="lab-ph lab-ph--floral" style="display:none">
+          <div class="lab-ph lab-ph--floral">
             <svg viewBox="0 0 80 80" width="60" height="60"><circle cx="40" cy="40" r="10" fill="#ffe600"/><circle cx="40" cy="20" r="10" fill="#ff6bcb"/><circle cx="40" cy="60" r="10" fill="#ff6bcb"/><circle cx="20" cy="30" r="10" fill="#ff6bcb"/><circle cx="60" cy="30" r="10" fill="#ff6bcb"/><circle cx="20" cy="50" r="10" fill="#ff6bcb"/><circle cx="60" cy="50" r="10" fill="#ff6bcb"/></svg>
           </div>
           <div class="lab-overlay">
@@ -650,8 +648,7 @@
 
         <!-- Panel 5: SPIKEY Identity (green) -->
         <div class="lab-panel" data-lab="identity" role="listitem button" tabindex="0" aria-label="SPIKEY green identity experiment">
-          <img src="assets/images/lab/lab-identity.jpg" alt="SPIKEY Identity" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="lab-ph lab-ph--identity" style="display:none">
+          <div class="lab-ph lab-ph--identity">
             <!-- Crown + SPIKEY wordmark (reference shows green panel with yellow strip and crown) -->
             <div style="text-align:center">
               <svg width="40" height="28" viewBox="0 0 40 28"><polygon points="4,24 10,8 20,18 30,4 36,16 40,24" fill="#ffe600" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -864,7 +861,7 @@
         <label for="cf-brief">Project Brief</label>
         <textarea id="cf-brief" name="brief" rows="4" placeholder="Tell me about your project, goals, timeline…" required></textarea>
       </div>
-      <button type="submit" class="btn-yellow form-submit">Send Message ↗</button>
+      <button type="submit" class="btn-yellow form-submit">Send Message <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true" style="flex-shrink:0"><path d="M2 9L9 2M9 2H3.5M9 2V7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </form>
     <div class="form-success" id="formSuccess" aria-live="polite" aria-hidden="true">
       <div class="success-icon">✓</div>
@@ -885,7 +882,7 @@
     <h2 id="projModalTitle" class="modal-title"></h2>
     <div class="proj-modal-tags" id="projModalTags"></div>
     <p class="proj-modal-desc" id="projModalDesc"></p>
-    <button class="btn-pink" id="projRequestBtn">Request Similar Work ↗</button>
+    <button class="btn-pink" id="projRequestBtn">Request Similar Work <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true" style="flex-shrink:0"><path d="M2 9L9 2M9 2H3.5M9 2V7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
 </div>
 
