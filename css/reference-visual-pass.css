@@ -4195,3 +4195,79 @@ body::-webkit-scrollbar-thumb{
   .laptop-wrap{width:115px;max-width:115px}
   .process-step{min-height:130px}
 }
+
+
+/* ── Final density pass: match the compact 1100px reference page ─────── */
+@media(min-width:1025px) and (max-width:1200px){
+  .projects-section{
+    padding:11px 34px 16px;
+    row-gap:5px;
+  }
+  .projects-title{
+    font-size:clamp(2.45rem,3.8vw,3.05rem);
+    line-height:.88;
+  }
+  .projects-desc{
+    margin-top:4px;
+    font-size:.68rem;
+    line-height:1.18;
+  }
+  .filter-bar{gap:5px 6px}
+  .filter-btn{
+    min-height:24px;
+    padding:4px 8px;
+    font-size:.56rem;
+  }
+  .proj-carousel-wrap{padding:0 40px}
+  .proj-carousel{gap:7px}
+  .proj-card__img{aspect-ratio:2.35/1}
+  .proj-card__footer{min-height:27px;padding:3px 6px 4px}
+  .proj-card__title{font-size:.65rem}
+  .view-more-wrap{margin-top:3px}
+  .view-more-btn{min-height:31px;padding:5px 16px;font-size:.71rem}
+
+  .lab-section{
+    padding:8px 34px;
+    gap:17px;
+  }
+  .lab-top{gap:4px}
+  .lab-top h2{
+    font-size:clamp(1.9rem,2.7vw,2.25rem);
+    line-height:.88;
+  }
+  .lab-top p{font-size:.61rem;line-height:1.15}
+  .lab-row{gap:7px;padding:4px 2px 6px}
+  .lab-panel{
+    flex-basis:clamp(110px,11vw,123px);
+    aspect-ratio:1/1;
+    border-width:3px;
+  }
+
+  .toolbox-section{padding:8px 34px 9px}
+  .toolbox-grid{gap:16px!important}
+  .toolbox-left{
+    grid-template-columns:minmax(0,1fr) 126px;
+    gap:3px 7px;
+  }
+  .toolbox-left h2{font-size:2.2rem}
+  .toolbox-left p{font-size:.61rem;line-height:1.15}
+  .laptop-wrap{width:126px;max-width:126px}
+  .tools-grid{gap:2px 5px}
+  .tool-item{min-height:58px;padding:2px 1px}
+  .tool-icon{width:38px;height:38px;border-radius:7px}
+  .tool-name{font-size:.55rem;line-height:1;padding:1px 3px}
+
+  .process-section{padding:12px 34px 14px}
+  .process-grid{gap:17px}
+  .process-left h2{font-size:2.25rem}
+  .process-left p{font-size:.61rem;line-height:1.16}
+  .process-step{min-height:116px;padding:7px}
+  .process-step__title{font-size:.82rem!important}
+  .process-step__desc{font-size:.56rem;line-height:1.1}
+}
+
+/* Desktop progress dots remain over the paper, not outside the sheet. */
+@media(min-width:769px){
+  .side-progress{right:clamp(7px,1vw,14px)}
+  .back-top{right:clamp(14px,2vw,26px);bottom:18px}
+}
