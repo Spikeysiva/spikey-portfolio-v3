@@ -131,7 +131,7 @@ for (const file of ['js/spikey.js', 'js/interior.js']) {
   }
 }
 
-const css = readFile('css/spikey.css')
+try {\n  new vm.Script(readFile('artifacts/screenshots/capture-final.js'), { filename: 'artifacts/screenshots/capture-final.js' });\n} catch (issue) {\n  error('artifacts/screenshots/capture-final.js: JavaScript syntax error — ' + issue.message);\n}\n\nconst css = readFile('css/spikey.css')
   .replace(/\/\*[\s\S]*?\*\//g, '')
   .replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""');
 let braceDepth = 0;
@@ -154,6 +154,18 @@ if (/100\+\s*Projects Done|5★\s*Fiverr Rating|5-star ratings/i.test(page('page
 }
 if (/SPIKEY®/.test(home + page('pages/about.html') + projects + gallery + readFile('js/spikey.js'))) {
   error('Legacy registered-mark branding remains in public page content or shared JavaScript.');
+}
+if (/role=["']listitem button["']/.test(home + projects + gallery)) {
+  error('Invalid combined ARIA role "listitem button" remains in portfolio markup.');
+}
+if (/class=["'][^"']*svc-card[^"']*["'][^>]*tabindex=["']0["']/.test(page('pages/services.html'))) {
+  error('Informational service cards must not create keyboard tab stops.');
+}
+for (const [file, html] of [['index.html', home], ['pages/projects.html', projects]]) {
+  const filters = [...html.matchAll(/<button class=["'][^"']*filter-btn[^"']*["'][^>]*>/g)].map(match => match[0]);
+  if (filters.some(button => !/aria-pressed=["'](?:true|false)["']/.test(button))) {
+    error(file + ': every project filter button must expose aria-pressed.');
+  }
 }
 if (/placeholder/i.test(projects + gallery)) {
   warning('Concept artwork remains on Projects/Gallery. Replace it with approved exports before public launch.');
