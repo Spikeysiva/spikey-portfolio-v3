@@ -1,0 +1,315 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   SPIKEY V3 — Finish visual pass
+   Editorial type details, paper seams and small hand-made decoration.
+   No content or interaction changes.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --finish-ink:#17130f;
+  --finish-pink:#ed1680;
+  --finish-yellow:#ffe600;
+  --finish-paper:#f5ead5;
+}
+
+/* Section labels: small stamped tabs with a little tape at the top. */
+.section-label{
+  position:relative;
+  isolation:isolate;
+  min-height:24px;
+  padding:5px 11px 5px;
+  border:1px solid rgba(26,19,12,.22);
+  border-radius:3px 8px 4px 7px;
+  box-shadow:2px 3px 0 rgba(30,20,12,.15),3px 5px 9px rgba(30,20,12,.08);
+  font-size:.59rem;
+  line-height:1.1;
+  letter-spacing:.105em;
+  transform:rotate(-.7deg);
+}
+.section-label::after{
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:-5px;
+  right:10px;
+  width:34px;
+  height:9px;
+  border:1px solid rgba(80,60,20,.12);
+  background:linear-gradient(180deg,rgba(255,240,130,.92),rgba(255,220,50,.72));
+  box-shadow:0 1px 2px rgba(0,0,0,.1);
+  transform:rotate(5deg);
+  pointer-events:none;
+}
+.section-label--toolbox::after{background:linear-gradient(180deg,#c8eeff,#75c8f0)}
+.section-label--process::after{background:linear-gradient(180deg,#d6f3ad,#a6dc67)}
+
+/* Torn seams: a soft cast shadow and a visible fibre line, never a large gap. */
+.section-tear{
+  position:relative;
+  z-index:2;
+  isolation:isolate;
+  filter:drop-shadow(0 2px 1px rgba(39,27,13,.12));
+}
+.section-tear::before{
+  border-top:1px solid rgba(94,67,35,.1);
+  border-bottom:1px solid rgba(94,67,35,.11);
+  filter:drop-shadow(0 2px 2px rgba(48,32,14,.16));
+}
+.section-tear::after{
+  left:6%;
+  right:8%;
+  top:52%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(89,61,28,.18) 18%,rgba(89,61,28,.09) 72%,transparent);
+  transform:rotate(-.42deg);
+  opacity:.7;
+  pointer-events:none;
+}
+
+/* Clearer typography rhythm across the home-page section titles. */
+.section-heading,
+.projects-title,
+.lab-top h2,
+.toolbox-left h2,
+.process-left h2,
+.page-title{
+  text-wrap:balance;
+  font-kerning:normal;
+  font-synthesis:none;
+  -webkit-font-smoothing:antialiased;
+}
+.section-heading{
+  letter-spacing:-.025em;
+  line-height:.96;
+  text-shadow:1px 1px 0 rgba(255,255,255,.34);
+}
+.section-heading .hl-yellow{
+  position:relative;
+  display:inline-block;
+  padding:2px 8px 3px;
+  box-shadow:inset 0 -0.32em 0 rgba(255,230,0,.62);
+  transform:rotate(-.8deg);
+}
+
+/* Projects heading gets a loose pink marker underline below the ink. */
+.projects-heading-block{position:relative}
+.projects-title{
+  position:relative;
+  display:inline-block;
+  margin:0 0 3px;
+  font-size:clamp(2.9rem,5.5vw,5.7rem);
+  line-height:.84;
+  letter-spacing:-.055em;
+  text-shadow:1px 2px 0 rgba(255,255,255,.3);
+}
+.projects-title::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:1%;
+  right:-4%;
+  bottom:-.105em;
+  height:.12em;
+  border-radius:60% 40% 55% 45%;
+  background:var(--finish-pink);
+  clip-path:polygon(0 42%,10% 12%,24% 29%,39% 0,52% 23%,66% 8%,83% 31%,100% 9%,98% 75%,84% 100%,67% 73%,52% 100%,38% 75%,21% 100%,0 75%);
+  transform:rotate(-1.25deg);
+}
+.projects-title .all-word{
+  text-shadow:1px 1px 0 rgba(255,255,255,.22);
+}
+.projects-desc{
+  max-width:34ch;
+  margin-top:9px;
+  font-size:.78rem;
+  line-height:1.42;
+  letter-spacing:-.01em;
+}
+
+/* Small project sparkle is intentionally visible only where there is space. */
+.projects-sparkles{
+  filter:drop-shadow(1px 2px 0 rgba(31,20,10,.16));
+  transform:rotate(-7deg);
+}
+.projects-sparkles svg:first-child{transform:rotate(7deg)}
+@media(min-width:1201px){
+  .projects-sparkles{
+    display:flex!important;
+    position:absolute;
+    left:min(390px,31vw);
+    top:16px;
+    align-items:center;
+    gap:5px;
+    pointer-events:none;
+  }
+}
+
+/* Lab title: retain the yellow paper swipe, add a sharper ink edge. */
+.lab-top h2{
+  text-wrap:balance;
+  line-height:.9;
+  letter-spacing:-.045em;
+}
+.lab-brand-word{
+  text-shadow:1px 2px 0 rgba(255,255,255,.32);
+}
+.lab-title-highlight{
+  padding:3px 9px 6px 6px;
+  text-shadow:1px 1px 0 rgba(255,255,255,.25);
+  filter:drop-shadow(1px 2px 0 rgba(44,29,12,.08));
+}
+.lab-title-highlight::before{
+  inset:10% -3% 2% -2%;
+  background:linear-gradient(180deg,#fff044 0%,#ffe000 100%);
+  filter:drop-shadow(1px 2px 0 rgba(50,35,12,.12));
+}
+.lab-stars{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  transform:rotate(-4deg);
+  filter:drop-shadow(1px 2px 0 rgba(0,0,0,.18));
+}
+.lab-stars svg:first-child{transform:rotate(7deg)}
+.lab-stars svg:last-child{transform:rotate(-9deg)}
+
+/* Creative Toolbox: make the two-line heading read as one marked phrase. */
+.toolbox-left .heading-lg{
+  text-wrap:balance;
+  letter-spacing:-.055em;
+  line-height:.88;
+  text-shadow:1px 2px 0 rgba(255,255,255,.28);
+}
+.toolbox-left .heading-lg .hl-yellow{
+  display:inline-block;
+  padding:0 7px 3px 5px;
+  transform:rotate(-1.3deg);
+  box-shadow:inset 0 -0.24em 0 rgba(255,230,0,.52);
+}
+.toolbox-left .heading-lg span[style*="color:var(--pink)"]{
+  display:inline-block;
+  transform:rotate(.5deg);
+}
+.toolbox-camera-deco{
+  filter:drop-shadow(2px 3px 0 rgba(45,29,12,.14));
+}
+.toolbox-camera-deco>svg{transform-origin:60% 60%}
+
+/* Process: the pink phrase gets a marker stroke; arrows become clear steps. */
+.process-left .heading-lg{
+  text-wrap:balance;
+  letter-spacing:-.055em;
+  line-height:.88;
+  text-shadow:1px 2px 0 rgba(255,255,255,.25);
+}
+.process-left .heading-lg span[style*="color:var(--pink)"]{
+  position:relative;
+  display:inline-block;
+  z-index:0;
+  padding:0 3px 2px 0;
+}
+.process-left .heading-lg span[style*="color:var(--pink)"]::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:-2%;
+  right:-3%;
+  bottom:.02em;
+  height:.18em;
+  border-radius:50%;
+  background:rgba(255,230,0,.88);
+  transform:rotate(-2deg);
+}
+.process-step__arrow{
+  width:25px;
+  height:25px;
+  display:grid;
+  place-items:center;
+  right:-15px;
+  top:50%;
+  z-index:4;
+  border:1px solid rgba(27,19,10,.16);
+  border-radius:50%;
+  background:var(--finish-yellow);
+  color:#15110d;
+  box-shadow:1px 2px 0 rgba(32,22,10,.18);
+  font:900 1rem/1 'Space Grotesk',sans-serif;
+  transform:translateY(-50%) rotate(-4deg);
+}
+.process-step:nth-child(2) .process-step__arrow{transform:translateY(-50%) rotate(3deg)}
+.process-step:nth-child(3) .process-step__arrow{transform:translateY(-50%) rotate(-2deg)}
+@media(max-width:1024px){
+  .process-step__arrow{display:none}
+}
+
+/* Interior page title system: bold title, concise deck, one marker gesture. */
+.page-eyebrow{
+  border-radius:2px 999px 999px 2px;
+  box-shadow:2px 3px 0 rgba(35,23,10,.13);
+  letter-spacing:.13em;
+}
+.page-title{
+  font-size:clamp(3.35rem,7.2vw,6.6rem);
+  line-height:.84;
+  letter-spacing:-.05em;
+  text-shadow:1px 2px 0 rgba(255,255,255,.34);
+}
+.page-title .accent{
+  text-shadow:1px 2px 0 rgba(237,22,128,.1);
+}
+.page-desc{
+  max-width:58ch;
+  font-size:clamp(.87rem,1vw,.98rem);
+  line-height:1.55;
+}
+.page-header::after{
+  width:clamp(118px,17vw,205px);
+  height:7px;
+  bottom:-16px;
+  background:var(--finish-pink);
+  clip-path:polygon(0 35%,12% 0,27% 26%,43% 4%,60% 31%,76% 8%,100% 22%,98% 72%,79% 100%,62% 70%,43% 100%,25% 68%,0 88%);
+}
+
+/* Focus treatment remains visible without relying on hover. */
+.nav-tab:focus-visible,
+.nav-cta:focus-visible,
+.section-label:focus-visible,
+.filter-btn:focus-visible,
+.proj-card:focus-visible,
+.exp-card:focus-visible,
+.lab-panel:focus-visible,
+.tool-item:focus-visible,
+.proj-page-card:focus-visible,
+.gal-item:focus-visible,
+.svc-card:focus-visible,
+.process-step:focus-visible,
+.footer-link-grid a:focus-visible,
+.footer-cta:focus-visible{
+  outline:3px solid var(--finish-pink);
+  outline-offset:3px;
+}
+
+/* Responsive type corrections preserve the poster hierarchy without crowding. */
+@media(max-width:1024px){
+  .projects-title{font-size:clamp(2.65rem,5.7vw,4.2rem)}
+  .projects-sparkles{display:none!important}
+  .page-title{font-size:clamp(3rem,8.6vw,5rem)}
+  .page-header::after{width:clamp(105px,19vw,165px);height:5px}
+}
+@media(max-width:600px){
+  .section-label{font-size:.53rem;min-height:22px;padding:4px 8px}
+  .section-label::after{width:27px;height:7px;top:-4px;right:8px}
+  .projects-title{font-size:clamp(2.45rem,11vw,3.35rem);line-height:.86}
+  .projects-title::after{height:.1em;bottom:-.08em}
+  .projects-desc{font-size:.69rem;line-height:1.3;margin-top:6px}
+  .lab-top h2{font-size:clamp(1.7rem,8.5vw,2.25rem);line-height:.88}
+  .lab-title-highlight{padding:2px 6px 4px}
+  .toolbox-left .heading-lg{font-size:clamp(1.95rem,9vw,2.6rem);line-height:.86}
+  .process-left .heading-lg{font-size:clamp(1.9rem,9.2vw,2.55rem);line-height:.86}
+  .page-title{font-size:clamp(2.9rem,13vw,4.25rem)}
+  .page-desc{font-size:.82rem;line-height:1.43}
+  .page-header::after{bottom:-12px;height:4px;width:104px}
+  .process-step__arrow{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .projects-sparkles,.lab-stars,.toolbox-camera-deco{animation:none!important}
+}
