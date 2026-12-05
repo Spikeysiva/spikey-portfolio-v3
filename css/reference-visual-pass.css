@@ -464,3 +464,164 @@
   .projects-title{font-size:clamp(2.8rem,13vw,4.4rem)}
   .proj-card__img{aspect-ratio:1.35/1}
 }
+
+
+/* ── Reference match pass 04: Experiment Lab, Toolbox, Process ────────── */
+
+/* Experiment Lab: mounted artwork prints on a warm paper stage. */
+.lab-section{
+  position:relative;
+  padding:clamp(30px,4vw,54px) clamp(16px,4vw,52px);
+  background-image:var(--visual-paper-fiber),linear-gradient(155deg,#f5ead4 0%,#e9ddc4 100%);
+}
+.lab-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.lab-top h2{
+  font-size:clamp(2.4rem,5vw,4.8rem);
+  line-height:.92;letter-spacing:-.04em;
+  text-shadow:1px 2px 0 rgba(255,255,255,.32);
+}
+.lab-top p{color:#383025;max-width:36ch}
+.lab-stars{filter:drop-shadow(1px 2px 0 rgba(0,0,0,.16))}
+.lab-row{gap:clamp(14px,2vw,24px);padding:10px 5px 22px}
+.lab-panel{
+  flex-basis:clamp(170px,21vw,250px);
+  aspect-ratio:4/4.7;
+  border:5px solid #fff9eb;
+  border-radius:5px 8px 4px 7px;
+  background:#171313;
+  box-shadow:2px 4px 0 rgba(40,28,14,.2),5px 12px 20px rgba(30,22,12,.22);
+}
+.lab-panel:nth-child(2n){transform:rotate(1deg)}
+.lab-panel:nth-child(3n){transform:rotate(-1.1deg)}
+.lab-panel:hover,.lab-panel:focus-visible{
+  transform:translateY(-7px) rotate(0) scale(1.025);
+  box-shadow:3px 7px 0 rgba(40,28,14,.22),8px 17px 26px rgba(30,22,12,.28);
+}
+.lab-panel>img,.lab-ph{filter:saturate(1.12) contrast(1.04)}
+.lab-overlay{
+  background:linear-gradient(0deg,rgba(12,10,9,.86),rgba(12,10,9,.06) 75%);
+  opacity:1;
+  justify-content:flex-end;
+  align-items:flex-start;
+  padding:14px 12px;
+}
+.lab-overlay .play-icon{font-size:1.45rem}
+.lab-overlay .lab-panel-title{
+  font:700 .82rem 'Space Grotesk',sans-serif;
+  text-align:left;
+  padding:0;
+  text-shadow:0 2px 5px rgba(0,0,0,.55);
+}
+.lab-nav{
+  width:42px;height:42px;
+  background:#ed1680;
+  border:2px solid #fff7e8;
+  box-shadow:2px 3px 0 rgba(40,20,20,.22),0 6px 12px rgba(30,20,10,.16);
+}
+
+/* Toolbox: a deliberately playful software-sticker wall. */
+.toolbox-section{
+  position:relative;
+  padding:clamp(32px,4vw,56px) clamp(16px,4vw,52px);
+  background-image:var(--visual-paper-fiber),linear-gradient(150deg,#eee2ca 0%,#f7edd9 100%);
+}
+.toolbox-grid{
+  grid-template-columns:minmax(210px,280px) minmax(0,1fr);
+  gap:clamp(24px,4vw,58px);
+}
+.toolbox-left h2{
+  font-size:clamp(2.3rem,4.4vw,4.2rem);
+  line-height:.93;letter-spacing:-.035em;
+}
+.toolbox-left p{color:#40372c;line-height:1.72}
+.laptop-wrap{
+  transform:rotate(-2deg);
+  filter:drop-shadow(5px 9px 0 rgba(40,25,12,.17));
+}
+.tools-grid{
+  gap:clamp(12px,1.7vw,22px);
+  padding:8px 4px 12px;
+}
+.tool-item{
+  min-width:0;
+  padding:12px 6px 13px;
+  border:1px solid rgba(68,48,25,.1);
+  border-radius:5px 10px 6px 9px;
+  background:rgba(255,250,237,.54);
+  box-shadow:1px 2px 0 rgba(55,38,18,.1);
+}
+.tool-item:nth-child(3n+1){transform:rotate(-1deg)}
+.tool-item:nth-child(3n+2){transform:rotate(.8deg)}
+.tool-item:nth-child(3n):hover{transform:translateY(-4px) rotate(0)}
+.tool-icon{
+  width:clamp(44px,5vw,62px);
+  height:clamp(44px,5vw,62px);
+  border:2px solid rgba(255,255,255,.82);
+  border-radius:13px 10px 14px 9px;
+  box-shadow:2px 3px 0 rgba(28,20,12,.2),0 6px 12px rgba(30,20,10,.13);
+}
+.tool-name{
+  width:auto;max-width:100%;
+  padding:4px 7px;
+  border-radius:3px;
+  background:#fff9e9;
+  color:#201a14;
+  font-weight:700;
+  box-shadow:1px 2px 0 rgba(40,25,10,.12);
+}
+
+/* Process: four tactile, colourful notes with a deliberate stagger. */
+.process-section{
+  position:relative;
+  padding:clamp(34px,4vw,58px) clamp(16px,4vw,52px) clamp(48px,6vw,76px);
+  background-image:var(--visual-paper-fiber),linear-gradient(155deg,#f6ecd9 0%,#e9dcc2 100%);
+}
+.process-grid{grid-template-columns:minmax(190px,.8fr) minmax(0,2fr);gap:clamp(20px,3.5vw,48px)}
+.process-left h2{
+  font-size:clamp(2.4rem,4.5vw,4.3rem);
+  line-height:.93;letter-spacing:-.04em;
+}
+.process-left p{color:#40372c;line-height:1.72}
+.process-steps{gap:clamp(9px,1.3vw,16px)}
+.process-step{
+  min-height:clamp(190px,18vw,240px);
+  padding:clamp(14px,1.8vw,21px);
+  border:1px solid rgba(65,45,20,.14);
+  border-radius:4px 9px 5px 7px;
+  box-shadow:2px 4px 0 rgba(55,35,15,.13),5px 10px 18px rgba(35,24,12,.15);
+  background-image:var(--visual-paper-fiber),linear-gradient(145deg,rgba(255,255,255,.28),rgba(100,65,25,.04));
+}
+.process-step:nth-child(1){transform:rotate(-1.5deg);margin-top:8px}
+.process-step:nth-child(2){transform:rotate(1.2deg);margin-top:0}
+.process-step:nth-child(3){transform:rotate(-.8deg);margin-top:12px}
+.process-step:nth-child(4){transform:rotate(1.5deg);margin-top:3px}
+.process-step:hover{transform:translateY(-7px) rotate(0);box-shadow:3px 7px 0 rgba(55,35,15,.16),7px 15px 24px rgba(35,24,12,.2)}
+.process-step__num{font-size:.68rem;color:rgba(30,24,17,.68)}
+.process-step__icon{min-height:46px}
+.process-step__icon svg{width:42px!important;height:42px!important}
+.process-step__title{font-size:clamp(1rem,1.3vw,1.25rem)!important}
+.process-step__desc{color:#30291f;font-size:.76rem;line-height:1.55}
+.process-step__arrow{color:#19140f;opacity:.7}
+
+/* Responsive collage layouts: keep artwork and labels readable. */
+@media(max-width:900px){
+  .toolbox-grid{grid-template-columns:1fr;gap:22px}
+  .toolbox-left{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 22px}
+  .toolbox-left p{grid-column:1}
+  .laptop-wrap{grid-column:2;grid-row:1 / span 2;max-width:190px}
+  .process-grid{grid-template-columns:1fr}
+  .process-left p{max-width:54ch}
+}
+@media(max-width:700px){
+  .lab-top{align-items:flex-start;flex-direction:column}
+  .lab-panel{flex-basis:clamp(170px,55vw,230px)}
+  .tools-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .process-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
+  .process-step:nth-child(n){min-height:180px;margin-top:0;transform:none}
+}
+@media(max-width:420px){
+  .tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px}
+  .tool-item{padding:9px 4px}
+  .process-step{padding:13px 11px}
+  .process-step__desc{font-size:.72rem}
+}
