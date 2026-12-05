@@ -2550,3 +2550,16 @@ body::-webkit-scrollbar-thumb{
     transform:rotate(3deg);
   }
 }
+
+
+/* Compact contact slip so the CTA clears the first green/blue cards. */
+@media(min-width:769px) and (max-width:1024px){
+  .contact-card{padding:6px 9px 7px}
+  .contact-card__heading{margin-bottom:3px}
+  .contact-row{margin:2px 0;line-height:1.15}
+  .msg-btn{
+    margin-top:2px;
+    min-height:23px;
+    padding:3px 7px;
+  }
+}
