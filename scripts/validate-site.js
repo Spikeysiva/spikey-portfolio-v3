@@ -179,6 +179,12 @@ if (/InDesign|Blender|Adobe XD/.test(home + aboutSkills)) {
 if (/100\+\s*Projects Done|5★\s*Fiverr Rating|5-star ratings/i.test(page('pages/about.html'))) {
   error('About page contains an unverified project-count or rating claim.');
 }
+if (/Available for projects|Currently Available|within 24 hours|24-hour response/i.test(home + page('pages/about.html') + page('pages/contact.html'))) {
+  error('Public portfolio contains an unconfirmed availability or response-time promise.');
+}
+if (!/<h1 class="hero-title"[^>]*>\s*SPIKEY\s*<\/h1>/.test(home)) {
+  error('Homepage hero should use the SPIKEY-only brand lockup.');
+}
 if (/SPIKEY®/.test(home + page('pages/about.html') + projects + gallery + readFile('js/spikey.js'))) {
   error('Legacy registered-mark branding remains in public page content or shared JavaScript.');
 }
