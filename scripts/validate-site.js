@@ -154,6 +154,14 @@ if (braceDepth !== 0) error('css/spikey.css: unbalanced braces (' + braceDepth +
 const projects = page('pages/projects.html');
 const gallery = page('pages/gallery.html');
 if ((projects.match(/class="proj-page-card/g) || []).length < 6) error('Projects page has fewer than six concept cards.');
+const projectCards = [...projects.matchAll(/<article class="proj-page-card[^>]*>/g)].map(match => match[0]);
+if (projectCards.some(card => !/tabindex=["']0["']/.test(card))) {
+  error('Every project detail card must be keyboard-focusable.');
+}
+const homeProjectCards = [...home.matchAll(/<article class="proj-card[^>]*>/g)].map(match => match[0]);
+if (homeProjectCards.some(card => !/tabindex=["']0["']/.test(card))) {
+  error('Every featured homepage project card must be keyboard-focusable.');
+}
 if ((gallery.match(/class="gal-item/g) || []).length < 4) error('Gallery has fewer than four gallery items.');
 const homeToolCount = (home.match(/class="tool-item"/g) || []).length;
 const aboutSkills = page('pages/about.html').split('class="about-skills-grid">')[1]?.split('<!-- CTA -->')[0] || '';
