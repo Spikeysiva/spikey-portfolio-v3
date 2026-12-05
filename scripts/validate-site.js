@@ -130,8 +130,8 @@ for (const file of ['js/spikey.js', 'js/interior.js']) {
     error(file + ': JavaScript syntax error — ' + issue.message);
   }
 }
-if (/\$\([^)]*\)\.forEach/.test(readFile('js/spikey.js'))) {
-  error('js/spikey.js: a single-element querySelector result is incorrectly used with forEach; use $ for a NodeList.');
+if (/(^|[^$])\$\([^)]*\)\.forEach/.test(readFile('js/spikey.js'))) {
+  error('js/spikey.js: a single-element querySelector result is incorrectly used with forEach; use the querySelectorAll helper for NodeLists.');
 }
 
 try {
