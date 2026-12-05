@@ -2914,3 +2914,44 @@ body::-webkit-scrollbar-thumb{
   .expertise-grid>.exp-card:nth-child(4),
   .expertise-grid>.exp-card:nth-child(5){transform:none}
 }
+
+
+/* ── Reference fidelity pass 20: identity + note alignment ───────────── */
+@media(min-width:769px) and (max-width:1024px){
+  .profile-col>.hero-paper{
+    width:160px;
+    margin-left:-100px;
+    padding-left:0;
+    padding-right:0;
+  }
+  .hero-title{
+    font-size:clamp(2.55rem,4.8vw,2.85rem);
+    letter-spacing:-.055em;
+  }
+  .creative-badge{margin-top:6px;margin-bottom:6px}
+  .hero-bio{
+    max-width:19ch;
+    font-size:.61rem;
+    line-height:1.2;
+  }
+  .red-underline-wave{
+    width:142px;
+    max-width:142px;
+    margin-top:3px;
+  }
+  .hero-col{
+    margin-left:-60px;
+    width:181px;
+  }
+  .note-card{width:181px;max-width:181px!important}
+}
+@media(min-width:1025px){
+  .profile-col>.hero-paper{
+    width:min(100%,190px);
+    margin-left:clamp(-112px,-7vw,-70px);
+  }
+  .hero-col{
+    margin-left:clamp(-72px,-5vw,-36px);
+  }
+  .red-underline-wave{width:min(100%,175px)}
+}
