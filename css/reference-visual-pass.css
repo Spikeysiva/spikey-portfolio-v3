@@ -3133,3 +3133,10 @@ body::-webkit-scrollbar-thumb{
   .profile-details .tl-desc,.profile-details .tl-sub{font-size:.58rem;line-height:1.12}
   .profile-details .about-block p{font-size:.64rem;line-height:1.2}
 }
+
+
+/* Final clearance: leave a visible paper gap below the contact slip. */
+@media(min-width:769px) and (max-width:1024px){
+  .expertise-grid>.exp-card:nth-child(4){transform:translateY(12px) rotate(-4deg)}
+  .expertise-grid>.exp-card:nth-child(5){transform:translateY(12px) rotate(4deg)}
+}
