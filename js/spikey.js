@@ -252,68 +252,68 @@ $$('.exp-card').forEach(card => {
   on(card, 'click', () => openContact(card.dataset.skill));
 });
 
-/* ── PROJECT CAROUSEL + FILTER ────────────────────────── */
+/* ── PROJECT GRID + FILTER ────────────────────────────── */
 (function initProjects() {
   const grid = $('#projGrid');
-  if (!grid) return; // not on homepage
+  if (!grid) return;
   const cards = $$('.proj-card', grid);
   const dotsWrap = $('#carouselDots');
-  const COLS = () => window.innerWidth >= 1024 ? 4 : window.innerWidth >= 600 ? 2 : 1;
   let currentFilter = 'all';
-  let page = 0;
 
   function visibleCards() {
-    return cards.filter(c => !c.hidden && currentFilter === 'all' || c.dataset.cat === currentFilter || currentFilter === 'all');
-  }
-  function applyFilter(filter) {
-    currentFilter = filter;
-    page = 0;
-    cards.forEach(c => {
-      c.hidden = !(filter === 'all' || c.dataset.cat === filter);
-    });
-    renderPage();
-    buildDots();
+    return cards.filter(card => !card.hidden);
   }
   function renderPage() {
-    const visible = cards.filter(c => !c.hidden);
-    const cols = COLS();
-    visible.forEach((c, i) => {
-      c.style.display = (i >= page * cols && i < (page + 1) * cols) ? '' : 'none';
+    // The reference uses a four-by-two project collage, not a paginated carousel.
+    cards.forEach(card => {
+      card.style.display = card.hidden ? 'none' : '';
     });
   }
-  function totalPages() { return Math.ceil(cards.filter(c => !c.hidden).length / COLS()); }
   function buildDots() {
-    dotsWrap.innerHTML = '';
-    const tp = totalPages();
-    if (tp <= 1) return;
-    for (let i = 0; i < tp; i++) {
-      const d = document.createElement('button');
-      d.className = 'c-dot' + (i === page ? ' active' : '');
-      d.setAttribute('aria-label', `Page ${i + 1}`);
-      on(d, 'click', () => { page = i; renderPage(); buildDots(); });
-      dotsWrap.appendChild(d);
+    if (dotsWrap) dotsWrap.replaceChildren();
+  }
+  function prevPage() {
+    const first = visibleCards()[0];
+    if (first) {
+      first.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+      first.focus({ preventScroll: true });
     }
   }
-  function prevPage() { if (page > 0) { page--; renderPage(); buildDots(); } }
-  function nextPage() { if (page < totalPages() - 1) { page++; renderPage(); buildDots(); } }
+  function nextPage() {
+    const visible = visibleCards();
+    const last = visible[visible.length - 1];
+    if (last) {
+      last.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+      last.focus({ preventScroll: true });
+    }
+  }
 
   on($('#projPrev'), 'click', prevPage);
   on($('#projNext'), 'click', nextPage);
-  on(window, 'resize', () => { page = 0; renderPage(); buildDots(); }, { passive: true });
+  on(window, 'resize', renderPage, { passive: true });
 
-  // Filter buttons
   $$('.filter-btn').forEach(btn => {
     on(btn, 'click', () => {
-      $$('.filter-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
-      btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true');
-      applyFilter(btn.dataset.filter);
+      $$('.filter-btn').forEach(button => {
+        button.classList.remove('active');
+        button.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      currentFilter = btn.dataset.filter || 'all';
+      cards.forEach(card => {
+        card.hidden = !(currentFilter === 'all' || card.dataset.cat === currentFilter);
+      });
+      renderPage();
+      buildDots();
     });
   });
 
-  // Initial render
-  applyFilter('all');
+  // Show all eight cards on first load, matching the reference composition.
+  cards.forEach(card => { card.hidden = false; });
+  renderPage();
+  buildDots();
 
-  // Project detail modal
   const projModal = setupModal('projBackdrop', 'projModal', 'projClose');
   cards.forEach(card => {
     function openProjDetail(e) {
@@ -331,7 +331,12 @@ $$('.exp-card').forEach(card => {
       projModal.open();
     }
     on(card, 'click', openProjDetail);
-    on(card, 'keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProjDetail(e); } });
+    on(card, 'keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openProjDetail(e);
+      }
+    });
   });
   on($('#projRequestBtn'), 'click', () => {
     projModal.close();
