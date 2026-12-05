@@ -1386,3 +1386,27 @@ body::-webkit-scrollbar-thumb{
   line-height:1.2;
   white-space:normal;
 }
+
+
+/* ── Reference match pass 12: bring Expertise into the first fold ────── */
+/* Expertise is a grid child inside the hero sheet, not a new section
+   wrapper. Remove the generic section padding that pushed it too low. */
+.hero-grid>.section--expertise{
+  padding:0!important;
+  margin:0;
+  align-self:start;
+  min-width:0;
+}
+.hero-grid>.section--expertise .expertise-section{
+  padding:clamp(6px,1vw,12px) 0 clamp(8px,1.2vw,14px);
+}
+@media(min-width:1025px){
+  .hero-grid{
+    row-gap:clamp(8px,1vw,14px);
+    padding-bottom:clamp(18px,2vw,28px);
+  }
+  .hero-grid>.section--expertise .expertise-heading{margin-bottom:clamp(10px,1.2vw,16px)}
+}
+@media(max-width:1024px){
+  .hero-grid>.section--expertise{padding:0!important}
+}
