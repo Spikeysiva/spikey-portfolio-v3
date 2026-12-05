@@ -1410,3 +1410,47 @@ body::-webkit-scrollbar-thumb{
 @media(max-width:1024px){
   .hero-grid>.section--expertise{padding:0!important}
 }
+
+
+/* ── Reference match pass 13: real two-row desktop collage grid ──────── */
+/* Keep the portrait in the top-left cell. Move biography and timeline
+   notes into their own lower-left cell so they no longer inflate row one. */
+.profile-details{
+  display:flex;
+  flex-direction:column;
+  gap:clamp(12px,1.4vw,18px);
+  min-width:0;
+}
+@media(min-width:1025px){
+  .profile-col{display:contents}
+  .profile-col>.polaroid-wrap{
+    grid-column:1;
+    grid-row:1;
+    align-self:start;
+    width:100%;
+    max-width:100%;
+  }
+  .profile-details{
+    grid-column:1;
+    grid-row:2;
+    align-self:start;
+    width:100%;
+    padding-top:2px;
+  }
+  .hero-col{grid-column:2;grid-row:1}
+  .contact-col{grid-column:3;grid-row:1}
+  .hero-grid>.section--expertise{grid-column:2 / 4;grid-row:2}
+}
+@media(max-width:1024px){
+  .profile-col{display:flex}
+  .profile-details{display:flex}
+}
+@media(max-width:768px){
+  .profile-col{display:contents}
+  .profile-details{display:contents}
+  .profile-details>.about-block{order:5;width:100%}
+  .profile-details>div:nth-child(2){order:6;width:100%}
+  .profile-details>div:nth-child(3){order:7;width:100%}
+  .profile-details>.deco-megaphone{order:8}
+  .profile-details>.deco-books{order:9}
+}
