@@ -124,7 +124,6 @@ window.spkToast = showToast;
     secs.forEach(s => io.observe(s));
   }
   if (window.scrollY < 80) setActive('s-hero');
-  }
 
   // Smooth scroll on click
   $$('.nav-tab, .mobile-link, .sp-dot').forEach(el => {
