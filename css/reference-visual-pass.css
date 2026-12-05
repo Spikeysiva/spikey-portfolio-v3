@@ -146,3 +146,36 @@
   .exp-card,.proj-card,.lab-panel,.tool-icon,.process-step{transition:none!important}
   .exp-card:hover,.proj-card:hover,.lab-panel:hover,.tool-item:hover .tool-icon,.process-step:hover{transform:none!important}
 }
+
+
+/* ── SPIKEY identity + final tactile details ─────────────────────────── */
+/* The wordmark is SPIKEY only; remove the old second-line SIVA treatment. */
+.hero-title .siva{display:none!important}
+.hero-title{letter-spacing:-.045em}
+
+/* More dimensional handmade collage details. */
+.paperclip,.contact-card__tape,.hero-tape,.exp-card__tape{
+  filter:drop-shadow(1px 2px 1px rgba(30,20,10,.2));
+}
+.note-card,.contact-card{
+  background-image:var(--visual-paper-fiber),linear-gradient(145deg,#fff9e9 0%,#f4e7cd 100%);
+}
+.exp-card,.process-step{
+  background-blend-mode:multiply,normal;
+}
+.exp-card::after,.process-step::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 42%,rgba(80,45,15,.045));
+  mix-blend-mode:soft-light;
+}
+.proj-card__footer{border-top:1px solid rgba(255,255,255,.12)}
+.lab-panel{isolation:isolate}
+.section-label{box-shadow:2px 3px 0 rgba(0,0,0,.16)}
+@media(hover:hover){
+  .nav-tab,.nav-cta,.btn-yellow,.btn-pink{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+  .nav-tab:hover,.nav-cta:hover,.btn-yellow:hover,.btn-pink:hover{transform:translateY(-2px)}
+}
