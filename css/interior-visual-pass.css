@@ -781,3 +781,30 @@ body{
   height:19px;
   color:#ffe600;
 }
+
+/* Upload-ready artwork slots — use real project exports when supplied;
+   SVG studies remain visible whenever a file is absent or fails to load. */
+.proj-page-card__img{position:relative;overflow:hidden}
+.proj-page-card__img>img.project-art{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  z-index:1;
+}
+.proj-page-card__img>img.project-art[data-loaded="true"]+.proj-ph{display:none!important}
+.gal-item__thumb{position:relative;overflow:hidden}
+.gal-item__thumb>img.gallery-art{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  z-index:1;
+}
+.gal-item__thumb>img.gallery-art[data-loaded="true"]+.gal-ph{display:none!important}
