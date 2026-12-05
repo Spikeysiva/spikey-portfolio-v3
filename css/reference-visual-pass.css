@@ -3427,3 +3427,65 @@ body::-webkit-scrollbar-thumb{
   }
   .expertise-heading::after{left:-18px;transform:scale(.8) rotate(-9deg)}
 }
+
+
+/* ── Visual pass 33: handwritten note texture + right-side marker rays ─ */
+.note-card{
+  background-image:
+    radial-gradient(ellipse at 14% 18%,rgba(255,255,255,.78),transparent 38%),
+    radial-gradient(ellipse at 83% 76%,rgba(153,119,77,.12),transparent 36%),
+    linear-gradient(12deg,transparent 48%,rgba(116,84,48,.055) 49%,transparent 50%),
+    linear-gradient(-7deg,transparent 62%,rgba(116,84,48,.045) 63%,transparent 64%),
+    var(--visual-paper-fiber),
+    linear-gradient(145deg,#fff8e8 0%,#f2e4cb 100%);
+  box-shadow:
+    2px 3px 0 rgba(70,42,18,.12),
+    5px 9px 15px rgba(30,20,10,.14),
+    inset 0 0 18px rgba(126,93,54,.06);
+}
+.note-card p{
+  color:#bd2520;
+  font-family:'Caveat',cursive;
+  font-size:clamp(.9rem,1.04vw,1.08rem);
+  font-weight:700;
+  line-height:1.18;
+  letter-spacing:-.015em;
+  transform:rotate(-1deg);
+}
+.note-arrow{
+  right:6px;
+  bottom:-28px;
+  transform:rotate(-8deg) scale(1.08);
+  filter:drop-shadow(1px 1px 0 rgba(255,248,230,.8));
+}
+.note-card::before{
+  background:linear-gradient(100deg,rgba(255,230,0,.78),rgba(255,230,0,.58));
+  transform:rotate(-5deg);
+  box-shadow:0 2px 3px rgba(45,28,12,.16);
+}
+.section--expertise{
+  position:relative;
+}
+.section--expertise::after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  z-index:3;
+  top:12px;
+  right:clamp(50px,10.5vw,150px);
+  width:28px;
+  height:34px;
+  background:
+    linear-gradient(72deg,transparent 42%,#e52a21 44% 53%,transparent 55%) 0 0/8px 19px no-repeat,
+    linear-gradient(82deg,transparent 42%,#e52a21 44% 53%,transparent 55%) 9px 7px/8px 20px no-repeat,
+    linear-gradient(92deg,transparent 42%,#e52a21 44% 53%,transparent 55%) 19px 1px/8px 18px no-repeat;
+  transform:rotate(8deg);
+}
+@media(min-width:769px) and (max-width:1024px){
+  .note-card p{font-size:.82rem;line-height:1.16}
+  .section--expertise::after{top:10px;right:8%}
+}
+@media(max-width:768px){
+  .note-card p{font-size:1rem;line-height:1.25}
+  .section--expertise::after{top:5px;right:10px}
+}
