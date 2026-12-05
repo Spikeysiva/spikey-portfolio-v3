@@ -98,9 +98,30 @@
         </div>
         <figure class="polaroid">
           <div class="tape-y tape" style="position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-2.5deg)"></div>
-          <div class="polaroid-portrait" aria-label="Spikey Siva portrait">
-            <img src="assets/images/spikey-portrait-cutout.png" alt="Spikey Siva — Graphic Designer" loading="eager" fetchpriority="high" width="220" height="293">
-          </div>
+          <div class="polaroid-portrait" aria-label="Spikey Siva portrait"><svg viewBox="0 0 220 293" width="220" height="293" style="display:block;width:100%;height:100%" aria-hidden="true">
+  <rect width="220" height="293" fill="#b8b0a4"/>
+  <!-- soft bg gradient -->
+  <rect width="220" height="293" fill="url(#pg)"/>
+  <defs>
+    <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cac2b6"/>
+      <stop offset="100%" stop-color="#a8a098"/>
+    </linearGradient>
+  </defs>
+  <!-- torso/shoulders wide -->
+  <ellipse cx="110" cy="310" rx="115" ry="90" fill="#8e8680"/>
+  <!-- neck -->
+  <rect x="92" y="180" width="36" height="48" rx="12" fill="#9e9690"/>
+  <!-- head -->
+  <ellipse cx="110" cy="148" rx="58" ry="66" fill="#9e9690"/>
+  <!-- hair -->
+  <ellipse cx="110" cy="98" rx="58" ry="36" fill="#6e6860"/>
+  <!-- face highlight -->
+  <ellipse cx="108" cy="155" rx="38" ry="46" fill="#b0a898" opacity=".5"/>
+  <!-- eyes hint -->
+  <ellipse cx="94" cy="140" rx="6" ry="4" fill="#6e6860" opacity=".6"/>
+  <ellipse cx="126" cy="140" rx="6" ry="4" fill="#6e6860" opacity=".6"/>
+</svg></div>
         </figure>
         <div class="red-strokes" aria-hidden="true">
           <svg width="90" height="18" viewBox="0 0 90 18"><path d="M4 10 Q22 4 46 12 Q68 4 86 9" fill="none" stroke="#d92b1e" stroke-width="2.5" stroke-linecap="round"/><path d="M8 16 Q32 8 58 15" fill="none" stroke="#d92b1e" stroke-width="1.8" stroke-linecap="round" opacity=".6"/></svg>
@@ -201,11 +222,6 @@
       <div class="note-card" style="max-width:280px;position:relative">
         <p>Please don't hesitate to reach me if this resume doesn't provide enough clarification.</p>
         <!-- Decorative crown + stars above note -->
-        <div class="note-crown" aria-hidden="true">
-          <svg width="38" height="28" viewBox="0 0 38 28"><polygon points="4,24 10,8 19,18 28,4 34,18 38,24" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/><circle cx="10" cy="8" r="2.5" fill="#ffe600"/><circle cx="19" cy="18" r="2.5" fill="#ffe600"/><circle cx="28" cy="4" r="2.5" fill="#ffe600"/></svg>
-          <svg width="12" height="12" viewBox="0 0 12 12" style="margin-left:4px"><path d="M6 1L7 4.5L10.5 5.5L7 6.5L6 10L5 6.5L1.5 5.5L5 4.5Z" fill="#ffe600"/></svg>
-          <svg width="10" height="10" viewBox="0 0 10 10" style="margin-left:2px"><path d="M5 1L5.9 3.8L8.9 4.5L5.9 5.2L5 8L4.1 5.2L1.1 4.5L4.1 3.8Z" fill="none" stroke="#111" stroke-width="1"/></svg>
-        </div>
         <div class="note-arrow" aria-hidden="true">
           <svg width="58" height="38" viewBox="0 0 58 38"><path d="M4 4 Q28 4 40 24 Q46 32 54 34" fill="none" stroke="#d92b1e" stroke-width="2" stroke-linecap="round"/><path d="M48 30 L55 36 L50 26" fill="none" stroke="#d92b1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
@@ -453,11 +469,34 @@
       <button class="carousel-nav carousel-nav--prev" id="projPrev" aria-label="Previous projects">‹</button>
       <div class="proj-carousel" id="projGrid" role="list">
 
-        <!-- P1 -->
+        <!-- P1: Product Packaging -->
         <article class="proj-card" data-cat="Packaging Design" data-proj="pkg" role="listitem button" tabindex="0" aria-label="Product Packaging">
           <div class="proj-card__img">
-            <img src="assets/images/projects/proj-product-packaging.jpg" alt="Product Packaging" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="proj-ph proj-ph--pkg" style="display:none"><span class="proj-ph__icon">📦</span><span class="proj-ph__label">proj-product-packaging.jpg</span></div>
+            <img src="assets/images/projects/proj-product-packaging.jpg" alt="Product Packaging" loading="lazy" onerror="this.style.display='none'">
+            <div class="proj-ph proj-ph--pkg">
+              <svg viewBox="0 0 320 220" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="220" fill="#f7f0e8"/>
+                <rect x="0" y="0" width="320" height="220" fill="url(#pkg-bg)"/>
+                <defs><linearGradient id="pkg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe8d4"/><stop offset="100%" stop-color="#f0d8b8"/></linearGradient></defs>
+                <!-- Main product box -->
+                <rect x="90" y="50" width="140" height="110" rx="6" fill="#fff" stroke="#e0c8a0" stroke-width="2"/>
+                <rect x="90" y="50" width="140" height="38" rx="6" fill="#ff006b"/>
+                <rect x="90" y="80" width="140" height="8" fill="#ff006b"/>
+                <text x="160" y="75" text-anchor="middle" font-family="Arial Black" font-size="14" font-weight="900" fill="white" letter-spacing="2">SPIKEY®</text>
+                <rect x="110" y="102" width="100" height="4" rx="2" fill="#c8a97a"/>
+                <rect x="120" y="114" width="80" height="3" rx="1" fill="#ddd"/>
+                <rect x="125" y="124" width="70" height="3" rx="1" fill="#ddd"/>
+                <rect x="130" y="134" width="60" height="3" rx="1" fill="#ddd"/>
+                <!-- Shadow -->
+                <ellipse cx="160" cy="168" rx="65" ry="10" fill="rgba(0,0,0,.12)"/>
+                <!-- Small box beside -->
+                <rect x="240" y="80" width="52" height="70" rx="4" fill="#ffe600" stroke="#c8a000" stroke-width="1.5"/>
+                <text x="266" y="118" text-anchor="middle" font-family="Arial Black" font-size="8" font-weight="900" fill="#111" letter-spacing="1">SP</text>
+                <!-- Stars -->
+                <path d="M44 44 L46 50 L52 50 L47 54 L49 60 L44 56 L39 60 L41 54 L36 50 L42 50 Z" fill="#ffe600" opacity=".6"/>
+                <path d="M270 170 L271 174 L275 174 L272 177 L273 181 L270 178 L267 181 L268 177 L265 174 L269 174 Z" fill="#ff006b" opacity=".5"/>
+              </svg>
+            </div>
             <span class="proj-card__cat">Packaging Design</span>
           </div>
           <div class="proj-card__footer">
@@ -466,11 +505,35 @@
           </div>
         </article>
 
-        <!-- P2 -->
+        <!-- P2: Event Poster Series -->
         <article class="proj-card" data-cat="Print Media" data-proj="poster" role="listitem button" tabindex="0" aria-label="Event Poster Series">
           <div class="proj-card__img">
-            <img src="assets/images/projects/proj-event-poster.jpg" alt="Event Poster Series" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="proj-ph" style="display:none;background:#1a0a2e"><span class="proj-ph__icon">🎨</span><span class="proj-ph__label">proj-event-poster.jpg</span></div>
+            <img src="assets/images/projects/proj-event-poster.jpg" alt="Event Poster Series" loading="lazy" onerror="this.style.display='none'">
+            <div class="proj-ph proj-ph--poster">
+              <svg viewBox="0 0 320 220" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="poster-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1a0530"/>
+                    <stop offset="60%" stop-color="#2d0a4e"/>
+                    <stop offset="100%" stop-color="#0d1117"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="220" fill="url(#poster-bg)"/>
+                <!-- Halftone dots suggestion -->
+                <circle cx="40" cy="40" r="30" fill="#ff006b" opacity=".25"/>
+                <circle cx="280" cy="180" r="40" fill="#ffe600" opacity=".2"/>
+                <!-- Poster frame -->
+                <rect x="70" y="20" width="180" height="180" rx="4" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+                <!-- Big text -->
+                <text x="160" y="90" text-anchor="middle" font-family="Arial Black" font-size="34" font-weight="900" fill="#ff006b" letter-spacing="-1">EVENT</text>
+                <text x="160" y="130" text-anchor="middle" font-family="Arial Black" font-size="22" font-weight="900" fill="white" letter-spacing="4">POSTER</text>
+                <rect x="90" y="140" width="140" height="2" fill="#ffe600" opacity=".8"/>
+                <text x="160" y="162" text-anchor="middle" font-family="Arial" font-size="9" fill="rgba(255,255,255,.5)" letter-spacing="3">SERIES VOL.1</text>
+                <!-- Deco cross -->
+                <line x1="38" y1="150" x2="52" y2="164" stroke="#ffe600" stroke-width="2" opacity=".6"/>
+                <line x1="52" y1="150" x2="38" y2="164" stroke="#ffe600" stroke-width="2" opacity=".6"/>
+              </svg>
+            </div>
             <span class="proj-card__cat">Poster Design</span>
           </div>
           <div class="proj-card__footer">
@@ -479,11 +542,49 @@
           </div>
         </article>
 
-        <!-- P3 -->
+        <!-- P3: Promo Video Edit -->
         <article class="proj-card" data-cat="Video Editing" data-proj="video" role="listitem button" tabindex="0" aria-label="Promo Video Edit">
           <div class="proj-card__img">
-            <img src="assets/images/projects/proj-promo-video.jpg" alt="Promo Video Edit" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="proj-ph" style="display:none;background:#0d1117"><span class="proj-ph__icon">🎬</span><span class="proj-ph__label">proj-promo-video.jpg</span></div>
+            <img src="assets/images/projects/proj-promo-video.jpg" alt="Promo Video Edit" loading="lazy" onerror="this.style.display='none'">
+            <div class="proj-ph proj-ph--video">
+              <svg viewBox="0 0 320 220" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="video-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#050d1a"/>
+                    <stop offset="100%" stop-color="#0d1f36"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="220" fill="url(#video-bg)"/>
+                <!-- Screen glow -->
+                <rect x="30" y="30" width="260" height="145" rx="8" fill="#0a1628" stroke="#1e3a5f" stroke-width="1.5"/>
+                <!-- Waveform bars -->
+                <rect x="45" y="90" width="8" height="40" rx="2" fill="#ffe600" opacity=".7"/>
+                <rect x="58" y="75" width="8" height="55" rx="2" fill="#ffe600" opacity=".8"/>
+                <rect x="71" y="85" width="8" height="45" rx="2" fill="#ffe600" opacity=".6"/>
+                <rect x="84" y="65" width="8" height="65" rx="2" fill="#ff006b" opacity=".9"/>
+                <rect x="97" y="80" width="8" height="50" rx="2" fill="#ffe600" opacity=".7"/>
+                <rect x="110" y="70" width="8" height="60" rx="2" fill="#ffe600" opacity=".8"/>
+                <rect x="123" y="88" width="8" height="42" rx="2" fill="#ff006b" opacity=".6"/>
+                <rect x="136" y="60" width="8" height="70" rx="2" fill="#ffe600" opacity=".9"/>
+                <rect x="149" y="78" width="8" height="52" rx="2" fill="#ffe600" opacity=".7"/>
+                <rect x="162" y="85" width="8" height="45" rx="2" fill="#ff006b" opacity=".8"/>
+                <rect x="175" y="68" width="8" height="62" rx="2" fill="#ffe600" opacity=".75"/>
+                <rect x="188" y="82" width="8" height="48" rx="2" fill="#ffe600" opacity=".6"/>
+                <rect x="201" y="72" width="8" height="58" rx="2" fill="#ff006b" opacity=".9"/>
+                <rect x="214" y="90" width="8" height="40" rx="2" fill="#ffe600" opacity=".7"/>
+                <rect x="227" y="78" width="8" height="52" rx="2" fill="#ffe600" opacity=".8"/>
+                <rect x="240" y="86" width="8" height="44" rx="2" fill="#ff006b" opacity=".65"/>
+                <rect x="253" y="74" width="8" height="56" rx="2" fill="#ffe600" opacity=".7"/>
+                <!-- Playhead -->
+                <line x1="150" y1="55" x2="150" y2="145" stroke="#ff006b" stroke-width="2" opacity=".8"/>
+                <!-- Timeline bottom bar -->
+                <rect x="30" y="180" width="260" height="6" rx="3" fill="#1e3a5f"/>
+                <rect x="30" y="180" width="130" height="6" rx="3" fill="#ffe600" opacity=".6"/>
+                <!-- Play button overlay -->
+                <circle cx="264" cy="48" r="16" fill="rgba(255,0,107,.85)"/>
+                <path d="M260 42 L260 54 L272 48 Z" fill="white"/>
+              </svg>
+            </div>
             <span class="proj-card__cat">Video Editing</span>
           </div>
           <div class="proj-card__footer">
@@ -492,11 +593,50 @@
           </div>
         </article>
 
-        <!-- P4 -->
+        <!-- P4: Bloom Animation -->
         <article class="proj-card" data-cat="2D Animation" data-proj="bloom" role="listitem button" tabindex="0" aria-label="Bloom Animation">
           <div class="proj-card__img">
-            <img src="assets/images/projects/proj-bloom-animation.jpg" alt="Bloom Animation" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="proj-ph" style="display:none;background:#ff006b"><span class="proj-ph__icon">✨</span><span class="proj-ph__label">proj-bloom-animation.jpg</span></div>
+            <img src="assets/images/projects/proj-bloom-animation.jpg" alt="Bloom Animation" loading="lazy" onerror="this.style.display='none'">
+            <div class="proj-ph proj-ph--bloom">
+              <svg viewBox="0 0 320 220" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="bloom-bg" cx="50%" cy="50%" r="70%">
+                    <stop offset="0%" stop-color="#ff006b"/>
+                    <stop offset="100%" stop-color="#8b0038"/>
+                  </radialGradient>
+                </defs>
+                <rect width="320" height="220" fill="url(#bloom-bg)"/>
+                <!-- Sunflower / bloom -->
+                <g transform="translate(160,110)">
+                  <!-- Petals -->
+                  <ellipse cx="0" cy="-52" rx="14" ry="22" fill="#ffe600" transform="rotate(0)"/>
+                  <ellipse cx="0" cy="-52" rx="14" ry="22" fill="#ffe600" transform="rotate(45)"/>
+                  <ellipse cx="0" cy="-52" rx="14" ry="22" fill="#ffcc00" transform="rotate(90)"/>
+                  <ellipse cx="0" cy="-52" rx="14" ry="22" fill="#ffe600" transform="rotate(135)"/>
+                  <ellipse cx="0" cy="-52" rx="14" ry="22" fill="#ffcc00" transform="rotate(180)"/>
+                  <ellipse cx="0" cy="-52" rx="14" ry="22" fill="#ffe600" transform="rotate(225)"/>
+                  <ellipse cx="0" cy="-52" rx="14" ry="22" fill="#ffcc00" transform="rotate(270)"/>
+                  <ellipse cx="0" cy="-52" rx="14" ry="22" fill="#ffe600" transform="rotate(315)"/>
+                  <!-- Center -->
+                  <circle cx="0" cy="0" r="26" fill="#222"/>
+                  <circle cx="0" cy="0" r="18" fill="#8b4513"/>
+                  <!-- Center dot pattern -->
+                  <circle cx="-5" cy="-5" r="2.5" fill="#ffe600" opacity=".6"/>
+                  <circle cx="5" cy="-5" r="2.5" fill="#ffe600" opacity=".6"/>
+                  <circle cx="0" cy="5" r="2.5" fill="#ffe600" opacity=".6"/>
+                  <circle cx="-8" cy="4" r="2" fill="#ffe600" opacity=".5"/>
+                  <circle cx="8" cy="4" r="2" fill="#ffe600" opacity=".5"/>
+                  <!-- Sunglasses -->
+                  <rect x="-14" y="-7" width="12" height="10" rx="5" fill="#111"/>
+                  <rect x="2" y="-7" width="12" height="10" rx="5" fill="#111"/>
+                  <line x1="-2" y1="-2" x2="2" y2="-2" stroke="#888" stroke-width="1.5"/>
+                </g>
+                <!-- Sparkles -->
+                <path d="M44 36 L46 42 L52 44 L46 46 L44 52 L42 46 L36 44 L42 42 Z" fill="#ffe600"/>
+                <path d="M270 60 L271 64 L275 65 L271 66 L270 70 L269 66 L265 65 L269 64 Z" fill="white" opacity=".8"/>
+                <path d="M56 170 L57 173 L60 174 L57 175 L56 178 L55 175 L52 174 L55 173 Z" fill="white" opacity=".6"/>
+              </svg>
+            </div>
             <span class="proj-card__cat">2D Animation</span>
           </div>
           <div class="proj-card__footer">
@@ -505,11 +645,30 @@
           </div>
         </article>
 
-        <!-- P5 -->
+        <!-- P5: Business Card Identity -->
         <article class="proj-card" data-cat="Business Card Design" data-proj="bizcard" role="listitem button" tabindex="0" aria-label="Business Card Identity">
           <div class="proj-card__img">
-            <img src="assets/images/projects/proj-business-card.jpg" alt="Business Card Identity" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="proj-ph" style="display:none;background:#f5edd8"><span class="proj-ph__icon">💳</span><span class="proj-ph__label">proj-business-card.jpg</span></div>
+            <img src="assets/images/projects/proj-business-card.jpg" alt="Business Card Identity" loading="lazy" onerror="this.style.display='none'">
+            <div class="proj-ph proj-ph--bizcard">
+              <svg viewBox="0 0 320 220" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="220" fill="#f7f2e8"/>
+                <!-- Back card (tilted) -->
+                <rect x="60" y="55" width="195" height="118" rx="8" fill="#ffe600" stroke="#c8a000" stroke-width="1.5" transform="rotate(-6 160 110)"/>
+                <!-- Front card -->
+                <rect x="70" y="62" width="195" height="118" rx="8" fill="#fff" stroke="#ddd" stroke-width="1.5" transform="rotate(2 160 110)"/>
+                <!-- Card content -->
+                <rect x="82" y="72" width="120" height="10" rx="2" fill="#111" transform="rotate(2 160 110)"/>
+                <text x="90" y="82" font-family="Arial Black" font-size="8" font-weight="900" fill="white" letter-spacing="1" transform="rotate(2 160 110)">SPIKEY®</text>
+                <rect x="82" y="90" width="80" height="2" rx="1" fill="#ff006b" opacity=".7" transform="rotate(2 160 110)"/>
+                <text x="82" y="106" font-family="Arial" font-size="7" fill="#555" transform="rotate(2 160 110)">Creative Designer</text>
+                <text x="82" y="118" font-family="Arial" font-size="6.5" fill="#888" transform="rotate(2 160 110)">official.spikey@gmail.com</text>
+                <text x="82" y="130" font-family="Arial" font-size="6.5" fill="#888" transform="rotate(2 160 110)">+91 8923828385</text>
+                <!-- Yellow accent line -->
+                <rect x="82" y="138" width="140" height="3" rx="1" fill="#ffe600" transform="rotate(2 160 110)"/>
+                <!-- Deco star -->
+                <path d="M262 46 L264 52 L270 54 L264 56 L262 62 L260 56 L254 54 L260 52 Z" fill="#ffe600"/>
+              </svg>
+            </div>
             <span class="proj-card__cat">Business Card Design</span>
           </div>
           <div class="proj-card__footer">
@@ -518,11 +677,34 @@
           </div>
         </article>
 
-        <!-- P6 -->
+        <!-- P6: Tote Bag Print Design -->
         <article class="proj-card" data-cat="Print Media" data-proj="tote" role="listitem button" tabindex="0" aria-label="Tote Bag Print Design">
           <div class="proj-card__img">
-            <img src="assets/images/projects/proj-tote-bag.jpg" alt="Tote Bag Print Design" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="proj-ph" style="display:none;background:#e8f5d4"><span class="proj-ph__icon">🛍️</span><span class="proj-ph__label">proj-tote-bag.jpg</span></div>
+            <img src="assets/images/projects/proj-tote-bag.jpg" alt="Tote Bag Print Design" loading="lazy" onerror="this.style.display='none'">
+            <div class="proj-ph proj-ph--tote">
+              <svg viewBox="0 0 320 220" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="tote-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e8f5d4"/>
+                    <stop offset="100%" stop-color="#c8e8a0"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="220" fill="url(#tote-bg)"/>
+                <!-- Bag body -->
+                <path d="M100 85 L96 190 L224 190 L220 85 Z" fill="#fffbe6" stroke="#c8a000" stroke-width="2"/>
+                <!-- Bag handles -->
+                <path d="M125 85 Q125 50 145 50 Q165 50 165 85" fill="none" stroke="#c8a000" stroke-width="5" stroke-linecap="round"/>
+                <path d="M155 85 Q155 50 175 50 Q195 50 195 85" fill="none" stroke="#c8a000" stroke-width="5" stroke-linecap="round"/>
+                <!-- Design on bag -->
+                <text x="160" y="130" text-anchor="middle" font-family="Arial Black" font-size="18" font-weight="900" fill="#111" letter-spacing="1">SPIKEY®</text>
+                <rect x="115" y="136" width="90" height="2" rx="1" fill="#ff006b"/>
+                <text x="160" y="152" text-anchor="middle" font-family="Arial" font-size="8" fill="#555" letter-spacing="2">CREATIVE STUDIO</text>
+                <!-- Star deco on bag -->
+                <path d="M125 115 L127 121 L133 121 L128 125 L130 131 L125 127 L120 131 L122 125 L117 121 L123 121 Z" fill="#ffe600"/>
+                <!-- Bottom fold shadow -->
+                <rect x="96" y="183" width="128" height="7" rx="2" fill="rgba(0,0,0,.1)"/>
+              </svg>
+            </div>
             <span class="proj-card__cat">Print Media</span>
           </div>
           <div class="proj-card__footer">
@@ -531,11 +713,42 @@
           </div>
         </article>
 
-        <!-- P7 -->
+        <!-- P7: Social Media Campaign -->
         <article class="proj-card" data-cat="Social Media Content" data-proj="social" role="listitem button" tabindex="0" aria-label="Social Media Campaign">
           <div class="proj-card__img">
-            <img src="assets/images/projects/proj-social-campaign.jpg" alt="Social Media Campaign" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="proj-ph" style="display:none;background:#ff006b"><span class="proj-ph__icon">📱</span><span class="proj-ph__label">proj-social-campaign.jpg</span></div>
+            <img src="assets/images/projects/proj-social-campaign.jpg" alt="Social Media Campaign" loading="lazy" onerror="this.style.display='none'">
+            <div class="proj-ph proj-ph--social">
+              <svg viewBox="0 0 320 220" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="social-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ff006b"/>
+                    <stop offset="50%" stop-color="#c0006b"/>
+                    <stop offset="100%" stop-color="#600"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="220" fill="url(#social-bg)"/>
+                <!-- Grid of 3 posts -->
+                <rect x="30" y="28" width="82" height="82" rx="6" fill="rgba(255,255,255,.12)"/>
+                <rect x="119" y="28" width="82" height="82" rx="6" fill="rgba(255,255,255,.18)"/>
+                <rect x="208" y="28" width="82" height="82" rx="6" fill="rgba(255,255,255,.12)"/>
+                <!-- Post content suggestions -->
+                <rect x="38" y="36" width="66" height="40" rx="3" fill="#ffe600" opacity=".8"/>
+                <text x="71" y="61" text-anchor="middle" font-family="Arial Black" font-size="11" font-weight="900" fill="#111">SP</text>
+                <rect x="38" y="82" width="45" height="4" rx="2" fill="rgba(255,255,255,.4)"/>
+                <rect x="38" y="90" width="30" height="3" rx="1" fill="rgba(255,255,255,.25)"/>
+                <rect x="127" y="36" width="66" height="40" rx="3" fill="#ff4499" opacity=".7"/>
+                <rect x="127" y="82" width="50" height="4" rx="2" fill="rgba(255,255,255,.4)"/>
+                <rect x="216" y="36" width="66" height="40" rx="3" fill="#ffe600" opacity=".6"/>
+                <!-- Bottom row -->
+                <rect x="30" y="118" width="82" height="82" rx="6" fill="rgba(255,255,255,.18)"/>
+                <rect x="119" y="118" width="82" height="82" rx="6" fill="rgba(255,255,255,.12)"/>
+                <rect x="208" y="118" width="82" height="82" rx="6" fill="rgba(255,255,255,.18)"/>
+                <rect x="38" y="126" width="66" height="40" rx="3" fill="#ff4499" opacity=".6"/>
+                <rect x="127" y="126" width="66" height="40" rx="3" fill="#ffe600" opacity=".7"/>
+                <text x="160" y="151" text-anchor="middle" font-family="Arial Black" font-size="9" font-weight="900" fill="#111">SPIKEY®</text>
+                <rect x="216" y="126" width="66" height="40" rx="3" fill="#ff4499" opacity=".8"/>
+              </svg>
+            </div>
             <span class="proj-card__cat">Social Media Content</span>
           </div>
           <div class="proj-card__footer">
@@ -544,11 +757,46 @@
           </div>
         </article>
 
-        <!-- P8 -->
+        <!-- P8: Complete Brand Identity -->
         <article class="proj-card" data-cat="Brand Identity" data-proj="brand" role="listitem button" tabindex="0" aria-label="Complete Brand Identity">
           <div class="proj-card__img">
-            <img src="assets/images/projects/proj-brand-identity.jpg" alt="Complete Brand Identity" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-            <div class="proj-ph" style="display:none;background:#1a1a2e"><span class="proj-ph__icon">🎯</span><span class="proj-ph__label">proj-brand-identity.jpg</span></div>
+            <img src="assets/images/projects/proj-brand-identity.jpg" alt="Complete Brand Identity" loading="lazy" onerror="this.style.display='none'">
+            <div class="proj-ph proj-ph--brand">
+              <svg viewBox="0 0 320 220" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="brand-bg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f5f0e8"/>
+                    <stop offset="100%" stop-color="#e8e0d0"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="220" fill="url(#brand-bg)"/>
+                <!-- Brand identity spread: logo, stationery, colors -->
+                <!-- Color palette swatches -->
+                <rect x="22" y="22" width="30" height="30" rx="4" fill="#111"/>
+                <rect x="56" y="22" width="30" height="30" rx="4" fill="#ff006b"/>
+                <rect x="90" y="22" width="30" height="30" rx="4" fill="#ffe600"/>
+                <rect x="124" y="22" width="30" height="30" rx="4" fill="#f5edd8"/>
+                <!-- Main logo lockup -->
+                <rect x="22" y="68" width="180" height="90" rx="6" fill="#fff" stroke="#ddd" stroke-width="1.5"/>
+                <rect x="22" y="68" width="180" height="30" rx="6" fill="#111"/>
+                <rect x="22" y="90" width="180" height="8" fill="#111"/>
+                <text x="112" y="88" text-anchor="middle" font-family="Arial Black" font-size="13" font-weight="900" fill="white" letter-spacing="3">SPIKEY®</text>
+                <text x="112" y="118" text-anchor="middle" font-family="Arial" font-size="8" fill="#888" letter-spacing="4">CREATIVE STUDIO</text>
+                <rect x="38" y="130" width="60" height="2" rx="1" fill="#ff006b" opacity=".6"/>
+                <rect x="38" y="138" width="40" height="2" rx="1" fill="#ffe600" opacity=".6"/>
+                <rect x="38" y="146" width="50" height="2" rx="1" fill="#ddd"/>
+                <!-- Stationery card beside -->
+                <rect x="214" y="52" width="90" height="140" rx="6" fill="#fff" stroke="#ddd" stroke-width="1.5" transform="rotate(4 260 120)"/>
+                <rect x="222" y="60" width="74" height="12" rx="2" fill="#111" transform="rotate(4 260 120)"/>
+                <rect x="222" y="78" width="40" height="2" rx="1" fill="#ff006b" opacity=".7" transform="rotate(4 260 120)"/>
+                <rect x="222" y="84" width="55" height="2" rx="1" fill="#ddd" transform="rotate(4 260 120)"/>
+                <rect x="222" y="90" width="48" height="2" rx="1" fill="#ddd" transform="rotate(4 260 120)"/>
+                <rect x="222" y="96" width="52" height="2" rx="1" fill="#ddd" transform="rotate(4 260 120)"/>
+                <!-- Bottom tag -->
+                <rect x="22" y="168" width="82" height="20" rx="4" fill="#ffe600"/>
+                <text x="63" y="182" text-anchor="middle" font-family="Arial" font-size="7" font-weight="700" fill="#111" letter-spacing="1">BRAND SYSTEM</text>
+              </svg>
+            </div>
             <span class="proj-card__cat">Brand Identity</span>
           </div>
           <div class="proj-card__footer">
@@ -602,10 +850,33 @@
       <button class="lab-nav lab-nav--prev" id="labPrev" aria-label="Previous lab panels">‹</button>
       <div class="lab-row" id="labRow" role="list">
 
-        <!-- Panel 1: Checker -->
+        <!-- Panel 1: SPIKEY® Checker -->
         <div class="lab-panel" data-lab="checker" role="listitem button" tabindex="0" aria-label="SPIKEY Checker experiment">
-          <div class="lab-ph lab-ph--checker">
-            <span style="font-size:1.6rem;font-weight:900;font-family:'Anton',sans-serif;letter-spacing:.05em">SPIKEY®</span>
+          <div class="lab-ph lab-ph--checker" style="padding:0;overflow:hidden">
+            <svg viewBox="0 0 210 210" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <!-- Checkerboard -->
+              <rect width="210" height="210" fill="#111"/>
+              <rect x="0"   y="0"   width="30" height="30" fill="#f5f5f5"/><rect x="60"  y="0"   width="30" height="30" fill="#f5f5f5"/>
+              <rect x="120" y="0"   width="30" height="30" fill="#f5f5f5"/><rect x="180" y="0"   width="30" height="30" fill="#f5f5f5"/>
+              <rect x="30"  y="30"  width="30" height="30" fill="#f5f5f5"/><rect x="90"  y="30"  width="30" height="30" fill="#f5f5f5"/>
+              <rect x="150" y="30"  width="30" height="30" fill="#f5f5f5"/>
+              <rect x="0"   y="60"  width="30" height="30" fill="#f5f5f5"/><rect x="60"  y="60"  width="30" height="30" fill="#f5f5f5"/>
+              <rect x="120" y="60"  width="30" height="30" fill="#f5f5f5"/><rect x="180" y="60"  width="30" height="30" fill="#f5f5f5"/>
+              <rect x="30"  y="90"  width="30" height="30" fill="#f5f5f5"/><rect x="90"  y="90"  width="30" height="30" fill="#f5f5f5"/>
+              <rect x="150" y="90"  width="30" height="30" fill="#f5f5f5"/>
+              <rect x="0"   y="120" width="30" height="30" fill="#f5f5f5"/><rect x="60"  y="120" width="30" height="30" fill="#f5f5f5"/>
+              <rect x="120" y="120" width="30" height="30" fill="#f5f5f5"/><rect x="180" y="120" width="30" height="30" fill="#f5f5f5"/>
+              <rect x="30"  y="150" width="30" height="30" fill="#f5f5f5"/><rect x="90"  y="150" width="30" height="30" fill="#f5f5f5"/>
+              <rect x="150" y="150" width="30" height="30" fill="#f5f5f5"/>
+              <rect x="0"   y="180" width="30" height="30" fill="#f5f5f5"/><rect x="60"  y="180" width="30" height="30" fill="#f5f5f5"/>
+              <rect x="120" y="180" width="30" height="30" fill="#f5f5f5"/><rect x="180" y="180" width="30" height="30" fill="#f5f5f5"/>
+              <!-- Play button -->
+              <circle cx="105" cy="105" r="34" fill="rgba(0,0,0,.55)"/>
+              <path d="M97 92 L97 118 L122 105 Z" fill="white"/>
+              <!-- Label strip bottom -->
+              <rect x="0" y="172" width="210" height="38" fill="rgba(0,0,0,.7)"/>
+              <text x="105" y="197" text-anchor="middle" font-family="Arial Black" font-size="13" font-weight="900" fill="white" letter-spacing="2">SPIKEY®</text>
+            </svg>
           </div>
           <div class="lab-overlay">
             <span class="play-icon" aria-hidden="true">▶</span>
@@ -613,10 +884,29 @@
           </div>
         </div>
 
-        <!-- Panel 2: Flow -->
+        <!-- Panel 2: flow. -->
         <div class="lab-panel" data-lab="flow" role="listitem button" tabindex="0" aria-label="Flow wave experiment">
-          <div class="lab-ph lab-ph--flow">
-            <span style="font-size:2.2rem;font-weight:900;font-family:'Space Grotesk',sans-serif;color:#fff">flow.</span>
+          <div class="lab-ph lab-ph--flow" style="padding:0;overflow:hidden">
+            <svg viewBox="0 0 210 210" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="flow-g" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ff6b35"/>
+                  <stop offset="50%" stop-color="#f7a35c"/>
+                  <stop offset="100%" stop-color="#f7c59f"/>
+                </linearGradient>
+              </defs>
+              <rect width="210" height="210" fill="url(#flow-g)"/>
+              <!-- Wave lines -->
+              <path d="M-10 70 Q30 50 70 70 Q110 90 150 70 Q190 50 230 70" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
+              <path d="M-10 90 Q30 70 70 90 Q110 110 150 90 Q190 70 230 90" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2.5"/>
+              <path d="M-10 110 Q30 90 70 110 Q110 130 150 110 Q190 90 230 110" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2"/>
+              <path d="M-10 130 Q30 110 70 130 Q110 150 150 130 Q190 110 230 130" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="2"/>
+              <!-- Big text -->
+              <text x="105" y="118" text-anchor="middle" font-family="Arial Black" font-size="42" font-weight="900" fill="white" opacity=".95" letter-spacing="-2">flow.</text>
+              <!-- Play button -->
+              <circle cx="105" cy="155" r="22" fill="rgba(0,0,0,.35)"/>
+              <path d="M99 146 L99 164 L117 155 Z" fill="white"/>
+            </svg>
           </div>
           <div class="lab-overlay">
             <span class="play-icon" aria-hidden="true">▶</span>
@@ -624,10 +914,30 @@
           </div>
         </div>
 
-        <!-- Panel 3: Messy -->
+        <!-- Panel 3: messy -->
         <div class="lab-panel" data-lab="messy" role="listitem button" tabindex="0" aria-label="Messy purple experiment">
-          <div class="lab-ph lab-ph--messy">
-            <span style="font-size:2rem;font-weight:900;font-family:'Space Grotesk',sans-serif;color:#fff;transform:rotate(-10deg);display:block">messy</span>
+          <div class="lab-ph lab-ph--messy" style="padding:0;overflow:hidden">
+            <svg viewBox="0 0 210 210" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="messy-g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#8b2fc9"/>
+                  <stop offset="100%" stop-color="#c084fc"/>
+                </linearGradient>
+              </defs>
+              <rect width="210" height="210" fill="url(#messy-g)"/>
+              <!-- Splatter blobs -->
+              <ellipse cx="50" cy="60" rx="28" ry="18" fill="rgba(255,255,255,.12)" transform="rotate(-20 50 60)"/>
+              <ellipse cx="170" cy="40" rx="20" ry="30" fill="rgba(255,255,255,.1)" transform="rotate(15 170 40)"/>
+              <ellipse cx="30" cy="160" rx="22" ry="14" fill="rgba(255,0,107,.25)" transform="rotate(10 30 160)"/>
+              <ellipse cx="180" cy="175" rx="18" ry="24" fill="rgba(255,230,0,.15)" transform="rotate(-8 180 175)"/>
+              <!-- Squiggly lines -->
+              <path d="M20 100 Q40 80 60 100 Q80 120 100 100 Q120 80 140 100 Q160 120 190 90" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="3" stroke-linecap="round"/>
+              <!-- Text -->
+              <text x="105" y="115" text-anchor="middle" font-family="Arial Black" font-size="38" font-weight="900" fill="white" opacity=".95" transform="rotate(-8 105 115)">messy</text>
+              <!-- Play button -->
+              <circle cx="105" cy="158" r="22" fill="rgba(0,0,0,.35)"/>
+              <path d="M99 149 L99 167 L117 158 Z" fill="white"/>
+            </svg>
           </div>
           <div class="lab-overlay">
             <span class="play-icon" aria-hidden="true">▶</span>
@@ -637,8 +947,36 @@
 
         <!-- Panel 4: Floral -->
         <div class="lab-panel" data-lab="floral" role="listitem button" tabindex="0" aria-label="Floral colourful experiment">
-          <div class="lab-ph lab-ph--floral">
-            <svg viewBox="0 0 80 80" width="60" height="60"><circle cx="40" cy="40" r="10" fill="#ffe600"/><circle cx="40" cy="20" r="10" fill="#ff6bcb"/><circle cx="40" cy="60" r="10" fill="#ff6bcb"/><circle cx="20" cy="30" r="10" fill="#ff6bcb"/><circle cx="60" cy="30" r="10" fill="#ff6bcb"/><circle cx="20" cy="50" r="10" fill="#ff6bcb"/><circle cx="60" cy="50" r="10" fill="#ff6bcb"/></svg>
+          <div class="lab-ph lab-ph--floral" style="padding:0;overflow:hidden">
+            <svg viewBox="0 0 210 210" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="floral-g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffd6a5"/>
+                  <stop offset="50%" stop-color="#ff9fcf"/>
+                  <stop offset="100%" stop-color="#ffd6a5"/>
+                </linearGradient>
+              </defs>
+              <rect width="210" height="210" fill="url(#floral-g)"/>
+              <!-- Big flower center -->
+              <g transform="translate(105,95)">
+                <circle cx="0" cy="-38" r="22" fill="#ff6bcb"/>
+                <circle cx="0" cy="38" r="22" fill="#ff6bcb"/>
+                <circle cx="-38" cy="0" r="22" fill="#ff6bcb"/>
+                <circle cx="38" cy="0" r="22" fill="#ff6bcb"/>
+                <circle cx="-27" cy="-27" r="20" fill="#ff9fcf"/>
+                <circle cx="27" cy="-27" r="20" fill="#ff9fcf"/>
+                <circle cx="-27" cy="27" r="20" fill="#ff9fcf"/>
+                <circle cx="27" cy="27" r="20" fill="#ff9fcf"/>
+                <circle cx="0" cy="0" r="24" fill="#ffe600"/>
+                <circle cx="0" cy="0" r="10" fill="#ff6b00" opacity=".5"/>
+              </g>
+              <!-- Play button -->
+              <circle cx="105" cy="168" r="20" fill="rgba(0,0,0,.35)"/>
+              <path d="M100 160 L100 176 L116 168 Z" fill="white"/>
+              <!-- Small leaves -->
+              <ellipse cx="22" cy="185" rx="12" ry="7" fill="#55c46a" opacity=".7" transform="rotate(-30 22 185)"/>
+              <ellipse cx="188" cy="20" rx="10" ry="6" fill="#55c46a" opacity=".6" transform="rotate(20 188 20)"/>
+            </svg>
           </div>
           <div class="lab-overlay">
             <span class="play-icon" aria-hidden="true">▶</span>
@@ -648,12 +986,40 @@
 
         <!-- Panel 5: SPIKEY Identity (green) -->
         <div class="lab-panel" data-lab="identity" role="listitem button" tabindex="0" aria-label="SPIKEY green identity experiment">
-          <div class="lab-ph lab-ph--identity">
-            <!-- Crown + SPIKEY wordmark (reference shows green panel with yellow strip and crown) -->
-            <div style="text-align:center">
-              <svg width="40" height="28" viewBox="0 0 40 28"><polygon points="4,24 10,8 20,18 30,4 36,16 40,24" fill="#ffe600" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
-              <div style="background:#ffe600;padding:4px 14px;font:900 1.1rem 'Anton',sans-serif;letter-spacing:.1em;color:#1a6b30;margin-top:4px">SPIKEY</div>
-            </div>
+          <div class="lab-ph lab-ph--identity" style="padding:0;overflow:hidden">
+            <svg viewBox="0 0 210 210" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="id-g" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1a6b30"/>
+                  <stop offset="100%" stop-color="#0d4a1f"/>
+                </linearGradient>
+              </defs>
+              <rect width="210" height="210" fill="url(#id-g)"/>
+              <!-- Dot texture suggestion -->
+              <circle cx="20" cy="20" r="2" fill="rgba(255,255,255,.08)"/>
+              <circle cx="60" cy="20" r="2" fill="rgba(255,255,255,.08)"/>
+              <circle cx="100" cy="20" r="2" fill="rgba(255,255,255,.08)"/>
+              <circle cx="140" cy="20" r="2" fill="rgba(255,255,255,.08)"/>
+              <circle cx="180" cy="20" r="2" fill="rgba(255,255,255,.08)"/>
+              <circle cx="40" cy="40" r="2" fill="rgba(255,255,255,.06)"/>
+              <circle cx="80" cy="40" r="2" fill="rgba(255,255,255,.06)"/>
+              <circle cx="120" cy="40" r="2" fill="rgba(255,255,255,.06)"/>
+              <circle cx="160" cy="40" r="2" fill="rgba(255,255,255,.06)"/>
+              <circle cx="200" cy="40" r="2" fill="rgba(255,255,255,.06)"/>
+              <!-- Crown -->
+              <polygon points="78,68 90,46 105,60 120,36 136,52 150,68" fill="#ffe600" stroke="#c8a000" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="90" cy="46" r="4" fill="#ffe600" stroke="#c8a000" stroke-width="1"/>
+              <circle cx="105" cy="60" r="4" fill="#ffe600" stroke="#c8a000" stroke-width="1"/>
+              <circle cx="120" cy="36" r="4" fill="#ffe600" stroke="#c8a000" stroke-width="1"/>
+              <!-- Yellow strip with SPIKEY -->
+              <rect x="50" y="92" width="110" height="30" rx="3" fill="#ffe600"/>
+              <text x="105" y="113" text-anchor="middle" font-family="Arial Black" font-size="16" font-weight="900" fill="#1a6b30" letter-spacing="2">SPIKEY</text>
+              <!-- Tagline -->
+              <text x="105" y="142" text-anchor="middle" font-family="Arial" font-size="7" fill="rgba(255,255,255,.55)" letter-spacing="3">CREATIVE STUDIO</text>
+              <!-- Play button -->
+              <circle cx="105" cy="170" r="20" fill="rgba(0,0,0,.35)"/>
+              <path d="M100 162 L100 178 L116 170 Z" fill="white"/>
+            </svg>
           </div>
           <div class="lab-overlay">
             <span class="play-icon" aria-hidden="true">▶</span>

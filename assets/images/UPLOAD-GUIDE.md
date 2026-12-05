@@ -1,20 +1,26 @@
 # Image Upload Guide — SPIKEY® Portfolio V3
 
-Upload your images to the correct folders and filenames below.
-Supported formats: JPG, PNG, WEBP (JPG/WEBP recommended for best performance).
+Drop your files into the folders below using the **exact filenames** shown.
+Supported formats: **JPG, PNG, WEBP** (JPG/WEBP recommended for best performance).
+
+The site shows rich illustrated placeholders until you add real images — just drop in the file and it replaces automatically.
 
 ---
 
-## Portrait (Hero section)
-| File | Usage |
-|------|-------|
-| `assets/images/spikey-portrait-cutout.png` | Your portrait photo in the polaroid frame |
+## 1. Portrait (Hero section)
+
+| File path | Usage |
+|---|---|
+| `assets/images/spikey-portrait-cutout.png` | Your B&W cutout photo inside the polaroid frame |
+
+**Recommended size:** 440 × 586 px · PNG with transparent background works best
 
 ---
 
-## Project images  →  `assets/images/projects/`
-| Filename | Project Card |
-|----------|-------------|
+## 2. Project card images → `assets/images/projects/`
+
+| Filename | Shows on card |
+|---|---|
 | `proj-product-packaging.jpg` | Product Packaging |
 | `proj-event-poster.jpg` | Event Poster Series |
 | `proj-promo-video.jpg` | Promo Video Edit |
@@ -24,24 +30,36 @@ Supported formats: JPG, PNG, WEBP (JPG/WEBP recommended for best performance).
 | `proj-social-campaign.jpg` | Social Media Campaign |
 | `proj-brand-identity.jpg` | Complete Brand Identity |
 
+**Recommended size:** 800 × 550 px (16:11 ratio)
+
 ---
 
-## Lab panel images  →  `assets/images/lab/`
-| Filename | Lab Panel |
-|----------|-----------|
+## 3. Lab panel images → `assets/images/lab/`
+
+| Filename | Lab panel |
+|---|---|
 | `lab-checker.jpg` | SPIKEY® Checker |
 | `lab-flow.jpg` | Flow Experiment |
 | `lab-messy.jpg` | Messy Experiment |
 | `lab-floral.jpg` | Floral Experiment |
 | `lab-identity.jpg` | SPIKEY® Identity |
 
+**Recommended size:** 400 × 400 px (square)
+
 ---
 
-## Recommended sizes
-| Type | Size |
-|------|------|
-| Project cards | 800 × 540 px |
-| Lab panels | 400 × 400 px |
-| Portrait | 440 × 586 px |
+## How replacement works
 
-Until an image is uploaded, a styled placeholder is shown automatically.
+The `<img>` tag loads your file first. If the file is missing, the SVG placeholder underneath shows instead. No code changes needed — just add the file with the correct name and it appears automatically.
+
+---
+
+## To add more project cards
+
+Copy any project card block in `index.html` and change:
+- `data-proj` — unique ID
+- `data-cat` — must match one of the filter button values
+- `src` — path to your image
+- `alt` and `aria-label` — description
+- `.proj-card__title` — display name
+- The placeholder SVG inside `.proj-ph` — customise or simplify
