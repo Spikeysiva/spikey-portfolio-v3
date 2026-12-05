@@ -4271,3 +4271,53 @@ body::-webkit-scrollbar-thumb{
   .side-progress{right:clamp(7px,1vw,14px)}
   .back-top{right:clamp(14px,2vw,26px);bottom:18px}
 }
+
+
+/* ── Tablet polish: keep the collage sections compact from 701–1024px ─ */
+@media(min-width:701px) and (max-width:1024px){
+  .projects-section{padding:10px 26px 15px;row-gap:5px}
+  .projects-title{font-size:clamp(2.35rem,4.2vw,2.8rem);line-height:.88}
+  .projects-desc{font-size:.63rem;line-height:1.12;margin-top:3px}
+  .filter-bar{gap:4px 5px;max-height:74px}
+  .filter-btn{min-height:22px;padding:3px 7px;font-size:.53rem}
+  .proj-carousel-wrap{padding:0 31px}
+  .proj-carousel{gap:6px}
+  .proj-card__img{aspect-ratio:2.35/1}
+  .proj-card__footer{min-height:25px;padding:3px 5px}
+  .proj-card__title{font-size:.6rem}
+  .circle-arrow{width:19px;height:19px;flex-basis:19px}
+  .view-more-wrap{margin-top:2px}
+  .view-more-btn{min-height:29px;padding:4px 14px;font-size:.67rem}
+
+  .lab-section{padding:7px 26px;gap:12px}
+  .lab-top{gap:4px}
+  .lab-top h2{
+    font-size:clamp(1.72rem,2.8vw,2.15rem);
+    line-height:.86;
+  }
+  .lab-top p{font-size:.58rem;line-height:1.1}
+  .lab-row{gap:6px;padding:4px 2px 5px}
+  .lab-panel{flex-basis:clamp(98px,11vw,112px);aspect-ratio:1/1;border-width:3px}
+
+  .toolbox-section{padding:7px 26px 8px}
+  .toolbox-grid{grid-template-columns:minmax(170px,205px) minmax(0,1fr)!important;gap:12px!important}
+  .toolbox-left{grid-template-columns:minmax(0,1fr) 108px;gap:3px 6px}
+  .toolbox-left h2{font-size:1.95rem;line-height:.86}
+  .toolbox-left p{font-size:.57rem;line-height:1.1}
+  .laptop-wrap{width:108px;max-width:108px}
+  .tools-grid{gap:2px 4px;padding:1px}
+  .tool-item{min-height:54px;padding:2px 1px;gap:2px}
+  .tool-icon{width:35px;height:35px;border-radius:7px}
+  .tool-name{font-size:.52rem;line-height:1;padding:1px 2px}
+
+  .process-section{padding:10px 26px 13px}
+  .process-grid{grid-template-columns:minmax(160px,190px) minmax(0,1fr);gap:12px}
+  .process-left h2{font-size:2rem;line-height:.86}
+  .process-left p{font-size:.58rem;line-height:1.1}
+  .process-step{min-height:110px;padding:6px}
+  .process-step__num{font-size:.76rem}
+  .process-step__icon{min-height:18px;margin-bottom:2px}
+  .process-step__icon svg{width:22px!important;height:22px!important}
+  .process-step__title{font-size:.72rem!important;margin-bottom:3px}
+  .process-step__desc{font-size:.51rem;line-height:1.08}
+}
