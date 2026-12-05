@@ -852,3 +852,190 @@
   .back-top{transition:none!important}
   .back-top:hover{transform:none}
 }
+
+
+/* ── Reference match pass 07: modal papers + form details ─────────────── */
+/* Detail views should feel like loose prints laid over the scrapbook. */
+.modal-backdrop{
+  background:rgba(5,4,4,.82);
+  backdrop-filter:blur(10px) saturate(.78);
+}
+.modal{
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(237,22,128,.7) rgba(30,24,18,.12);
+}
+.modal::-webkit-scrollbar{width:8px}
+.modal::-webkit-scrollbar-track{background:rgba(30,24,18,.1);border-radius:20px}
+.modal::-webkit-scrollbar-thumb{background:#ed1680;border:2px solid #f4ead4;border-radius:20px}
+.modal-paper{
+  border:1px solid rgba(83,59,29,.2);
+  border-radius:5px 9px 4px 7px;
+  background-color:#f5ead4;
+  background-image:
+    var(--visual-paper-fiber),
+    radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.64),transparent 45%),
+    linear-gradient(155deg,#fffaf0 0%,#f5ead4 58%,#eadcc0 100%);
+  box-shadow:
+    0 3px 0 rgba(255,255,255,.32) inset,
+    0 2px 0 rgba(45,28,12,.2),
+    0 14px 34px rgba(0,0,0,.34);
+}
+.modal-tape{
+  width:90px;
+  height:19px;
+  top:-10px;
+  background-color:rgba(255,230,0,.8);
+  box-shadow:0 2px 4px rgba(35,24,10,.16);
+  filter:drop-shadow(1px 2px 1px rgba(30,20,10,.16));
+}
+.modal-close{
+  width:34px;height:34px;
+  top:14px;right:14px;
+  border:1.5px solid rgba(40,28,14,.24);
+  border-radius:4px 9px 5px 7px;
+  background:#fff9e9;
+  box-shadow:2px 3px 0 rgba(45,30,15,.14);
+  font-weight:700;
+  transform:rotate(2deg);
+  transition:background .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.modal-close:hover{
+  background:#ed1680;
+  border-color:#b90d5d;
+  color:#fff;
+  transform:translateY(-2px) rotate(0);
+  box-shadow:3px 5px 0 rgba(100,0,48,.2);
+}
+.modal-title{
+  display:table;
+  max-width:calc(100% - 34px);
+  margin:3px 0 9px;
+  padding:0 3px 4px 0;
+  background:linear-gradient(transparent 69%,rgba(255,230,0,.72) 69%,rgba(255,230,0,.72) 91%,transparent 91%);
+  line-height:1.08;
+}
+.modal-sub{
+  max-width:58ch;
+  color:#5b4b37;
+  line-height:1.65;
+}
+
+/* Contact form: tactile fields with a clear focus state. */
+.form-group{gap:7px;margin-bottom:15px}
+.form-group label{
+  color:#413323;
+  font-size:.66rem;
+  letter-spacing:.12em;
+  font-weight:700;
+}
+.form-group input,.form-group select,.form-group textarea{
+  min-height:43px;
+  border:1px solid rgba(63,45,24,.24);
+  border-bottom:2px solid rgba(63,45,24,.34);
+  border-radius:4px 7px 4px 6px;
+  background:rgba(255,253,246,.88);
+  box-shadow:inset 0 1px 3px rgba(66,45,20,.06),0 2px 0 rgba(255,255,255,.45);
+  color:#211a12;
+  font-size:.88rem;
+}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#9b8b75;opacity:1}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:#ed1680;
+  border-bottom-color:#ed1680;
+  box-shadow:0 0 0 3px rgba(237,22,128,.12),inset 0 1px 3px rgba(66,45,20,.05);
+}
+.form-group textarea{min-height:124px}
+.form-submit{
+  min-height:46px;
+  border-radius:4px 10px 5px 8px;
+  box-shadow:3px 4px 0 #ed1680,0 8px 15px rgba(50,30,10,.12);
+}
+.form-submit:hover{box-shadow:4px 6px 0 #ed1680,0 11px 18px rgba(50,30,10,.16)}
+.form-success.show{
+  margin-top:12px;
+  border:1px dashed rgba(67,47,22,.24);
+  border-radius:5px 10px 6px 8px;
+  background:rgba(255,250,235,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+}
+.form-success .success-icon{
+  display:inline-grid;
+  place-items:center;
+  width:54px;height:54px;
+  border:2px solid #17130f;
+  border-radius:50%;
+  background:#b9e5a8;
+  color:#17130f;
+  box-shadow:3px 4px 0 rgba(40,30,15,.16);
+}
+
+/* Project and experiment details: mount previews like gallery prints. */
+.proj-modal-img{
+  padding:7px;
+  border:1px solid rgba(55,38,17,.16);
+  border-radius:4px 8px 5px 7px;
+  background:#fffaf0;
+  box-shadow:2px 4px 0 rgba(50,32,14,.13),5px 9px 18px rgba(35,24,12,.16);
+  transform:rotate(-.35deg);
+}
+.proj-modal-img img,.proj-modal-img .proj-ph{
+  border-radius:2px;
+}
+.proj-modal-tags{gap:9px}
+.proj-modal-tag{
+  padding:5px 11px;
+  border:1px solid rgba(58,40,17,.16);
+  border-radius:3px 8px 4px 6px;
+  background-image:var(--visual-paper-fiber),linear-gradient(145deg,#fff9e8,#ead9b8);
+  color:#302517;
+  box-shadow:1px 2px 0 rgba(45,30,15,.12);
+  transform:rotate(-.7deg);
+}
+.proj-modal-tag:nth-child(2n){transform:rotate(.7deg);background-color:#f8d9e8}
+.proj-modal-desc{
+  color:#352b20;
+  line-height:1.8;
+  max-width:72ch;
+}
+#projRequestBtn{
+  border-radius:4px 10px 5px 8px;
+  box-shadow:3px 4px 0 rgba(45,20,30,.22);
+}
+.lab-modal-img{
+  padding:7px;
+  border:1px solid rgba(55,38,17,.16);
+  border-radius:3px 8px 4px 6px;
+  background:#fffaf0;
+  box-shadow:3px 5px 0 rgba(45,30,15,.14),7px 12px 20px rgba(35,24,12,.16);
+  transform:rotate(-.8deg);
+}
+.lab-modal-img img,.lab-modal-img svg,.lab-modal-img .lab-ph{
+  border-radius:2px;
+}
+
+/* Keyboard focus remains visible against the handmade surfaces. */
+.modal button:focus-visible,.modal input:focus-visible,
+.modal select:focus-visible,.modal textarea:focus-visible{
+  outline:2px solid #ed1680;
+  outline-offset:3px;
+}
+@media(max-width:600px){
+  .modal{
+    width:min(94vw,560px);
+    max-height:calc(100dvh - 28px);
+  }
+  .modal--wide{width:94vw}
+  .modal-paper{padding:clamp(20px,6vw,28px) clamp(16px,5vw,22px)}
+  .modal-title{font-size:clamp(1.45rem,7vw,2rem);max-width:calc(100% - 30px)}
+  .modal-close{top:11px;right:11px;width:32px;height:32px}
+  .modal-tape{width:76px;height:16px}
+  .form-row{grid-template-columns:1fr;gap:0}
+  .form-submit{width:100%;justify-content:center}
+  .proj-modal-img{padding:5px}
+  .lab-modal-img{max-width:min(100%,330px);padding:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .modal-close,.form-group input,.form-group select,.form-group textarea{transition:none!important}
+  .modal-close:hover{transform:none}
+}
