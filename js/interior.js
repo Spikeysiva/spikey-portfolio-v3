@@ -55,7 +55,27 @@
     ev(q('#' + bdId),    'click', close);
     ev(document, 'keydown', function (e) {
       var mo = q('#' + moId);
-      if (e.key === 'Escape' && mo && mo.classList.contains('open')) close();
+      if (!mo || !mo.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        close();
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusable = Array.prototype.slice.call(mo.querySelectorAll(
+          'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+        )).filter(function (el) {
+          return !el.hasAttribute('hidden') && el.getAttribute('aria-hidden') !== 'true';
+        });
+        if (!focusable.length) return;
+        var first = focusable[0], last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
     return { open: open, close: close };
   };
