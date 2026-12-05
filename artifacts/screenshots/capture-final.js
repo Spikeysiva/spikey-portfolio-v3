@@ -117,7 +117,10 @@ async function runInteractionChecks(browser) {
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await mobile.goto('http://127.0.0.1:' + PORT + '/index.html', { waitUntil: 'load' });
   await mobile.locator('#navBurger').click();
-  await mobile.waitForFunction(() => document.getElementById('mobileMenu')?.classList.contains('open'));
+  await mobile.waitForFunction(() => {
+    const menu = document.getElementById('mobileMenu');
+    return menu?.classList.contains('open') && menu.contains(document.activeElement);
+  });
   await mobile.keyboard.press('Shift+Tab');
   const drawerFocus = await mobile.evaluate(() => document.getElementById('mobileMenu')?.contains(document.activeElement));
   if (!drawerFocus) failures.push('Mobile drawer focus escaped when cycling with Shift+Tab.');
@@ -190,7 +193,7 @@ async function runInteractionChecks(browser) {
     server.close();
   }
 
-  console.log('\n=== SPIKEY V3 browser QA: ' + (12 - failures.filter(x => x.includes('Horizontal overflow') || x.includes('Broken images')).length) + '/12 page captures written ===');
+  console.log('\\n=== SPIKEY V3 browser QA: ' + (VIEWPORTS.length * PAGES.length) + ' page captures written across ' + VIEWPORTS.length + ' viewports ===');
   if (failures.length) {
     failures.forEach(message => console.error('FAIL: ' + message));
     process.exitCode = 1;
