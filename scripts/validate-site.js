@@ -131,7 +131,13 @@ for (const file of ['js/spikey.js', 'js/interior.js']) {
   }
 }
 
-try {\n  new vm.Script(readFile('artifacts/screenshots/capture-final.js'), { filename: 'artifacts/screenshots/capture-final.js' });\n} catch (issue) {\n  error('artifacts/screenshots/capture-final.js: JavaScript syntax error — ' + issue.message);\n}\n\nconst css = readFile('css/spikey.css')
+try {
+  new vm.Script(readFile('artifacts/screenshots/capture-final.js'), { filename: 'artifacts/screenshots/capture-final.js' });
+} catch (issue) {
+  error('artifacts/screenshots/capture-final.js: JavaScript syntax error — ' + issue.message);
+}
+
+const css = readFile('css/spikey.css')
   .replace(/\/\*[\s\S]*?\*\//g, '')
   .replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '""');
 let braceDepth = 0;
