@@ -3015,3 +3015,21 @@ body::-webkit-scrollbar-thumb{
     top:7px;
   }
 }
+
+
+/* ── Reference fidelity pass 24: final note, headline and profile spacing */
+@media(min-width:769px) and (max-width:1024px){
+  .hero-grid>.section--expertise{margin-top:-103px}
+  .expertise-grid{margin-top:-14px}
+  .profile-details{margin-top:-24px}
+  .note-card{
+    min-height:72px;
+    padding:8px 10px 11px;
+  }
+  .note-card p{
+    font-size:.74rem;
+    line-height:1.12;
+  }
+  .exp-poster-label{font-size:1.28rem}
+  .exp-ad-label{font-size:1.05rem}
+}
