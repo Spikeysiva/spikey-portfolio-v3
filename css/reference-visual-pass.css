@@ -3033,3 +3033,65 @@ body::-webkit-scrollbar-thumb{
   .exp-poster-label{font-size:1.28rem}
   .exp-ad-label{font-size:1.05rem}
 }
+
+
+/* ── Reference fidelity pass 25: tablet clearance + wide-screen collage ─ */
+@media(min-width:769px) and (max-width:1024px){
+  .expertise-grid{
+    left:clamp(56px,6vw,56px);
+    width:calc(100% - clamp(56px,6vw,56px));
+  }
+  .profile-details{margin-top:-18px}
+  .expertise-grid>.exp-card:nth-child(4){transform:translateY(6px) rotate(-4deg)}
+  .expertise-grid>.exp-card:nth-child(5){transform:translateY(6px) rotate(4deg)}
+}
+@media(min-width:1025px){
+  .profile-col>.hero-paper{
+    width:190px;
+    margin-left:0;
+    padding-left:0;
+    padding-right:0;
+  }
+  .hero-grid>.section--expertise{overflow:visible}
+  .expertise-grid{
+    left:clamp(160px,12.5vw,180px);
+    width:calc(100% - clamp(160px,12.5vw,180px));
+  }
+  .expertise-heading{
+    transform:translateX(105px) rotate(-2deg);
+  }
+  .contact-col{transform:translateY(14px)}
+  .contact-card{
+    padding:10px 12px 9px;
+  }
+  .contact-card__heading{
+    margin-bottom:4px;
+    font-size:1.2rem;
+  }
+  .contact-row{
+    padding:3px 6px;
+    margin:2px 0;
+    font-size:.68rem;
+    line-height:1.1;
+  }
+  .msg-btn{
+    min-height:30px;
+    margin-top:4px;
+    padding:5px 10px;
+    font-size:.66rem;
+  }
+  .expertise-grid>.exp-card:nth-child(4){transform:translateY(24px) rotate(-4deg)}
+  .expertise-grid>.exp-card:nth-child(5){transform:translateY(24px) rotate(4deg)}
+  .profile-details{
+    gap:10px;
+    margin-top:0;
+  }
+  .profile-details .tl-list{display:none}
+  .profile-details .timeline{gap:3px;margin-top:2px}
+  .profile-details .tl-item{padding:0 3px 2px 8px;min-height:0}
+  .profile-details .tl-date{display:block;margin:0;font-size:.56rem;line-height:1.05}
+  .profile-details .tl-role{display:block;margin:0;font-size:.67rem;line-height:1.05}
+  .profile-details .tl-desc,.profile-details .tl-sub{
+    display:block;margin:0;font-size:.56rem;line-height:1.08;
+  }
+}
