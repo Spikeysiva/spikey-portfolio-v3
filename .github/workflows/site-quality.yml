@@ -30,3 +30,30 @@ jobs:
           node --check js/interior.js
       - name: Check browser QA script syntax
         run: node --check artifacts/screenshots/capture-final.js
+
+  browser-qa:
+    name: Desktop, tablet and mobile browser QA
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Capture all pages and test interactions
+        run: node artifacts/screenshots/capture-final.js
+      - name: Upload browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spikey-v3-browser-qa
+          path: artifacts/screenshots/final/*.jpeg
+          if-no-files-found: warn
+          retention-days: 14
