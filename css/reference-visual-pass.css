@@ -2955,3 +2955,20 @@ body::-webkit-scrollbar-thumb{
   }
   .red-underline-wave{width:min(100%,175px)}
 }
+
+
+/* ── Reference fidelity pass 21: separate top notes from expertise row ─ */
+@media(min-width:769px) and (max-width:1024px){
+  .hero-col{transform:translateY(18px)}
+  .contact-col{transform:translateY(14px)}
+  .hero-grid>.section--expertise{margin-top:-86px}
+  .expertise-grid{margin-top:-22px}
+  .expertise-collage-center{transform:translateY(30px)}
+  .profile-details{margin-top:-26px}
+  .expertise-grid>.exp-card:nth-child(4){
+    transform:rotate(-4deg);
+  }
+  .expertise-grid>.exp-card:nth-child(5){
+    transform:rotate(4deg);
+  }
+}
