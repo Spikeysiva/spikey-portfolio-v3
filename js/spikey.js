@@ -103,6 +103,9 @@ window.spkToast = showToast;
   const allTabs = $$('.nav-tab, .mobile-link, .sp-dot');
   function setActive(id) {
     allTabs.forEach(el => {
+      // Interior-page links have no data-sec: keep their document-level
+      // active state and allow the browser to follow their href normally.
+      if (!el.dataset.sec) return;
       const isActive = el.dataset.sec === id;
       el.classList.toggle('active', isActive);
       if (el.classList.contains('nav-tab') || el.classList.contains('mobile-link')) {
@@ -135,8 +138,11 @@ window.spkToast = showToast;
   updateActiveSection();
 
   // Smooth scroll on click
-  $$('.nav-tab, .mobile-link, .sp-dot').forEach(el => {
+  $('.nav-tab, .mobile-link, .sp-dot').forEach(el => {
     on(el, 'click', e => {
+      // Links without section IDs are normal cross-page links on interior
+      // pages; do not cancel the browser's navigation for those anchors.
+      if (!el.dataset.sec && el.dataset.contact !== 'true') return;
       e.preventDefault();
       if (el.dataset.contact === 'true') {
         openContact();
