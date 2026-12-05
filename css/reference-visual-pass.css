@@ -2884,3 +2884,33 @@ body::-webkit-scrollbar-thumb{
   .profile-details .tl-list{display:none}
   .hero-grid>.section--expertise{margin-top:-156px}
 }
+
+
+/* ── Reference fidelity pass 19: left card stack + contact clearance ── */
+@media(min-width:769px){
+  .expertise-grid>.exp-card:nth-child(6){
+    grid-column:1;
+    grid-row:2;
+    transform:rotate(-4deg);
+  }
+  .expertise-grid>.exp-card:nth-child(7){
+    grid-column:1;
+    grid-row:3;
+    transform:rotate(-2deg);
+  }
+  .expertise-grid>.exp-card:nth-child(4){
+    transform:translateY(15px) rotate(-4deg);
+  }
+  .expertise-grid>.exp-card:nth-child(5){
+    transform:translateY(15px) rotate(4deg);
+  }
+}
+@media(min-width:769px) and (max-width:1024px){
+  .exp-poster-label{font-size:1.18rem}
+  .exp-ad-label{font-size:.98rem}
+  .exp-center-camera svg{width:52px}
+}
+@media(max-width:768px){
+  .expertise-grid>.exp-card:nth-child(4),
+  .expertise-grid>.exp-card:nth-child(5){transform:none}
+}
