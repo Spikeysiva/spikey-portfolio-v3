@@ -3150,3 +3150,34 @@ body::-webkit-scrollbar-thumb{
     top:8px;
   }
 }
+
+
+/* ── Reference fidelity pass 27: torn outer paper edge ──────────────── */
+.paper-edge-tear--right{
+  position:absolute;
+  z-index:18;
+  top:7px;
+  right:-7px;
+  bottom:7px;
+  width:12px;
+  pointer-events:none;
+  background:
+    var(--visual-paper-fiber),
+    linear-gradient(90deg,#f1e5cd 0%,#e8d9bc 100%);
+  clip-path:polygon(
+    0 0,100% 0,74% 2%,100% 5%,66% 8%,100% 11%,72% 14%,
+    100% 18%,68% 21%,100% 24%,73% 28%,100% 32%,67% 35%,
+    100% 39%,73% 43%,100% 47%,66% 50%,100% 54%,73% 58%,
+    100% 62%,68% 66%,100% 70%,72% 74%,100% 78%,66% 82%,
+    100% 86%,72% 90%,100% 94%,68% 97%,100% 100%,0 100%
+  );
+  filter:drop-shadow(2px 0 2px rgba(48,31,13,.18));
+}
+@media(max-width:768px){
+  .paper-edge-tear--right{
+    right:-4px;
+    width:7px;
+    top:5px;
+    bottom:5px;
+  }
+}
