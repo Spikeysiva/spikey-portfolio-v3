@@ -733,3 +733,8 @@ body{
   .site-nav .nav-inner>nav{display:none!important}
   .nav-burger{display:flex!important}
 }
+
+
+/* The remaining interior templates use a plain wrapper with inline nav
+   padding; reset it too so all five paper sheets start on one baseline. */
+.int-page>div[style*="padding-top:var(--nav-h)"]{padding-top:0!important}
