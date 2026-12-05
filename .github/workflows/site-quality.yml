@@ -1,0 +1,30 @@
+name: SPIKEY V3 quality checks
+
+on:
+  push:
+    branches:
+      - feat/v3-master-reconstruction
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Static site validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate pages, links, assets and inline scripts
+        run: node scripts/validate-site.js
+      - name: Check shared JavaScript syntax
+        run: |
+          node --check js/spikey.js
+          node --check js/interior.js
