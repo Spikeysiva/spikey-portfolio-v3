@@ -1677,3 +1677,42 @@ body::-webkit-scrollbar-thumb{
   .footer-talk,.footer-links a,.footer-contact a,.footer-links a::before{transition:none!important}
   .footer-talk:hover,.footer-links a:hover,.footer-contact a:hover{transform:none}
 }
+
+
+/* ── Reference match pass 15: tablet three-column hero composition ───── */
+@media(min-width:769px) and (max-width:1024px){
+  .hero-grid{
+    grid-template-columns:minmax(150px,190px) minmax(0,1fr) minmax(170px,220px);
+    grid-template-rows:auto auto;
+    column-gap:clamp(10px,1.3vw,16px);
+    row-gap:clamp(8px,1vw,12px);
+    padding-left:clamp(14px,2vw,24px);
+    padding-right:clamp(14px,2vw,24px);
+  }
+  .profile-col{display:contents}
+  .profile-col>.polaroid-wrap{
+    grid-column:1;
+    grid-row:1;
+    width:100%;
+    max-width:100%;
+  }
+  .profile-details{
+    grid-column:1;
+    grid-row:2;
+    width:100%;
+    padding-top:2px;
+  }
+  .hero-col{grid-column:2;grid-row:1;min-width:0}
+  .contact-col{grid-column:3;grid-row:1;min-width:0}
+  .hero-grid>.section--expertise{
+    grid-column:2 / 4;
+    grid-row:2;
+    padding:0!important;
+  }
+  .hero-title{font-size:clamp(3.9rem,6.4vw,5.2rem)}
+  .hero-paper{padding:clamp(18px,2.2vw,24px)}
+  .creative-badge{padding:4px 10px 6px}
+  .hero-bio{font-size:.84rem;line-height:1.48}
+  .contact-card{padding:clamp(12px,1.5vw,17px)}
+  .expertise-grid{gap:8px}
+}
