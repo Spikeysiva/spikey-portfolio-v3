@@ -113,9 +113,16 @@ window.spkToast = showToast;
   }
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
+      // The hero contains the Expertise block, so both can intersect on load.
+      // Keep Home active until the visitor scrolls past the opening sheet.
+      if (window.scrollY < 80) {
+        setActive('s-hero');
+        return;
+      }
       entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
     }, { rootMargin: `-${nav.offsetHeight + 20}px 0px -55% 0px` });
     secs.forEach(s => io.observe(s));
+    setActive(window.scrollY < 80 ? 's-hero' : 's-projects');
   }
 
   // Smooth scroll on click
