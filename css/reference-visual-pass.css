@@ -1,0 +1,148 @@
+/* SPIKEY V3 — reference-led visual finish pass
+   Visual-only overrides. Existing markup, data, and interactions are preserved. */
+
+:root{
+  --visual-paper-fiber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)' opacity='.12'/%3E%3C/svg%3E");
+  --visual-paper-shadow: 0 2px 0 rgba(40,25,8,.12), 0 8px 18px rgba(35,24,12,.16);
+}
+
+/* Warm, tactile paper sheet with a stronger separation from the black canvas. */
+.paper-canvas{
+  background-color:#f4ead4;
+  background-image:
+    var(--visual-paper-fiber),
+    radial-gradient(ellipse at 18% 8%,rgba(255,255,255,.68),transparent 42%),
+    linear-gradient(165deg,#fff9eb 0%,#f4ead4 48%,#e9dcc0 100%);
+  background-blend-mode:multiply,screen,normal;
+  box-shadow:0 26px 90px rgba(0,0,0,.78),0 5px 18px rgba(0,0,0,.42),inset 0 0 0 1px rgba(89,65,35,.12);
+}
+.paper-canvas::before,
+.paper-canvas::after{filter:drop-shadow(0 3px 4px rgba(0,0,0,.22));}
+
+/* Make each paper section read as a separate sheet, not one flat beige block. */
+.section--hero,.section--expertise,.section--projects,.section--lab,.section--toolbox,.section--process{
+  background-blend-mode:multiply,normal;
+  position:relative;
+}
+.section--hero{background-image:var(--visual-paper-fiber),linear-gradient(155deg,#fffaf0 0%,#f8efdd 100%)}
+.section--expertise{background-image:var(--visual-paper-fiber),linear-gradient(165deg,#f7efdF 0%,#eee2c8 100%)}
+.section--projects{background-image:var(--visual-paper-fiber),linear-gradient(165deg,#f1e6cf 0%,#e8dbc0 100%)}
+.section--lab{background-image:var(--visual-paper-fiber),linear-gradient(165deg,#eadfc7 0%,#f4e9d3 100%)}
+.section--toolbox{background-image:var(--visual-paper-fiber),linear-gradient(165deg,#f2e7d0 0%,#e9ddc3 100%)}
+.section--process{background-image:var(--visual-paper-fiber),linear-gradient(165deg,#eee2c9 0%,#f7edd9 100%)}
+
+/* Rougher internal page breaks and more convincing paper overlap. */
+.section-tear{height:34px}
+.section-tear::before{
+  height:34px;
+  filter:drop-shadow(0 3px 2px rgba(50,35,15,.16));
+}
+
+/* Profile note, contact slip and portrait: paper-on-paper depth. */
+.hero-paper,.note-card,.contact-card,.polaroid{
+  box-shadow:var(--visual-paper-shadow);
+}
+.hero-paper{
+  background-image:var(--visual-paper-fiber),linear-gradient(145deg,#fffdf6 0%,#f8f0df 58%,#eee2ca 100%);
+  border:1px solid rgba(99,74,43,.12);
+}
+.note-card{
+  border:1px dashed rgba(115,65,48,.28);
+  box-shadow:2px 3px 0 rgba(75,45,25,.08),3px 8px 18px rgba(45,30,18,.14);
+}
+.polaroid{
+  border:1px solid rgba(50,40,25,.16);
+  box-shadow:4px 6px 0 rgba(0,0,0,.1),7px 13px 22px rgba(35,25,12,.2);
+}
+
+/* Expertise: richer paper cutouts, consistent shadow and a crisp lift on hover. */
+.exp-card{
+  border:1px solid rgba(60,45,25,.12);
+  background-blend-mode:multiply,normal;
+  box-shadow:2px 3px 0 rgba(45,30,15,.12),4px 9px 16px rgba(35,25,12,.18);
+  border-radius:3px 7px 4px 5px;
+  transform-origin:50% 55%;
+}
+.exp-card:hover,.exp-card:focus-visible{
+  box-shadow:3px 7px 0 rgba(45,30,15,.16),7px 15px 24px rgba(35,25,12,.24);
+}
+
+/* Projects: make the gallery frames closer to the hot-pink outlined reference cards. */
+.proj-card{
+  border:2px solid #ed1680;
+  border-radius:15px;
+  box-shadow:2px 4px 0 rgba(40,20,20,.16),4px 10px 20px rgba(35,20,20,.2);
+}
+.proj-card__img{background:#171313}
+.proj-card__footer{
+  background:linear-gradient(180deg,#171313 0%,#080808 100%);
+  color:#fffaf0;
+}
+.proj-card__title{color:#fffaf0}
+.proj-card__cat{
+  box-shadow:0 2px 5px rgba(0,0,0,.25);
+  border:1px solid rgba(255,255,255,.3);
+}
+.proj-card:hover,.proj-card:focus-visible{
+  border-color:#ff1687;
+  box-shadow:3px 7px 0 rgba(40,20,20,.18),6px 16px 28px rgba(35,20,20,.28);
+}
+
+/* Experiment Lab: bright art stays dominant, cards feel like mounted prints. */
+.lab-panel{
+  border:3px solid #fff8e9;
+  border-radius:15px;
+  box-shadow:2px 4px 0 rgba(25,15,10,.18),5px 11px 18px rgba(25,15,10,.2);
+}
+.lab-panel:hover,.lab-panel:focus-visible{
+  box-shadow:3px 7px 0 rgba(25,15,10,.2),7px 16px 24px rgba(25,15,10,.26);
+}
+
+/* Toolbox: floating app tiles with a paper label underneath. */
+.tool-item{border-radius:10px}
+.tool-icon{
+  border:2px solid rgba(255,255,255,.72);
+  box-shadow:2px 3px 0 rgba(25,15,10,.2),0 7px 15px rgba(25,15,10,.13);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.tool-item:hover .tool-icon,.tool-item:focus-visible .tool-icon{
+  transform:translateY(-4px) rotate(-3deg);
+  box-shadow:4px 7px 0 rgba(25,15,10,.18),0 12px 20px rgba(25,15,10,.18);
+}
+.tool-name{
+  display:inline-block;
+  padding:3px 7px;
+  background:rgba(255,250,238,.78);
+  border-radius:3px;
+  color:#17120f;
+  font-weight:700;
+  box-shadow:1px 2px 0 rgba(30,20,10,.1);
+}
+
+/* Process: four distinct coloured paper notes with gentle rotation and depth. */
+.process-step{
+  border:1px solid rgba(50,35,15,.13);
+  border-radius:5px 8px 4px 6px;
+  box-shadow:2px 4px 0 rgba(45,30,15,.13),4px 9px 17px rgba(35,25,12,.16);
+}
+.process-step:nth-child(1){transform:rotate(-1deg)}
+.process-step:nth-child(2){transform:rotate(1deg)}
+.process-step:nth-child(3){transform:rotate(-.7deg)}
+.process-step:nth-child(4){transform:rotate(.8deg)}
+.process-step:hover{transform:translateY(-5px) rotate(0deg)}
+
+/* Small editorial accents: cleaner active navigation and visible decorative depth. */
+.nav-tabs{box-shadow:0 2px 0 rgba(0,0,0,.22),0 5px 13px rgba(0,0,0,.28)}
+.nav-cta{box-shadow:3px 3px 0 #e90069}
+.back-top,.carousel-nav{filter:drop-shadow(2px 3px 0 rgba(0,0,0,.18))}
+
+/* Keep the tactile treatment restrained on narrow screens and honour reduced motion. */
+@media(max-width:700px){
+  .paper-canvas{width:calc(100vw - 28px);margin:22px auto}
+  .section-tear,.section-tear::before{height:24px}
+  .process-step:nth-child(n){transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .exp-card,.proj-card,.lab-panel,.tool-icon,.process-step{transition:none!important}
+  .exp-card:hover,.proj-card:hover,.lab-panel:hover,.tool-item:hover .tool-icon,.process-step:hover{transform:none!important}
+}
