@@ -3181,3 +3181,147 @@ body::-webkit-scrollbar-thumb{
     bottom:5px;
   }
 }
+
+
+/* ── Reference fidelity pass 30: restore a confident desktop scale ──── */
+/* The earlier compact fit made the page read like a thumbnail on large screens. */
+@media(min-width:1025px){
+  .polaroid{
+    width:clamp(178px,14.2vw,198px);
+    max-width:198px;
+    padding:7px 7px 30px;
+  }
+  .polaroid-portrait{aspect-ratio:.92 / 1}
+  .hero-title{
+    font-size:clamp(3.35rem,4.45vw,4rem);
+    line-height:.87;
+    letter-spacing:-.045em;
+  }
+  .creative-badge{
+    font-size:clamp(.82rem,.92vw,.95rem);
+    padding:5px 11px 7px;
+  }
+  .hero-bio{
+    font-size:clamp(.76rem,.9vw,.88rem);
+    line-height:1.28;
+    max-width:29ch;
+  }
+  .note-card{
+    min-height:94px;
+    padding:14px 15px 17px;
+  }
+  .note-card p{
+    font-size:clamp(.82rem,.94vw,.94rem);
+    line-height:1.16;
+  }
+  .contact-card{
+    padding:11px 13px 10px;
+  }
+  .contact-card__heading{font-size:1.38rem}
+  .contact-row{
+    font-size:.78rem;
+    line-height:1.12;
+    padding:4px 7px;
+  }
+  .msg-btn{
+    font-size:.76rem;
+    min-height:34px;
+    padding:6px 12px;
+  }
+  .expertise-heading{
+    font-size:clamp(2.15rem,2.55vw,2.65rem);
+    line-height:.98;
+  }
+  .expertise-grid>.exp-card{
+    min-height:clamp(88px,7.4vw,116px);
+    padding:9px 10px;
+  }
+  .expertise-grid>.exp-card .exp-card__num{
+    font-size:clamp(.9rem,1vw,1.08rem);
+    margin-bottom:3px;
+  }
+  .expertise-grid>.exp-card .exp-card__title{
+    font-size:clamp(.88rem,.98vw,1.06rem);
+    line-height:1.04;
+  }
+  .expertise-grid>.exp-card .exp-card__icon svg{
+    width:clamp(30px,2.6vw,40px);
+    height:clamp(30px,2.6vw,40px);
+  }
+  .exp-center-camera svg{width:clamp(62px,5.2vw,78px);height:auto}
+  .exp-poster-label{font-size:clamp(1.48rem,1.78vw,1.9rem)}
+  .exp-ad-label{font-size:clamp(1.24rem,1.48vw,1.55rem)}
+  .exp-carousel-tag,.exp-promo-tag{
+    font-size:clamp(.68rem,.78vw,.82rem);
+    padding:6px 9px;
+  }
+  .profile-details{gap:11px}
+  .profile-details .section-heading{
+    font-size:clamp(1.05rem,1.25vw,1.25rem);
+    margin-bottom:4px;
+  }
+  .profile-details .about-block p{
+    font-size:clamp(.72rem,.84vw,.82rem);
+    line-height:1.28;
+  }
+  .profile-details .tl-date{
+    font-size:clamp(.62rem,.68vw,.7rem);
+    line-height:1.12;
+  }
+  .profile-details .tl-role{
+    font-size:clamp(.76rem,.84vw,.88rem);
+    line-height:1.1;
+  }
+  .profile-details .tl-desc,.profile-details .tl-sub{
+    font-size:clamp(.65rem,.72vw,.76rem);
+    line-height:1.2;
+  }
+}
+@media(min-width:769px) and (max-width:1024px){
+  .hero-title{
+    font-size:clamp(3rem,5.1vw,3.25rem);
+    line-height:.88;
+  }
+  .creative-badge{
+    font-size:.76rem;
+    padding:4px 9px 6px;
+  }
+  .hero-bio{
+    font-size:.68rem;
+    line-height:1.22;
+  }
+  .note-card p{font-size:.72rem;line-height:1.2}
+  .contact-card__heading{font-size:1.08rem}
+  .contact-row{font-size:.59rem;line-height:1.12}
+  .msg-btn{font-size:.58rem;min-height:23px}
+  .expertise-heading{font-size:clamp(1.55rem,2.25vw,1.85rem)}
+  .expertise-grid>.exp-card{
+    min-height:64px;
+    padding:6px 7px;
+  }
+  .expertise-grid>.exp-card .exp-card__num{font-size:.76rem}
+  .expertise-grid>.exp-card .exp-card__title{font-size:.72rem;line-height:1.02}
+  .expertise-grid>.exp-card .exp-card__icon svg{width:23px;height:23px}
+  .exp-center-camera svg{width:52px;height:auto}
+  .exp-poster-label{font-size:1.34rem}
+  .exp-ad-label{font-size:1.12rem}
+  .profile-details .about-block p{font-size:.64rem;line-height:1.22}
+  .profile-details .tl-date{font-size:.58rem;line-height:1.08}
+  .profile-details .tl-role{font-size:.68rem;line-height:1.08}
+  .profile-details .tl-desc,.profile-details .tl-sub{font-size:.58rem;line-height:1.14}
+}
+@media(max-width:768px){
+  .hero-title{font-size:clamp(3.4rem,14vw,4.4rem)}
+  .hero-bio{font-size:.86rem;line-height:1.38}
+  .note-card p{font-size:.9rem;line-height:1.25}
+  .contact-card__heading{font-size:1.35rem}
+  .contact-row{font-size:.82rem}
+  .msg-btn{font-size:.78rem}
+  .expertise-heading{font-size:clamp(1.7rem,7vw,2.35rem)}
+  .expertise-grid>.exp-card .exp-card__num{font-size:.92rem}
+  .expertise-grid>.exp-card .exp-card__title{font-size:.92rem}
+  .profile-details .about-block p{font-size:.86rem;line-height:1.38}
+  .profile-details .tl-date{font-size:.66rem}
+  .profile-details .tl-role{font-size:.82rem}
+  .profile-details .tl-desc,.profile-details .tl-sub{font-size:.76rem}
+}
