@@ -716,20 +716,20 @@ body{
    whenever the desktop tabs have enough horizontal room. */
 .int-page{padding-top:8px!important}
 .int-page>.page-canvas{padding-top:0!important}
-@media(min-width:900px){
+@media(min-width:1025px){
   .site-nav .nav-inner>nav{display:block!important}
   .nav-tabs{display:flex!important}
   .nav-burger{display:none!important}
   .nav-actions .nav-cta{display:inline-flex!important}
 }
-@media(min-width:900px) and (max-width:1120px){
+@media(min-width:1025px) and (max-width:1120px){
   .nav-inner{padding-inline:14px;gap:7px}
   .nav-logo__word{font-size:1.48rem}
   .nav-tab{padding:7px 10px;font-size:.66rem}
   .nav-cta{padding:7px 11px;font-size:.64rem}
   .theme-toggle{width:30px;height:30px}
 }
-@media(max-width:899px){
+@media(max-width:1024px){
   .site-nav .nav-inner>nav{display:none!important}
   .nav-burger{display:flex!important}
 }
