@@ -155,6 +155,11 @@ const projects = page('pages/projects.html');
 const gallery = page('pages/gallery.html');
 if ((projects.match(/class="proj-page-card/g) || []).length < 6) error('Projects page has fewer than six concept cards.');
 if ((gallery.match(/class="gal-item/g) || []).length < 4) error('Gallery has fewer than four gallery items.');
+const homeToolCount = (home.match(/class="tool-item"/g) || []).length;
+const aboutSkills = page('pages/about.html').split('class="about-skills-grid">')[1]?.split('</div>\\n  </div>')[0] || '';
+const aboutSkillCount = (aboutSkills.match(/<span style=/g) || []).length;
+if (homeToolCount !== 7) error('Homepage Toolbox should show seven confirmed core software tools; found ' + homeToolCount + '.');
+if (aboutSkillCount !== 7) error('About Software Skills should show seven matching core tools; found ' + aboutSkillCount + '.');
 if (/100\+\s*Projects Done|5★\s*Fiverr Rating|5-star ratings/i.test(page('pages/about.html'))) {
   error('About page contains an unverified project-count or rating claim.');
 }
