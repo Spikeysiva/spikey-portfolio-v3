@@ -2174,3 +2174,7 @@ input,select,textarea{font-family:inherit}
 @media(max-width:640px){
   .projects-concept-note{font-size:.68rem}
 }
+
+/* Handwritten hero note — concise portfolio voice */
+.note-card p{font-size:clamp(1rem,1.2vw,1.2rem);line-height:1.35}
+.note-card{max-width:300px}
