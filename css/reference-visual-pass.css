@@ -2563,3 +2563,21 @@ body::-webkit-scrollbar-thumb{
     padding:3px 7px;
   }
 }
+
+
+/* Mobile reading order: identity, note, contact, expertise, then CV details. */
+@media(max-width:768px){
+  .hero-grid{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+  }
+  .profile-col{display:contents}
+  .profile-col>.polaroid-wrap{order:1}
+  .profile-col>.hero-paper{order:2}
+  .hero-col{order:3;width:100%;margin:0}
+  .contact-col{order:4;width:100%;max-width:100%;justify-self:stretch}
+  .hero-grid>.section--expertise{order:5;width:100%;margin:0}
+  .profile-details{order:6;width:100%}
+}
