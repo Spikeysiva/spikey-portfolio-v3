@@ -1,0 +1,276 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   SPIKEY V3 — Motion system
+   Shared motion layer. Loaded after the home/interior visual themes.
+   The existing JS IntersectionObserver adds .vis when elements enter view.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --motion-ease:cubic-bezier(.22,.72,.2,1);
+  --motion-soft:cubic-bezier(.18,.82,.25,1);
+  --motion-fast:180ms;
+  --motion-medium:320ms;
+  --motion-slow:680ms;
+}
+
+/* Scroll reveal: override the legacy always-visible rule so the existing
+   IntersectionObserver can animate elements as they enter the viewport. */
+.reveal,
+.reveal-left,
+.reveal-right{
+  transition:
+    opacity var(--motion-slow) var(--motion-ease),
+    transform var(--motion-slow) var(--motion-ease) !important;
+  will-change:opacity,transform;
+}
+.reveal:not(.vis){
+  opacity:0!important;
+  transform:translate3d(0,25px,0)!important;
+}
+.reveal-left:not(.vis){
+  opacity:0!important;
+  transform:translate3d(-28px,0,0)!important;
+}
+.reveal-right:not(.vis){
+  opacity:0!important;
+  transform:translate3d(28px,0,0)!important;
+}
+.reveal.vis,
+.reveal-left.vis,
+.reveal-right.vis{
+  opacity:1!important;
+  transform:translate3d(0,0,0)!important;
+  will-change:auto;
+}
+
+/* Editorial section rhythm — stagger related items, not the whole page. */
+.proj-page-grid>.proj-page-card.reveal:nth-child(8n+1){transition-delay:0ms}
+.proj-page-grid>.proj-page-card.reveal:nth-child(8n+2){transition-delay:45ms}
+.proj-page-grid>.proj-page-card.reveal:nth-child(8n+3){transition-delay:90ms}
+.proj-page-grid>.proj-page-card.reveal:nth-child(8n+4){transition-delay:135ms}
+.proj-page-grid>.proj-page-card.reveal:nth-child(8n+5){transition-delay:180ms}
+.proj-page-grid>.proj-page-card.reveal:nth-child(8n+6){transition-delay:225ms}
+.proj-page-grid>.proj-page-card.reveal:nth-child(8n+7){transition-delay:270ms}
+.proj-page-grid>.proj-page-card.reveal:nth-child(8n){transition-delay:315ms}
+.gallery-grid>.gal-item.reveal:nth-child(6n+1){transition-delay:0ms}
+.gallery-grid>.gal-item.reveal:nth-child(6n+2){transition-delay:55ms}
+.gallery-grid>.gal-item.reveal:nth-child(6n+3){transition-delay:110ms}
+.gallery-grid>.gal-item.reveal:nth-child(6n+4){transition-delay:165ms}
+.gallery-grid>.gal-item.reveal:nth-child(6n+5){transition-delay:220ms}
+.gallery-grid>.gal-item.reveal:nth-child(6n){transition-delay:275ms}
+.services-grid>.svc-card.reveal{transition-delay:var(--service-reveal-delay,0ms)}
+.about-skills-grid>div{
+  transition:
+    transform 240ms var(--motion-soft),
+    box-shadow 240ms var(--motion-soft),
+    filter 240ms ease;
+}
+.timeline .tl-item{
+  transition:
+    transform 220ms var(--motion-soft),
+    box-shadow 220ms var(--motion-soft),
+    background-color 220ms ease;
+}
+
+/* Card interaction: lift the paper, brighten its print, keep the hover subtle. */
+@media(hover:hover) and (pointer:fine){
+  .proj-card,
+  .exp-card,
+  .lab-panel,
+  .proj-page-card,
+  .gal-item,
+  .svc-card,
+  .process-step{
+    transition:
+      transform 260ms var(--motion-soft),
+      box-shadow 260ms var(--motion-soft),
+      border-color 220ms ease,
+      filter 220ms ease;
+    transform-origin:50% 60%;
+  }
+  .proj-card:hover,
+  .proj-card:focus-visible,
+  .exp-card:hover,
+  .exp-card:focus-visible,
+  .lab-panel:hover,
+  .lab-panel:focus-visible,
+  .proj-page-card:hover,
+  .proj-page-card:focus-visible,
+  .gal-item:hover,
+  .gal-item:focus-visible,
+  .svc-card:hover,
+  .svc-card:focus-visible,
+  .process-step:hover,
+  .process-step:focus-visible{
+    filter:saturate(1.045);
+  }
+  .proj-card__img img,
+  .proj-card__img .project-art,
+  .proj-page-card__img>img.project-art,
+  .gal-item__thumb>img.gallery-art,
+  .lab-panel>img.lab-art{
+    transition:transform 480ms var(--motion-soft),filter 320ms ease;
+  }
+  .proj-card:hover .proj-card__img img,
+  .proj-page-card:hover .proj-page-card__img>img.project-art,
+  .gal-item:hover .gal-item__thumb>img.gallery-art,
+  .lab-panel:hover>img.lab-art{
+    transform:scale(1.035);
+    filter:saturate(1.08);
+  }
+  .svc-card__tape{
+    transition:transform 220ms var(--motion-soft),filter 220ms ease;
+  }
+  .svc-card:hover .svc-card__tape{
+    transform:translateY(-2px) rotate(-3deg);
+    filter:drop-shadow(0 3px 2px rgba(0,0,0,.12));
+  }
+  .about-portrait-col .polaroid{
+    transition:transform 300ms var(--motion-soft),box-shadow 300ms var(--motion-soft);
+  }
+  .about-portrait-col .polaroid:hover{
+    transform:rotate(0deg) translateY(-3px);
+    box-shadow:4px 7px 0 rgba(39,28,16,.16),9px 16px 25px rgba(30,20,10,.2);
+  }
+  .footer-brand,
+  .footer-link-grid a,
+  .footer-cta,
+  .nav-tab,
+  .nav-cta,
+  .btn-yellow,
+  .btn-outline,
+  .social-link{
+    transition:transform 200ms var(--motion-soft),box-shadow 200ms var(--motion-soft),background-color 180ms ease,color 180ms ease;
+  }
+}
+
+/* Modal backdrops use discrete display transitions in modern browsers. */
+.modal-backdrop{
+  opacity:0;
+  transition:
+    opacity 240ms ease,
+    display 240ms allow-discrete;
+}
+.modal-backdrop.open{opacity:1}
+.modal{
+  transition:
+    opacity 280ms ease,
+    transform 340ms var(--motion-ease),
+    display 340ms allow-discrete !important;
+}
+.modal.open{
+  transform:translate(-50%,-50%) scale(1);
+  opacity:1;
+}
+.modal-paper{
+  transform:rotate(-.45deg) translateY(5px);
+  transition:transform 340ms var(--motion-ease),box-shadow 340ms ease;
+}
+.modal.open .modal-paper{
+  transform:rotate(0deg) translateY(0);
+  box-shadow:5px 7px 0 rgba(0,0,0,.2),0 24px 64px rgba(0,0,0,.34);
+}
+@starting-style{
+  .modal-backdrop.open{opacity:0}
+  .modal.open{
+    opacity:0;
+    transform:translate(-50%,-47%) scale(.965);
+  }
+  .modal.open .modal-paper{transform:rotate(-.8deg) translateY(8px)}
+}
+
+/* Project detail / lightbox media arrives with a short, non-distracting lift. */
+.proj-modal-img,
+.lab-modal-img{
+  overflow:hidden;
+  border-radius:7px;
+}
+.proj-modal-img img,
+.lab-modal-img img,
+.proj-modal-img .proj-ph,
+.lab-modal-img .lab-ph{
+  animation:spikey-media-enter 380ms var(--motion-soft) both;
+}
+@keyframes spikey-media-enter{
+  from{opacity:.65;transform:scale(.975)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* Gallery lightbox: fade the scrim and gently settle the mounted artwork. */
+.lightbox{
+  opacity:0;
+  transition:
+    opacity 260ms ease,
+    display 260ms allow-discrete;
+}
+.lightbox.open{opacity:1}
+.lightbox__inner{
+  opacity:0;
+  transform:translateY(12px) scale(.975);
+  transition:opacity 300ms ease,transform 360ms var(--motion-ease);
+}
+.lightbox.open .lightbox__inner{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+@starting-style{
+  .lightbox.open{opacity:0}
+  .lightbox.open .lightbox__inner{opacity:0;transform:translateY(16px) scale(.965)}
+}
+.lightbox__prev,
+.lightbox__next,
+.lightbox__close{
+  transition:background-color 180ms ease,color 180ms ease,transform 180ms var(--motion-soft);
+}
+.lightbox__prev:hover{transform:translate(-2px,-50%)}
+.lightbox__next:hover{transform:translate(2px,-50%)}
+.lightbox__close:hover{transform:rotate(5deg) scale(1.06)}
+
+/* Mobile: shorter reveals and smaller lifts so scroll remains fluid. */
+@media(max-width:600px){
+  .reveal,.reveal-left,.reveal-right{
+    transition-duration:480ms,480ms!important;
+  }
+  .reveal:not(.vis){transform:translate3d(0,16px,0)!important}
+  .reveal-left:not(.vis){transform:translate3d(-18px,0,0)!important}
+  .reveal-right:not(.vis){transform:translate3d(18px,0,0)!important}
+  .proj-page-grid>.proj-page-card.reveal,
+  .gallery-grid>.gal-item.reveal{transition-delay:0ms}
+  .modal,.lightbox,.modal-backdrop{
+    transition-duration:220ms!important;
+  }
+}
+
+/* Respect the operating system's reduced-motion preference everywhere. */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  .reveal,.reveal-left,.reveal-right,
+  .reveal:not(.vis),.reveal-left:not(.vis),.reveal-right:not(.vis),
+  .reveal.vis,.reveal-left.vis,.reveal-right.vis{
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
+    animation:none!important;
+    will-change:auto!important;
+  }
+  .proj-card,.exp-card,.lab-panel,.proj-page-card,.gal-item,.svc-card,
+  .process-step,.about-skills-grid>div,.timeline .tl-item,
+  .modal,.modal-backdrop,.modal-paper,.lightbox,.lightbox__inner,
+  .footer-brand,.footer-link-grid a,.footer-cta,.nav-tab,.nav-cta,
+  .btn-yellow,.btn-outline,.social-link,.lightbox__prev,.lightbox__next,
+  .lightbox__close{
+    transition:none!important;
+    animation:none!important;
+  }
+  .proj-card:hover,.proj-card:focus-visible,.exp-card:hover,.exp-card:focus-visible,
+  .lab-panel:hover,.lab-panel:focus-visible,.proj-page-card:hover,.proj-page-card:focus-visible,
+  .gal-item:hover,.gal-item:focus-visible,.svc-card:hover,.svc-card:focus-visible,
+  .process-step:hover,.process-step:focus-visible,
+  .about-portrait-col .polaroid:hover,
+  .tool-item:hover .tool-icon,.tool-item:focus-visible .tool-icon{
+    transform:none!important;
+  }
+  .proj-card__img img,.proj-page-card__img>img.project-art,
+  .gal-item__thumb>img.gallery-art,.lab-panel>img.lab-art{
+    transition:none!important;
+  }
+}
