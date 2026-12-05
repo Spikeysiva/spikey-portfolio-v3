@@ -111,19 +111,28 @@ window.spkToast = showToast;
       }
     });
   }
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      // The hero contains the Expertise block, so both can intersect on load.
-      // Keep Home active until the visitor scrolls past the opening sheet.
-      if (window.scrollY < 80) {
-        setActive('s-hero');
-        return;
-      }
-      entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
-    }, { rootMargin: `-${nav.offsetHeight + 20}px 0px -55% 0px` });
-    secs.forEach(s => io.observe(s));
+  function updateActiveSection() {
+    if (window.scrollY < 80) {
+      setActive('s-hero');
+      return;
+    }
+    const activationLine = nav.offsetHeight + 24;
+    const candidates = secs.map(section => ({
+      section,
+      rect: section.getBoundingClientRect()
+    })).filter(item =>
+      item.rect.top <= activationLine && item.rect.bottom > activationLine
+    ).sort((a, b) => b.rect.top - a.rect.top);
+    if (candidates.length) setActive(candidates[0].section.id);
   }
-  if (window.scrollY < 80) setActive('s-hero');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(() => updateActiveSection(), {
+      rootMargin: `-${nav.offsetHeight + 20}px 0px -55% 0px`
+    });
+    secs.forEach(section => io.observe(section));
+  }
+  on(window, 'scroll', updateActiveSection, { passive: true });
+  updateActiveSection();
 
   // Smooth scroll on click
   $$('.nav-tab, .mobile-link, .sp-dot').forEach(el => {
@@ -133,6 +142,7 @@ window.spkToast = showToast;
         openContact();
       } else {
         const id = el.dataset.sec;
+        setActive(id);
         const target = document.getElementById(id);
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
