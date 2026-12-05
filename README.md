@@ -81,7 +81,7 @@ npx playwright install chromium
 node artifacts/screenshots/capture-final.js
 ```
 
-It captures desktop (1440px) and mobile (390px) views of all six pages and tests key navigation, project filtering, the project detail modal, gallery lightbox and contact-form validation.
+It captures desktop (1440px), tablet (768px) and mobile (390px) views of all six pages. GitHub Actions installs Playwright, runs navigation, keyboard focus, project filtering, project modal, gallery lightbox and contact-form checks, and uploads the generated screenshots as a workflow artifact.
 
 Screenshot files already in `artifacts/screenshots/final/` may be from an earlier version. Regenerate them after code changes; do not treat older captures as current QA evidence.
 
