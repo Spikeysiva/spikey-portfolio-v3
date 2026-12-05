@@ -25,15 +25,15 @@
     </a>
     <nav aria-label="Main navigation">
       <ul class="nav-tabs" role="list">
-        <li><a href="#s-hero"     class="nav-tab active" data-sec="s-hero">Home</a></li>
-        <li><a href="#s-about"    class="nav-tab" data-sec="s-about">About</a></li>
-        <li><a href="#s-projects" class="nav-tab" data-sec="s-projects">Projects</a></li>
+        <li><a href="#s-hero"      class="nav-tab active" data-sec="s-hero">Home</a></li>
+        <li><a href="#s-about"     class="nav-tab" data-sec="s-about">About</a></li>
+        <li><a href="#s-projects"  class="nav-tab" data-sec="s-projects">Projects</a></li>
         <li><a href="#s-expertise" class="nav-tab" data-sec="s-expertise">Services</a></li>
         <li><a href="#contactModal" class="nav-tab" data-contact="true">Contact</a></li>
       </ul>
     </nav>
     <div class="nav-actions">
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">🌙</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
       <button class="nav-cta" id="navCta">Let's Talk ↗</button>
       <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
@@ -46,16 +46,16 @@
 <div class="mobile-drawer" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true">
   <button class="drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
   <ul role="list">
-    <li><a href="#s-hero" class="mobile-link active" data-sec="s-hero">Home</a></li>
-    <li><a href="#s-about" class="mobile-link" data-sec="s-about">About</a></li>
-    <li><a href="#s-projects" class="mobile-link" data-sec="s-projects">Projects</a></li>
+    <li><a href="#s-hero"      class="mobile-link active" data-sec="s-hero">Home</a></li>
+    <li><a href="#s-about"     class="mobile-link" data-sec="s-about">About</a></li>
+    <li><a href="#s-projects"  class="mobile-link" data-sec="s-projects">Projects</a></li>
     <li><a href="#s-expertise" class="mobile-link" data-sec="s-expertise">Services</a></li>
     <li><a href="#contactModal" class="mobile-link" data-contact="true">Contact</a></li>
   </ul>
   <button class="nav-cta" id="mobileCtaBtn" style="margin-top:2rem">Let's Talk ↗</button>
 </div>
 
-<!-- Notebook holes -->
+<!-- Notebook punch holes -->
 <div class="punch-holes" aria-hidden="true">
   <span></span><span></span><span></span><span></span><span></span>
   <span></span><span></span><span></span><span></span>
@@ -63,12 +63,12 @@
 
 <!-- Side progress dots -->
 <nav class="side-progress" aria-label="Section navigation">
-  <button class="sp-dot active" data-sec="s-hero"     aria-label="Go to Hero section"></button>
-  <button class="sp-dot" data-sec="s-expertise"  aria-label="Go to Expertise section"></button>
-  <button class="sp-dot" data-sec="s-projects"   aria-label="Go to Projects section"></button>
-  <button class="sp-dot" data-sec="s-lab"        aria-label="Go to Lab section"></button>
-  <button class="sp-dot" data-sec="s-toolbox"    aria-label="Go to Toolbox section"></button>
-  <button class="sp-dot" data-sec="s-process"    aria-label="Go to Process section"></button>
+  <button class="sp-dot active" data-sec="s-hero"      aria-label="Hero section"></button>
+  <button class="sp-dot" data-sec="s-expertise"   aria-label="Expertise section"></button>
+  <button class="sp-dot" data-sec="s-projects"    aria-label="Projects section"></button>
+  <button class="sp-dot" data-sec="s-lab"         aria-label="Lab section"></button>
+  <button class="sp-dot" data-sec="s-toolbox"     aria-label="Toolbox section"></button>
+  <button class="sp-dot" data-sec="s-process"     aria-label="Process section"></button>
 </nav>
 
 <!-- Back to top -->
@@ -82,665 +82,747 @@
 <div class="page-canvas">
 <div class="paper-canvas">
 
-  <!-- ══════════════════════════════════════════════════════
-       SECTION 1: HERO + PROFILE + EXPERTISE
-       ══════════════════════════════════════════════════════ -->
-  <div id="s-hero" class="section section--hero">
-    <div class="hero-grid">
+<!-- ══════════════════════════════════════════
+     SECTION 1: HERO
+     ══════════════════════════════════════════ -->
+<div id="s-hero" class="section section--hero">
+  <div class="hero-grid">
 
-      <!-- LEFT: Profile column -->
-      <aside class="profile-col reveal-left" aria-label="About Spikey Siva">
+    <!-- ── LEFT: Profile column ── -->
+    <aside class="profile-col reveal-left" aria-label="About Spikey Siva">
 
-        <!-- Portrait -->
-        <div class="polaroid-wrap">
-          <div class="paperclip" aria-hidden="true">
-            <svg width="22" height="44" viewBox="0 0 22 44"><path d="M11 2C6.58 2 3 5.58 3 10v22c0 4.97 4.03 9 9 9s9-4.03 9-9V12c0-3.87-3.13-7-7-7s-7 3.13-7 7v20c0 2.21 1.79 4 4 4s4-1.79 4-4V14" fill="none" stroke="#888" stroke-width="2.5" stroke-linecap="round"/></svg>
-          </div>
-          <figure class="polaroid">
-            <div class="tape-y tape" style="top:-9px;left:50%;transform:translateX(-50%) rotate(-2.5deg)"></div>
-            <img src="assets/images/spikey-portrait-cutout.png" alt="Spikey Siva — Graphic Designer" loading="eager" fetchpriority="high" width="220" height="293" onerror="this.onerror=null;this.closest('figure').classList.add('polaroid--empty')">
-          </figure>
-          <div class="red-strokes" aria-hidden="true">
-            <svg width="90" height="18" viewBox="0 0 90 18"><path d="M4 10 Q22 4 46 12 Q68 4 86 9" fill="none" stroke="#d92b1e" stroke-width="2.5" stroke-linecap="round"/><path d="M8 16 Q32 8 58 15" fill="none" stroke="#d92b1e" stroke-width="1.8" stroke-linecap="round" opacity=".6"/></svg>
-          </div>
+      <!-- Portrait polaroid -->
+      <div class="polaroid-wrap">
+        <div class="paperclip" aria-hidden="true">
+          <svg width="22" height="44" viewBox="0 0 22 44"><path d="M11 2C6.58 2 3 5.58 3 10v22c0 4.97 4.03 9 9 9s9-4.03 9-9V12c0-3.87-3.13-7-7-7s-7 3.13-7 7v20c0 2.21 1.79 4 4 4s4-1.79 4-4V14" fill="none" stroke="#888" stroke-width="2.5" stroke-linecap="round"/></svg>
         </div>
-
-        <!-- About Me -->
-        <div class="about-block" id="s-about">
-          <h2 class="section-heading"><span class="hl-yellow">About Me</span></h2>
-          <p>My journey began with a love for drawing slowly turning into a passion for design. Today, I create visuals that not only look good but also connect with emotions, stories and the people behind every <strong>brand.</strong></p>
+        <figure class="polaroid">
+          <div class="tape-y tape" style="position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-2.5deg)"></div>
+          <img src="assets/images/spikey-portrait-cutout.png" alt="Spikey Siva — Graphic Designer" loading="eager" fetchpriority="high" width="220" height="293" onerror="this.onerror=null;this.closest('figure').classList.add('polaroid--empty')">
+        </figure>
+        <div class="red-strokes" aria-hidden="true">
+          <svg width="90" height="18" viewBox="0 0 90 18"><path d="M4 10 Q22 4 46 12 Q68 4 86 9" fill="none" stroke="#d92b1e" stroke-width="2.5" stroke-linecap="round"/><path d="M8 16 Q32 8 58 15" fill="none" stroke="#d92b1e" stroke-width="1.8" stroke-linecap="round" opacity=".6"/></svg>
         </div>
+      </div>
 
-        <!-- Work Experience -->
-        <div>
-          <h2 class="section-heading">Work Experience</h2>
-          <div class="timeline">
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div class="tl-date">2024 – Present (3+ Years)</div>
-              <div class="tl-role">FREELANCING</div>
-              <div class="tl-desc"><span class="red-ul">Full time on Fiverr</span></div>
-            </div>
-          </div>
-        </div>
+      <!-- About Me -->
+      <div class="about-block" id="s-about">
+        <h2 class="section-heading"><span class="hl-yellow">About Me</span></h2>
+        <p>My journey began with a love for drawing slowly turning into a passion for design. Today, I create visuals that not only look good but also connect with emotions, stories and the people behind every <strong>brand.</strong></p>
+      </div>
 
-        <!-- Education -->
-        <div>
-          <h2 class="section-heading">Education</h2>
-          <div class="timeline">
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div class="tl-date">2019 – 2024</div>
-              <div class="tl-role"><span class="red-ul">YOUTUBE &amp; Self-Study</span></div>
-              <div class="tl-desc">I acquired most of my design skills through YouTube.</div>
-              <ul class="tl-list">
-                <li>Graphic Designing</li><li>Video Editing</li><li>3D Animation</li>
-                <li>Brand Identity Design</li><li>Packaging Design</li><li>Social Media Handling</li>
-              </ul>
-            </div>
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div class="tl-date">2022 – 2023</div>
-              <div class="tl-role">High School</div>
-              <div class="tl-sub">Jaycees Public School, Rudrapur</div>
-            </div>
-            <div class="tl-item">
-              <div class="tl-dot"></div>
-              <div class="tl-date">2024 – 2025</div>
-              <div class="tl-role">Intermediate</div>
-              <div class="tl-sub">Jaycees Public School, Rudrapur</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Decorative megaphone -->
-        <div class="deco-megaphone" aria-hidden="true">
-          <svg viewBox="0 0 110 85" width="82"><g stroke="#111" stroke-width="3.5" stroke-linejoin="round" fill="none"><polygon points="10,28 50,10 50,62 10,52" fill="#ffe600"/><rect x="2" y="32" width="10" height="17" rx="2.5" fill="#ffe600"/><line x1="50" y1="36" x2="80" y2="22"/><line x1="50" y1="36" x2="84" y2="36"/><line x1="50" y1="36" x2="80" y2="50"/><path d="M50 52 L55 74 L64 72 L57 52" fill="#ffe600"/></g></svg>
-        </div>
-
-        <!-- Books deco -->
-        <div class="deco-books" aria-hidden="true">
-          <svg viewBox="0 0 108 70" width="82"><rect x="4" y="18" width="20" height="46" rx="2" fill="#d92b1e" stroke="#111" stroke-width="2"/><rect x="27" y="8" width="18" height="56" rx="2" fill="#ffe600" stroke="#111" stroke-width="2"/><rect x="48" y="14" width="16" height="50" rx="2" fill="#2dba55" stroke="#111" stroke-width="2"/><rect x="67" y="22" width="14" height="42" rx="2" fill="#c8a97a" stroke="#111" stroke-width="2"/><rect x="84" y="28" width="12" height="36" rx="2" fill="#444" stroke="#111" stroke-width="2"/><rect x="4" y="62" width="92" height="6" rx="2" fill="#b8945a" stroke="#111" stroke-width="1.5"/></svg>
-        </div>
-
-      </aside>
-
-      <!-- CENTER: Hero -->
-      <div class="hero-col reveal">
-        <div class="hero-paper">
-          <div class="hero-tape" aria-hidden="true"></div>
-          <div class="sparkle-deco" aria-hidden="true">
-            <svg width="34" height="34" viewBox="0 0 34 34" style="animation:spin 4s linear infinite"><path d="M17 2 L18.4 13.6 L30 15 L18.4 16.4 L17 28 L15.6 16.4 L4 15 L15.6 13.6 Z" fill="#ffe600"/></svg>
-            <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
-          </div>
-          <h1 class="hero-title" aria-label="Spikey Siva">
-            SPIKEY
-            <span class="siva">SIVA</span>
-          </h1>
-          <div class="motion-lines" aria-hidden="true">
-            <svg width="56" height="72" viewBox="0 0 56 72"><line x1="8" y1="8"  x2="48" y2="8"  stroke="#111" stroke-width="3" stroke-linecap="round"/><line x1="8" y1="20" x2="54" y2="20" stroke="#111" stroke-width="3" stroke-linecap="round"/><line x1="8" y1="32" x2="50" y2="32" stroke="#111" stroke-width="2.5" stroke-linecap="round"/><line x1="8" y1="44" x2="46" y2="44" stroke="#111" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg>
-          </div>
-          <div class="creative-badge" role="text">Creative Designer</div>
-          <p class="hero-bio">Hello everyone, I'm Spikey Siva. A Graphic Designer and Visual Creator who loves turning ideas into powerful visuals, stories and brand experiences.</p>
-          <div class="red-underline-wave" aria-hidden="true">
-            <svg width="260" height="10" viewBox="0 0 260 10" preserveAspectRatio="none"><path d="M2 6 Q65 2 130 6 Q195 10 258 5" fill="none" stroke="#d92b1e" stroke-width="2.5" stroke-linecap="round"/></svg>
-          </div>
-        </div>
-
-        <!-- Note card -->
-        <div class="note-card" style="max-width:280px;position:relative">
-          <p>Please don't hesitate to reach me if this resume doesn't provide enough clarification.</p>
-          <div class="note-arrow" aria-hidden="true">
-            <svg width="58" height="38" viewBox="0 0 58 38"><path d="M4 4 Q28 4 40 24 Q46 32 54 34" fill="none" stroke="#d92b1e" stroke-width="2" stroke-linecap="round"/><path d="M48 30 L55 36 L50 26" fill="none" stroke="#d92b1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <!-- Work Experience -->
+      <div>
+        <h2 class="section-heading">Work Experience</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2024 – Present (3+ Years)</div>
+            <div class="tl-role">FREELANCING</div>
+            <div class="tl-desc"><span class="red-ul">Full time on Fiverr</span></div>
           </div>
         </div>
       </div>
 
-      <!-- RIGHT: Contact card -->
-      <div class="contact-col reveal-right">
-        <div class="binder-clip" aria-hidden="true">
-          <svg width="30" height="18" viewBox="0 0 30 18"><rect x="2" y="5" width="26" height="11" rx="2" fill="#222"/><rect x="9" y="1" width="12" height="6" rx="1" fill="#333"/><rect x="11" y="0" width="8" height="3" rx="1" fill="#444"/></svg>
-        </div>
-        <div class="contact-card">
-          <div class="contact-card__tape" aria-hidden="true"></div>
-          <h2 class="contact-card__heading">Contact</h2>
-          <div class="contact-row copyable" data-copy="+91 8923828385" role="button" tabindex="0" aria-label="Copy phone number">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72 12 12 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12 12 0 002.81.7A2 2 0 0122 16.92z"/></svg>
-            <span>+91 8923828385</span>
+      <!-- Education -->
+      <div>
+        <h2 class="section-heading">Education</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2019 – 2024</div>
+            <div class="tl-role"><span class="red-ul">YOUTUBE &amp; Self-Study</span></div>
+            <div class="tl-desc">I acquired most of my design skills through YouTube.</div>
+            <ul class="tl-list">
+              <li>Graphic Designing</li><li>Video Editing</li><li>3D Animation</li>
+              <li>Brand Identity Design</li><li>Packaging Design</li><li>Social Media Handling</li>
+            </ul>
           </div>
-          <div class="contact-row copyable" data-copy="official.spikey@gmail.com" role="button" tabindex="0" aria-label="Copy email address">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <span>official.spikey@gmail.com</span>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2022 – 2023</div>
+            <div class="tl-role">High School</div>
+            <div class="tl-sub">Jaycees Public School, Rudrapur</div>
           </div>
-          <button class="btn-yellow msg-btn" id="messageMeBtn" aria-label="Open contact form">MESSAGE ME ↗</button>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2024 – 2025</div>
+            <div class="tl-role">Intermediate</div>
+            <div class="tl-sub">Jaycees Public School, Rudrapur</div>
+          </div>
         </div>
       </div>
 
-  <div id="s-expertise" class="section section--expertise">
-    <div class="expertise-section">
-      <div class="expertise-heading">
-        <span class="expertise-heading-text">Area of Expertise</span>
-        <span style="color:#d92b1e;font:700 1.2rem 'Caveat',cursive;transform:rotate(-2deg);display:inline-block">↗</span>
-        <span aria-hidden="true" style="font-size:1.6rem">★</span>
+      <!-- Megaphone deco -->
+      <div class="deco-megaphone" aria-hidden="true">
+        <svg viewBox="0 0 110 85" width="82"><g stroke="#111" stroke-width="3.5" stroke-linejoin="round" fill="none"><polygon points="10,28 50,10 50,62 10,52" fill="#ffe600"/><rect x="2" y="32" width="10" height="17" rx="2.5" fill="#ffe600"/><line x1="50" y1="36" x2="80" y2="22"/><line x1="50" y1="36" x2="84" y2="36"/><line x1="50" y1="36" x2="80" y2="50"/><path d="M50 52 L55 74 L64 72 L57 52" fill="#ffe600"/></g></svg>
       </div>
 
-      <div class="expertise-grid" role="list">
+      <!-- Books deco -->
+      <div class="deco-books" aria-hidden="true">
+        <svg viewBox="0 0 108 70" width="82"><rect x="4" y="18" width="20" height="46" rx="2" fill="#d92b1e" stroke="#111" stroke-width="2"/><rect x="27" y="8" width="18" height="56" rx="2" fill="#ffe600" stroke="#111" stroke-width="2"/><rect x="48" y="14" width="16" height="50" rx="2" fill="#2dba55" stroke="#111" stroke-width="2"/><rect x="67" y="22" width="14" height="42" rx="2" fill="#c8a97a" stroke="#111" stroke-width="2"/><rect x="84" y="28" width="12" height="36" rx="2" fill="#444" stroke="#111" stroke-width="2"/><rect x="4" y="62" width="92" height="6" rx="2" fill="#b8945a" stroke="#111" stroke-width="1.5"/></svg>
+      </div>
 
-        <!-- Card 1 -->
-        <div class="exp-card paper-card--yellow" data-skill="Logo Design" role="listitem button" tabindex="0" aria-label="01 Logo Design">
-          <div class="tape tape-y exp-card__tape" aria-hidden="true"></div>
-          <span class="exp-card__num">01</span>
-          <span class="exp-card__icon">✏️</span>
-          <span class="exp-card__title">Logo Design</span>
-          <div class="exp-card__tip">Custom logomarks, wordmarks & symbols</div>
+    </aside>
+
+    <!-- ── CENTER: Hero ── -->
+    <div class="hero-col reveal">
+      <div class="hero-paper">
+        <div class="hero-tape" aria-hidden="true"></div>
+        <!-- Spinning star sparkle -->
+        <div class="sparkle-deco" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 34 34" class="spin-star"><path d="M17 2 L18.4 13.6 L30 15 L18.4 16.4 L17 28 L15.6 16.4 L4 15 L15.6 13.6 Z" fill="#ffe600"/></svg>
+        </div>
+        <!-- Extra decorative stars -->
+        <div class="hero-stars" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 22 22" class="deco-star-sm" style="top:6px;right:clamp(50px,10vw,120px)"><path d="M11 1L12.5 8.5L20 10L12.5 11.5L11 19L9.5 11.5L2 10L9.5 8.5Z" fill="none" stroke="#111" stroke-width="1.5"/></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16" class="deco-star-sm" style="top:38px;right:clamp(20px,4vw,56px)"><path d="M8 1L9 6.5L14.5 7.5L9 8.5L8 14L7 8.5L1.5 7.5L7 6.5Z" fill="#ffe600"/></svg>
+          <svg width="18" height="18" viewBox="0 0 18 18" class="deco-star-sm" style="bottom:28px;right:clamp(30px,6vw,80px)"><path d="M9 1L10.3 7L16 8.5L10.3 10L9 16L7.7 10L2 8.5L7.7 7Z" fill="none" stroke="#d92b1e" stroke-width="1.5"/></svg>
         </div>
 
-        <!-- Card 2 -->
-        <div class="exp-card paper-card--pink" data-skill="Brand Identity" role="listitem button" tabindex="0" aria-label="02 Brand Identity" style="transform:rotate(.8deg)">
-          <div class="tape tape-p exp-card__tape" aria-hidden="true"></div>
-          <span class="exp-card__num">02</span>
-          <span class="exp-card__icon">🎨</span>
-          <span class="exp-card__title">Brand Identity</span>
-          <div class="exp-card__tip">Full brand systems & guidelines</div>
+        <h1 class="hero-title" aria-label="Spikey Siva">
+          SPIKEY
+          <span class="siva">SIVA</span>
+        </h1>
+        <!-- Speed lines decoration -->
+        <div class="motion-lines" aria-hidden="true">
+          <svg width="56" height="72" viewBox="0 0 56 72"><line x1="8" y1="8"  x2="48" y2="8"  stroke="#111" stroke-width="3" stroke-linecap="round"/><line x1="8" y1="20" x2="54" y2="20" stroke="#111" stroke-width="3" stroke-linecap="round"/><line x1="8" y1="32" x2="50" y2="32" stroke="#111" stroke-width="2.5" stroke-linecap="round"/><line x1="8" y1="44" x2="46" y2="44" stroke="#111" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg>
         </div>
-
-        <!-- Center kraft collage (cols 3–4, rows 1–2) -->
-        <div class="expertise-collage-center" aria-hidden="true">
-          <div class="exp-center-bg"></div>
-          <div class="exp-center-text">
-            <span class="exp-poster-label">Poster Design</span>
-            <span class="exp-ad-label">Ad Design</span>
-            <div>
-              <span class="exp-carousel-tag">Carousel Design</span>
-              <span class="exp-promo-tag">Promotional Design</span>
-            </div>
-          </div>
+        <div class="creative-badge" role="text">Creative Designer</div>
+        <p class="hero-bio">Hello everyone, I'm Spikey Siva. A Graphic Designer and Visual Creator who loves turning ideas into powerful visuals, stories and brand experiences.</p>
+        <div class="red-underline-wave" aria-hidden="true">
+          <svg width="260" height="10" viewBox="0 0 260 10" preserveAspectRatio="none"><path d="M2 6 Q65 2 130 6 Q195 10 258 5" fill="none" stroke="#d92b1e" stroke-width="2.5" stroke-linecap="round"/></svg>
         </div>
+      </div>
 
-        <!-- Card 3 -->
-        <div class="exp-card paper-card--blue" data-skill="Business Card Design" role="listitem button" tabindex="0" aria-label="03 Business Card Design" style="transform:rotate(-1.2deg)">
-          <div class="tape tape-b exp-card__tape" aria-hidden="true"></div>
-          <span class="exp-card__num">03</span>
-          <span class="exp-card__icon">💳</span>
-          <span class="exp-card__title">Business Card Design</span>
-          <div class="exp-card__tip">Print-ready business card designs</div>
+      <!-- Note card -->
+      <div class="note-card" style="max-width:280px;position:relative">
+        <p>Please don't hesitate to reach me if this resume doesn't provide enough clarification.</p>
+        <!-- Decorative crown + stars above note -->
+        <div class="note-crown" aria-hidden="true">
+          <svg width="38" height="28" viewBox="0 0 38 28"><polygon points="4,24 10,8 19,18 28,4 34,18 38,24" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/><circle cx="10" cy="8" r="2.5" fill="#ffe600"/><circle cx="19" cy="18" r="2.5" fill="#ffe600"/><circle cx="28" cy="4" r="2.5" fill="#ffe600"/></svg>
+          <svg width="12" height="12" viewBox="0 0 12 12" style="margin-left:4px"><path d="M6 1L7 4.5L10.5 5.5L7 6.5L6 10L5 6.5L1.5 5.5L5 4.5Z" fill="#ffe600"/></svg>
+          <svg width="10" height="10" viewBox="0 0 10 10" style="margin-left:2px"><path d="M5 1L5.9 3.8L8.9 4.5L5.9 5.2L5 8L4.1 5.2L1.1 4.5L4.1 3.8Z" fill="none" stroke="#111" stroke-width="1"/></svg>
         </div>
-
-        <!-- Card 4 -->
-        <div class="exp-card paper-card--green" data-skill="Brochures & Pamphlets" role="listitem button" tabindex="0" aria-label="04 Brochures and Pamphlets" style="transform:rotate(1.4deg)">
-          <div class="tape tape-t exp-card__tape" aria-hidden="true"></div>
-          <span class="exp-card__num">04</span>
-          <span class="exp-card__icon">📄</span>
-          <span class="exp-card__title">Brochures &amp; Pamphlets</span>
-          <div class="exp-card__tip">Multi-page print layouts</div>
+        <div class="note-arrow" aria-hidden="true">
+          <svg width="58" height="38" viewBox="0 0 58 38"><path d="M4 4 Q28 4 40 24 Q46 32 54 34" fill="none" stroke="#d92b1e" stroke-width="2" stroke-linecap="round"/><path d="M48 30 L55 36 L50 26" fill="none" stroke="#d92b1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
-
-        <!-- Card 5 -->
-        <div class="exp-card paper-card--orange" data-skill="Catalog Design" role="listitem button" tabindex="0" aria-label="05 Catalog Design" style="transform:rotate(1.2deg)">
-          <div class="tape tape-y exp-card__tape" aria-hidden="true"></div>
-          <span class="exp-card__num">05</span>
-          <span class="exp-card__icon">📗</span>
-          <span class="exp-card__title">Catalog Design</span>
-          <div class="exp-card__tip">Product catalog & editorial layouts</div>
-        </div>
-
-        <!-- Card 6 -->
-        <div class="exp-card paper-card--purple" data-skill="Video Editing" role="listitem button" tabindex="0" aria-label="06 Video Editing" style="transform:rotate(-1deg)">
-          <div class="tape tape-p exp-card__tape" aria-hidden="true"></div>
-          <span class="exp-card__num">06</span>
-          <span class="exp-card__icon">🎬</span>
-          <span class="exp-card__title">Video Editing</span>
-          <div class="exp-card__tip">YouTube, reels & promo videos</div>
-        </div>
-
-        <!-- Card 7 -->
-        <div class="exp-card paper-card--teal" data-skill="2D Animation" role="listitem button" tabindex="0" aria-label="07 2D Animation" style="transform:rotate(1.8deg)">
-          <div class="tape tape-b exp-card__tape" aria-hidden="true"></div>
-          <span class="exp-card__num">07</span>
-          <span class="exp-card__icon">✨</span>
-          <span class="exp-card__title">2D Animation</span>
-          <div class="exp-card__tip">Motion graphics & animated logos</div>
-        </div>
-
-        <!-- Card 8 -->
-        <div class="exp-card paper-card--peach" data-skill="Illustration" role="listitem button" tabindex="0" aria-label="08 Illustration" style="transform:rotate(-1.2deg)">
-          <div class="tape tape-t exp-card__tape" aria-hidden="true"></div>
-          <span class="exp-card__num">08</span>
-          <span class="exp-card__icon">🖌️</span>
-          <span class="exp-card__title">Illustration</span>
-          <div class="exp-card__tip">Digital illustrations & character art</div>
-        </div>
-
-        <!-- Card 9 -->
-        <div class="exp-card paper-card--rose" data-skill="Packaging Design" role="listitem button" tabindex="0" aria-label="09 Packaging Design" style="transform:rotate(.6deg)">
-          <div class="tape tape-p exp-card__tape" aria-hidden="true"></div>
-          <span class="exp-card__num">09</span>
-          <span class="exp-card__icon">📦</span>
-          <span class="exp-card__title">Packaging Design</span>
-          <div class="exp-card__tip">Product packaging & dielines</div>
-        </div>
-
-        <!-- Card 10 -->
-        <div class="exp-card paper-card--lime" data-skill="Product Design" role="listitem button" tabindex="0" aria-label="10 Product Design" style="transform:rotate(-1.4deg)">
-          <div class="tape tape-y exp-card__tape" aria-hidden="true"></div>
-          <span class="exp-card__num">10</span>
-          <span class="exp-card__icon">🎁</span>
-          <span class="exp-card__title">Product Design</span>
-          <div class="exp-card__tip">3D mockups & product visualization</div>
-        </div>
-
-        <!-- Card 11 -->
-        <div class="exp-card paper-card--blue" data-skill="Social Media Content" role="listitem button" tabindex="0" aria-label="11 Social Media Content" style="transform:rotate(1deg)">
-          <div class="tape tape-b exp-card__tape" aria-hidden="true"></div>
-          <span class="exp-card__num">11</span>
-          <span class="exp-card__icon">📱</span>
-          <span class="exp-card__title">Social Media Content</span>
-          <div class="exp-card__tip">Posts, carousels & reels</div>
-        </div>
-
-        <!-- Card 12 -->
-        <div class="exp-card paper-card--kraft" data-skill="Print Media" role="listitem button" tabindex="0" aria-label="12 Print Media" style="transform:rotate(-1.8deg)">
-          <div class="tape tape-t exp-card__tape" aria-hidden="true"></div>
-          <span class="exp-card__num">12</span>
-          <span class="exp-card__icon">🖨️</span>
-          <span class="exp-card__title">Print Media</span>
-          <div class="exp-card__tip">Posters, banners & print layouts</div>
-        </div>
-
-      </div><!-- /.expertise-grid -->
+      </div>
     </div>
-  </div><!-- /#s-expertise -->
 
-    </div><!-- /.hero-grid -->
-  </div><!-- /#s-hero -->
-
-  <!-- ══════════════════════════════════════════════════════
-       EXPERTISE — 12 Categories
-       ══════════════════════════════════════════════════════ -->
-
-
-  <!-- Torn divider -->
-  <div class="section-tear section-tear--paper3" aria-hidden="true"></div>
-
-  <!-- ══════════════════════════════════════════════════════
-       SECTION 2: SELECTED PROJECTS
-       ══════════════════════════════════════════════════════ -->
-  <div id="s-projects" class="section section--projects">
-    <div class="projects-section">
-      <div class="projects-top">
-        <div class="projects-heading-block">
-          <div class="section-label">● SELECTED PROJECTS</div>
-          <div class="projects-title"><span class="all-word">All</span> Projects</div>
-          <p class="projects-desc">Explore my work by category or browse everything.</p>
+    <!-- ── RIGHT: Contact card ── -->
+    <div class="contact-col reveal-right">
+      <!-- Crown deco above contact card -->
+      <div class="contact-crown" aria-hidden="true">
+        <svg width="44" height="32" viewBox="0 0 44 32"><polygon points="4,28 10,10 22,22 34,4 40,16 44,28" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="3" fill="#ffe600" stroke="#111" stroke-width="1.5"/><circle cx="22" cy="22" r="3" fill="#ffe600" stroke="#111" stroke-width="1.5"/><circle cx="34" cy="4" r="3" fill="#ffe600" stroke="#111" stroke-width="1.5"/></svg>
+        <div class="contact-crown-stars">
+          <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1L8.1 5.1L12.5 6L8.1 6.9L7 11L5.9 6.9L1.5 6L5.9 5.1Z" fill="none" stroke="#111" stroke-width="1.5"/></svg>
+          <svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 1L5.9 3.8L8.9 4.5L5.9 5.2L5 8L4.1 5.2L1.1 4.5L4.1 3.8Z" fill="#ffe600"/></svg>
         </div>
       </div>
-
-      <!-- 12 category filters -->
-      <div class="filter-bar" role="group" aria-label="Filter projects by category">
-        <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter-btn" aria-pressed="false" data-filter="Logo Design">Logo Design</button>
-        <button class="filter-btn" aria-pressed="false" data-filter="Brand Identity">Brand Identity</button>
-        <button class="filter-btn" aria-pressed="false" data-filter="Business Card Design">Business Card Design</button>
-        <button class="filter-btn" aria-pressed="false" data-filter="Brochures &amp; Pamphlets">Brochures &amp; Pamphlets</button>
-        <button class="filter-btn" aria-pressed="false" data-filter="Catalog Design">Catalog Design</button>
-        <button class="filter-btn" aria-pressed="false" data-filter="Video Editing">Video Editing</button>
-        <button class="filter-btn" aria-pressed="false" data-filter="2D Animation">2D Animation</button>
-        <button class="filter-btn" aria-pressed="false" data-filter="Illustration">Illustration</button>
-        <button class="filter-btn" aria-pressed="false" data-filter="Packaging Design">Packaging Design</button>
-        <button class="filter-btn" aria-pressed="false" data-filter="Product Design">Product Design</button>
-        <button class="filter-btn" aria-pressed="false" data-filter="Social Media Content">Social Media Content</button>
-        <button class="filter-btn" aria-pressed="false" data-filter="Print Media">Print Media</button>
+      <div class="binder-clip" aria-hidden="true">
+        <svg width="30" height="18" viewBox="0 0 30 18"><rect x="2" y="5" width="26" height="11" rx="2" fill="#222"/><rect x="9" y="1" width="12" height="6" rx="1" fill="#333"/><rect x="11" y="0" width="8" height="3" rx="1" fill="#444"/></svg>
       </div>
+      <div class="contact-card">
+        <div class="contact-card__tape" aria-hidden="true"></div>
+        <h2 class="contact-card__heading">Contact</h2>
+        <div class="contact-row copyable" data-copy="+91 8923828385" role="button" tabindex="0" aria-label="Copy phone number">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72 12 12 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12 12 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          <span>+91 8923828385</span>
+        </div>
+        <div class="contact-row copyable" data-copy="official.spikey@gmail.com" role="button" tabindex="0" aria-label="Copy email address">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>official.spikey@gmail.com</span>
+        </div>
+        <button class="btn-yellow msg-btn" id="messageMeBtn" aria-label="Open contact form">MESSAGE ME ↗</button>
+      </div>
+    </div>
 
-      <!-- Project carousel -->
-      <div class="proj-carousel-wrap">
-        <button class="carousel-nav carousel-nav--prev" id="projPrev" aria-label="Previous projects">‹</button>
-        <div class="proj-carousel" id="projGrid" role="list">
+    <!-- ── EXPERTISE (row 2, cols 2–3) ── -->
+    <div id="s-expertise" class="section section--expertise">
+      <div class="expertise-section">
+        <div class="expertise-heading">
+          <span class="expertise-heading-text">Area of Expertise</span>
+          <span class="expertise-heading-arrow" aria-hidden="true">↗</span>
+          <span class="expertise-heading-star" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 1L15.2 9.8L24 12L15.2 14.2L13 23L10.8 14.2L2 12L10.8 9.8Z" fill="#ffe600" stroke="#111" stroke-width="1"/></svg>
+          </span>
+        </div>
 
-          <!-- P1: Product Packaging -->
-          <article class="proj-card" data-cat="Packaging Design" data-proj="pkg" role="listitem button" tabindex="0" aria-label="Product Packaging project">
-            <div class="proj-card__img">
-              <div class="proj-ph proj-ph--pkg">
-                <span style="font-size:3rem">📦</span>
-                <svg viewBox="0 0 400 240" width="100%" style="position:absolute;inset:0"><rect width="400" height="240" fill="#f8f4f0"/><rect x="120" y="30" width="160" height="190" rx="8" fill="white" stroke="#e0d8d0" stroke-width="2"/><rect x="120" y="30" width="160" height="70" rx="8" fill="#ff006b"/><text x="200" y="72" text-anchor="middle" font-family="Arial" font-size="14" font-weight="900" fill="white" letter-spacing="2">SPIKEY®</text><ellipse cx="200" cy="160" rx="45" ry="35" fill="#ffc8e4" opacity=".8"/></svg>
+        <div class="expertise-grid" role="list">
+
+          <!-- Card 01: Logo Design -->
+          <div class="exp-card paper-card--yellow" data-skill="Logo Design" role="listitem button" tabindex="0" aria-label="01 Logo Design">
+            <div class="tape tape-y exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">01</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28"><path d="M8 28 L18 6 L28 28" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M11.5 21 L24.5 21" fill="none" stroke="#111" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="#111"/></svg>
+            </span>
+            <span class="exp-card__title">Logo<br>Design</span>
+            <div class="exp-card__tip">Custom logomarks, wordmarks &amp; symbols</div>
+          </div>
+
+          <!-- Card 02: Brand Identity -->
+          <div class="exp-card paper-card--pink" data-skill="Brand Identity" role="listitem button" tabindex="0" aria-label="02 Brand Identity" style="transform:rotate(.8deg)">
+            <div class="tape tape-p exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">02</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28"><rect x="4" y="4" width="12" height="12" rx="2" fill="#111"/><rect x="20" y="4" width="12" height="12" rx="2" fill="none" stroke="#111" stroke-width="2"/><rect x="4" y="20" width="12" height="12" rx="2" fill="none" stroke="#111" stroke-width="2"/><rect x="20" y="20" width="12" height="12" rx="2" fill="#111" opacity=".5"/></svg>
+            </span>
+            <span class="exp-card__title">Brand<br>Identity</span>
+            <div class="exp-card__tip">Full brand systems &amp; guidelines</div>
+          </div>
+
+          <!-- Center kraft collage (cols 3–4, rows 1–2) -->
+          <div class="expertise-collage-center" aria-hidden="true">
+            <div class="exp-center-bg"></div>
+            <div class="exp-center-text">
+              <!-- Camera SVG decoration -->
+              <div class="exp-center-camera">
+                <svg viewBox="0 0 80 60" width="68"><rect x="6" y="16" width="68" height="40" rx="6" fill="none" stroke="#111" stroke-width="2.5"/><circle cx="40" cy="36" r="12" fill="none" stroke="#111" stroke-width="2.5"/><circle cx="40" cy="36" r="6" fill="#111" opacity=".25"/><path d="M26 16 L30 8 L50 8 L54 16" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><rect x="58" y="22" width="8" height="6" rx="1.5" fill="#111" opacity=".4"/></svg>
               </div>
-              <span class="proj-card__cat">Packaging Design</span>
-            </div>
-            <div class="proj-card__footer">
-              <span class="proj-card__title">Product Packaging</span>
-              <button class="circle-arrow circle-arrow--pink" aria-label="View Product Packaging">›</button>
-            </div>
-          </article>
-
-          <!-- P2: Event Poster Series -->
-          <article class="proj-card" data-cat="Print Media" data-proj="poster" role="listitem button" tabindex="0" aria-label="Event Poster Series project">
-            <div class="proj-card__img">
-              <svg viewBox="0 0 400 240" width="100%" role="img" aria-label="Event poster collage placeholder"><rect width="400" height="240" fill="#1a0a2e"/><rect x="20" y="20" width="170" height="200" rx="4" fill="#2d1a4e"/><rect x="210" y="20" width="170" height="200" rx="4" fill="#3d1a2e"/><text x="105" y="130" text-anchor="middle" font-family="Arial" font-size="28" font-weight="900" fill="#ff006b">EVENT</text><text x="295" y="130" text-anchor="middle" font-family="Arial" font-size="22" font-weight="900" fill="#ffe600">POSTER</text></svg>
-              <span class="proj-card__cat">Print Media</span>
-            </div>
-            <div class="proj-card__footer">
-              <span class="proj-card__title">Event Poster Series</span>
-              <button class="circle-arrow circle-arrow--pink" aria-label="View Event Poster Series">›</button>
-            </div>
-          </article>
-
-          <!-- P3: Promo Video Edit -->
-          <article class="proj-card" data-cat="Video Editing" data-proj="video" role="listitem button" tabindex="0" aria-label="Promo Video Edit project">
-            <div class="proj-card__img">
-              <svg viewBox="0 0 400 240" width="100%" role="img" aria-label="Video edit workspace placeholder"><rect width="400" height="240" fill="#0d1117"/><rect x="20" y="20" width="180" height="120" rx="6" fill="#161b22"/><rect x="210" y="10" width="170" height="140" rx="6" fill="#161b22"/><rect x="30" y="100" width="160" height="30" fill="#0a1628"/><rect x="35" y="106" width="40" height="4" rx="2" fill="#ffe600"/><rect x="80" y="106" width="30" height="4" rx="2" fill="#ff006b"/></svg>
-              <span class="proj-card__cat">Video Editing</span>
-            </div>
-            <div class="proj-card__footer">
-              <span class="proj-card__title">Promo Video Edit</span>
-              <button class="circle-arrow circle-arrow--pink" aria-label="View Promo Video Edit">›</button>
-            </div>
-          </article>
-
-          <!-- P4: Bloom Animation -->
-          <article class="proj-card" data-cat="2D Animation" data-proj="bloom" role="listitem button" tabindex="0" aria-label="Bloom Animation project">
-            <div class="proj-card__img">
-              <svg viewBox="0 0 400 240" width="100%" role="img" aria-label="Bloom animation placeholder"><rect width="400" height="240" fill="#ff006b"/><circle cx="200" cy="100" r="60" fill="#ffe600"/><circle cx="200" cy="100" r="40" fill="#ff6bcb"/><circle cx="200" cy="100" r="20" fill="#ffe600"/><text x="200" y="185" text-anchor="middle" font-family="Arial" font-size="22" font-weight="900" fill="white">BLOOM</text></svg>
-              <span class="proj-card__cat">2D Animation</span>
-            </div>
-            <div class="proj-card__footer">
-              <span class="proj-card__title">Bloom Animation</span>
-              <button class="circle-arrow circle-arrow--pink" aria-label="View Bloom Animation">›</button>
-            </div>
-          </article>
-
-          <!-- P5: Business Card Identity -->
-          <article class="proj-card" data-cat="Business Card Design" data-proj="bizcard" role="listitem button" tabindex="0" aria-label="Business Card Identity project">
-            <div class="proj-card__img">
-              <svg viewBox="0 0 400 240" width="100%" role="img" aria-label="Business card identity placeholder"><rect width="400" height="240" fill="#f5edd8"/><rect x="40" y="60" width="320" height="120" rx="8" fill="#1a1a1a" stroke="rgba(255,255,255,.1)" stroke-width="1"/><text x="200" y="118" text-anchor="middle" font-family="Arial" font-size="22" font-weight="900" fill="#ffe600" letter-spacing="4">SPIKEY®</text><rect x="60" y="135" width="140" height="2" fill="rgba(255,255,255,.2)"/></svg>
-              <span class="proj-card__cat">Business Card Design</span>
-            </div>
-            <div class="proj-card__footer">
-              <span class="proj-card__title">Business Card Identity</span>
-              <button class="circle-arrow circle-arrow--pink" aria-label="View Business Card Identity">›</button>
-            </div>
-          </article>
-
-          <!-- P6: Tote Bag Print Design -->
-          <article class="proj-card" data-cat="Print Media" data-proj="tote" role="listitem button" tabindex="0" aria-label="Tote Bag Print Design project">
-            <div class="proj-card__img">
-              <svg viewBox="0 0 400 240" width="100%" role="img" aria-label="Tote bag design placeholder"><rect width="400" height="240" fill="#e8f5d4"/><path d="M120 70 L280 70 L300 220 L100 220 Z" fill="#c8e890" stroke="#2d6a2d" stroke-width="3"/><path d="M150 70 C150 40 250 40 250 70" fill="none" stroke="#2d6a2d" stroke-width="4"/><text x="200" y="160" text-anchor="middle" font-family="Arial" font-size="18" font-weight="900" fill="#1a4a1a">SPIKEY®</text></svg>
-              <span class="proj-card__cat">Print Media</span>
-            </div>
-            <div class="proj-card__footer">
-              <span class="proj-card__title">Tote Bag Print Design</span>
-              <button class="circle-arrow circle-arrow--pink" aria-label="View Tote Bag Print Design">›</button>
-            </div>
-          </article>
-
-          <!-- P7: Social Media Campaign -->
-          <article class="proj-card" data-cat="Social Media Content" data-proj="social" role="listitem button" tabindex="0" aria-label="Social Media Campaign project">
-            <div class="proj-card__img">
-              <svg viewBox="0 0 400 240" width="100%" role="img" aria-label="Social media campaign placeholder"><rect width="400" height="240" fill="#ff006b"/><rect x="20" y="20" width="110" height="110" rx="8" fill="#ffe600"/><rect x="145" y="20" width="110" height="110" rx="8" fill="#fff"/><rect x="270" y="20" width="110" height="110" rx="8" fill="#0066ff"/><text x="75" y="85" text-anchor="middle" font-family="Arial" font-size="14" font-weight="900" fill="#111">SPIKEY</text><text x="200" y="85" text-anchor="middle" font-family="Arial" font-size="14" font-weight="900" fill="#ff006b">KEY</text><text x="325" y="85" text-anchor="middle" font-family="Arial" font-size="14" font-weight="900" fill="white">SPIKEY</text></svg>
-              <span class="proj-card__cat">Social Media Content</span>
-            </div>
-            <div class="proj-card__footer">
-              <span class="proj-card__title">Social Media Campaign</span>
-              <button class="circle-arrow circle-arrow--pink" aria-label="View Social Media Campaign">›</button>
-            </div>
-          </article>
-
-          <!-- P8: Complete Brand Identity -->
-          <article class="proj-card" data-cat="Brand Identity" data-proj="brand" role="listitem button" tabindex="0" aria-label="Complete Brand Identity project">
-            <div class="proj-card__img">
-              <svg viewBox="0 0 400 240" width="100%" role="img" aria-label="Brand identity showcase placeholder"><rect width="400" height="240" fill="#1a1a2e"/><circle cx="200" cy="90" r="55" fill="none" stroke="#ffe600" stroke-width="4"/><text x="200" y="98" text-anchor="middle" font-family="Arial" font-size="22" font-weight="900" fill="#ffe600" letter-spacing="2">SPIKEY®</text><text x="200" y="185" text-anchor="middle" font-family="Arial" font-size="12" fill="rgba(255,255,255,.5)" letter-spacing="4">BRAND IDENTITY</text></svg>
-              <span class="proj-card__cat">Brand Identity</span>
-            </div>
-            <div class="proj-card__footer">
-              <span class="proj-card__title">Complete Brand Identity</span>
-              <button class="circle-arrow circle-arrow--pink" aria-label="View Complete Brand Identity">›</button>
-            </div>
-          </article>
-
-        </div><!-- /#projGrid -->
-        <button class="carousel-nav carousel-nav--next" id="projNext" aria-label="Next projects">›</button>
-      </div><!-- /.proj-carousel-wrap -->
-
-      <!-- Dots -->
-      <div class="carousel-dots" id="carouselDots" aria-label="Carousel pages"></div>
-
-      <!-- View More -->
-      <div class="view-more-wrap">
-        <a href="pages/projects.html" class="btn-yellow">View More Projects ↗</a>
-      </div>
-    </div>
-  </div><!-- /#s-projects -->
-
-  <!-- Torn divider -->
-  <div class="section-tear section-tear--paper2" aria-hidden="true"></div>
-
-  <!-- ══════════════════════════════════════════════════════
-       SECTION 3: EXPERIMENT LAB
-       ══════════════════════════════════════════════════════ -->
-  <div id="s-lab" class="section section--lab">
-    <div class="lab-section">
-      <div class="lab-top">
-        <div class="section-label">● LAB SERIES</div>
-        <h2 class="heading-xl"><span style="color:var(--pink);font-style:italic">SPIKEY</span> Experiment Lab</h2>
-        <p>Where I play with no brief and no rules.<br>Hover (or tap) a panel to take a closer look.</p>
-      </div>
-
-      <div class="lab-row-wrap">
-        <button class="lab-nav lab-nav--prev" id="labPrev" aria-label="Previous lab panels">‹</button>
-        <div class="lab-row" id="labRow" role="list">
-
-          <!-- Panel 1: Checker -->
-          <div class="lab-panel" data-lab="checker" role="listitem button" tabindex="0" aria-label="SPIKEY Checker experiment">
-            <div class="lab-ph lab-ph--checker">
-              <svg viewBox="0 0 200 200" width="100%" height="100%"><rect width="100" height="100" fill="#f5f5f5"/><rect x="100" y="0" width="100" height="100" fill="#111"/><rect x="0" y="100" width="100" height="100" fill="#111"/><rect x="100" y="100" width="100" height="100" fill="#f5f5f5"/><text x="100" y="108" text-anchor="middle" font-family="Arial" font-size="22" font-weight="900" fill="#ffe600" letter-spacing="1">SPIKEY®</text></svg>
-            </div>
-            <div class="lab-overlay">
-              <span class="play-icon" aria-hidden="true">▶</span>
-              <span class="lab-panel-title">SPIKEY® Checker</span>
-            </div>
-          </div>
-
-          <!-- Panel 2: Flow -->
-          <div class="lab-panel" data-lab="flow" role="listitem button" tabindex="0" aria-label="Flow wave experiment">
-            <div class="lab-ph lab-ph--flow">
-              <svg viewBox="0 0 200 200" width="100%" height="100%"><defs><linearGradient id="fg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff6b35"/><stop offset="100%" stop-color="#f7c59f"/></linearGradient></defs><rect width="200" height="200" fill="url(#fg)"/><path d="M0 100 Q50 60 100 100 Q150 140 200 100" fill="none" stroke="white" stroke-width="6"/><path d="M0 120 Q50 80 100 120 Q150 160 200 120" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="4"/><text x="100" y="52" text-anchor="middle" font-family="Arial" font-size="28" font-weight="900" fill="white">flow.</text></svg>
-            </div>
-            <div class="lab-overlay">
-              <span class="play-icon" aria-hidden="true">▶</span>
-              <span class="lab-panel-title">Flow Experiment</span>
-            </div>
-          </div>
-
-          <!-- Panel 3: Messy -->
-          <div class="lab-panel" data-lab="messy" role="listitem button" tabindex="0" aria-label="Messy purple experiment">
-            <div class="lab-ph lab-ph--messy">
-              <svg viewBox="0 0 200 200" width="100%" height="100%"><rect width="200" height="200" fill="#6b2fb8"/><text x="100" y="115" text-anchor="middle" font-family="Arial" font-size="40" font-weight="900" fill="white" transform="rotate(-10 100 100)">messy</text></svg>
-            </div>
-            <div class="lab-overlay">
-              <span class="play-icon" aria-hidden="true">▶</span>
-              <span class="lab-panel-title">Messy Experiment</span>
-            </div>
-          </div>
-
-          <!-- Panel 4: Floral -->
-          <div class="lab-panel" data-lab="floral" role="listitem button" tabindex="0" aria-label="Floral colourful experiment">
-            <div class="lab-ph lab-ph--floral">
-              <svg viewBox="0 0 200 200" width="100%" height="100%"><rect width="200" height="200" fill="#ff9fd4"/><circle cx="100" cy="90" r="30" fill="#ffe600"/><circle cx="100" cy="55" r="20" fill="#ff6bcb"/><circle cx="100" cy="125" r="20" fill="#ff6bcb"/><circle cx="65" cy="72" r="20" fill="#ff6bcb"/><circle cx="135" cy="72" r="20" fill="#ff6bcb"/><circle cx="65" cy="108" r="20" fill="#ff6bcb"/><circle cx="135" cy="108" r="20" fill="#ff6bcb"/><circle cx="100" cy="90" r="12" fill="#ffe600"/></svg>
-            </div>
-            <div class="lab-overlay">
-              <span class="play-icon" aria-hidden="true">▶</span>
-              <span class="lab-panel-title">Floral Experiment</span>
-            </div>
-          </div>
-
-          <!-- Panel 5: Green Identity -->
-          <div class="lab-panel" data-lab="identity" role="listitem button" tabindex="0" aria-label="SPIKEY green identity experiment">
-            <div class="lab-ph lab-ph--identity">
-              <svg viewBox="0 0 200 200" width="100%" height="100%"><rect width="200" height="200" fill="#1a6b30"/><rect x="20" y="80" width="160" height="40" fill="#ffe600"/><text x="100" y="109" text-anchor="middle" font-family="Arial" font-size="26" font-weight="900" fill="#1a6b30" letter-spacing="3">SPIKEY</text></svg>
-            </div>
-            <div class="lab-overlay">
-              <span class="play-icon" aria-hidden="true">▶</span>
-              <span class="lab-panel-title">SPIKEY Identity</span>
-            </div>
-          </div>
-
-        </div><!-- /.lab-row -->
-        <button class="lab-nav lab-nav--next" id="labNext" aria-label="Next lab panels">›</button>
-      </div>
-    </div>
-  </div><!-- /#s-lab -->
-
-  <!-- Torn divider -->
-  <div class="section-tear section-tear--paper3" aria-hidden="true"></div>
-
-  <!-- ══════════════════════════════════════════════════════
-       SECTION 4: CREATIVE TOOLBOX
-       ══════════════════════════════════════════════════════ -->
-  <div id="s-toolbox" class="section section--toolbox">
-    <div class="toolbox-section">
-      <div class="toolbox-grid">
-        <div class="toolbox-left">
-          <div class="section-label section-label--toolbox">● TOOLBOX</div>
-          <h2 class="heading-lg" style="color:var(--ink)"><span class="hl-yellow">Creative</span><br><span style="color:var(--pink)">Toolbox</span></h2>
-          <p>The tools I use to turn ideas into real, impactful work.</p>
-          <!-- Laptop deco -->
-          <div class="laptop-wrap" aria-hidden="true">
-            <svg viewBox="0 0 260 170" width="100%"><rect x="10" y="10" width="240" height="150" rx="12" fill="#1a1a1a" stroke="#333" stroke-width="2"/><rect x="20" y="18" width="220" height="130" rx="8" fill="#0a1628"/><rect x="0" y="155" width="260" height="12" rx="4" fill="#2a2a2a"/><rect x="80" y="155" width="100" height="6" rx="3" fill="#111"/><rect x="30" y="28" width="200" height="110" fill="#0d2140"/><text x="130" y="90" text-anchor="middle" font-family="Arial" font-size="20" font-weight="900" fill="#ffe600" letter-spacing="3">SPIKEY®</text><text x="130" y="112" text-anchor="middle" font-family="Arial" font-size="10" fill="rgba(255,255,255,.4)" letter-spacing="2">CREATIVE TOOLBOX</text></svg>
-          </div>
-        </div>
-
-        <div>
-          <div class="tools-grid">
-
-            <!-- Photoshop -->
-            <div class="tool-item" data-tool="Photoshop" tabindex="0" aria-label="Adobe Photoshop">
-              <div class="tool-icon" style="background:#001e36;color:#31a8ff">Ps</div>
-              <span class="tool-name">Photoshop</span>
-              <div class="tool-tip">Photo editing & compositing</div>
-            </div>
-
-            <!-- Illustrator -->
-            <div class="tool-item" data-tool="Illustrator" tabindex="0" aria-label="Adobe Illustrator">
-              <div class="tool-icon" style="background:#2b1700;color:#ff9a00">Ai</div>
-              <span class="tool-name">Illustrator</span>
-              <div class="tool-tip">Vector & logo design</div>
-            </div>
-
-            <!-- After Effects -->
-            <div class="tool-item" data-tool="After Effects" tabindex="0" aria-label="Adobe After Effects">
-              <div class="tool-icon" style="background:#00005b;color:#9999ff">Ae</div>
-              <span class="tool-name">After Effects</span>
-              <div class="tool-tip">Motion graphics & animation</div>
-            </div>
-
-            <!-- Premiere Pro -->
-            <div class="tool-item" data-tool="Premiere Pro" tabindex="0" aria-label="Adobe Premiere Pro">
-              <div class="tool-icon" style="background:#00005b;color:#ea77ff">Pr</div>
-              <span class="tool-name">Premiere Pro</span>
-              <div class="tool-tip">Video editing & post-production</div>
-            </div>
-
-            <!-- Lightroom -->
-            <div class="tool-item" data-tool="Lightroom" tabindex="0" aria-label="Adobe Lightroom">
-              <div class="tool-icon" style="background:#001e36;color:#3ddbff">Lr</div>
-              <span class="tool-name">Lightroom</span>
-              <div class="tool-tip">Photo grading & presets</div>
-            </div>
-
-            <!-- InDesign -->
-            <div class="tool-item" data-tool="InDesign" tabindex="0" aria-label="Adobe InDesign">
-              <div class="tool-icon" style="background:#49021f;color:#ff3bb3">Id</div>
-              <span class="tool-name">InDesign</span>
-              <div class="tool-tip">Multi-page layouts & print</div>
-            </div>
-
-            <!-- Blender -->
-            <div class="tool-item" data-tool="Blender" tabindex="0" aria-label="Blender">
-              <div class="tool-icon" style="background:#ea7600">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12.51 13.21c.05-.8.44-1.54 1.08-2.03l6.72-5.13.25-.17.09-.05c1.6-.9 3.62-.4 4.55 1.15a3.28 3.28 0 01-.98 4.5l-.66.49c-.87.65-1.3 1.75-1.13 2.84l-.03.02c-.08-.02-.16-.05-.24-.07-1.6-.6-3.37.07-4.25 1.56l-.02.04c-.88-1.5-2.66-2.17-4.26-1.57a4.47 4.47 0 00-.25.1zM9.04 8.03a4.57 4.57 0 100 9.15 4.57 4.57 0 000-9.15zm3.47 5.18a4.57 4.57 0 00.03-.61 4.57 4.57 0 00-4.57-4.57 4.57 4.57 0 00-3.47 1.59L.46 6.63C-.4 5.86-.05 4.46 1.08 4.17l14.72-3.8c.91-.23 1.84.2 2.29 1.02l.02.04c.44.81.29 1.82-.36 2.47l-2.29 2.3c-.65.65-.82 1.63-.46 2.46a4.57 4.57 0 00-2.49 3.57z"/></svg>
+              <span class="exp-poster-label">Poster Design</span>
+              <span class="exp-ad-label">Ad Design</span>
+              <div class="exp-tags-row">
+                <span class="exp-carousel-tag">Carousel Design</span>
+                <span class="exp-promo-tag">Promotional<br>Design</span>
               </div>
-              <span class="tool-name">Blender</span>
-              <div class="tool-tip">3D modeling & renders</div>
             </div>
+          </div>
 
-            <!-- CorelDRAW -->
-            <div class="tool-item" data-tool="CorelDRAW" tabindex="0" aria-label="CorelDRAW">
-              <div class="tool-icon" style="background:#fff;padding:4px">
-                <svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#e63928"/><circle cx="24" cy="24" r="12" fill="#ff7f00"/><circle cx="24" cy="24" r="6" fill="#ffe600"/><circle cx="24" cy="24" r="2.5" fill="#fff"/></svg>
-              </div>
-              <span class="tool-name">CorelDRAW</span>
-              <div class="tool-tip">Print design & layout</div>
+          <!-- Card 03: Business Card Design -->
+          <div class="exp-card paper-card--blue" data-skill="Business Card Design" role="listitem button" tabindex="0" aria-label="03 Business Card Design" style="transform:rotate(-1.2deg)">
+            <div class="tape tape-b exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">03</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28"><rect x="2" y="9" width="32" height="18" rx="3" fill="none" stroke="#111" stroke-width="2.5"/><line x1="8" y1="15" x2="20" y2="15" stroke="#111" stroke-width="2"/><line x1="8" y1="21" x2="16" y2="21" stroke="#111" stroke-width="1.5"/></svg>
+            </span>
+            <span class="exp-card__title">Business<br>Card Design</span>
+            <div class="exp-card__tip">Print-ready business card designs</div>
+          </div>
+
+          <!-- Card 04: Brochures & Pamphlets -->
+          <div class="exp-card paper-card--green" data-skill="Brochures & Pamphlets" role="listitem button" tabindex="0" aria-label="04 Brochures and Pamphlets" style="transform:rotate(1.4deg)">
+            <div class="tape tape-t exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">04</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28"><path d="M6 4 L6 32 L30 32 L30 10 L24 4 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 4 L24 10 L30 10" fill="none" stroke="#111" stroke-width="2"/><line x1="10" y1="16" x2="26" y2="16" stroke="#111" stroke-width="1.5"/><line x1="10" y1="21" x2="26" y2="21" stroke="#111" stroke-width="1.5"/><line x1="10" y1="26" x2="20" y2="26" stroke="#111" stroke-width="1.5"/></svg>
+            </span>
+            <span class="exp-card__title">Brochures &amp;<br>Pamphlets</span>
+            <div class="exp-card__tip">Multi-page print layouts</div>
+          </div>
+
+          <!-- Card 05: Catalog Editing -->
+          <div class="exp-card paper-card--orange" data-skill="Catalog Design" role="listitem button" tabindex="0" aria-label="05 Catalog Editing" style="transform:rotate(1.2deg)">
+            <div class="tape tape-y exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">05</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28"><rect x="4" y="4" width="28" height="28" rx="3" fill="none" stroke="#111" stroke-width="2.5"/><path d="M4 10 L32 10" stroke="#111" stroke-width="2"/><rect x="8" y="15" width="8" height="6" rx="1" fill="#111" opacity=".4"/><line x1="20" y1="17" x2="28" y2="17" stroke="#111" stroke-width="1.5"/><line x1="20" y1="21" x2="28" y2="21" stroke="#111" stroke-width="1.5"/><line x1="8" y1="27" x2="28" y2="27" stroke="#111" stroke-width="1.5"/></svg>
+            </span>
+            <span class="exp-card__title">Catalog<br>Editing</span>
+            <div class="exp-card__tip">Product catalog &amp; editorial layouts</div>
+          </div>
+
+          <!-- Card 06: Video Editing -->
+          <div class="exp-card paper-card--purple" data-skill="Video Editing" role="listitem button" tabindex="0" aria-label="06 Video Editing" style="transform:rotate(-1deg)">
+            <div class="tape tape-p exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">06</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28"><rect x="2" y="8" width="22" height="20" rx="3" fill="none" stroke="#111" stroke-width="2.5"/><path d="M24 14 L34 10 L34 26 L24 22 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="exp-card__title">Video<br>Editing</span>
+            <div class="exp-card__tip">YouTube, reels &amp; promo videos</div>
+          </div>
+
+          <!-- Card 07: 2D Animation -->
+          <div class="exp-card paper-card--teal" data-skill="2D Animation" role="listitem button" tabindex="0" aria-label="07 2D Animation" style="transform:rotate(1.8deg)">
+            <div class="tape tape-b exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">07</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28"><circle cx="18" cy="18" r="12" fill="none" stroke="#111" stroke-width="2.5"/><path d="M14 18 Q18 10 22 18 Q18 26 14 18" fill="#111" opacity=".5"/><line x1="18" y1="6" x2="18" y2="2" stroke="#111" stroke-width="2"/><line x1="28" y1="10" x2="31" y2="7" stroke="#111" stroke-width="2"/><line x1="30" y1="18" x2="34" y2="18" stroke="#111" stroke-width="2"/></svg>
+            </span>
+            <span class="exp-card__title">2D<br>Animation</span>
+            <div class="exp-card__tip">Motion graphics &amp; animated logos</div>
+          </div>
+
+          <!-- Card 08: Illustration -->
+          <div class="exp-card paper-card--peach" data-skill="Illustration" role="listitem button" tabindex="0" aria-label="08 Illustration" style="transform:rotate(-1.2deg)">
+            <div class="tape tape-t exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">08</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28"><path d="M8 28 Q14 20 20 14 Q24 10 28 8 Q30 14 26 18 Q20 24 12 30 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><circle cx="28" cy="8" r="3" fill="#111"/><path d="M12 30 L8 28 L10 24" fill="none" stroke="#111" stroke-width="2"/></svg>
+            </span>
+            <span class="exp-card__title">Illustration</span>
+            <div class="exp-card__tip">Digital illustrations &amp; character art</div>
+          </div>
+
+          <!-- Card 09: Packaging Design -->
+          <div class="exp-card paper-card--rose" data-skill="Packaging Design" role="listitem button" tabindex="0" aria-label="09 Packaging Design" style="transform:rotate(.6deg)">
+            <div class="tape tape-p exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">09</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28"><path d="M18 4 L32 11 L32 25 L18 32 L4 25 L4 11 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 4 L18 32" stroke="#111" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M4 11 L18 18 L32 11" fill="none" stroke="#111" stroke-width="1.5"/></svg>
+            </span>
+            <span class="exp-card__title">Packaging<br>Design</span>
+            <div class="exp-card__tip">Product packaging &amp; dielines</div>
+          </div>
+
+          <!-- Card 10: Product Design -->
+          <div class="exp-card paper-card--lime" data-skill="Product Design" role="listitem button" tabindex="0" aria-label="10 Product Design" style="transform:rotate(-1.4deg)">
+            <div class="tape tape-y exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">10</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28"><path d="M18 4 L30 10 L30 26 L18 32 L6 26 L6 10 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 10 L18 16 L30 10" fill="none" stroke="#111" stroke-width="1.5"/><path d="M18 16 L18 32" stroke="#111" stroke-width="1.5"/></svg>
+            </span>
+            <span class="exp-card__title">Product<br>Design</span>
+            <div class="exp-card__tip">3D mockups &amp; product visualization</div>
+          </div>
+
+          <!-- Card 11: Social Media Content -->
+          <div class="exp-card paper-card--blue" data-skill="Social Media Content" role="listitem button" tabindex="0" aria-label="11 Social Media Content" style="transform:rotate(1deg)">
+            <div class="tape tape-b exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">11</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28"><circle cx="10" cy="18" r="4" fill="none" stroke="#111" stroke-width="2.5"/><circle cx="26" cy="10" r="4" fill="none" stroke="#111" stroke-width="2.5"/><circle cx="26" cy="26" r="4" fill="none" stroke="#111" stroke-width="2.5"/><line x1="14" y1="16" x2="22" y2="12" stroke="#111" stroke-width="2"/><line x1="14" y1="20" x2="22" y2="24" stroke="#111" stroke-width="2"/></svg>
+            </span>
+            <span class="exp-card__title">Social Media<br>Content</span>
+            <div class="exp-card__tip">Posts, carousels &amp; reels</div>
+          </div>
+
+          <!-- Card 12: Print Media -->
+          <div class="exp-card paper-card--kraft" data-skill="Print Media" role="listitem button" tabindex="0" aria-label="12 Print Media" style="transform:rotate(-1.8deg)">
+            <div class="tape tape-t exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">12</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28"><rect x="4" y="12" width="28" height="18" rx="3" fill="none" stroke="#111" stroke-width="2.5"/><path d="M8 12 L8 7 L28 7 L28 12" fill="none" stroke="#111" stroke-width="2"/><rect x="10" y="18" width="16" height="8" rx="1" fill="none" stroke="#111" stroke-width="1.5"/><circle cx="27" cy="17" r="2" fill="#111" opacity=".5"/></svg>
+            </span>
+            <span class="exp-card__title">Print<br>Media</span>
+            <div class="exp-card__tip">Posters, banners &amp; print layouts</div>
+          </div>
+
+        </div><!-- /.expertise-grid -->
+      </div>
+    </div><!-- /#s-expertise -->
+
+  </div><!-- /.hero-grid -->
+</div><!-- /#s-hero -->
+
+<!-- Torn divider -->
+<div class="section-tear section-tear--paper3" aria-hidden="true"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 2: SELECTED PROJECTS
+     ══════════════════════════════════════════ -->
+<div id="s-projects" class="section section--projects">
+  <div class="projects-section">
+
+    <div class="projects-top">
+      <div class="projects-heading-block">
+        <div class="section-label">● SELECTED PROJECTS</div>
+        <div class="projects-title"><span class="all-word">All</span> Projects</div>
+        <p class="projects-desc">Explore my work by category or browse everything.</p>
+      </div>
+      <!-- Sparkle deco beside heading -->
+      <div class="projects-sparkles" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28"><path d="M14 2L15.8 10.2L24 12L15.8 13.8L14 22L12.2 13.8L4 12L12.2 10.2Z" fill="#ffe600" stroke="#111" stroke-width="1"/></svg>
+        <svg width="18" height="18" viewBox="0 0 18 18" style="margin-left:4px"><path d="M9 1L10.3 7L16 8.5L10.3 10L9 16L7.7 10L2 8.5L7.7 7Z" fill="none" stroke="#111" stroke-width="1.5"/></svg>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar" role="group" aria-label="Filter projects by category">
+      <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="Logo Design">Logo Design</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="Brand Identity">Brand Identity</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="Business Card Design">Business Card Design</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="Brochures &amp; Pamphlets">Brochures &amp; Pamphlets</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="Catalog Design">Catalog Design</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="Video Editing">Video Editing</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="2D Animation">2D Animation</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="Illustration">Illustration</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="Packaging Design">Packaging Design</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="Product Design">Product Design</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="Social Media Content">Social Media Content</button>
+      <button class="filter-btn" aria-pressed="false" data-filter="Print Media">Print Media</button>
+    </div>
+
+    <!-- Project carousel -->
+    <div class="proj-carousel-wrap">
+      <button class="carousel-nav carousel-nav--prev" id="projPrev" aria-label="Previous projects">‹</button>
+      <div class="proj-carousel" id="projGrid" role="list">
+
+        <!-- P1 -->
+        <article class="proj-card" data-cat="Packaging Design" data-proj="pkg" role="listitem button" tabindex="0" aria-label="Product Packaging">
+          <div class="proj-card__img">
+            <img src="assets/images/projects/proj-product-packaging.jpg" alt="Product Packaging" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="proj-ph proj-ph--pkg" style="display:none"><span class="proj-ph__icon">📦</span><span class="proj-ph__label">proj-product-packaging.jpg</span></div>
+            <span class="proj-card__cat">Packaging Design</span>
+          </div>
+          <div class="proj-card__footer">
+            <span class="proj-card__title">Product Packaging</span>
+            <button class="circle-arrow circle-arrow--pink" aria-label="View Product Packaging">›</button>
+          </div>
+        </article>
+
+        <!-- P2 -->
+        <article class="proj-card" data-cat="Print Media" data-proj="poster" role="listitem button" tabindex="0" aria-label="Event Poster Series">
+          <div class="proj-card__img">
+            <img src="assets/images/projects/proj-event-poster.jpg" alt="Event Poster Series" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="proj-ph" style="display:none;background:#1a0a2e"><span class="proj-ph__icon">🎨</span><span class="proj-ph__label">proj-event-poster.jpg</span></div>
+            <span class="proj-card__cat">Poster Design</span>
+          </div>
+          <div class="proj-card__footer">
+            <span class="proj-card__title">Event Poster Series</span>
+            <button class="circle-arrow circle-arrow--pink" aria-label="View Event Poster Series">›</button>
+          </div>
+        </article>
+
+        <!-- P3 -->
+        <article class="proj-card" data-cat="Video Editing" data-proj="video" role="listitem button" tabindex="0" aria-label="Promo Video Edit">
+          <div class="proj-card__img">
+            <img src="assets/images/projects/proj-promo-video.jpg" alt="Promo Video Edit" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="proj-ph" style="display:none;background:#0d1117"><span class="proj-ph__icon">🎬</span><span class="proj-ph__label">proj-promo-video.jpg</span></div>
+            <span class="proj-card__cat">Video Editing</span>
+          </div>
+          <div class="proj-card__footer">
+            <span class="proj-card__title">Promo Video Edit</span>
+            <button class="circle-arrow circle-arrow--pink" aria-label="View Promo Video Edit">›</button>
+          </div>
+        </article>
+
+        <!-- P4 -->
+        <article class="proj-card" data-cat="2D Animation" data-proj="bloom" role="listitem button" tabindex="0" aria-label="Bloom Animation">
+          <div class="proj-card__img">
+            <img src="assets/images/projects/proj-bloom-animation.jpg" alt="Bloom Animation" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="proj-ph" style="display:none;background:#ff006b"><span class="proj-ph__icon">✨</span><span class="proj-ph__label">proj-bloom-animation.jpg</span></div>
+            <span class="proj-card__cat">2D Animation</span>
+          </div>
+          <div class="proj-card__footer">
+            <span class="proj-card__title">Bloom Animation</span>
+            <button class="circle-arrow circle-arrow--pink" aria-label="View Bloom Animation">›</button>
+          </div>
+        </article>
+
+        <!-- P5 -->
+        <article class="proj-card" data-cat="Business Card Design" data-proj="bizcard" role="listitem button" tabindex="0" aria-label="Business Card Identity">
+          <div class="proj-card__img">
+            <img src="assets/images/projects/proj-business-card.jpg" alt="Business Card Identity" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="proj-ph" style="display:none;background:#f5edd8"><span class="proj-ph__icon">💳</span><span class="proj-ph__label">proj-business-card.jpg</span></div>
+            <span class="proj-card__cat">Business Card Design</span>
+          </div>
+          <div class="proj-card__footer">
+            <span class="proj-card__title">Business Card Identity</span>
+            <button class="circle-arrow circle-arrow--pink" aria-label="View Business Card Identity">›</button>
+          </div>
+        </article>
+
+        <!-- P6 -->
+        <article class="proj-card" data-cat="Print Media" data-proj="tote" role="listitem button" tabindex="0" aria-label="Tote Bag Print Design">
+          <div class="proj-card__img">
+            <img src="assets/images/projects/proj-tote-bag.jpg" alt="Tote Bag Print Design" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="proj-ph" style="display:none;background:#e8f5d4"><span class="proj-ph__icon">🛍️</span><span class="proj-ph__label">proj-tote-bag.jpg</span></div>
+            <span class="proj-card__cat">Print Media</span>
+          </div>
+          <div class="proj-card__footer">
+            <span class="proj-card__title">Tote Bag Print Design</span>
+            <button class="circle-arrow circle-arrow--pink" aria-label="View Tote Bag Print Design">›</button>
+          </div>
+        </article>
+
+        <!-- P7 -->
+        <article class="proj-card" data-cat="Social Media Content" data-proj="social" role="listitem button" tabindex="0" aria-label="Social Media Campaign">
+          <div class="proj-card__img">
+            <img src="assets/images/projects/proj-social-campaign.jpg" alt="Social Media Campaign" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="proj-ph" style="display:none;background:#ff006b"><span class="proj-ph__icon">📱</span><span class="proj-ph__label">proj-social-campaign.jpg</span></div>
+            <span class="proj-card__cat">Social Media Content</span>
+          </div>
+          <div class="proj-card__footer">
+            <span class="proj-card__title">Social Media Campaign</span>
+            <button class="circle-arrow circle-arrow--pink" aria-label="View Social Media Campaign">›</button>
+          </div>
+        </article>
+
+        <!-- P8 -->
+        <article class="proj-card" data-cat="Brand Identity" data-proj="brand" role="listitem button" tabindex="0" aria-label="Complete Brand Identity">
+          <div class="proj-card__img">
+            <img src="assets/images/projects/proj-brand-identity.jpg" alt="Complete Brand Identity" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="proj-ph" style="display:none;background:#1a1a2e"><span class="proj-ph__icon">🎯</span><span class="proj-ph__label">proj-brand-identity.jpg</span></div>
+            <span class="proj-card__cat">Brand Identity</span>
+          </div>
+          <div class="proj-card__footer">
+            <span class="proj-card__title">Complete Brand Identity</span>
+            <button class="circle-arrow circle-arrow--pink" aria-label="View Complete Brand Identity">›</button>
+          </div>
+        </article>
+
+      </div><!-- /#projGrid -->
+      <button class="carousel-nav carousel-nav--next" id="projNext" aria-label="Next projects">›</button>
+    </div><!-- /.proj-carousel-wrap -->
+
+    <!-- Dots -->
+    <div class="carousel-dots" id="carouselDots" aria-label="Carousel pages"></div>
+
+    <!-- View More -->
+    <div class="view-more-wrap">
+      <a href="pages/projects.html" class="btn-yellow view-more-btn">
+        View More Projects ↗
+        <span class="view-more-cursor" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M6 2 L6 16 L10 12 L12 18 L14.5 17 L12.5 11 L17 11 Z" fill="#111" stroke="#111" stroke-width=".5" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+    </div>
+
+  </div>
+</div><!-- /#s-projects -->
+
+<!-- Torn divider -->
+<div class="section-tear section-tear--paper2" aria-hidden="true"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 3: EXPERIMENT LAB
+     ══════════════════════════════════════════ -->
+<div id="s-lab" class="section section--lab">
+  <div class="lab-section">
+    <div class="lab-top">
+      <div class="section-label">● LAB SERIES</div>
+      <h2 class="heading-xl">
+        <span style="color:var(--pink);font-style:italic">SPIKEY</span> Experiment Lab
+        <!-- Stars deco by heading -->
+        <span class="lab-stars" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 1L13 8L20 10L13 12L11 19L9 12L2 10L9 8Z" fill="#ffe600" stroke="#111" stroke-width="1"/></svg>
+          <svg width="15" height="15" viewBox="0 0 15 15" style="margin-left:3px"><path d="M7.5 1L8.8 5.5L13.5 7L8.8 8.5L7.5 13L6.2 8.5L1.5 7L6.2 5.5Z" fill="none" stroke="#111" stroke-width="1.5"/></svg>
+        </span>
+      </h2>
+      <p>Where I play with no brief and no rules.<br>Hover (or tap) a panel to take a closer look.</p>
+    </div>
+
+    <div class="lab-row-wrap">
+      <button class="lab-nav lab-nav--prev" id="labPrev" aria-label="Previous lab panels">‹</button>
+      <div class="lab-row" id="labRow" role="list">
+
+        <!-- Panel 1: Checker -->
+        <div class="lab-panel" data-lab="checker" role="listitem button" tabindex="0" aria-label="SPIKEY Checker experiment">
+          <img src="assets/images/lab/lab-checker.jpg" alt="SPIKEY Checker" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="lab-ph lab-ph--checker" style="display:none">
+            <span style="font-size:1.6rem;font-weight:900;font-family:'Anton',sans-serif;letter-spacing:.05em">SPIKEY®</span>
+          </div>
+          <div class="lab-overlay">
+            <span class="play-icon" aria-hidden="true">▶</span>
+            <span class="lab-panel-title">SPIKEY® Checker</span>
+          </div>
+        </div>
+
+        <!-- Panel 2: Flow -->
+        <div class="lab-panel" data-lab="flow" role="listitem button" tabindex="0" aria-label="Flow wave experiment">
+          <img src="assets/images/lab/lab-flow.jpg" alt="Flow Experiment" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="lab-ph lab-ph--flow" style="display:none">
+            <span style="font-size:2.2rem;font-weight:900;font-family:'Space Grotesk',sans-serif;color:#fff">flow.</span>
+          </div>
+          <div class="lab-overlay">
+            <span class="play-icon" aria-hidden="true">▶</span>
+            <span class="lab-panel-title">Flow Experiment</span>
+          </div>
+        </div>
+
+        <!-- Panel 3: Messy -->
+        <div class="lab-panel" data-lab="messy" role="listitem button" tabindex="0" aria-label="Messy purple experiment">
+          <img src="assets/images/lab/lab-messy.jpg" alt="Messy Experiment" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="lab-ph lab-ph--messy" style="display:none">
+            <span style="font-size:2rem;font-weight:900;font-family:'Space Grotesk',sans-serif;color:#fff;transform:rotate(-10deg);display:block">messy</span>
+          </div>
+          <div class="lab-overlay">
+            <span class="play-icon" aria-hidden="true">▶</span>
+            <span class="lab-panel-title">Messy Experiment</span>
+          </div>
+        </div>
+
+        <!-- Panel 4: Floral -->
+        <div class="lab-panel" data-lab="floral" role="listitem button" tabindex="0" aria-label="Floral colourful experiment">
+          <img src="assets/images/lab/lab-floral.jpg" alt="Floral Experiment" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="lab-ph lab-ph--floral" style="display:none">
+            <svg viewBox="0 0 80 80" width="60" height="60"><circle cx="40" cy="40" r="10" fill="#ffe600"/><circle cx="40" cy="20" r="10" fill="#ff6bcb"/><circle cx="40" cy="60" r="10" fill="#ff6bcb"/><circle cx="20" cy="30" r="10" fill="#ff6bcb"/><circle cx="60" cy="30" r="10" fill="#ff6bcb"/><circle cx="20" cy="50" r="10" fill="#ff6bcb"/><circle cx="60" cy="50" r="10" fill="#ff6bcb"/></svg>
+          </div>
+          <div class="lab-overlay">
+            <span class="play-icon" aria-hidden="true">▶</span>
+            <span class="lab-panel-title">Floral Experiment</span>
+          </div>
+        </div>
+
+        <!-- Panel 5: SPIKEY Identity (green) -->
+        <div class="lab-panel" data-lab="identity" role="listitem button" tabindex="0" aria-label="SPIKEY green identity experiment">
+          <img src="assets/images/lab/lab-identity.jpg" alt="SPIKEY Identity" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="lab-ph lab-ph--identity" style="display:none">
+            <!-- Crown + SPIKEY wordmark (reference shows green panel with yellow strip and crown) -->
+            <div style="text-align:center">
+              <svg width="40" height="28" viewBox="0 0 40 28"><polygon points="4,24 10,8 20,18 30,4 36,16 40,24" fill="#ffe600" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <div style="background:#ffe600;padding:4px 14px;font:900 1.1rem 'Anton',sans-serif;letter-spacing:.1em;color:#1a6b30;margin-top:4px">SPIKEY</div>
             </div>
+          </div>
+          <div class="lab-overlay">
+            <span class="play-icon" aria-hidden="true">▶</span>
+            <span class="lab-panel-title">SPIKEY Identity</span>
+          </div>
+        </div>
 
-            <!-- DaVinci Resolve -->
-            <div class="tool-item" data-tool="DaVinci Resolve" tabindex="0" aria-label="DaVinci Resolve">
-              <div class="tool-icon" style="background:#c8102e;color:#fff;font-size:.5rem;text-align:center;line-height:1.2;padding:4px">Da<br>Vinci</div>
-              <span class="tool-name">DaVinci Resolve</span>
-              <div class="tool-tip">Color grading & finishing</div>
+      </div><!-- /.lab-row -->
+      <button class="lab-nav lab-nav--next" id="labNext" aria-label="Next lab panels">›</button>
+    </div>
+  </div>
+</div><!-- /#s-lab -->
+
+<!-- Torn divider -->
+<div class="section-tear section-tear--paper3" aria-hidden="true"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 4: CREATIVE TOOLBOX
+     ══════════════════════════════════════════ -->
+<div id="s-toolbox" class="section section--toolbox">
+  <div class="toolbox-section">
+    <div class="toolbox-grid">
+
+      <!-- Left -->
+      <div class="toolbox-left">
+        <div class="section-label section-label--toolbox">● TOOLBOX</div>
+        <h2 class="heading-lg" style="color:var(--ink)"><span class="hl-yellow">Creative</span><br><span style="color:var(--pink)">Toolbox</span></h2>
+        <p>The tools I use to turn ideas into real, impactful work.</p>
+        <!-- Laptop SVG -->
+        <div class="laptop-wrap" aria-hidden="true">
+          <svg viewBox="0 0 260 170" width="100%"><rect x="10" y="10" width="240" height="150" rx="12" fill="#1a1a1a" stroke="#333" stroke-width="2"/><rect x="20" y="18" width="220" height="130" rx="8" fill="#0a1628"/><rect x="0" y="155" width="260" height="12" rx="4" fill="#2a2a2a"/><rect x="80" y="155" width="100" height="6" rx="3" fill="#111"/><rect x="30" y="28" width="200" height="110" fill="#0d2140"/><text x="130" y="90" text-anchor="middle" font-family="Arial" font-size="20" font-weight="900" fill="#ffe600" letter-spacing="3">SPIKEY®</text><text x="130" y="112" text-anchor="middle" font-family="Arial" font-size="10" fill="rgba(255,255,255,.4)" letter-spacing="2">CREATIVE TOOLBOX</text></svg>
+        </div>
+      </div>
+
+      <!-- Right: tools -->
+      <div>
+        <div class="tools-grid">
+          <div class="tool-item" data-tool="Photoshop" tabindex="0" aria-label="Adobe Photoshop">
+            <div class="tool-icon" style="background:#001e36;color:#31a8ff">Ps</div>
+            <span class="tool-name">Photoshop</span>
+            <div class="tool-tip">Photo editing &amp; compositing</div>
+          </div>
+          <div class="tool-item" data-tool="Illustrator" tabindex="0" aria-label="Adobe Illustrator">
+            <div class="tool-icon" style="background:#2b1700;color:#ff9a00">Ai</div>
+            <span class="tool-name">Illustrator</span>
+            <div class="tool-tip">Vector &amp; logo design</div>
+          </div>
+          <div class="tool-item" data-tool="After Effects" tabindex="0" aria-label="Adobe After Effects">
+            <div class="tool-icon" style="background:#00005b;color:#9999ff">Ae</div>
+            <span class="tool-name">After Effects</span>
+            <div class="tool-tip">Motion graphics &amp; animation</div>
+          </div>
+          <div class="tool-item" data-tool="Premiere Pro" tabindex="0" aria-label="Adobe Premiere Pro">
+            <div class="tool-icon" style="background:#00005b;color:#ea77ff">Pr</div>
+            <span class="tool-name">Premiere Pro</span>
+            <div class="tool-tip">Video editing &amp; post-production</div>
+          </div>
+          <div class="tool-item" data-tool="Lightroom" tabindex="0" aria-label="Adobe Lightroom">
+            <div class="tool-icon" style="background:#001e36;color:#3ddbff">Lr</div>
+            <span class="tool-name">Lightroom</span>
+            <div class="tool-tip">Photo grading &amp; presets</div>
+          </div>
+          <div class="tool-item" data-tool="InDesign" tabindex="0" aria-label="Adobe InDesign">
+            <div class="tool-icon" style="background:#49021f;color:#ff3bb3">Id</div>
+            <span class="tool-name">InDesign</span>
+            <div class="tool-tip">Multi-page layouts &amp; print</div>
+          </div>
+          <div class="tool-item" data-tool="Blender" tabindex="0" aria-label="Blender">
+            <div class="tool-icon" style="background:#ea7600">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12.51 13.21c.05-.8.44-1.54 1.08-2.03l6.72-5.13.25-.17.09-.05c1.6-.9 3.62-.4 4.55 1.15a3.28 3.28 0 01-.98 4.5l-.66.49c-.87.65-1.3 1.75-1.13 2.84l-.03.02c-.08-.02-.16-.05-.24-.07-1.6-.6-3.37.07-4.25 1.56l-.02.04c-.88-1.5-2.66-2.17-4.26-1.57a4.47 4.47 0 00-.25.1zM9.04 8.03a4.57 4.57 0 100 9.15 4.57 4.57 0 000-9.15zm3.47 5.18a4.57 4.57 0 00.03-.61 4.57 4.57 0 00-4.57-4.57 4.57 4.57 0 00-3.47 1.59L.46 6.63C-.4 5.86-.05 4.46 1.08 4.17l14.72-3.8c.91-.23 1.84.2 2.29 1.02l.02.04c.44.81.29 1.82-.36 2.47l-2.29 2.3c-.65.65-.82 1.63-.46 2.46a4.57 4.57 0 00-2.49 3.57z"/></svg>
             </div>
-
-            <!-- Adobe XD -->
-            <div class="tool-item" data-tool="Adobe XD" tabindex="0" aria-label="Adobe XD">
-              <div class="tool-icon" style="background:#ff26be;color:#fff;font:900 .82rem 'Anton',Impact,sans-serif;letter-spacing:.01em">Xd</div>
-              <span class="tool-name">Adobe XD</span>
-              <div class="tool-tip">UI/UX prototyping & design</div>
+            <span class="tool-name">Blender</span>
+            <div class="tool-tip">3D modeling &amp; renders</div>
+          </div>
+          <div class="tool-item" data-tool="CorelDRAW" tabindex="0" aria-label="CorelDRAW">
+            <div class="tool-icon" style="background:#fff;padding:4px">
+              <svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#e63928"/><circle cx="24" cy="24" r="12" fill="#ff7f00"/><circle cx="24" cy="24" r="6" fill="#ffe600"/><circle cx="24" cy="24" r="2.5" fill="#fff"/></svg>
             </div>
-
+            <span class="tool-name">CorelDRAW</span>
+            <div class="tool-tip">Print design &amp; layout</div>
+          </div>
+          <div class="tool-item" data-tool="DaVinci Resolve" tabindex="0" aria-label="DaVinci Resolve">
+            <div class="tool-icon" style="background:#c8102e;color:#fff;font-size:.5rem;text-align:center;line-height:1.2;padding:4px">Da<br>Vinci</div>
+            <span class="tool-name">DaVinci Resolve</span>
+            <div class="tool-tip">Color grading &amp; finishing</div>
+          </div>
+          <div class="tool-item" data-tool="Adobe XD" tabindex="0" aria-label="Adobe XD">
+            <div class="tool-icon" style="background:#ff26be;color:#fff;font:900 .82rem 'Anton',Impact,sans-serif;letter-spacing:.01em">Xd</div>
+            <span class="tool-name">Adobe XD</span>
+            <div class="tool-tip">UI/UX prototyping &amp; design</div>
           </div>
         </div>
       </div>
+
     </div>
-  </div><!-- /#s-toolbox -->
 
-  <!-- Torn divider -->
-  <div class="section-tear section-tear--paper3" aria-hidden="true"></div>
+    <!-- Camera + stars deco (bottom right of toolbox, matches reference) -->
+    <div class="toolbox-camera-deco" aria-hidden="true">
+      <svg width="80" height="60" viewBox="0 0 80 60"><rect x="4" y="14" width="72" height="42" rx="7" fill="none" stroke="#111" stroke-width="3"/><circle cx="40" cy="35" r="13" fill="none" stroke="#111" stroke-width="3"/><circle cx="40" cy="35" r="7" fill="#111" opacity=".2"/><circle cx="40" cy="35" r="3" fill="#111" opacity=".35"/><path d="M24 14 L28 7 L52 7 L56 14" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/><rect x="61" y="21" width="9" height="7" rx="2" fill="#111" opacity=".35"/></svg>
+      <div class="toolbox-stars">
+        <svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 1L11.8 7.2L18 9L11.8 10.8L10 17L8.2 10.8L2 9L8.2 7.2Z" fill="#ffe600" stroke="#111" stroke-width="1"/></svg>
+        <svg width="13" height="13" viewBox="0 0 13 13" style="margin-left:3px"><path d="M6.5 1L7.6 4.8L11.5 5.8L7.6 6.8L6.5 10.5L5.4 6.8L1.5 5.8L5.4 4.8Z" fill="none" stroke="#111" stroke-width="1.5"/></svg>
+      </div>
+    </div>
 
-  <!-- ══════════════════════════════════════════════════════
-       SECTION 5: PROCESS
-       ══════════════════════════════════════════════════════ -->
-  <div id="s-process" class="section section--process">
-    <div class="process-section">
-      <div class="process-grid">
-        <div class="process-left">
-          <div class="section-label section-label--process">● PROCESS</div>
-          <h2 class="heading-lg">How I Make<br><span style="color:var(--pink);font-style:italic">Things Happen.</span></h2>
-          <p>A simple, creative process that turns ideas into impactful results.</p>
+  </div>
+</div><!-- /#s-toolbox -->
+
+<!-- Torn divider -->
+<div class="section-tear section-tear--paper3" aria-hidden="true"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 5: PROCESS
+     ══════════════════════════════════════════ -->
+<div id="s-process" class="section section--process">
+  <div class="process-section">
+    <div class="process-grid">
+      <div class="process-left">
+        <div class="section-label section-label--process">● PROCESS</div>
+        <h2 class="heading-lg">How I Make<br><span style="color:var(--pink);font-style:italic">Things Happen.</span></h2>
+        <p>A simple, creative process that turns ideas into impactful results.</p>
+      </div>
+      <div class="process-steps reveal">
+        <!-- Step 1 -->
+        <div class="process-step paper-card--yellow reveal">
+          <div class="process-step__num">01</div>
+          <div class="process-step__icon">
+            <svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="none" stroke="#111" stroke-width="2.5"/><line x1="23" y1="23" x2="32" y2="32" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <div class="process-step__title">Discover</div>
+          <div class="process-step__desc">Let's understand the idea, goal and vision.</div>
+          <div class="process-step__arrow" aria-hidden="true">→</div>
         </div>
-        <div class="process-steps reveal">
-          <!-- Step 1 -->
-          <div class="process-step paper-card--yellow reveal">
-            <div class="process-step__num">01</div>
-            <div class="process-step__icon">🔍</div>
-            <div class="process-step__title">DISCOVER</div>
-            <div class="process-step__desc">Let's understand the idea, goal and vision.</div>
-            <div class="process-step__arrow" aria-hidden="true">→</div>
+        <!-- Step 2 -->
+        <div class="process-step paper-card--blue reveal" style="transition-delay:.1s">
+          <div class="process-step__num">02</div>
+          <div class="process-step__icon">
+            <svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="2" fill="none" stroke="#111" stroke-width="2.5"/><rect x="20" y="4" width="12" height="12" rx="2" fill="none" stroke="#111" stroke-width="2.5"/><rect x="4" y="20" width="12" height="12" rx="2" fill="none" stroke="#111" stroke-width="2.5"/><path d="M20 26 L26 20 L32 26 M26 20 L26 32" fill="none" stroke="#111" stroke-width="2"/></svg>
           </div>
-          <!-- Step 2 -->
-          <div class="process-step paper-card--blue reveal" style="transition-delay:.1s">
-            <div class="process-step__num">02</div>
-            <div class="process-step__icon">💡</div>
-            <div class="process-step__title">EXPLORE</div>
-            <div class="process-step__desc">Experiment with concepts and creative directions.</div>
-            <div class="process-step__arrow" aria-hidden="true">→</div>
+          <div class="process-step__title">Explore</div>
+          <div class="process-step__desc">Experiment with concepts and creative directions.</div>
+          <div class="process-step__arrow" aria-hidden="true">→</div>
+        </div>
+        <!-- Step 3 -->
+        <div class="process-step paper-card--pink reveal" style="transition-delay:.2s">
+          <div class="process-step__num">03</div>
+          <div class="process-step__icon">
+            <svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><path d="M8 28 Q14 20 20 14 Q24 10 28 8 Q30 14 26 18 Q20 24 12 30 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><circle cx="28" cy="8" r="3" fill="#111"/></svg>
           </div>
-          <!-- Step 3 -->
-          <div class="process-step paper-card--pink reveal" style="transition-delay:.2s">
-            <div class="process-step__num">03</div>
-            <div class="process-step__icon">🎨</div>
-            <div class="process-step__title">CREATE</div>
-            <div class="process-step__desc">Turn the idea into powerful, functional visuals.</div>
-            <div class="process-step__arrow" aria-hidden="true">→</div>
+          <div class="process-step__title">Create</div>
+          <div class="process-step__desc">Turn the idea into powerful, functional visuals.</div>
+          <div class="process-step__arrow" aria-hidden="true">→</div>
+        </div>
+        <!-- Step 4 -->
+        <div class="process-step paper-card--green reveal" style="transition-delay:.3s">
+          <div class="process-step__num">04</div>
+          <div class="process-step__icon">
+            <svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><path d="M18 4 L22 14 L32 10 L26 18 L32 24 L22 22 L20 32 L16 22 L6 26 L12 18 L6 10 L16 14 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg>
           </div>
-          <!-- Step 4 -->
-          <div class="process-step paper-card--green reveal" style="transition-delay:.3s">
-            <div class="process-step__num">04</div>
-            <div class="process-step__icon">🚀</div>
-            <div class="process-step__title">DELIVER</div>
-            <div class="process-step__desc">Present the final design, ready to make an impact.</div>
-          </div>
+          <div class="process-step__title">Deliver</div>
+          <div class="process-step__desc">Present the final design, ready to make an impact.</div>
         </div>
       </div>
     </div>
-  </div><!-- /#s-process -->
+  </div>
+</div><!-- /#s-process -->
 
 </div><!-- /.paper-canvas -->
 </div><!-- /.page-canvas -->
@@ -769,15 +851,13 @@
         <label for="cf-type">Project Type</label>
         <select id="cf-type" name="type" required>
           <option value="">— Select a service —</option>
-          <option value="Logo Design">Logo Design</option>
-          <option value="Brand Identity">Brand Identity</option>
-          <option value="Packaging Design">Packaging Design</option>
-          <option value="Video Editing">Video Editing</option>
-          <option value="2D Animation">2D Animation</option>
-          <option value="Illustration">Illustration</option>
-          <option value="Social Media Content">Social Media Content</option>
-          <option value="Print Media">Print Media</option>
-          <option value="Other">Other</option>
+          <option>Logo Design</option><option>Brand Identity</option>
+          <option>Business Card Design</option><option>Brochures &amp; Pamphlets</option>
+          <option>Catalog Design</option><option>Video Editing</option>
+          <option>2D Animation</option><option>Illustration</option>
+          <option>Packaging Design</option><option>Product Design</option>
+          <option>Social Media Content</option><option>Print Media</option>
+          <option>Other</option>
         </select>
       </div>
       <div class="form-group">
