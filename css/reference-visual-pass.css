@@ -3489,3 +3489,39 @@ body::-webkit-scrollbar-thumb{
   .note-card p{font-size:1rem;line-height:1.25}
   .section--expertise::after{top:5px;right:10px}
 }
+
+
+/* ── Visual pass 34: let the reference collage own the desktop first fold ─ */
+@media(min-width:769px){
+  /* The reference artwork starts at the paper edge; keep nav available on scroll. */
+  .page-canvas{padding-top:0!important}
+  .site-nav{
+    transform:translateY(-110%);
+    pointer-events:none;
+    transition:transform .24s ease,box-shadow .24s ease;
+  }
+  .site-nav.scrolled{
+    transform:translateY(0);
+    pointer-events:auto;
+  }
+}
+@media(min-width:769px) and (max-width:1024px){
+  /* Compact only the vertical gaps; preserve type and card proportions. */
+  .hero-grid{row-gap:3px;padding-top:8px;padding-bottom:9px}
+  .profile-details{
+    margin-top:-37px!important;
+    gap:4px;
+  }
+  .profile-details .about-block{padding-bottom:1px}
+  .profile-details .section-heading{margin-bottom:1px}
+  .profile-details .about-block p{font-size:.6rem;line-height:1.1}
+  .profile-details .timeline{gap:0;margin-top:1px}
+  .profile-details .tl-item{padding-bottom:0}
+  .profile-details .tl-date{font-size:.53rem;line-height:1.02}
+  .profile-details .tl-role{font-size:.61rem;line-height:1.02}
+  .profile-details .tl-desc,.profile-details .tl-sub{font-size:.52rem;line-height:1.02}
+  .expertise-heading{margin-bottom:5px}
+  .expertise-grid{margin-top:-19px!important}
+  .expertise-grid>.exp-card{min-height:53px}
+  .expertise-grid{grid-template-rows:repeat(4,minmax(50px,auto))}
+}
