@@ -1211,3 +1211,149 @@ button{cursor:pointer;font-family:inherit;border:none}
 .gallery-jump-wrap{margin:10px 0 0;text-align:center}
 .gallery-jump{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper-white);color:var(--ink);font:700 .78rem/1.2 'Space Grotesk',sans-serif;text-decoration:none;box-shadow:2px 3px 0 var(--ink);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
 .gallery-jump:hover,.gallery-jump:focus-visible{background:var(--yellow);transform:translateY(-2px);box-shadow:2px 5px 0 var(--ink);outline-offset:3px}
+
+/* ═══════════════════════════════════════════════════════════
+   PERFECT REPLICA ADDITIONS — matching reference screenshot
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Spinning star animation ─────────────────────────────── */
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin-star{animation:spin 4s linear infinite}
+
+/* ── Hero decorative stars ───────────────────────────────── */
+.hero-stars{position:absolute;inset:0;pointer-events:none}
+.deco-star-sm{position:absolute}
+
+/* ── Note card crown ─────────────────────────────────────── */
+.note-crown{
+  display:flex;align-items:center;
+  position:absolute;top:-28px;left:50%;transform:translateX(-50%);
+  pointer-events:none;
+}
+
+/* ── Contact crown ───────────────────────────────────────── */
+.contact-crown{
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  margin-bottom:6px;
+}
+.contact-crown-stars{display:flex;align-items:center;gap:3px}
+
+/* ── Expertise heading arrow + star ─────────────────────── */
+.expertise-heading-arrow{
+  color:var(--red);
+  font:700 1.4rem 'Caveat',cursive;
+  transform:rotate(-2deg);
+  display:inline-block;
+  margin-left:6px;
+}
+.expertise-heading-star{
+  display:inline-flex;align-items:center;
+  margin-left:6px;
+  vertical-align:middle;
+}
+
+/* ── SVG icons inside exp-card ───────────────────────────── */
+.exp-card__icon{
+  display:block;
+  margin-bottom:6px;
+  line-height:1;
+}
+.exp-card__icon svg{
+  display:block;
+  /* tint the SVG to match the card background ink */
+  opacity:.85;
+}
+
+/* ── Expertise collage center camera ─────────────────────── */
+.exp-center-camera{
+  margin-bottom:6px;
+  opacity:.7;
+}
+.exp-tags-row{
+  display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px;
+}
+
+/* ── Projects heading sparkles ───────────────────────────── */
+.projects-sparkles{
+  display:flex;align-items:center;
+  align-self:flex-start;
+  margin-top:4px;
+  flex-shrink:0;
+}
+
+/* ── View More button cursor icon ────────────────────────── */
+.view-more-btn{position:relative}
+.view-more-cursor{
+  display:inline-flex;align-items:center;
+  margin-left:6px;
+  vertical-align:middle;
+  opacity:.8;
+}
+
+/* ── Lab section heading stars ───────────────────────────── */
+.lab-stars{
+  display:inline-flex;align-items:center;
+  vertical-align:middle;
+  margin-left:10px;
+}
+
+/* ── Toolbox camera deco (bottom-right corner) ───────────── */
+.toolbox-camera-deco{
+  display:flex;align-items:center;gap:8px;
+  justify-content:flex-end;
+  margin-top:16px;
+  opacity:.75;
+  padding-right:8px;
+}
+.toolbox-stars{display:flex;align-items:center}
+
+/* ── Process step icons (SVG not emoji) ──────────────────── */
+.process-step__icon{
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.process-step__icon svg{opacity:.85}
+
+/* ── process step title capitalise like reference ─────────── */
+.process-step__title{
+  font-family:'Anton',Impact,sans-serif;
+  font-size:1rem;
+  letter-spacing:.04em;
+  margin-bottom:5px;
+  text-transform:capitalize;
+}
+
+/* ── Lab panel: image covers entire square ───────────────── */
+.lab-panel>img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;display:block;
+}
+.lab-panel>img+.lab-ph{display:none!important}
+
+/* ── Project card: image covers area ────────────────────── */
+.proj-card__img>img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+
+/* ── Expertise card title line-height for 2-line titles ──── */
+.exp-card__title{
+  font:.78rem 'Anton',Impact,sans-serif;
+  letter-spacing:.03em;
+  color:var(--ink);
+  line-height:1.2;
+  display:block;
+}
+
+/* ── Collage center: flex direction fix ──────────────────── */
+.exp-center-text{
+  position:relative;
+  text-align:center;
+  padding:12px 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
