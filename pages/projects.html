@@ -71,12 +71,13 @@
   <div class="page-header reveal">
     <div class="page-eyebrow">● SELECTED PROJECTS</div>
     <h1 class="page-title"><span class="accent">All</span> Projects</h1>
-    <p class="page-desc">Explore my work by category or browse everything.</p>
+    <p class="page-desc">Explore visual directions across identity, packaging, print and motion.</p>
+    <p class="project-notice"><strong>Portfolio preview:</strong> the artwork below is original concept artwork used to establish the layout. Replace it with approved client or personal work before presenting it as a finished case study.</p>
   </div>
 
   <!-- Filters -->
   <div class="filter-bar" role="group" aria-label="Filter by category">
-    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
     <button class="filter-btn" data-filter="Logo Design">Logo Design</button>
     <button class="filter-btn" data-filter="Brand Identity">Brand Identity</button>
     <button class="filter-btn" data-filter="Business Card Design">Business Card Design</button>
@@ -90,6 +91,7 @@
     <button class="filter-btn" data-filter="Social Media Content">Social Media Content</button>
     <button class="filter-btn" data-filter="Print Media">Print Media</button>
   </div>
+  <p id="projectFilterStatus" class="sr-only" aria-live="polite">Showing all 8 concept cards.</p>
 
   <!-- Projects grid -->
   <div class="proj-page-grid" id="projPageGrid" role="list">
@@ -209,6 +211,31 @@
 </div>
 </main>
 
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__top">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href="../index.html" aria-label="SPIKEY home">SPIKEY<span>.</span></a>
+        <p>Independent creative practice for visual identity, graphic design and motion.</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer navigation">
+        <a href="../index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="site-footer__contact" href="mailto:official.spikey@gmail.com">Start a project <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="site-footer__bottom">
+      <span>© 2026 SPIKEY. All creative rights reserved.</span>
+      <span>DESIGNED WITH INTENT · CHENNAI, INDIA</span>
+      <a href="#top" class="site-footer__toplink">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
 <script src="../js/spikey.js"></script>
 <script src="../js/interior.js"></script>
 <script>
@@ -221,18 +248,23 @@
       btn.classList.add('active');btn.setAttribute('aria-pressed','true');
       const f=btn.dataset.filter;
       cards.forEach(c=>{c.hidden=!(f==='all'||c.dataset.cat===f);});
+      const visible = [...cards].filter(c => !c.hidden).length;
+      const status = document.getElementById('projectFilterStatus');
+      if (status) status.textContent = f === 'all'
+        ? 'Showing all ' + visible + ' concept cards.'
+        : 'Showing ' + visible + ' concept cards in ' + f + '.';
     });
   });
   // Modal
   const PROJ_DATA={
-    pkg:{title:'Product Packaging',cat:'Packaging Design',desc:'Custom product packaging with die-cut labels, vibrant colour treatment and print-ready dieline artwork.'},
-    poster:{title:'Event Poster Series',cat:'Print Media',desc:'High-energy event posters designed for maximum visual impact — bold typography, vivid colours and layered textures.'},
-    video:{title:'Promo Video Edit',cat:'Video Editing',desc:'Fast-cut promotional video with dynamic motion graphics, colour grading and branded lower thirds.'},
-    bloom:{title:'Bloom Animation',cat:'2D Animation',desc:'Animated floral identity sequence created in After Effects — smooth organic motion and bright pastel palette.'},
+    pkg:{title:'Product Packaging',cat:'Packaging Design',desc:'Packaging concept exploring label hierarchy, clear typography and a bold colour system.'},
+    poster:{title:'Event Poster Series',cat:'Print Media',desc:'Poster concept exploring oversized type, strong contrast and layered graphic texture.'},
+    video:{title:'Promo Video Edit',cat:'Video Editing',desc:'Motion-edit concept exploring rhythmic cuts, colour treatment and animated graphic overlays.'},
+    bloom:{title:'Bloom Animation',cat:'2D Animation',desc:'Animation study exploring organic movement, layered shapes and a bright pastel palette.'},
     bizcard:{title:'Business Card Identity',cat:'Business Card Design',desc:'Minimal dual-sided business card set with premium spot-UV treatment concept and clean typographic layout.'},
-    tote:{title:'Tote Bag Print Design',cat:'Print Media',desc:'Eco-tote bag with screen-print-ready artwork — bold single-colour graphic with hand-drawn lettering.'},
-    social:{title:'Social Media Campaign',cat:'Social Media Content',desc:'Cohesive 9-post Instagram grid campaign — consistent brand colours, templates and content calendar ready.'},
-    brand:{title:'Complete Brand Identity',cat:'Brand Identity',desc:'Full brand identity system including logo, colour palette, typography, stationery and social media templates.'},
+    tote:{title:'Tote Bag Print Design',cat:'Print Media',desc:'Tote graphic concept using a simple silhouette, bold lettering and a limited print palette.'},
+    social:{title:'Social Media Campaign',cat:'Social Media Content',desc:'Social content concept exploring a consistent colour system and a modular post layout.'},
+    brand:{title:'Complete Brand Identity',cat:'Brand Identity',desc:'Identity concept exploring a wordmark, colour palette, typography and supporting brand applications.'},
   };
   const modal=window._setupModal('projBd','projMo','projMoClose');
   cards.forEach(card=>{
