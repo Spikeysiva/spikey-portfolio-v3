@@ -1215,3 +1215,126 @@
   .tl-item{transition:none!important}
   .tl-item:hover{transform:none!important}
 }
+
+
+/* ── Reference match pass 09: mobile navigation + interaction finish ── */
+/* Keep the heading marker behind its label without letting it escape. */
+.section-heading{isolation:isolate}
+
+/* The compact menu is a full-screen black scrapbook cover. */
+.mobile-drawer{
+  padding:clamp(70px,12vh,110px) 22px 34px;
+  justify-content:center;
+  background-color:#0b0a09;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.1) 1px,transparent 1px),
+    radial-gradient(ellipse at 50% 8%,rgba(237,22,128,.18),transparent 42%),
+    linear-gradient(160deg,#0b0a09 0%,#17120f 100%);
+  background-size:18px 18px,auto,auto;
+}
+.mobile-drawer::before{
+  content:"SPIKEY  /  NAVIGATION";
+  position:absolute;
+  top:clamp(34px,7vh,62px);
+  left:50%;
+  transform:translateX(-50%) rotate(-2deg);
+  padding:7px 13px;
+  border:1px solid rgba(255,255,255,.2);
+  background:#ffe600;
+  color:#17130f;
+  box-shadow:3px 4px 0 #ed1680;
+  font:700 .65rem 'DM Mono',monospace;
+  letter-spacing:.14em;
+  white-space:nowrap;
+}
+.mobile-drawer ul{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  width:min(100%,420px);
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.mobile-drawer li{width:100%;text-align:center}
+.mobile-link{
+  display:inline-block;
+  min-width:min(76vw,270px);
+  padding:7px 20px 10px;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  color:#fff9ec;
+  font-size:clamp(2rem,8vw,2.7rem);
+  line-height:1.08;
+  letter-spacing:.075em;
+  text-shadow:2px 3px 0 rgba(237,22,128,.28);
+  transition:color .18s ease,transform .18s ease,background .18s ease;
+}
+.mobile-link.active{
+  color:#ffe600;
+  background:linear-gradient(transparent 62%,rgba(237,22,128,.26) 62%);
+  transform:rotate(-1deg);
+}
+.mobile-link:hover{
+  color:#ffe600;
+  transform:translateX(5px);
+}
+.drawer-close{
+  top:18px;right:18px;
+  width:42px;height:42px;
+  display:grid;place-items:center;
+  padding:0;
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:4px 9px 5px 7px;
+  background:#ffe600;
+  color:#17130f;
+  box-shadow:3px 4px 0 #ed1680;
+  font-size:1.2rem;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.drawer-close:hover{
+  transform:translateY(-2px) rotate(3deg);
+  box-shadow:4px 6px 0 #ed1680;
+}
+.mobile-drawer>.nav-cta{
+  min-height:44px;
+  margin-top:clamp(18px,3vh,28px)!important;
+  padding-inline:24px;
+}
+.nav-burger{
+  width:40px;height:38px;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:4px 9px 5px 7px;
+  background:rgba(255,255,255,.06);
+  box-shadow:2px 3px 0 rgba(0,0,0,.32);
+  transition:background .18s ease,transform .18s ease;
+}
+.nav-burger:hover{background:rgba(255,230,0,.12);transform:translateY(-1px)}
+.nav-burger span{background:#ffe600}
+
+/* Unified keyboard focus and selection styling across the portfolio. */
+:where(a,button,[role="button"],[tabindex]):focus-visible{
+  outline:2px solid #ed1680;
+  outline-offset:4px;
+}
+:where(button,a,[role="button"]){-webkit-tap-highlight-color:rgba(237,22,128,.16)}
+::selection{background:#ffe600;color:#17130f}
+html{scrollbar-color:#ed1680 #17130f;scrollbar-width:thin}
+body::-webkit-scrollbar{width:10px}
+body::-webkit-scrollbar-track{background:#17130f}
+body::-webkit-scrollbar-thumb{
+  border:2px solid #17130f;
+  border-radius:12px;
+  background:linear-gradient(180deg,#ffe600,#ed1680);
+}
+@media(max-width:600px){
+  .mobile-drawer{gap:6px}
+  .mobile-link{min-width:min(82vw,300px);padding:7px 16px 9px}
+  .mobile-drawer>.nav-cta{margin-top:18px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .mobile-link,.drawer-close,.nav-burger{transition:none!important}
+  .mobile-link:hover,.drawer-close:hover,.nav-burger:hover{transform:none!important}
+}
