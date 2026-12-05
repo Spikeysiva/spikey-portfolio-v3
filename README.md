@@ -73,21 +73,13 @@ No environment variables or server-side code required.
 
 ## Images you need to supply
 
-The design uses `<img>` elements with graceful `onerror` fallbacks. Until the files below are added to `assets/images/`, the site shows labelled placeholder blocks.
+The canonical, working upload map is maintained in [assets/images/ASSET-GUIDE.md](assets/images/ASSET-GUIDE.md). The site now has automatic image slots with illustrated fallbacks:
 
-| File | Used in | Notes |
-|------|---------|-------|
-| `spikey-hero.webp` (or `.png` / `.jpg`) | Hero (index), About | Portrait photo, chest-up, ideally on a plain/transparent background. The CSS applies `grayscale(100%) contrast(1.1)` over the hot-pink blob. |
-| `project-brand-identity.jpg` | Home → Projects grid | Real project screenshot/export |
-| `project-packaging.jpg` | Home → Projects grid | Real project screenshot/export |
-| `project-video.jpg` | Home → Projects grid | Real project screenshot/export |
-| `project-social.jpg` | Home → Projects grid | Real project screenshot/export |
-| `project-poster.jpg` | Home → Projects grid | Real project screenshot/export |
-| `project-motion.jpg` | Home → Projects grid | Real project screenshot/export |
+- Portrait: `assets/images/spikey-portrait-cutout.png` (Home and About).
+- Projects: eight named JPG files in `assets/images/projects/` (Home and Projects; six are also reused in Gallery).
+- Lab: five named square JPG files in `assets/images/lab/` (Home Lab strip).
 
-The projects page (`pages/projects.html`) and gallery page (`pages/gallery.html`) also use SVG art-direction placeholders that should be replaced with real work once exported.
-
----
+Use the exact paths and filenames in the asset guide. When an image is present and loads, it replaces its SVG fallback; when it is missing, the placeholder remains. No code edits are needed for these listed slots. The older project sprite is no longer used as the individual card source.
 
 ## Content to verify / fill in
 
