@@ -179,3 +179,163 @@
   .nav-tab,.nav-cta,.btn-yellow,.btn-pink{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
   .nav-tab:hover,.nav-cta:hover,.btn-yellow:hover,.btn-pink:hover{transform:translateY(-2px)}
 }
+
+
+/* ── Reference match pass 02: hero + expertise collage ───────────────── */
+
+/* Give the first fold the same dense editorial collage composition. */
+.hero-grid{
+  column-gap:clamp(12px,1.8vw,24px);
+  row-gap:clamp(10px,1.4vw,18px);
+  padding-top:clamp(20px,2.8vw,36px);
+}
+.profile-col{gap:clamp(12px,1.4vw,18px)}
+.hero-paper{
+  padding:clamp(22px,2.8vw,38px) clamp(18px,2.6vw,34px);
+  transform:rotate(-.35deg);
+  border-radius:3px 7px 4px 2px;
+}
+.hero-title{
+  font-size:clamp(4.6rem,8.4vw,8.4rem);
+  line-height:.82;
+  letter-spacing:-.055em;
+  text-shadow:1px 1px 0 rgba(0,0,0,.06);
+}
+.hero-title::after{
+  content:"";
+  position:absolute;
+  left:1%;right:-3%;bottom:-.11em;height:.12em;
+  background:#ffe600;
+  transform:rotate(-1.8deg);
+  z-index:-1;
+  clip-path:polygon(0 20%,8% 0,18% 14%,28% 4%,39% 18%,52% 2%,63% 17%,74% 0,86% 15%,100% 4%,98% 100%,0 88%);
+}
+.creative-badge{
+  padding:4px 16px 7px;
+  box-shadow:2px 3px 0 rgba(0,0,0,.2);
+}
+.hero-bio{
+  max-width:46ch;
+  font-size:clamp(.84rem,1.05vw,.98rem);
+  line-height:1.48;
+}
+.contact-card{
+  transform:rotate(.45deg);
+  border-radius:4px 8px 5px 3px;
+}
+
+/* Expertise heading: yellow marker swipe and hand-cut silhouette. */
+.expertise-heading{
+  position:relative;
+  width:max-content;
+  max-width:100%;
+  margin:0 auto clamp(12px,1.6vw,20px);
+  transform:rotate(-1.4deg);
+}
+.expertise-heading-text{
+  display:inline-block;
+  padding:2px 12px 7px;
+  font-size:clamp(1.8rem,3.3vw,3rem);
+  line-height:.95;
+  text-shadow:1px 2px 0 rgba(255,255,255,.32);
+  background:linear-gradient(transparent 54%,#ffe600 54%,#ffe600 88%,transparent 88%);
+}
+.expertise-heading-arrow{font-size:1.4em}
+
+/* The centre kraft poster becomes a layered paper collage, not a flat tile. */
+.expertise-collage-center{
+  isolation:isolate;
+  min-height:clamp(180px,20vw,270px);
+}
+.exp-center-bg{
+  inset:5px 2px 1px;
+  background-image:
+    radial-gradient(circle at 20% 25%,rgba(255,255,255,.22) 0 1px,transparent 2px),
+    var(--visual-paper-fiber),
+    linear-gradient(135deg,#d8b98b 0%,#bd9565 55%,#e0c49a 100%);
+  border:1px solid rgba(80,52,25,.2);
+  clip-path:polygon(2% 4%,14% 1%,28% 3%,42% 0,57% 3%,72% 1%,87% 4%,99% 2%,97% 18%,100% 34%,97% 51%,100% 68%,97% 84%,99% 98%,82% 96%,66% 100%,50% 97%,34% 100%,18% 97%,1% 99%,3% 82%,0 66%,3% 49%,0 32%,3% 16%);
+}
+.exp-center-text{
+  gap:clamp(3px,.7vw,8px);
+  padding:clamp(12px,1.7vw,22px);
+}
+.exp-center-camera{
+  transform:rotate(-8deg);
+  filter:drop-shadow(2px 3px 1px rgba(0,0,0,.16));
+}
+.exp-poster-label{
+  font-size:clamp(1.2rem,2.6vw,2rem);
+  text-shadow:1px 1px 0 rgba(255,255,255,.25);
+}
+.exp-ad-label{
+  font-size:clamp(1.1rem,2.1vw,1.65rem);
+}
+.exp-carousel-tag,.exp-promo-tag{
+  box-shadow:2px 3px 0 rgba(0,0,0,.14),0 5px 10px rgba(0,0,0,.1);
+}
+
+/* Handmade service cards: uneven edges, stronger colour, clear hierarchy. */
+.exp-card{
+  min-height:clamp(112px,11vw,150px);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:flex-start;
+  padding:clamp(10px,1.25vw,16px);
+  border:1px solid rgba(55,39,18,.14);
+  border-radius:9px 4px 8px 5px;
+  filter:drop-shadow(2px 4px 2px rgba(35,24,12,.12));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 -2px 0 rgba(75,50,20,.06);
+  overflow:visible;
+}
+.exp-card:nth-of-type(4n+1){border-radius:4px 9px 5px 8px}
+.exp-card:nth-of-type(4n+2){border-radius:8px 3px 9px 5px}
+.exp-card:nth-of-type(4n+3){border-radius:3px 8px 4px 10px}
+.exp-card__num{
+  font-size:.68rem;
+  font-weight:700;
+  color:rgba(20,18,14,.72);
+}
+.exp-card__icon{min-height:34px;margin:2px 0 5px}
+.exp-card__icon svg{width:clamp(30px,2.7vw,40px);height:clamp(30px,2.7vw,40px)}
+.exp-card__title{
+  font-size:clamp(.78rem,1.05vw,1rem);
+  line-height:1.05;
+  letter-spacing:.01em;
+  text-shadow:0 1px 0 rgba(255,255,255,.28);
+}
+.exp-card__tape{
+  width:clamp(38px,4vw,58px);
+  height:12px;
+  opacity:.92;
+  box-shadow:0 2px 4px rgba(35,24,12,.13);
+}
+
+/* Keep collage geometry intentional at tablet and phone widths. */
+@media(max-width:1024px){
+  .hero-grid{
+    grid-template-columns:minmax(170px,220px) minmax(0,1fr);
+  }
+  .contact-col{grid-column:2;grid-row:2}
+  .hero-grid>.section--expertise{grid-column:1 / -1;grid-row:3}
+  .expertise-grid{gap:10px}
+}
+@media(max-width:768px){
+  .hero-title{font-size:clamp(4rem,14vw,6.5rem)}
+  .hero-paper{padding:24px 20px}
+  .expertise-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .expertise-collage-center{grid-column:2 / 4;grid-row:2 / 4;min-height:190px}
+  .exp-card{min-height:112px}
+}
+@media(max-width:480px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);padding-inline:14px}
+  .profile-col,.hero-col,.contact-col,.hero-grid>.section--expertise{
+    grid-column:1!important;
+    grid-row:auto!important;
+  }
+  .hero-title{font-size:clamp(3.8rem,17vw,5.2rem)}
+  .expertise-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .expertise-collage-center{grid-column:1 / -1;grid-row:auto;min-height:180px}
+  .exp-card{min-height:104px}
+}
