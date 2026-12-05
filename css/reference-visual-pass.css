@@ -4557,3 +4557,25 @@ body::-webkit-scrollbar-thumb{
   .expertise-grid>.exp-card .exp-card__icon svg{width:21px;height:21px}
   .expertise-grid>.expertise-collage-center{min-height:138px!important;height:138px}
 }
+
+/* Supplied portfolio exports: override sprite-sheet positioning when a
+   per-project file is present, and retain the SVG card as graceful fallback. */
+.proj-card__img img.project-art{
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  transform:none!important;
+}
+.lab-panel>img.lab-art{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  z-index:1;
+}
+.lab-panel>img.lab-art[data-loaded="true"]+.lab-ph{display:none!important}
