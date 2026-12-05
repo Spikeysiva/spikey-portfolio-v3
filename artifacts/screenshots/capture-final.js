@@ -1,51 +1,178 @@
-const PW='/inner_container/opt/toolchains/.nvm/versions/node/v22.23.4/lib/node_modules/@playwright/mcp/node_modules/playwright';
-const {chromium}=require(PW);
-const http=require('http'),fs=require('fs'),path=require('path');
-const ROOT='/projects/sandbox/spikey-portfolio-v3';
-const OUT='/projects/sandbox/spikey-portfolio-v3/artifacts/screenshots/final';
-const MIME={'.html':'text/html','.css':'text/css','.js':'text/javascript','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml'};
-const VPS=[{n:'desktop-1440',w:1440,h:900},{n:'mobile-390',w:390,h:844}];
-const PAGES=[
-  {f:'index.html',tag:'home'},
-  {f:'pages/about.html',tag:'about'},
-  {f:'pages/projects.html',tag:'projects'},
-  {f:'pages/services.html',tag:'services'},
-  {f:'pages/gallery.html',tag:'gallery'},
-  {f:'pages/contact.html',tag:'contact'},
+'use strict';
+
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch (error) {
+  console.error('Playwright is not installed. Run: npm install --no-save playwright && npx playwright install chromium');
+  process.exit(1);
+}
+
+const ROOT = path.resolve(__dirname, '../..');
+const OUT = path.join(ROOT, 'artifacts', 'screenshots', 'final');
+const PORT = Number(process.env.PORT || 3900);
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.svg': 'image/svg+xml'
+};
+const VIEWPORTS = [
+  { name: 'desktop-1440', width: 1440, height: 900 },
+  { name: 'mobile-390', width: 390, height: 844 }
 ];
-(async()=>{
-  if(!fs.existsSync(OUT)) fs.mkdirSync(OUT,{recursive:true});
-  const server=http.createServer((req,res)=>{
-    const url=decodeURIComponent(req.url.split('?')[0]);
-    const f=path.join(ROOT,url==='/'?'index.html':url);
-    if(!f.startsWith(ROOT)){res.writeHead(403);return res.end();}
-    fs.readFile(f,(e,d)=>{if(e){res.writeHead(404);return res.end('404');}
-      res.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'text/plain'});res.end(d);});
+const PAGES = [
+  { file: 'index.html', tag: 'home' },
+  { file: 'pages/about.html', tag: 'about' },
+  { file: 'pages/projects.html', tag: 'projects' },
+  { file: 'pages/services.html', tag: 'services' },
+  { file: 'pages/gallery.html', tag: 'gallery' },
+  { file: 'pages/contact.html', tag: 'contact' }
+];
+
+function safeFileFromUrl(requestUrl) {
+  const pathname = decodeURIComponent(new URL(requestUrl, 'http://localhost').pathname);
+  const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  const target = path.resolve(ROOT, relative);
+  const rel = path.relative(ROOT, target);
+  if (rel.startsWith('..') || path.isAbsolute(rel)) return null;
+  return target;
+}
+
+function startServer() {
+  const server = http.createServer((req, res) => {
+    let file;
+    try {
+      file = safeFileFromUrl(req.url || '/');
+    } catch {
+      res.writeHead(400).end('Bad request');
+      return;
+    }
+    if (!file) {
+      res.writeHead(403).end('Forbidden');
+      return;
+    }
+    fs.readFile(file, (error, data) => {
+      if (error) {
+        res.writeHead(404).end('Not found');
+        return;
+      }
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' });
+      res.end(data);
+    });
   });
-  await new Promise(r=>server.listen(3900,'127.0.0.1',r));
-  const browser=await chromium.launch({headless:true});
-  const results=[];
-  try{
-    for(const vp of VPS){
-      for(const pg of PAGES){
-        const page=await browser.newPage({viewport:{width:vp.w,height:vp.h}});
-        const errs=[];
-        page.on('pageerror',e=>errs.push(e.message));
-        await page.goto(`http://127.0.0.1:3900/${pg.f}`,{waitUntil:'load',timeout:30000});
-        await page.waitForTimeout(1200);
-        const ov=await page.evaluate(()=>({bw:document.body.scrollWidth,vw:window.innerWidth}));
-        const fname=`${vp.n}-${pg.tag}.jpeg`;
-        await page.screenshot({path:path.join(OUT,fname),type:'jpeg',quality:85,fullPage:true});
-        const overflow=ov.bw>ov.vw+2;
-        console.log(`${vp.n}/${pg.tag}: overflow=${overflow?'YES '+ov.bw:'no'} errors=${errs.length}`);
-        if(errs.length) errs.forEach(e=>console.log('  ERR:',e));
-        results.push({vp:vp.n,pg:pg.tag,overflow,errors:errs.length});
-        await page.close();
+  return new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(PORT, '127.0.0.1', () => resolve(server));
+  });
+}
+
+async function inspectPage(browser, viewport, pageInfo) {
+  const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('http://127.0.0.1:' + PORT + '/' + pageInfo.file, { waitUntil: 'load', timeout: 30000 });
+  await page.waitForTimeout(350);
+  const metrics = await page.evaluate(() => ({
+    bodyWidth: document.body.scrollWidth,
+    viewportWidth: window.innerWidth,
+    brokenImages: [...document.images].filter(img => img.complete && img.naturalWidth === 0).map(img => img.currentSrc || img.src)
+  }));
+  const filename = viewport.name + '-' + pageInfo.tag + '.jpeg';
+  await page.screenshot({ path: path.join(OUT, filename), type: 'jpeg', quality: 88, fullPage: true });
+  const overflow = metrics.bodyWidth > metrics.viewportWidth + 2;
+  if (overflow) errors.push('Horizontal overflow: ' + metrics.bodyWidth + 'px body vs ' + metrics.viewportWidth + 'px viewport');
+  if (metrics.brokenImages.length) errors.push('Broken images: ' + metrics.brokenImages.join(', '));
+  console.log(viewport.name + '/' + pageInfo.tag + ': ' + (errors.length ? 'FAIL' : 'PASS'));
+  errors.forEach(message => console.log('  - ' + message));
+  await page.close();
+  return errors.map(message => viewport.name + '/' + pageInfo.tag + ': ' + message);
+}
+
+async function runInteractionChecks(browser) {
+  const failures = [];
+
+  const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await desktop.goto('http://127.0.0.1:' + PORT + '/index.html', { waitUntil: 'load' });
+  await desktop.locator('.nav-tab[href="pages/about.html"]').click();
+  await desktop.waitForURL('**/pages/about.html');
+  if (!desktop.url().endsWith('/pages/about.html')) failures.push('Desktop navigation did not open About.');
+  await desktop.close();
+
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await mobile.goto('http://127.0.0.1:' + PORT + '/index.html', { waitUntil: 'load' });
+  await mobile.locator('#navBurger').click();
+  await mobile.locator('#mobileMenu a[href="pages/projects.html"]').click();
+  await mobile.waitForURL('**/pages/projects.html');
+  if (!mobile.url().endsWith('/pages/projects.html')) failures.push('Mobile drawer did not open Projects.');
+  await mobile.close();
+
+  const projects = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await projects.goto('http://127.0.0.1:' + PORT + '/pages/projects.html', { waitUntil: 'load' });
+  await projects.locator('.filter-btn[data-filter="Video Editing"]').click();
+  const visibleCards = await projects.locator('.proj-page-card:not([hidden])').count();
+  if (visibleCards !== 1) failures.push('Project category filter expected 1 visible video-edit concept, found ' + visibleCards + '.');
+  await projects.locator('.proj-page-card:not([hidden])').click();
+  if (!(await projects.locator('#projMo.open').count())) failures.push('Project detail modal did not open.');
+  await projects.keyboard.press('Escape');
+  if (await projects.locator('#projMo.open').count()) failures.push('Project detail modal did not close on Escape.');
+  await projects.close();
+
+  const gallery = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await gallery.goto('http://127.0.0.1:' + PORT + '/pages/gallery.html', { waitUntil: 'load' });
+  await gallery.locator('.gal-item').first().click();
+  if (!(await gallery.locator('#lightbox.open').count())) failures.push('Gallery lightbox did not open.');
+  await gallery.keyboard.press('ArrowRight');
+  await gallery.keyboard.press('Escape');
+  if (await gallery.locator('#lightbox.open').count()) failures.push('Gallery lightbox did not close on Escape.');
+  await gallery.close();
+
+  const contact = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await contact.goto('http://127.0.0.1:' + PORT + '/pages/contact.html', { waitUntil: 'load' });
+  await contact.locator('#cpName').fill('QA Check');
+  await contact.locator('#cpEmail').fill('not-an-email');
+  await contact.locator('#cpType').selectOption('Logo Design');
+  await contact.locator('#contactPageForm').evaluate(form => form.requestSubmit());
+  const toastText = await contact.locator('#toast').textContent();
+  if (!toastText || !toastText.includes('valid email')) failures.push('Contact form did not reject an invalid email address.');
+  await contact.close();
+
+  return failures;
+}
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const server = await startServer();
+  const browser = await chromium.launch({ headless: true });
+  const failures = [];
+  try {
+    for (const viewport of VIEWPORTS) {
+      for (const page of PAGES) {
+        failures.push(...await inspectPage(browser, viewport, page));
       }
     }
-  }finally{await browser.close();server.close();}
-  const fails=results.filter(r=>r.overflow||r.errors>0);
-  console.log(`\n=== QA: ${results.length} views, ${fails.length} failures ===`);
-  if(fails.length) fails.forEach(f=>console.log(`  FAIL ${f.vp}/${f.pg}`));
-  else console.log('ALL PASS ✓');
-})().catch(e=>{console.error(e.message);process.exit(1)});
+    failures.push(...await runInteractionChecks(browser));
+  } finally {
+    await browser.close();
+    server.close();
+  }
+
+  console.log('\n=== SPIKEY V3 browser QA: ' + (12 - failures.filter(x => x.includes('Horizontal overflow') || x.includes('Broken images')).length) + '/12 page captures written ===');
+  if (failures.length) {
+    failures.forEach(message => console.error('FAIL: ' + message));
+    process.exitCode = 1;
+  } else {
+    console.log('PASS: navigation, filters, modals, lightbox, form validation and responsive overflow checks passed.');
+  }
+})().catch(error => {
+  console.error(error);
+  process.exit(1);
+});
