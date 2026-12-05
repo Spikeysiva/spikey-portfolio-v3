@@ -4510,3 +4510,50 @@ body::-webkit-scrollbar-thumb{
   .expertise-grid>.expertise-collage-center .exp-poster-label{font-size:1.28rem}
   .profile-details>div{padding:9px}
 }
+
+
+/* Mobile skill cards: keep icons in the corner so six rows stay compact. */
+@media(max-width:768px){
+  .expertise-grid>.exp-card{
+    min-height:72px!important;
+    height:auto!important;
+    padding:6px 7px 7px!important;
+    justify-content:flex-start;
+  }
+  .expertise-grid>.exp-card .exp-card__num{
+    font-size:.86rem;
+    line-height:1;
+    margin:0 0 3px;
+  }
+  .expertise-grid>.exp-card .exp-card__title{
+    max-width:80%;
+    padding-right:0;
+    font-size:.77rem;
+    line-height:.98;
+  }
+  .expertise-grid>.exp-card .exp-card__icon{
+    position:absolute;
+    right:7px;
+    bottom:7px;
+    width:23px;
+    height:23px;
+    min-height:0!important;
+    margin:0!important;
+  }
+  .expertise-grid>.exp-card .exp-card__icon svg{
+    width:23px;height:23px;
+  }
+  .expertise-grid>.expertise-collage-center{
+    min-height:148px!important;
+    height:148px;
+  }
+}
+@media(max-width:420px){
+  .expertise-grid{gap:6px}
+  .expertise-grid>.exp-card{min-height:68px!important;padding:6px!important}
+  .expertise-grid>.exp-card .exp-card__num{font-size:.82rem}
+  .expertise-grid>.exp-card .exp-card__title{font-size:.73rem}
+  .expertise-grid>.exp-card .exp-card__icon{width:21px;height:21px;right:6px;bottom:6px}
+  .expertise-grid>.exp-card .exp-card__icon svg{width:21px;height:21px}
+  .expertise-grid>.expertise-collage-center{min-height:138px!important;height:138px}
+}
