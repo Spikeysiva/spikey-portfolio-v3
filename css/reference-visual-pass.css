@@ -3095,3 +3095,41 @@ body::-webkit-scrollbar-thumb{
     display:block;margin:0;font-size:.56rem;line-height:1.08;
   }
 }
+
+
+/* ── Reference fidelity pass 26: print-weight lettering and illustration */
+.exp-center-camera{
+  transform:rotate(-9deg) scale(.92);
+  filter:drop-shadow(2px 3px 0 rgba(45,28,12,.18));
+}
+.exp-center-camera svg{
+  overflow:visible;
+}
+.exp-tags-row{
+  transform:rotate(-1.5deg);
+}
+.exp-carousel-tag,.exp-promo-tag{
+  border:1px solid rgba(70,44,20,.2);
+  box-shadow:2px 3px 0 rgba(45,28,12,.18);
+}
+.expertise-grid>.exp-card .exp-card__title{
+  font-weight:900;
+  text-shadow:.15px 0 currentColor,-.15px 0 currentColor;
+}
+@media(min-width:769px) and (max-width:1024px){
+  .expertise-grid>.exp-card .exp-card__num{font-size:.74rem}
+  .expertise-grid>.exp-card .exp-card__title{font-size:.7rem;line-height:.98}
+  .profile-details .tl-date{font-size:.57rem;line-height:1.07}
+  .profile-details .tl-role{font-size:.67rem;line-height:1.05}
+  .profile-details .tl-desc,.profile-details .tl-sub{font-size:.57rem;line-height:1.1}
+  .profile-details .about-block p{font-size:.62rem;line-height:1.18}
+  .exp-center-camera svg{width:56px;height:42px}
+}
+@media(min-width:1025px){
+  .expertise-grid>.exp-card .exp-card__num{font-size:clamp(.78rem,.94vw,1rem)}
+  .expertise-grid>.exp-card .exp-card__title{font-size:clamp(.78rem,.9vw,.96rem)}
+  .profile-details .tl-date{font-size:.58rem;line-height:1.08}
+  .profile-details .tl-role{font-size:.68rem;line-height:1.06}
+  .profile-details .tl-desc,.profile-details .tl-sub{font-size:.58rem;line-height:1.12}
+  .profile-details .about-block p{font-size:.64rem;line-height:1.2}
+}
