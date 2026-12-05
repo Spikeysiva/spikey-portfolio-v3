@@ -2425,3 +2425,22 @@ body::-webkit-scrollbar-thumb{
   .exp-poster-label{font-size:1.05rem}
   .exp-ad-label{font-size:.92rem}
 }
+
+
+/* Fine proportion pass against the uploaded resume collage. */
+@media(min-width:769px){
+  .polaroid{
+    width:min(100%,clamp(125px,12vw,174px));
+    max-width:clamp(125px,12vw,174px);
+    margin-left:4px;
+  }
+  .hero-grid>.section--expertise{
+    margin-top:clamp(-184px,-15vw,-150px);
+  }
+  .expertise-heading{
+    font-size:clamp(1.4rem,2.45vw,2.6rem);
+  }
+}
+@media(max-width:768px){
+  .polaroid{width:100%;max-width:100%}
+}
