@@ -2581,3 +2581,109 @@ body::-webkit-scrollbar-thumb{
   .hero-grid>.section--expertise{order:5;width:100%;margin:0}
   .profile-details{order:6;width:100%}
 }
+
+
+/* ── Reference fidelity pass 16: canvas scale + compact CV rhythm ────── */
+.paper-canvas{
+  width:calc(100vw - 16px);
+  max-width:1480px;
+  margin:10px auto 16px;
+}
+@media(min-width:769px){
+  .hero-grid{
+    padding-top:10px;
+    padding-bottom:14px;
+    row-gap:4px;
+  }
+  .profile-details{
+    gap:7px;
+    padding-top:0;
+  }
+  .about-block{padding-bottom:4px}
+  .about-block p{
+    font-size:clamp(.58rem,.64vw,.68rem);
+    line-height:1.18;
+  }
+  .profile-details .section-heading{
+    margin-bottom:3px;
+    font-size:clamp(.86rem,1.05vw,1.12rem);
+  }
+  .timeline{
+    gap:3px;
+    padding-left:10px;
+  }
+  .tl-item{
+    padding:2px 3px 3px 7px;
+  }
+  .tl-dot{
+    width:7px;height:7px;
+    left:-15px;top:6px;
+  }
+  .tl-date{
+    font-size:clamp(.49rem,.54vw,.59rem);
+    line-height:1.05;
+  }
+  .tl-role{
+    font-size:clamp(.58rem,.68vw,.72rem);
+    line-height:1.04;
+  }
+  .tl-desc,.tl-sub{
+    font-size:clamp(.49rem,.55vw,.6rem);
+    line-height:1.12;
+  }
+  /* Reference shows concise education entries, not the long skill index. */
+  .profile-details .tl-list{display:none}
+  .expertise-grid{
+    grid-template-rows:repeat(4,minmax(58px,auto));
+    gap:6px;
+    padding-top:1px;
+  }
+  .expertise-grid>.exp-card{
+    min-height:62px;
+    padding:6px 7px;
+  }
+  .expertise-grid>.exp-card .exp-card__num{
+    font-size:clamp(.74rem,.9vw,.92rem);
+    margin-bottom:1px;
+  }
+  .expertise-grid>.exp-card .exp-card__title{
+    font-size:clamp(.68rem,.84vw,.9rem);
+    line-height:.98;
+  }
+  .expertise-grid>.exp-card .exp-card__icon{
+    right:6px;bottom:7px;
+  }
+  .expertise-grid>.exp-card .exp-card__icon svg{
+    width:clamp(20px,2.1vw,30px);
+    height:clamp(20px,2.1vw,30px);
+  }
+  .expertise-grid>.expertise-collage-center{min-height:100%}
+}
+@media(min-width:769px) and (max-width:1024px){
+  .hero-grid{
+    grid-template-columns:
+      minmax(145px,1.05fr)
+      minmax(145px,1.08fr)
+      minmax(130px,.82fr)
+      minmax(150px,1fr);
+    padding-left:18px;
+    padding-right:14px;
+  }
+  .note-card{
+    max-width:100%!important;
+    min-height:64px;
+    padding:8px 9px 10px;
+  }
+  .note-card p{font-size:.66rem;line-height:1.15}
+  .hero-grid>.section--expertise{margin-top:-158px}
+}
+@media(max-width:768px){
+  .paper-canvas{
+    width:calc(100vw - 10px);
+    margin:7px auto 12px;
+  }
+  .profile-details{gap:10px}
+  .profile-details .tl-list{display:block}
+  .expertise-grid>.exp-card,
+  .expertise-grid>.exp-card:nth-child(n){min-height:92px}
+}
