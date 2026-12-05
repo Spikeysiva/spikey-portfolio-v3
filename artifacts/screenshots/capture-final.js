@@ -87,7 +87,22 @@ async function inspectPage(browser, viewport, pageInfo) {
     }
   });
   await page.goto('http://127.0.0.1:' + PORT + '/' + pageInfo.file, { waitUntil: 'load', timeout: 30000 });
-  await page.waitForTimeout(350);
+
+  // Trigger scroll-reveal effects and lazy loading throughout the full page
+  // before capturing a full-page screenshot. A single top-of-page wait leaves
+  // below-the-fold reveal sections hidden in the exported image.
+  const pageHeight = await page.evaluate(() => Math.max(
+    document.body.scrollHeight,
+    document.documentElement.scrollHeight
+  ));
+  const scrollStep = Math.max(240, Math.round(viewport.height * 0.7));
+  for (let position = 0; position < pageHeight; position += scrollStep) {
+    await page.evaluate(y => window.scrollTo(0, y), position);
+    await page.waitForTimeout(80);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(250);
+
   const metrics = await page.evaluate(() => ({
     bodyWidth: document.body.scrollWidth,
     viewportWidth: window.innerWidth,
