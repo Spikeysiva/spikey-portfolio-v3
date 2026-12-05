@@ -138,7 +138,7 @@ window.spkToast = showToast;
   updateActiveSection();
 
   // Smooth scroll on click
-  $('.nav-tab, .mobile-link, .sp-dot').forEach(el => {
+  $$('.nav-tab, .mobile-link, .sp-dot').forEach(el => {
     on(el, 'click', e => {
       // Links without section IDs are normal cross-page links on interior
       // pages; do not cancel the browser's navigation for those anchors.
