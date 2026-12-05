@@ -124,7 +124,7 @@ window.spkToast = showToast;
   }
 
   // Smooth scroll on click
-  $('.nav-tab, .mobile-link, .sp-dot').forEach(el => {
+  $$('.nav-tab, .mobile-link, .sp-dot').forEach(el => {
     on(el, 'click', e => {
       const id = el.dataset.sec;
       const target = id ? document.getElementById(id) : null;
