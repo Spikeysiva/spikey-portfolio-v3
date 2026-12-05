@@ -28,3 +28,5 @@ jobs:
         run: |
           node --check js/spikey.js
           node --check js/interior.js
+      - name: Check browser QA script syntax
+        run: node --check artifacts/screenshots/capture-final.js
