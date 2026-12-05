@@ -20,11 +20,11 @@ const PROJ = {
 };
 
 const LAB = {
-  checker:  { title:'SPIKEY® Checker', desc:'A bold black-and-white checkerboard pattern with the SPIKEY wordmark — exploring contrast and visual tension.' },
+  checker:  { title:'SPIKEY Checker', desc:'A bold black-and-white checkerboard pattern with the SPIKEY wordmark — exploring contrast and visual tension.' },
   flow:     { title:'Flow Experiment', desc:'Organic wave forms layered over a warm gradient — exploring fluid motion and colour gradients in Illustrator.' },
   messy:    { title:'Messy Experiment', desc:'Expressive text-based composition with intentional imperfection — a study in controlled chaos and bold typography.' },
   floral:   { title:'Floral Experiment', desc:'Colourful petal-based illustration experiment — exploring layered vector shapes and vivid summer palettes.' },
-  identity: { title:'SPIKEY® Identity', desc:'A green-and-yellow identity exploration — testing clean, impactful wordmark treatments on a dark background.' },
+  identity: { title:'SPIKEY Identity', desc:'A green-and-yellow identity exploration — testing clean, impactful wordmark treatments on a dark background.' },
 };
 
 /* ── TOAST ────────────────────────────────────────────── */
@@ -79,7 +79,26 @@ window.spkToast = showToast;
   }
   on(burger, 'click', () => drawer.classList.contains('open') ? closeDrawer() : openDrawer());
   on(closeBtn, 'click', closeDrawer);
-  on(document, 'keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer(); });
+  on(document, 'keydown', e => {
+    if (!drawer.classList.contains('open')) return;
+    if (e.key === 'Escape') {
+      closeDrawer();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusable = [...drawer.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+        .filter(el => !el.hasAttribute('hidden') && el.getAttribute('aria-hidden') !== 'true');
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
 
   // Nav scroll shadow
   on(window, 'scroll', () => nav.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
@@ -105,12 +124,23 @@ window.spkToast = showToast;
   }
 
   // Smooth scroll on click
-  $$('.nav-tab, .mobile-link, .sp-dot').forEach(el => {
+  $('.nav-tab, .mobile-link, .sp-dot').forEach(el => {
     on(el, 'click', e => {
-      e.preventDefault();
       const id = el.dataset.sec;
-      const target = document.getElementById(id);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const target = id ? document.getElementById(id) : null;
+
+      // Intercept only real in-page section links. Normal page links must keep
+      // their browser navigation behavior on About, Projects, Services and Contact.
+      if (target) {
+        e.preventDefault();
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      } else if (el.dataset.contact === 'true' && $('#contactModal')) {
+        e.preventDefault();
+        openContact();
+      }
+
+      // Close the drawer without cancelling a normal page navigation.
       if (drawer.classList.contains('open')) closeDrawer();
     });
   });
@@ -124,13 +154,15 @@ window.spkToast = showToast;
 /* ── MODAL HELPERS ────────────────────────────────────── */
 function openModal(backdropId, modalId) {
   const bd = $('#' + backdropId), mo = $('#' + modalId);
+  if (!bd || !mo) return;
   bd.classList.add('open'); bd.setAttribute('aria-hidden', 'false');
   mo.classList.add('open'); mo.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
-  setTimeout(() => { const f = $('button, [tabindex="0"]', mo); if (f) f.focus(); }, 100);
+  setTimeout(() => { const f = $('button, [href], [tabindex="0"]', mo); if (f) f.focus(); }, 100);
 }
 function closeModal(backdropId, modalId, lastFocus) {
   const bd = $('#' + backdropId), mo = $('#' + modalId);
+  if (!bd || !mo) return;
   bd.classList.remove('open'); bd.setAttribute('aria-hidden', 'true');
   mo.classList.remove('open'); mo.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
@@ -142,7 +174,27 @@ function setupModal(backdropId, modalId, closeBtnId) {
   const close = () => closeModal(backdropId, modalId, lf);
   on($('#' + closeBtnId), 'click', close);
   on($('#' + backdropId), 'click', close);
-  on(document, 'keydown', e => { if (e.key === 'Escape' && $('#' + modalId).classList.contains('open')) close(); });
+  on(document, 'keydown', e => {
+    const modal = $('#' + modalId);
+    if (!modal || !modal.classList.contains('open')) return;
+    if (e.key === 'Escape') {
+      close();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusable = [...modal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+        .filter(el => !el.hasAttribute('hidden') && el.getAttribute('aria-hidden') !== 'true');
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
   return { open, close };
 }
 
@@ -213,7 +265,7 @@ $$('.exp-card').forEach(card => {
   let page = 0;
 
   function visibleCards() {
-    return cards.filter(c => !c.hidden && currentFilter === 'all' || c.dataset.cat === currentFilter || currentFilter === 'all');
+    return cards.filter(c => currentFilter === 'all' || c.dataset.cat === currentFilter);
   }
   function applyFilter(filter) {
     currentFilter = filter;
