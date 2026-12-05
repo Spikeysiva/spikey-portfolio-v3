@@ -777,3 +777,78 @@
 @media(prefers-reduced-motion:reduce){
   .nav-tab,.nav-cta,.theme-toggle{transition:none!important}
 }
+
+
+/* ── Reference match pass 06: notebook hardware + floating accents ────── */
+/* Notebook punch holes feel pressed into the dark backing, with a paper rim. */
+.punch-holes{gap:clamp(30px,5.2vh,54px)}
+.punch-holes span{
+  background:radial-gradient(circle at 35% 30%,#292521 0%,#090909 62%);
+  border:2px solid rgba(242,228,202,.28);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.06);
+}
+.side-progress{
+  right:clamp(9px,1.2vw,18px);
+  padding:10px 8px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:5px 10px 6px 9px;
+  background:rgba(14,13,12,.78);
+  box-shadow:2px 3px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.2);
+  backdrop-filter:blur(8px);
+}
+.sp-dot{
+  width:9px;height:9px;
+  border:1px solid rgba(255,255,255,.38);
+  background:#71685c;
+  box-shadow:0 1px 2px rgba(0,0,0,.4);
+}
+.sp-dot:nth-child(2n){background:#c3a879}
+.sp-dot.active{
+  background:#ed1680;
+  border-color:#fff0f6;
+  box-shadow:0 0 0 3px rgba(237,22,128,.18),0 1px 3px rgba(0,0,0,.35);
+  transform:scale(1.35);
+}
+.sp-dot:hover{background:#ffe600;border-color:#fff}
+.back-top{
+  width:42px;height:42px;
+  border:2px solid #17130e;
+  border-radius:5px 12px 6px 9px;
+  background:#ffe600;
+  color:#17130e;
+  font:900 1.35rem 'Space Grotesk',sans-serif;
+  box-shadow:3px 4px 0 #ed1680,0 8px 18px rgba(0,0,0,.28);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.back-top:hover{
+  transform:translateY(-3px) rotate(-4deg);
+  box-shadow:4px 7px 0 #ed1680,0 12px 20px rgba(0,0,0,.3);
+}
+.section-label{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:5px 10px 6px;
+  border:1px solid rgba(50,35,15,.18);
+  border-radius:3px 8px 4px 6px;
+  background-image:var(--visual-paper-fiber),linear-gradient(145deg,#fff9e8,#e9d9b9);
+  color:#211a12;
+  font:700 .68rem 'DM Mono',monospace;
+  letter-spacing:.12em;
+  transform:rotate(-1.5deg);
+  box-shadow:2px 3px 0 rgba(45,30,15,.14);
+}
+.section-label--process{background-color:#ffe600}
+.section-heading{
+  text-shadow:0 1px 0 rgba(255,255,255,.4);
+}
+@media(max-width:700px){
+  .side-progress{right:5px;padding:8px 6px;gap:9px}
+  .punch-holes{left:3px}
+  .punch-holes span{width:11px;height:11px}
+  .back-top{width:38px;height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+  .back-top{transition:none!important}
+  .back-top:hover{transform:none}
+}
