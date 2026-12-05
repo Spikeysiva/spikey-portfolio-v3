@@ -2844,3 +2844,43 @@ body::-webkit-scrollbar-thumb{
   .exp-center-text::before{left:0}
   .exp-center-text::after{right:0}
 }
+
+
+/* ── Reference fidelity pass 18: timeline density + heading balance ──── */
+@media(min-width:769px) and (max-width:1024px){
+  .profile-details{gap:5px}
+  .profile-details .about-block{padding-bottom:2px}
+  .profile-details .section-heading{margin-bottom:2px}
+  .profile-details .timeline{
+    gap:1px;
+    margin-top:2px;
+    padding-top:0;
+    padding-bottom:0;
+  }
+  .profile-details .tl-item{
+    min-height:0;
+    height:auto;
+    padding:0 2px 1px 6px;
+    line-height:1;
+  }
+  .profile-details .tl-date{
+    display:block;
+    margin:0;
+    line-height:1;
+    font-size:.53rem;
+  }
+  .profile-details .tl-role{
+    display:block;
+    margin:0;
+    line-height:1;
+    font-size:.62rem;
+  }
+  .profile-details .tl-desc,.profile-details .tl-sub{
+    display:block;
+    margin:0;
+    line-height:1.02;
+    font-size:.53rem;
+  }
+  .profile-details .tl-list{display:none}
+  .hero-grid>.section--expertise{margin-top:-156px}
+}
