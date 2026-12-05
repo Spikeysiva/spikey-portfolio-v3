@@ -130,6 +130,9 @@ for (const file of ['js/spikey.js', 'js/interior.js']) {
     error(file + ': JavaScript syntax error — ' + issue.message);
   }
 }
+if (/\$\([^)]*\)\.forEach/.test(readFile('js/spikey.js'))) {
+  error('js/spikey.js: a single-element querySelector result is incorrectly used with forEach; use $ for a NodeList.');
+}
 
 try {
   new vm.Script(readFile('artifacts/screenshots/capture-final.js'), { filename: 'artifacts/screenshots/capture-final.js' });
