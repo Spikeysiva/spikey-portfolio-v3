@@ -1,34 +1,69 @@
-# SPIKEY V3 — image asset intake
+# SPIKEY V3 — Canonical image upload map
 
-Place the real portfolio images in this folder using the exact filenames below. Keep original master files backed up locally.
+This is the single source of truth for supplying portfolio artwork. The image slots are already wired into the site. Upload a file using the exact path below and it will replace its illustrated/SVG fallback automatically; no HTML edits are needed.
 
-## Required for the homepage and About page
+Supported formats for the paths listed here: **JPG/JPEG, PNG or WebP**. Keep the exact filename and extension shown (.jpg) unless the site paths are updated too. Export sRGB images, keep important text/logos away from the edge, and retain your original master files locally.
 
-| Filename | Use | Recommended export |
+## 1. Portrait — used on Home and About
+
+| Exact path | What it replaces | Recommended export |
 |---|---|---|
-| `spikey-hero.webp` | Cut-out portrait used in the homepage hero and About page | WebP, transparent background if available, 1800–2400 px tall |
+| assets/images/spikey-portrait-cutout.png | Home hero portrait and About portrait | Transparent PNG, approximately 900–1400 px tall; chest-up cutout works best |
 
-## Homepage featured project thumbnails
+This path already exists in the repository and is currently used by both pages. Uploading a replacement with the same name overwrites the existing artwork in Git.
 
-| Filename | Project slot |
+## 2. Project artwork — used on Home, Projects and Gallery
+
+Upload the eight project images to assets/images/projects/.
+
+| Exact filename | Project |
 |---|---|
-| `project-brand-identity.jpg` | Brand identity |
-| `project-packaging.jpg` | Packaging |
-| `project-video.jpg` | Video editing |
-| `project-social.jpg` | Social media |
-| `project-poster.jpg` | Poster design |
-| `project-motion.jpg` | Motion graphics |
+| proj-product-packaging.jpg | Product Packaging |
+| proj-event-poster.jpg | Event Poster Series |
+| proj-promo-video.jpg | Promo Video Edit |
+| proj-bloom-animation.jpg | Bloom Animation |
+| proj-business-card.jpg | Business Card Identity |
+| proj-tote-bag.jpg | Tote Bag Print Design |
+| proj-social-campaign.jpg | Social Media Campaign |
+| proj-brand-identity.jpg | Complete Brand Identity |
 
-For project thumbnails, use a 4:3 crop where possible, ideally 1400 × 1050 px or larger, JPEG/WebP, optimized for web.
+**Recommended export:** 1400 × 1000 px or larger, landscape 4:3 or 16:11, JPG/WebP, ideally under 500 KB per image. Keep typography, mockup edges and logos within a central safe area because card crops vary by screen size.
 
-## Gallery artwork
+Each file feeds the matching card on the Home and Projects pages. Six of those same files are reused in the Gallery: Packaging, Event Poster, Business Card, Brand Identity, Bloom Animation and Social Media Campaign.
 
-The Gallery page currently contains designed placeholder artwork. Add original, finished work under a descriptive filename (for example, `gallery-event-poster-01.jpg`). Do not replace these placeholders with invented client work. Once the real images are supplied, the gallery cards and lightbox will be connected to those files.
+For projects with multiple views, the current card uses the base filename above. Additional views can be uploaded later as proj-product-packaging-02.jpg, -03.jpg, etc.; they will need to be added to that project's detail/lightbox content before they appear.
 
-## Submission notes
+## 3. Lab artwork — used on the Home Lab strip
 
-- Upload original exports here; do not upload screenshots of the website.
-- Avoid watermarks unless they are part of the original artwork.
-- Keep text and logos inside safe margins so responsive crops do not cut them off.
-- If a project has multiple views, include numbered files such as `project-brand-identity-01.jpg`, `-02.jpg`.
-- Actual project names, client names and descriptions should be confirmed before publishing.
+Upload five square experiments to assets/images/lab/.
+
+| Exact filename | Lab panel |
+|---|---|
+| lab-checker.jpg | SPIKEY® Checker |
+| lab-flow.jpg | Flow Experiment |
+| lab-messy.jpg | Messy Experiment |
+| lab-floral.jpg | Floral Experiment |
+| lab-identity.jpg | SPIKEY Identity |
+
+**Recommended export:** 1000 × 1000 px square, JPG/WebP, ideally under 350 KB each.
+
+## 4. Already styled without image uploads
+
+The Services page uses custom vector line icons, while the paper textures, torn edges, stickers, tape, navigation and layout are CSS/vector artwork. No image upload is required for those elements.
+
+## Current fallback behaviour
+
+- If a file is missing or cannot load, the existing SVG artwork remains visible.
+- When a valid image loads, it hides the fallback automatically.
+- Gallery lightbox and project details use the same uploaded image as the corresponding card.
+- Do not upload website screenshots or placeholders as final portfolio work.
+- Do not use client names, project descriptions, testimonials, ratings or claims unless they are accurate and approved for publication.
+
+## Upload checklist
+
+1. Export the files using the exact names and folders above.
+2. Upload them into this repository under assets/images/.
+3. Check the local preview at desktop and mobile widths.
+4. Commit and deploy only after checking that the correct artwork appears in each slot.
+
+The current project sprite assets/images/projects/project-sprite.webp is retained as a repository asset but is no longer the source used by the individual project cards.
