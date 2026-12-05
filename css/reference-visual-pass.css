@@ -3342,3 +3342,88 @@ body::-webkit-scrollbar-thumb{
   .hero-grid>.section--expertise{margin-top:-92px}
   .expertise-grid{margin-top:-8px}
 }
+
+
+/* ── Visual pass 32: readable card lettering + hand-drawn heading marks */
+.expertise-grid>.exp-card .exp-card__num{
+  display:block;
+  color:#111;
+  font:900 clamp(.88rem,1.04vw,1.12rem)/1 'Space Grotesk',sans-serif;
+  letter-spacing:-.045em;
+  margin-bottom:4px;
+}
+.expertise-grid>.exp-card .exp-card__title{
+  display:block;
+  max-width:84%;
+  padding-right:2px;
+  color:#111;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(.78rem,.96vw,1.02rem);
+  font-weight:800;
+  font-style:italic;
+  letter-spacing:-.055em;
+  line-height:.98;
+  text-shadow:none;
+  text-wrap:pretty;
+  overflow-wrap:normal;
+}
+.expertise-grid>.exp-card .exp-card__icon{
+  right:7px;
+  bottom:8px;
+  opacity:1;
+}
+.expertise-grid>.exp-card .exp-card__icon svg{
+  stroke-width:2.4;
+}
+.expertise-heading{
+  position:relative;
+}
+.expertise-heading::after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  left:-28px;
+  top:24%;
+  width:25px;
+  height:30px;
+  background:
+    linear-gradient(62deg,transparent 43%,#e52a21 45% 53%,transparent 55%) 0 0/9px 20px no-repeat,
+    linear-gradient(75deg,transparent 43%,#e52a21 45% 53%,transparent 55%) 9px 5px/9px 22px no-repeat,
+    linear-gradient(82deg,transparent 43%,#e52a21 45% 53%,transparent 55%) 18px 1px/7px 18px no-repeat;
+  transform:rotate(-9deg);
+}
+.expertise-heading .expertise-heading-arrow{
+  color:#e52a21;
+  font-size:.92em;
+  font-weight:900;
+  margin-left:8px;
+}
+.expertise-heading .expertise-heading-star{
+  margin-left:8px;
+}
+@media(min-width:769px) and (max-width:1024px){
+  .expertise-grid>.exp-card .exp-card__num{font-size:.82rem}
+  .expertise-grid>.exp-card .exp-card__title{
+    font-size:.74rem;
+    line-height:.98;
+    max-width:86%;
+  }
+}
+@media(min-width:1025px){
+  .expertise-grid>.exp-card .exp-card__num{
+    font-size:clamp(1rem,1.08vw,1.18rem);
+  }
+  .expertise-grid>.exp-card .exp-card__title{
+    font-size:clamp(.9rem,1.04vw,1.12rem);
+    line-height:1;
+  }
+}
+@media(max-width:768px){
+  .expertise-grid>.exp-card .exp-card__num{font-size:1rem}
+  .expertise-grid>.exp-card .exp-card__title{
+    font-size:.96rem;
+    line-height:1.02;
+    max-width:86%;
+  }
+  .expertise-heading::after{left:-18px;transform:scale(.8) rotate(-9deg)}
+}
