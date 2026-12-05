@@ -3331,3 +3331,14 @@ body::-webkit-scrollbar-thumb{
 @media(min-width:769px) and (max-width:1024px){
   .profile-details{margin-top:14px!important}
 }
+
+
+/* ── Visual pass 31: separate the note from the Expertise title ─────── */
+@media(min-width:1025px){
+  .hero-grid>.section--expertise{margin-top:-158px}
+  .expertise-heading{margin-bottom:clamp(12px,1.2vw,18px)}
+}
+@media(min-width:769px) and (max-width:1024px){
+  .hero-grid>.section--expertise{margin-top:-92px}
+  .expertise-grid{margin-top:-8px}
+}
