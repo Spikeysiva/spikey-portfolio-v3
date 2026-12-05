@@ -2993,3 +2993,25 @@ body::-webkit-scrollbar-thumb{
     line-height:1.08;
   }
 }
+
+
+/* ── Reference fidelity pass 23: bio wrap and portrait crown placement ─ */
+@media(min-width:769px) and (max-width:1024px){
+  .hero-bio{
+    width:100%;
+    max-width:none;
+    font-size:.58rem;
+    line-height:1.12;
+  }
+  .red-underline-wave{
+    width:142px;
+    max-width:142px;
+    height:4px;
+    margin-top:1px;
+  }
+  .polaroid-wrap::after{
+    left:clamp(100px,10.5vw,125px);
+    right:auto;
+    top:7px;
+  }
+}
