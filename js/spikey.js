@@ -215,7 +215,7 @@ function openContact(prefill) {
   if (prefill) { const sel = $('#cf-type'); if (sel) sel.value = prefill; }
 }
 
-['navCta', 'mobileCtaBtn', 'messageMeBtn', 'v2HeroChat'].forEach(id => on($('#' + id), 'click', () => openContact()));
+['navCta', 'mobileCtaBtn', 'messageMeBtn'].forEach(id => on($('#' + id), 'click', () => openContact()));
 
 on($('#contactForm'), 'submit', e => {
   e.preventDefault();
