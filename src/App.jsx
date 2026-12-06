@@ -26,7 +26,7 @@ export default function App() {
         <CircuitDivider onShowreel={() => setShowreel(true)} />
         <AboutCard />
         <ServicesGrid onSelectService={() => setInquiry(true)} />
-        <FannedCarousel onProjectClick={p => setCaseStudy(p)} />
+        <FannedCarousel onOpenProject={p => setCaseStudy(p)} />
         <SoftwareCtaDock onInquiry={() => setInquiry(true)} />
         <QuoteFooter />
       </main>
