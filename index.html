@@ -3,280 +3,495 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="SPIKEY® — Creative Design Studio from Chennai, India. Graphic Design • Video Editing • 2D Animation • Branding • Visual Storytelling">
   <title>SPIKEY® — Creative Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- Navigation Header -->
-  <header class="nav-header">
-    <div class="nav-container">
-      <div class="nav-logo">SPIKEY®</div>
-      <nav class="nav-menu">
-        <a href="#home" class="nav-link active">Home</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#studio" class="nav-link">Studio ⚡</a>
-      </nav>
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <span class="nav-logo">SPIKEY®</span>
+    <div class="nav-links">
+      <a href="#hero" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#studio" class="nav-link">Studio ↗</a>
     </div>
-  </header>
+  </div>
+</nav>
 
-  <!-- Main Container -->
-  <main class="main-container">
+<!-- ══════════════════════════════════════
+     HERO SECTION
+══════════════════════════════════════ -->
+<section id="hero" class="hero-section">
 
-    <!-- Hero Console Section -->
-    <section id="home" class="hero-console">
-      <div class="console-frame">
-        
-        <!-- Top decorative elements -->
-        <div class="console-top">
-          <div class="console-deco console-deco-left">
-            <div class="ring-deco"></div>
-            <div class="star-deco">✦</div>
-          </div>
-          
-          <!-- Loading bar -->
-          <div class="loading-section">
-            <div class="loading-bar">
-              <div class="loading-fill"></div>
-            </div>
-            <div class="loading-text">LOADING...</div>
-          </div>
+  <!-- Yellow side bars -->
+  <div class="side-bar side-bar--left"></div>
+  <div class="side-bar side-bar--right"></div>
 
-          <!-- Monster character -->
-          <div class="monster-char">
-            <div class="monster-placeholder">
-              <div class="monster-body"></div>
-              <div class="monster-eyes">
-                <div class="eye"></div>
-                <div class="eye"></div>
-              </div>
-              <div class="monster-mouth"></div>
-            </div>
-          </div>
+  <!-- Hero console frame -->
+  <div class="hero-frame">
 
-          <!-- Studio location -->
-          <div class="studio-info">
-            <div class="studio-label">Creative<br>Design Studio</div>
-            <div class="studio-location">📍 Chennai, India.</div>
-          </div>
+    <!-- TOP ROW: tag + loading + monster + studio info + pixel ghost -->
+    <div class="hero-top-row">
 
-          <!-- Pixel mascot -->
-          <div class="pixel-mascot">
-            <div class="pixel-char"></div>
-          </div>
-
-          <div class="console-deco console-deco-right"></div>
-        </div>
-
-        <!-- Main title -->
-        <div class="hero-title-section">
-          <h1 class="hero-title">
-            <span class="title-line-1">SPIKEY</span>
-            <span class="title-registered">®</span>
-          </h1>
-          <p class="hero-subtitle">CREATIVE PORTFOLIO</p>
-          <p class="hero-tagline">Graphic Design • Video Editing • 2D Animation • Branding • Visual Storytelling</p>
-        </div>
-
-        <!-- Action buttons row -->
-        <div class="action-buttons">
-          <button class="action-btn">Design</button>
-          <button class="action-btn">Edit</button>
-          <button class="action-btn">Create</button>
-          <button class="action-btn">Brand</button>
-        </div>
-
-        <!-- Bottom control buttons -->
-        <div class="console-controls">
-          <button class="control-btn control-heart">♥</button>
-          <div class="control-center">
-            <div class="center-line"></div>
-            <button class="control-play">▶</button>
-            <div class="center-line"></div>
-          </div>
-          <button class="control-btn control-share">➔</button>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- About Me Section -->
-    <section id="about" class="about-section">
-      <div class="section-card">
-        <div class="section-header">
-          <span class="section-diamond">◆</span>
-          <span class="section-label">ABOUT ME</span>
-        </div>
-        
-        <div class="about-content">
-          <div class="about-left">
-            <div class="pixel-avatar">
-              <!-- Pixel art character placeholder -->
-              <div class="pixel-grid">
-                <div class="pixel-face"></div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="about-right">
-            <h2 class="about-name">SPIKEY SIVA</h2>
-            <div class="about-badge">
-              <span>Creative Designer</span>
-              <span>& Visual Creator</span>
-            </div>
-            <p class="about-bio">
-              A Graphic Designer and Visual Creator from Chennai, India.
-              I design visuals, edit videos and build digital experiences
-              that tell a story.
-            </p>
-          </div>
+      <!-- Left tag -->
+      <div class="hero-tag">
+        <div class="tag-ring"></div>
+        <div class="tag-body">
+          <div class="tag-star">✦</div>
         </div>
       </div>
-    </section>
 
-    <!-- Services Section -->
-    <section id="services" class="services-section">
-      <div class="section-card">
-        <div class="section-header">
-          <span class="section-diamond">◆</span>
-          <span class="section-label">MY SERVICES</span>
-          <span class="section-diamond">◆</span>
+      <!-- Loading bar -->
+      <div class="hero-loading">
+        <div class="loading-bar-wrap">
+          <div class="loading-bar-fill"></div>
         </div>
-        
-        <div class="services-grid">
-          <div class="service-card">
-            <div class="service-icon">✏️</div>
-            <div class="service-name">Logo<br>Design</div>
-          </div>
-          
-          <div class="service-card">
-            <div class="service-icon">📚</div>
-            <div class="service-name">Branding</div>
-          </div>
-          
-          <div class="service-card">
-            <div class="service-icon">▶</div>
-            <div class="service-name">Video<br>Editing</div>
-          </div>
-          
-          <div class="service-card">
-            <div class="service-icon">🎬</div>
-            <div class="service-name">2D<br>Animation</div>
-          </div>
-          
-          <div class="service-card">
-            <div class="service-icon">📦</div>
-            <div class="service-name">Packaging</div>
-          </div>
-          
-          <div class="service-card">
-            <div class="service-icon">⊞</div>
-            <div class="service-name">Social<br>Media</div>
-          </div>
+        <span class="loading-label">LOADING...</span>
+      </div>
+
+      <!-- Monster character -->
+      <div class="hero-monster">
+        <div class="monster-circle">
+          <img src="assets/images/spikey-portrait-cutout.png" 
+               alt="Spikey Monster" 
+               class="monster-img"
+               onerror="this.style.display='none'">
+          <!-- Fallback SVG monster -->
+          <svg class="monster-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <!-- Horns -->
+            <path d="M38 30 Q32 10 28 5 Q35 15 42 28Z" fill="#7c3aed"/>
+            <path d="M82 30 Q88 10 92 5 Q85 15 78 28Z" fill="#7c3aed"/>
+            <!-- Body -->
+            <ellipse cx="60" cy="72" rx="38" ry="34" fill="#8b5cf6"/>
+            <!-- Head -->
+            <circle cx="60" cy="52" r="34" fill="#8b5cf6"/>
+            <!-- Fur texture -->
+            <ellipse cx="60" cy="52" rx="34" ry="34" fill="#9d6ef8"/>
+            <!-- Eyes -->
+            <circle cx="46" cy="46" r="12" fill="white"/>
+            <circle cx="74" cy="46" r="12" fill="white"/>
+            <circle cx="48" cy="47" r="7" fill="#1a0a3a"/>
+            <circle cx="76" cy="47" r="7" fill="#1a0a3a"/>
+            <circle cx="50" cy="45" r="2.5" fill="white"/>
+            <circle cx="78" cy="45" r="2.5" fill="white"/>
+            <!-- Mouth -->
+            <path d="M44 66 Q60 78 76 66" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+            <path d="M44 66 Q60 80 76 66 Q68 74 60 74 Q52 74 44 66Z" fill="white"/>
+            <!-- Teeth -->
+            <rect x="52" y="66" width="8" height="6" rx="2" fill="white"/>
+            <rect x="62" y="66" width="8" height="6" rx="2" fill="white"/>
+            <!-- Arms -->
+            <ellipse cx="22" cy="78" rx="12" ry="20" fill="#8b5cf6" transform="rotate(-25 22 78)"/>
+            <ellipse cx="98" cy="78" rx="12" ry="20" fill="#8b5cf6" transform="rotate(25 98 78)"/>
+            <!-- Sparkle lines -->
+            <line x1="20" y1="30" x2="14" y2="22" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="22" y1="34" x2="12" y2="34" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="20" y1="38" x2="14" y2="45" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
         </div>
       </div>
-    </section>
 
-    <!-- Featured Projects Section -->
-    <section id="projects" class="projects-section">
-      <div class="section-card">
-        <div class="projects-header">
-          <div class="folder-icon">📁</div>
-          <span class="projects-label">FEATURED PROJECTS</span>
-          <button class="view-all-btn">View All ➔</button>
-        </div>
-        
-        <div class="projects-carousel">
-          <div class="projects-grid">
-            <div class="project-card">
-              <div class="project-image project-brand"></div>
-              <div class="project-label">BRAND<br>IDENTITY</div>
-            </div>
-            
-            <div class="project-card">
-              <div class="project-image project-poster"></div>
-              <div class="project-label">POSTER<br>DESIGN</div>
-            </div>
-            
-            <div class="project-card featured">
-              <div class="play-badge">▶</div>
-              <div class="project-image project-video"></div>
-              <div class="project-label">VIDEO<br>EDITING</div>
-            </div>
-            
-            <div class="project-card">
-              <div class="project-image project-package"></div>
-              <div class="project-label">PACKAGING<br>DESIGN</div>
-            </div>
-            
-            <div class="project-card">
-              <div class="project-image project-social"></div>
-              <div class="project-label">SOCIAL<br>MEDIA</div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Carousel dots -->
-        <div class="carousel-dots">
-          <span class="dot active"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
+      <!-- Studio info -->
+      <div class="hero-studio-info">
+        <p class="studio-text">Creat've<br>Design Studio<br>from Chennai, India.</p>
+      </div>
+
+      <!-- Pixel ghost character -->
+      <div class="hero-pixel-ghost">
+        <svg viewBox="0 0 48 56" width="48" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ghost body pixelated -->
+          <rect x="12" y="4" width="24" height="4" fill="#e2d9f3"/>
+          <rect x="8" y="8" width="32" height="4" fill="#e2d9f3"/>
+          <rect x="4" y="12" width="40" height="4" fill="#e2d9f3"/>
+          <rect x="4" y="16" width="40" height="4" fill="#e2d9f3"/>
+          <rect x="4" y="20" width="40" height="4" fill="#e2d9f3"/>
+          <rect x="4" y="24" width="40" height="4" fill="#e2d9f3"/>
+          <!-- Eyes -->
+          <rect x="12" y="16" width="8" height="8" fill="#5b21b6"/>
+          <rect x="28" y="16" width="8" height="8" fill="#5b21b6"/>
+          <!-- Bottom wavy -->
+          <rect x="4" y="28" width="8" height="8" fill="#e2d9f3"/>
+          <rect x="20" y="28" width="8" height="8" fill="#e2d9f3"/>
+          <rect x="36" y="28" width="8" height="8" fill="#e2d9f3"/>
+          <rect x="4" y="32" width="8" height="8" fill="#e2d9f3"/>
+          <rect x="20" y="32" width="8" height="8" fill="#e2d9f3"/>
+          <rect x="36" y="32" width="8" height="8" fill="#e2d9f3"/>
+          <!-- Hat -->
+          <rect x="16" y="0" width="16" height="4" fill="#7c3aed"/>
+          <rect x="12" y="4" width="4" height="4" fill="#c4b5fd"/>
+          <!-- Hat base -->
+          <rect x="8" y="4" width="32" height="2" fill="#7c3aed"/>
+        </svg>
+      </div>
+
+    </div><!-- /hero-top-row -->
+
+    <!-- TITLE SECTION -->
+    <div class="hero-title-wrap">
+      <!-- Dot decoration left -->
+      <span class="title-dot title-dot--left">•</span>
+      <div class="hero-title-block">
+        <h1 class="hero-title">SPIKEY<sup>®</sup></h1>
+        <p class="hero-subtitle">CREATIVE PORTFOLIO <span class="subtitle-arrow">↗</span></p>
+        <p class="hero-tagline">Graphic Design • Video Editing • 2D Animation • Branding • Visual Storytelling</p>
+      </div>
+      <!-- Dot decoration right -->
+      <span class="title-dot title-dot--right">•</span>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="hero-action-btns">
+      <button class="action-btn">Design</button>
+      <span class="action-sep">|</span>
+      <button class="action-btn">Edit</button>
+      <span class="action-sep">|</span>
+      <button class="action-btn">Create</button>
+      <span class="action-sep">|</span>
+      <button class="action-btn">Brand</button>
+    </div>
+
+    <!-- BOTTOM CONTROLS -->
+    <div class="hero-bottom-controls">
+      <!-- White knob left -->
+      <div class="knob knob--left"></div>
+
+      <!-- Heart button -->
+      <button class="ctrl-btn ctrl-heart">♥</button>
+
+      <!-- Center: clapperboard + play -->
+      <div class="ctrl-center">
+        <div class="clapper-icon">
+          <svg viewBox="0 0 60 48" width="52" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="14" width="56" height="32" rx="4" fill="#1a1a0e" stroke="#d4e835" stroke-width="2"/>
+            <rect x="2" y="6" width="56" height="12" rx="2" fill="#2a2a1a" stroke="#d4e835" stroke-width="2"/>
+            <!-- Clapper stripes -->
+            <rect x="8" y="6" width="6" height="12" fill="#d4e835" opacity="0.7"/>
+            <rect x="20" y="6" width="6" height="12" fill="#d4e835" opacity="0.7"/>
+            <rect x="32" y="6" width="6" height="12" fill="#d4e835" opacity="0.7"/>
+            <rect x="44" y="6" width="6" height="12" fill="#d4e835" opacity="0.7"/>
+            <!-- Play button inside -->
+            <circle cx="30" cy="30" r="10" fill="#d4e835"/>
+            <polygon points="27,25 27,35 37,30" fill="#1a1a0e"/>
+          </svg>
         </div>
       </div>
-    </section>
 
-    <!-- Software Section -->
-    <section class="software-section">
-      <div class="section-card">
-        <div class="software-header">
-          <div class="software-badge">💻 SOFTWARE</div>
+      <!-- Share button -->
+      <button class="ctrl-btn ctrl-share">➜</button>
+
+      <!-- White knob right -->
+      <div class="knob knob--right"></div>
+    </div>
+
+  </div><!-- /hero-frame -->
+
+</section><!-- /hero -->
+
+<!-- ══════════════════════════════════════
+     ABOUT ME SECTION
+══════════════════════════════════════ -->
+<section id="about" class="about-section">
+  <div class="section-pill-label">
+    <span class="pill-diamond">◆</span> ABOUT ME <span class="pill-diamond">◆</span>
+  </div>
+
+  <div class="about-card">
+    <!-- Pixel avatar -->
+    <div class="about-avatar">
+      <svg viewBox="0 0 80 80" width="80" xmlns="http://www.w3.org/2000/svg">
+        <!-- Face base -->
+        <rect x="8" y="8" width="64" height="64" rx="12" fill="#3a2a1a"/>
+        <!-- Skin -->
+        <rect x="20" y="16" width="40" height="36" rx="4" fill="#c8824a"/>
+        <!-- Hair -->
+        <rect x="16" y="12" width="48" height="16" rx="4" fill="#1a1008"/>
+        <rect x="16" y="20" width="8" height="16" fill="#1a1008"/>
+        <!-- Eyes - glasses -->
+        <rect x="22" y="28" width="14" height="10" rx="3" fill="white" stroke="#1a1008" stroke-width="2"/>
+        <rect x="44" y="28" width="14" height="10" rx="3" fill="white" stroke="#1a1008" stroke-width="2"/>
+        <rect x="36" y="31" width="8" height="2" fill="#1a1008"/>
+        <!-- Pupils -->
+        <rect x="27" y="31" width="5" height="5" rx="1" fill="#1a1008"/>
+        <rect x="49" y="31" width="5" height="5" rx="1" fill="#1a1008"/>
+        <!-- Nose -->
+        <rect x="36" y="40" width="8" height="4" rx="2" fill="#b06030"/>
+        <!-- Mouth / smile -->
+        <rect x="28" y="46" width="24" height="4" rx="2" fill="#1a1008"/>
+        <!-- Beard stubble -->
+        <rect x="22" y="48" width="36" height="4" rx="2" fill="#2a1a0a" opacity="0.5"/>
+        <!-- Shirt / body -->
+        <rect x="8" y="54" width="64" height="18" rx="6" fill="#2a3a2a"/>
+        <!-- Collar -->
+        <rect x="28" y="54" width="24" height="8" rx="2" fill="#1a2a1a"/>
+      </svg>
+    </div>
+
+    <!-- Name + bio -->
+    <div class="about-info">
+      <h2 class="about-name">SPIKEY SIVA</h2>
+      <div class="about-role-badge">
+        <span>Creative Designer</span>
+        <span>& Visual Creator</span>
+      </div>
+      <p class="about-bio">A Graphic Designer and Visual Creator from Chennai, India. I design visuals, edit videos and build digital experiences that tell a story.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SERVICES SECTION
+══════════════════════════════════════ -->
+<section id="services" class="services-section">
+  <div class="section-pill-label">
+    <span class="pill-diamond">◆</span> MY SERVICES <span class="pill-diamond">◆</span>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 36 36" width="32"><path d="M18 4L28 14L18 32L8 14Z" fill="none" stroke="#3a3d1a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="18" cy="13" r="3" fill="#3a3d1a"/></svg>
+      </div>
+      <span class="service-name">Logo<br>Design</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 36 36" width="32"><rect x="4" y="8" width="12" height="12" rx="2" fill="none" stroke="#3a3d1a" stroke-width="2.5"/><rect x="20" y="8" width="12" height="12" rx="2" fill="none" stroke="#3a3d1a" stroke-width="2.5"/><rect x="4" y="22" width="12" height="12" rx="2" fill="none" stroke="#3a3d1a" stroke-width="2.5"/><rect x="20" y="22" width="12" height="12" rx="2" fill="none" stroke="#3a3d1a" stroke-width="2.5"/></svg>
+      </div>
+      <span class="service-name">Branding</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 36 36" width="32"><rect x="2" y="6" width="22" height="24" rx="3" fill="none" stroke="#3a3d1a" stroke-width="2.5"/><path d="M24 13L34 9V27L24 23Z" fill="none" stroke="#3a3d1a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="11" cy="17" r="4" fill="none" stroke="#3a3d1a" stroke-width="2"/></svg>
+      </div>
+      <span class="service-name">Video<br>Editing</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 36 36" width="32"><circle cx="18" cy="18" r="12" fill="none" stroke="#3a3d1a" stroke-width="2.5"/><path d="M12 10 Q18 6 24 10 Q28 18 24 26 Q18 30 12 26 Q8 18 12 10Z" fill="none" stroke="#3a3d1a" stroke-width="1.5"/><circle cx="18" cy="18" r="3" fill="#3a3d1a"/></svg>
+      </div>
+      <span class="service-name">2D<br>Animation</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 36 36" width="32"><path d="M18 4L32 11V25L18 32L4 25V11Z" fill="none" stroke="#3a3d1a" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 11L18 18L32 11M18 18V32" fill="none" stroke="#3a3d1a" stroke-width="1.5"/></svg>
+      </div>
+      <span class="service-name">Packaging</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 36 36" width="32"><rect x="4" y="4" width="12" height="12" rx="2" fill="none" stroke="#3a3d1a" stroke-width="2.5"/><rect x="20" y="4" width="12" height="12" rx="2" fill="none" stroke="#3a3d1a" stroke-width="2.5"/><rect x="4" y="20" width="12" height="12" rx="2" fill="none" stroke="#3a3d1a" stroke-width="2.5"/><rect x="20" y="20" width="12" height="12" rx="2" fill="none" stroke="#3a3d1a" stroke-width="2.5"/></svg>
+      </div>
+      <span class="service-name">Social<br>Media</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FEATURED PROJECTS SECTION
+══════════════════════════════════════ -->
+<section id="projects" class="projects-section">
+
+  <div class="projects-header">
+    <div class="projects-label-row">
+      <svg viewBox="0 0 20 16" width="18"><rect x="1" y="4" width="18" height="11" rx="2" fill="none" stroke="#3a3d1a" stroke-width="2"/><path d="M1 7H19M1 4L5 1H15L19 4" fill="none" stroke="#3a3d1a" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span class="projects-label-text">FEATURED PROJECTS</span>
+    </div>
+    <a href="#" class="view-all-link">View All ↗</a>
+  </div>
+
+  <div class="projects-track-wrap">
+    <button class="proj-arrow proj-arrow--prev">‹</button>
+
+    <div class="projects-track" id="projTrack">
+
+      <!-- Card 1 -->
+      <div class="proj-card">
+        <div class="proj-img" style="background:linear-gradient(135deg,#8b2252 0%,#3d0f26 100%)">
+          <!-- Marble statue placeholder -->
+          <svg viewBox="0 0 140 110" width="100%" height="100%">
+            <rect width="140" height="110" fill="url(#g1)"/>
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8b2252"/><stop offset="100%" stop-color="#2d0a1a"/></linearGradient></defs>
+            <ellipse cx="70" cy="45" rx="20" ry="25" fill="#c8a882" opacity="0.6"/>
+            <rect x="55" y="68" width="30" height="30" fill="#b09070" opacity="0.5"/>
+            <text x="70" y="100" text-anchor="middle" fill="rgba(255,200,180,0.5)" font-size="8" font-family="serif">IDENTITY</text>
+          </svg>
         </div>
-        
-        <div class="software-grid">
-          <div class="software-icon">Ps</div>
-          <div class="software-icon">Ai</div>
-          <div class="software-icon">Ae</div>
-          <div class="software-icon">Pr</div>
-          <div class="software-icon">Da</div>
-          <div class="software-icon">Bl</div>
-          <div class="software-icon">Fi</div>
+        <div class="proj-label">BRAND<br>IDENTITY</div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="proj-card">
+        <div class="proj-img" style="background:linear-gradient(135deg,#1a1a2e 0%,#0d0d1a 100%)">
+          <svg viewBox="0 0 140 110" width="100%" height="100%">
+            <rect width="140" height="110" fill="#0d0d1a"/>
+            <ellipse cx="70" cy="55" rx="40" ry="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+            <path d="M20 55 Q70 20 120 55 Q70 90 20 55Z" fill="none" stroke="rgba(180,180,255,0.3)" stroke-width="1.5"/>
+            <text x="70" y="100" text-anchor="middle" fill="rgba(180,180,255,0.5)" font-size="8">POSTER</text>
+          </svg>
+        </div>
+        <div class="proj-label">POSTER<br>DESIGN</div>
+      </div>
+
+      <!-- Card 3 — FEATURED (center, bigger) -->
+      <div class="proj-card proj-card--featured">
+        <div class="proj-play-badge">▶</div>
+        <div class="proj-img" style="background:linear-gradient(135deg,#4c1d95 0%,#1e1b4b 100%)">
+          <svg viewBox="0 0 140 140" width="100%" height="100%">
+            <rect width="140" height="140" fill="url(#gv)"/>
+            <defs><linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient></defs>
+            <!-- Astronaut helmet -->
+            <circle cx="70" cy="60" r="30" fill="#2d2060" stroke="#8b5cf6" stroke-width="2"/>
+            <circle cx="70" cy="60" r="22" fill="#1a1040"/>
+            <ellipse cx="70" cy="60" rx="14" ry="16" fill="#6d28d9" opacity="0.6"/>
+            <circle cx="70" cy="60" r="8" fill="#c4b5fd" opacity="0.4"/>
+            <!-- Stars -->
+            <circle cx="30" cy="20" r="2" fill="white" opacity="0.8"/>
+            <circle cx="110" cy="30" r="1.5" fill="white" opacity="0.6"/>
+            <circle cx="20" cy="80" r="1" fill="white" opacity="0.7"/>
+            <circle cx="120" cy="90" r="2" fill="white" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="proj-label">VIDEO<br>EDITING</div>
+        <!-- Dots row (reference shows dots on featured card) -->
+        <div class="proj-dots-row">
+          <span class="pdot pdot--active"></span>
+          <span class="pdot"></span>
+          <span class="pdot"></span>
+          <span class="pdot"></span>
         </div>
       </div>
-    </section>
 
-    <!-- CTA Section -->
-    <section class="cta-section">
-      <div class="section-card cta-card">
-        <h2 class="cta-title">Let's Create<br>Something <em>Amazing!</em></h2>
-        <button class="cta-button">→</button>
-        
-        <!-- Green mascot -->
-        <div class="green-mascot">
-          <div class="mascot-char">👾</div>
+      <!-- Card 4 -->
+      <div class="proj-card">
+        <div class="proj-img" style="background:linear-gradient(135deg,#e8d8f0 0%,#c8b0dc 100%)">
+          <svg viewBox="0 0 140 110" width="100%" height="100%">
+            <rect width="140" height="110" fill="url(#gp)"/>
+            <defs><linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d8b8e8"/><stop offset="100%" stop-color="#b890cc"/></linearGradient></defs>
+            <!-- Crystal box -->
+            <path d="M50 40 L70 30 L90 40 L90 70 L70 80 L50 70Z" fill="rgba(180,100,220,0.4)" stroke="rgba(220,180,255,0.8)" stroke-width="2"/>
+            <path d="M50 40 L50 70 L70 80 L70 50Z" fill="rgba(140,80,180,0.5)"/>
+            <path d="M70 30 L70 50 L90 40Z" fill="rgba(220,180,255,0.4)"/>
+          </svg>
         </div>
+        <div class="proj-label">PACKAGING<br>DESIGN</div>
       </div>
-    </section>
 
-    <!-- Quote Section -->
-    <section class="quote-section">
-      <div class="section-card quote-card">
-        <div class="quote-mark">"</div>
-        <p class="quote-text">
-          "Every design has a story, even if not all of it can be read."
-        </p>
-        <div class="quote-author">— SPIKEY®</div>
+      <!-- Card 5 -->
+      <div class="proj-card">
+        <div class="proj-img" style="background:linear-gradient(135deg,#2d3a1a 0%,#1a2210 100%)">
+          <svg viewBox="0 0 140 110" width="100%" height="100%">
+            <rect width="140" height="110" fill="#1a2210"/>
+            <!-- Yellow text book stacks -->
+            <rect x="20" y="50" width="100" height="14" rx="3" fill="#d4e835" opacity="0.9"/>
+            <rect x="20" y="66" width="80" height="10" rx="3" fill="#c8d430" opacity="0.7"/>
+            <rect x="20" y="78" width="60" height="10" rx="3" fill="#b8c425" opacity="0.5"/>
+            <text x="70" y="45" text-anchor="middle" fill="#d4e835" font-size="11" font-weight="bold" font-family="sans-serif">SOCIAL</text>
+          </svg>
+        </div>
+        <div class="proj-label">SOCIAL<br>MEDIA</div>
       </div>
-    </section>
 
-  </main>
+    </div><!-- /projects-track -->
 
-  <script src="js/script.js"></script>
+    <button class="proj-arrow proj-arrow--next">›</button>
+  </div>
+
+  <!-- Dots -->
+  <div class="track-dots">
+    <span class="tdot tdot--active"></span>
+    <span class="tdot"></span>
+    <span class="tdot"></span>
+    <span class="tdot"></span>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════
+     SOFTWARE SECTION
+══════════════════════════════════════ -->
+<section class="software-section">
+  <div class="software-card">
+    <div class="software-label-row">
+      <div class="software-badge">
+        <svg viewBox="0 0 20 16" width="16"><rect x="1" y="2" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="12" width="12" height="2" fill="currentColor"/><rect x="7" y="14" width="6" height="2" fill="currentColor"/></svg>
+        SOFTWARE
+      </div>
+    </div>
+    <div class="software-icons">
+      <div class="sw-icon sw-ps">Ps</div>
+      <div class="sw-icon sw-ai">Ai</div>
+      <div class="sw-icon sw-ae">Ae</div>
+      <div class="sw-icon sw-pr">Pr</div>
+      <div class="sw-icon sw-da">Da</div>
+      <div class="sw-icon sw-bl">Bl</div>
+      <div class="sw-icon sw-fi">Fi</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CTA SECTION
+══════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="cta-card">
+    <div class="cta-text-block">
+      <h2 class="cta-heading">Let's Create<br>Something <em>Amazing!</em></h2>
+      <button class="cta-arrow-btn">→</button>
+    </div>
+    <!-- Green monster CTA mascot -->
+    <div class="cta-mascot">
+      <svg viewBox="0 0 100 110" width="90" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body -->
+        <ellipse cx="50" cy="80" rx="30" ry="28" fill="#4ade80"/>
+        <!-- Head -->
+        <circle cx="50" cy="52" r="28" fill="#4ade80"/>
+        <!-- Big eye (Mike Wazowski style) -->
+        <circle cx="50" cy="50" r="18" fill="white"/>
+        <circle cx="50" cy="50" r="12" fill="#16a34a"/>
+        <circle cx="50" cy="50" r="7" fill="#052e16"/>
+        <circle cx="46" cy="46" r="2.5" fill="white"/>
+        <!-- Smile -->
+        <path d="M34 66 Q50 78 66 66" fill="white" stroke="white" stroke-width="1"/>
+        <path d="M36 66 Q50 76 64 66" fill="none" stroke="#052e16" stroke-width="2"/>
+        <!-- Horns -->
+        <path d="M36 28 Q30 14 26 10 Q32 18 38 26Z" fill="#22c55e"/>
+        <path d="M64 28 Q70 14 74 10 Q68 18 62 26Z" fill="#22c55e"/>
+        <!-- Arms -->
+        <path d="M22 70 Q12 60 16 50 Q20 60 24 68Z" fill="#4ade80"/>
+        <path d="M78 70 Q88 60 84 50 Q80 60 76 68Z" fill="#4ade80"/>
+        <!-- Fingers right hand wave -->
+        <circle cx="88" cy="52" r="4" fill="#4ade80"/>
+        <circle cx="92" cy="46" r="3.5" fill="#4ade80"/>
+        <circle cx="94" cy="40" r="3" fill="#4ade80"/>
+        <!-- Legs -->
+        <ellipse cx="40" cy="106" rx="8" ry="6" fill="#166534"/>
+        <ellipse cx="60" cy="106" rx="8" ry="6" fill="#166534"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     QUOTE SECTION
+══════════════════════════════════════ -->
+<footer class="quote-section">
+  <div class="quote-card">
+    <span class="quote-open">"</span>
+    <p class="quote-text">"Every design has a story, even if not all of it can be read."</p>
+    <span class="quote-dash">——————</span>
+    <span class="quote-author">SPIKEY®</span>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
 </body>
 </html>
