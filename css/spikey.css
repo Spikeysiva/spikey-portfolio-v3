@@ -3209,3 +3209,53 @@ body::after{
 @media(prefers-reduced-motion:reduce){
   .nav-tab,.nav-cta,.lab-panel,.lab-ph>svg,.lab-nav,.tool-item,.site-footer__nav a{transition:none!important}
 }
+
+
+/* ── VISUAL PASS 06: keep concept tags separate from cover artwork ── */
+/* The image ::after layer is reserved for each cover's graphic composition. */
+.proj-card__img::after,
+.proj-page-card__img::after{
+  font-size:0!important;
+  color:transparent!important;
+  text-shadow:none!important;
+}
+.proj-card__cat,
+.proj-page-card__cat{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+}
+.proj-card__cat::after,
+.proj-page-card__cat::after{
+  content:"CONCEPT";
+  display:inline-block;
+  padding-left:6px;
+  border-left:1px solid currentColor;
+  font:700 .45rem 'DM Mono',monospace;
+  letter-spacing:.08em;
+  opacity:.78;
+}
+/* Keep interior-page controls and cards calm and readable at narrow widths. */
+@media(max-width:640px){
+  .int-canvas .page-header{margin-bottom:24px}
+  .filter-bar{
+    display:flex;
+    flex-wrap:nowrap;
+    gap:8px;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scrollbar-width:thin;
+    padding:10px 4px 13px;
+  }
+  .filter-btn{flex:0 0 auto;min-height:38px}
+  .contact-page-grid{gap:16px}
+  .contact-info-col,.contact-form-card{min-width:0}
+  .contact-channel__val{overflow-wrap:anywhere}
+  .about-hero-grid{gap:18px}
+}
+@media(max-width:380px){
+  .proj-page-card__cat,.proj-card__cat{font-size:.48rem}
+  .proj-page-card__cat::after,.proj-card__cat::after{font-size:.4rem;padding-left:4px}
+  .about-skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
