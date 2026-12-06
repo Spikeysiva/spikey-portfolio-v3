@@ -14,59 +14,88 @@ export default function SoftwareCtaDock({ onInquiry }) {
   return (
     <section
       id="contact"
-      className="mt-7 rounded-[28px]"
       style={{
-        background: 'rgba(78,82,28,.42)',
-        border: '1.5px solid #6D7226',
+        background: '#181B24',
+        border: '1.5px solid rgba(41,98,255,.2)',
+        borderRadius: 28,
         padding: '20px 22px 28px',
+        marginTop: 28,
+        boxShadow: '0 20px 50px rgba(0,0,0,.45)',
       }}
     >
-      {/* Software row */}
-      <div className="flex items-center justify-between gap-3 flex-wrap">
-        <div
-          className="inline-flex items-center gap-2 font-sans font-extrabold text-[0.8rem] tracking-wide rounded-full px-4 py-2"
-          style={{ background: '#EAB816', color: '#111209', boxShadow: '0 4px 14px rgba(234,184,22,.3)' }}
-        >
-          🖥️ SOFTWARE
+      {/* Software row — single no-wrap line on desktop */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        {/* Label pill */}
+        <div style={{
+          display: 'inline-flex', alignItems: 'center', gap: 8,
+          background: 'linear-gradient(90deg,#FF6B1A 0%,#FF8533 100%)',
+          color: '#101218', padding: '8px 18px', borderRadius: 999,
+          fontFamily: "'Space Grotesk',sans-serif",
+          fontSize: '.8rem', fontWeight: 800, letterSpacing: '.06em',
+          boxShadow: '0 4px 14px rgba(255,107,26,.3)', flexShrink: 0,
+        }}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101218" strokeWidth="2.5" strokeLinecap="round">
+            <rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 20h18M9 24h6M12 17v3"/>
+          </svg>
+          SOFTWARE
         </div>
-        <div className="flex items-center gap-2.5 flex-wrap">
-          {APPS.map(a => (
+
+        {/* 7 app icons — no-wrap single row */}
+        <div style={{
+          display: 'flex', alignItems: 'center', gap: 10,
+          flexWrap: 'nowrap', overflowX: 'auto',
+          scrollbarWidth: 'none', msOverflowStyle: 'none',
+        }}>
+          {APPS.map(app => (
             <div
-              key={a.key}
-              title={a.title}
-              className="app-icon font-sans font-extrabold"
-              style={{ background: a.bg, color: a.color, border: `1.5px solid ${a.border}` }}
-            >
-              {a.label}
-            </div>
+              key={app.key}
+              title={app.title}
+              style={{
+                width: 48, height: 48, borderRadius: 13, flexShrink: 0,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                fontFamily: "'Space Grotesk',sans-serif",
+                fontWeight: 800, fontSize: '1rem',
+                background: app.bg, color: app.color,
+                border: `1.5px solid ${app.border}`,
+                boxShadow: '0 6px 14px rgba(0,0,0,.35)',
+                transition: 'transform .15s', cursor: 'default', userSelect: 'none',
+              }}
+              onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px) rotate(-3deg)'; }}
+              onMouseLeave={e => { e.currentTarget.style.transform = ''; }}
+            >{app.label}</div>
           ))}
         </div>
       </div>
 
       {/* CTA + Cyclops row */}
-      <div className="flex items-center justify-between gap-4 mt-5">
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 20, gap: 16 }}>
         <button
           onClick={onInquiry}
-          className="flex-1 flex items-center justify-between rounded-[22px] transition-transform hover:-translate-y-0.5 font-sans"
           style={{
-            maxWidth: 540,
-            background: 'linear-gradient(90deg,#D5E713 0%,#E5F820 100%)',
-            color: '#111209', border: 'none',
+            flex: 1, maxWidth: 540,
+            background: 'linear-gradient(90deg,#FF6B1A 0%,#FF8533 100%)',
+            color: '#101218', border: 'none', borderRadius: 22,
             padding: '18px 26px',
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             cursor: 'pointer', textAlign: 'left',
-            boxShadow: '0 10px 28px rgba(214,232,20,.25)',
+            fontFamily: "'Space Grotesk',sans-serif",
+            boxShadow: '0 10px 28px rgba(255,107,26,.3)',
+            transition: 'transform .2s',
           }}
+          onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; }}
+          onMouseLeave={e => { e.currentTarget.style.transform = ''; }}
         >
-          <span className="font-extrabold leading-tight" style={{ fontSize: 'clamp(1.1rem,2.5vw,1.4rem)' }}>
+          <span style={{ fontWeight: 800, lineHeight: 1.15, fontSize: 'clamp(1.1rem,2.5vw,1.4rem)', color: '#101218' }}>
             Let's Create<br />Something <em>Amazing!</em>
           </span>
-          <span
-            className="flex items-center justify-center rounded-full font-bold text-xl shrink-0"
-            style={{ width: 42, height: 42, background: '#111209', color: '#D6E814' }}
-          >→</span>
+          <span style={{
+            width: 42, height: 42, borderRadius: '50%',
+            background: '#101218', color: '#FF6B1A',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontSize: '1.2rem', fontWeight: 700, flexShrink: 0,
+          }}>→</span>
         </button>
 
-        {/* Waving cyclops mascot */}
         <div style={{ marginTop: -16, marginBottom: -28 }}>
           <CyclopsWaving width={135} height={120} />
         </div>

@@ -2,90 +2,91 @@ import PixelAvatar from './svgs/PixelAvatar';
 
 export default function AboutCard() {
   return (
-    <section id="about" className="relative mt-9">
+    <section id="about" style={{ position: 'relative', marginTop: 36 }}>
 
-      {/* Protruding tab */}
-      <div
-        className="absolute left-1/2 -translate-x-1/2 z-[3] flex items-center gap-1.5 font-sans font-extrabold text-[0.74rem] tracking-widest"
-        style={{
-          top: -18, background: '#EFE8C8', color: '#111209',
-          padding: '5px 22px',
-          borderTopLeftRadius: 14, borderTopRightRadius: 14,
-        }}
-      >
-        <span>♦</span> ABOUT ME <span style={{ color: '#EAB816' }}>♦</span>
+      {/* Protruding tab — cream on dark */}
+      <div style={{
+        position: 'absolute', top: -18, left: '50%', transform: 'translateX(-50%)',
+        background: '#F3ECDA', color: '#101218',
+        padding: '5px 22px',
+        borderTopLeftRadius: 14, borderTopRightRadius: 14,
+        fontFamily: "'Space Grotesk',sans-serif",
+        fontSize: '.74rem', fontWeight: 800, letterSpacing: '.08em',
+        display: 'flex', alignItems: 'center', gap: 6, zIndex: 3,
+        boxShadow: '0 -4px 12px rgba(0,0,0,.2)',
+      }}>
+        <span style={{ color: '#FF6B1A' }}>♦</span>
+        ABOUT ME
+        <span style={{ color: '#2962FF' }}>♦</span>
       </div>
 
-      {/* Card */}
+      {/* Card — #F3ECDA cream */}
       <div
-        className="about-3col relative rounded-[28px]"
+        className="about-3col"
         style={{
-          background: '#EFE8C8', color: '#111209',
+          background: '#F3ECDA', color: '#101218',
+          borderRadius: 28,
           padding: '28px 28px 28px 42px',
-          display: 'grid',
-          gridTemplateColumns: 'auto 1fr auto',
-          alignItems: 'center',
-          gap: 24,
-          boxShadow: '0 18px 40px rgba(0,0,0,.45)',
+          display: 'grid', gridTemplateColumns: 'auto 1fr auto',
+          alignItems: 'center', gap: 24,
+          boxShadow: '0 20px 50px rgba(0,0,0,.55)',
+          position: 'relative',
         }}
       >
-        {/* Gold left accent */}
-        <div
-          aria-hidden="true"
-          className="absolute rounded-[18px]"
-          style={{ left: -14, top: 12, bottom: 12, width: 28, background: '#EAB816', zIndex: -1 }}
-        />
+        {/* Orange left accent bar */}
+        <div aria-hidden="true" style={{
+          position: 'absolute', left: -14, top: 12, bottom: 12, width: 28,
+          background: 'linear-gradient(180deg,#FF6B1A 0%,#CC5514 100%)',
+          borderRadius: 18, zIndex: -1,
+        }} />
 
-        {/* Pixel avatar */}
-        <div
-          className="shrink-0 flex items-center justify-center overflow-hidden"
-          style={{
-            width: 118, height: 118, borderRadius: 22,
-            background: '#1B1D10',
-            border: '4px solid #D6E814',
-            boxShadow: '0 0 22px rgba(214,232,20,.55)',
-            imageRendering: 'pixelated',
-          }}
-        >
+        {/* Pixel avatar — blue aura */}
+        <div style={{
+          width: 118, height: 118, borderRadius: 22,
+          background: '#1A1D28',
+          border: '4px solid #2962FF',
+          boxShadow: '0 0 22px rgba(41,98,255,.4)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          overflow: 'hidden', imageRendering: 'pixelated', flexShrink: 0,
+        }}>
           <PixelAvatar size={104} />
         </div>
 
-        {/* Bio */}
+        {/* Bio text */}
         <div>
-          <h2
-            className="font-pixel"
-            style={{
-              fontSize: 'clamp(1.35rem,3vw,1.95rem)',
-              color: '#111209',
-              letterSpacing: '-0.02em',
-              borderBottom: '1px solid rgba(17,18,9,.2)',
-              paddingBottom: 6, marginBottom: 8,
-            }}
-          >
-            SPIKEY SIVA
-          </h2>
-          <p className="font-sans font-medium text-[0.82rem] leading-relaxed" style={{ color: '#262819', maxWidth: '52ch' }}>
+          <h2 style={{
+            fontFamily: "'Silkscreen',monospace",
+            fontSize: 'clamp(1.35rem,3vw,1.95rem)',
+            color: '#101218', letterSpacing: '-.02em',
+            borderBottom: '1px solid rgba(16,18,24,.15)',
+            paddingBottom: 6, marginBottom: 8,
+          }}>SPIKEY SIVA</h2>
+          <p style={{ fontSize: '.82rem', lineHeight: 1.6, color: 'rgba(16,18,24,.78)', fontWeight: 500, maxWidth: '52ch' }}>
             A Graphic Designer and Visual Creator from Chennai, India.
             I design visuals, edit videos and build digital experiences that tell a story.
           </p>
-          <p className="font-mono text-[0.62rem] tracking-[0.05em] mt-2.5" style={{ color: 'rgba(17,18,9,.5)' }}>
+          <p style={{
+            fontFamily: "'JetBrains Mono',monospace",
+            fontSize: '.62rem', color: 'rgba(16,18,24,.45)',
+            letterSpacing: '.05em', marginTop: 10,
+          }}>
             DESIGN_02.EXE — CHENNAI / REMOTE — EST. 2021
           </p>
         </div>
 
         {/* Role badge */}
-        <div
-          className="shrink-0 flex flex-col gap-1.5 font-sans font-bold text-[0.78rem] leading-snug rounded-[18px]"
-          style={{
-            border: '1px solid #8D8563',
-            padding: '12px 18px',
-            color: '#111209',
-            background: 'rgba(255,255,255,.28)',
-          }}
-        >
+        <div style={{
+          border: '1.5px solid rgba(41,98,255,.3)',
+          borderRadius: 18, padding: '12px 18px',
+          fontFamily: "'Space Grotesk',sans-serif",
+          fontSize: '.78rem', fontWeight: 700, lineHeight: 1.6,
+          color: '#101218',
+          background: 'rgba(255,255,255,.45)',
+          flexShrink: 0,
+        }}>
           {['Creative', 'Designer', '& Visual Creator'].map(r => (
-            <div key={r} className="flex items-center gap-1.5">
-              <span style={{ color: '#EAB816' }}>•</span> {r}
+            <div key={r} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+              <span style={{ color: '#FF6B1A' }}>•</span> {r}
             </div>
           ))}
         </div>

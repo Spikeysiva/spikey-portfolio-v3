@@ -9,13 +9,14 @@ const NAV = [
 ];
 
 export default function Navbar() {
-  const [active, setActive]   = useState('#home');
+  const [active,  setActive]  = useState('#home');
   const [menuOpen, setMenu]   = useState(false);
 
+  /* Active section via IntersectionObserver */
   useEffect(() => {
     const ids = ['home','about','projects','services','contact'];
     const obs = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) setActive('#'+e.target.id); }),
+      entries => entries.forEach(e => { if (e.isIntersecting) setActive('#' + e.target.id); }),
       { rootMargin: '-45% 0px -50% 0px' }
     );
     ids.forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el); });
@@ -31,65 +32,71 @@ export default function Navbar() {
 
   return (
     <header
-      className="w-full mx-auto"
       style={{
-        maxWidth: 960,
-        background: 'linear-gradient(180deg,#DFF216 0%,#C6D80E 100%)',
-        borderBottomLeftRadius: 44,
-        borderBottomRightRadius: 44,
+        width: '100%', maxWidth: 960, margin: '0 auto',
+        background: 'linear-gradient(180deg,#FF6B1A 0%,#CC5514 100%)',
+        borderBottomLeftRadius: 44, borderBottomRightRadius: 44,
         padding: '16px 24px 22px',
-        boxShadow: '0 10px 35px rgba(214,232,20,.18)',
-        position: 'relative',
-        zIndex: 100,
+        boxShadow: '0 10px 35px rgba(255,107,26,.22)',
+        position: 'relative', zIndex: 100,
       }}
     >
-      <nav
-        className="flex items-center justify-between gap-4 mx-auto"
-        style={{
-          background: '#111209',
-          borderRadius: 9999,
-          padding: '10px 20px',
-          maxWidth: 780,
-        }}
-      >
+      <nav style={{
+        background: '#101218', borderRadius: 9999,
+        padding: '10px 20px', display: 'flex',
+        alignItems: 'center', justifyContent: 'space-between',
+        gap: 16, maxWidth: 780, margin: '0 auto',
+        boxShadow: 'inset 0 1px 0 rgba(255,255,255,.06)',
+      }}>
         {/* Logo */}
         <a
           href="#home"
           onClick={e => go(e, '#home')}
-          className="font-sans font-extrabold text-xl tracking-wide text-white no-underline flex items-start shrink-0"
+          style={{
+            fontFamily: "'Space Grotesk',sans-serif", fontWeight: 800,
+            fontSize: '1.2rem', letterSpacing: '.04em', color: '#F3ECDA',
+            textDecoration: 'none', display: 'inline-flex', alignItems: 'flex-start',
+          }}
         >
-          SPIKEY<sup className="text-[0.52rem] ml-0.5 text-ink-muted">®</sup>
+          SPIKEY<sup style={{ fontSize: '.55rem', marginLeft: 2, color: 'rgba(255,107,26,.8)' }}>®</sup>
         </a>
 
         {/* Desktop links */}
-        <div className="nav-links-row flex items-center gap-1">
+        <div className="nav-links-row" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
           {NAV.map(l => (
             <a
               key={l.href}
               href={l.href}
               onClick={e => go(e, l.href)}
-              className="font-sans text-[0.83rem] no-underline rounded-full px-4 py-1.5 transition-all duration-200 whitespace-nowrap"
               style={{
+                fontFamily: "'Space Grotesk',sans-serif",
+                fontSize: '.83rem',
                 fontWeight: active === l.href ? 700 : 500,
-                color: active === l.href ? '#111209' : 'rgba(232,230,217,.85)',
-                background: active === l.href ? '#D6E814' : 'transparent',
+                color:      active === l.href ? '#101218' : 'rgba(243,236,218,.8)',
+                background: active === l.href ? '#FF6B1A' : 'transparent',
+                padding: '6px 15px', borderRadius: 9999,
+                textDecoration: 'none', transition: 'all .2s', whiteSpace: 'nowrap',
               }}
-            >
-              {l.label}
-            </a>
+            >{l.label}</a>
           ))}
         </div>
 
-        {/* Hamburger (hidden on desktop via CSS) */}
+        {/* Mobile hamburger */}
         <button
-          className="nav-ham hidden items-center justify-center rounded-[10px] shrink-0"
-          style={{ width: 38, height: 38, background: '#D6E814', border: 'none', cursor: 'pointer', flexDirection: 'column', gap: 5 }}
+          className="nav-ham"
           onClick={() => setMenu(o => !o)}
           aria-label="Toggle menu"
+          style={{
+            display: 'none', width: 38, height: 38,
+            background: '#FF6B1A', border: 'none', borderRadius: 10,
+            cursor: 'pointer', flexDirection: 'column',
+            alignItems: 'center', justifyContent: 'center', gap: 5,
+          }}
         >
           {[0,1,2].map(i => (
             <span key={i} style={{
-              width: 18, height: 2, background: '#111209', borderRadius: 2, display: 'block',
+              width: 18, height: 2, background: '#101218',
+              borderRadius: 2, display: 'block',
               transform:
                 menuOpen && i === 0 ? 'rotate(45deg) translate(5px,5px)' :
                 menuOpen && i === 1 ? 'scaleX(0)' :
@@ -102,23 +109,27 @@ export default function Navbar() {
 
       {/* Mobile dropdown */}
       {menuOpen && (
-        <div
-          className="absolute left-1/2 -translate-x-1/2 z-50 rounded-[18px] p-3"
-          style={{ top: '100%', background: '#111209', marginTop: 8, minWidth: 200, boxShadow: '0 20px 40px rgba(0,0,0,.6)' }}
-        >
+        <div style={{
+          position: 'absolute', top: '100%', left: '50%',
+          transform: 'translateX(-50%)',
+          background: '#101218', border: '1px solid rgba(255,107,26,.2)',
+          borderRadius: 18, padding: 12, marginTop: 8,
+          minWidth: 200, zIndex: 200,
+          boxShadow: '0 20px 40px rgba(0,0,0,.7)',
+        }}>
           {NAV.map(l => (
             <a
               key={l.href}
               href={l.href}
               onClick={e => go(e, l.href)}
-              className="block rounded-xl px-4 py-2.5 font-sans font-semibold text-[0.9rem] no-underline mb-1"
               style={{
-                color: active === l.href ? '#111209' : '#F5F2E6',
-                background: active === l.href ? '#D6E814' : 'transparent',
+                display: 'block', padding: '10px 16px', borderRadius: 12,
+                fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600,
+                fontSize: '.9rem', textDecoration: 'none', marginBottom: 4,
+                color:      active === l.href ? '#101218' : '#F3ECDA',
+                background: active === l.href ? '#FF6B1A' : 'transparent',
               }}
-            >
-              {l.label}
-            </a>
+            >{l.label}</a>
           ))}
         </div>
       )}

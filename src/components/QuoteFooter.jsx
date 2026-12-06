@@ -1,31 +1,40 @@
 export default function QuoteFooter() {
   return (
-    <footer className="mt-6">
-      {/* Quote strip */}
-      <div
-        className="flex items-center justify-between gap-4 flex-wrap rounded-[18px] px-7 py-4"
-        style={{
-          background: '#EFE8C8', color: '#111209',
-          boxShadow: '0 18px 40px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.5)',
-        }}
-      >
-        <div className="flex items-center gap-3.5">
-          <span
-            className="font-serif font-black shrink-0"
-            style={{ fontSize: '2.8rem', lineHeight: 0.7 }}
-          >"</span>
-          <span className="font-sans font-semibold italic text-[0.84rem]" style={{ maxWidth: '60ch' }}>
+    <footer style={{ marginTop: 24 }}>
+      {/* Quote strip — #F3ECDA cream */}
+      <div style={{
+        background: '#F3ECDA', color: '#101218',
+        borderRadius: 18, padding: '18px 28px',
+        display: 'flex', alignItems: 'center',
+        justifyContent: 'space-between', gap: 16, flexWrap: 'wrap',
+        boxShadow: '0 18px 40px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.6)',
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <span style={{
+            fontFamily: 'Georgia,serif', fontSize: '2.8rem',
+            lineHeight: .7, fontWeight: 900, color: '#101218', flexShrink: 0,
+          }}>"</span>
+          <span style={{ fontSize: '.84rem', fontStyle: 'italic', fontWeight: 600, color: 'rgba(16,18,24,.82)' }}>
             "Every design has a story, even if not all of it can be read."
           </span>
         </div>
-        <div className="flex items-center gap-3 font-pixel text-[0.92rem] font-bold">
-          <span style={{ display: 'inline-block', width: 48, height: 1.5, background: '#111209' }} />
+        <div style={{
+          display: 'flex', alignItems: 'center', gap: 12,
+          fontFamily: "'Silkscreen',monospace",
+          fontSize: '.92rem', fontWeight: 700, color: '#101218',
+        }}>
+          {/* Orange rule line */}
+          <span style={{ display: 'inline-block', width: 48, height: 2, background: '#FF6B1A', borderRadius: 2 }} />
           SPIKEY®
         </div>
       </div>
 
       {/* Copyright */}
-      <p className="text-center font-mono text-[0.6rem] tracking-widest mt-4" style={{ color: '#B4B88E' }}>
+      <p style={{
+        textAlign: 'center', marginTop: 16,
+        fontFamily: "'JetBrains Mono',monospace",
+        fontSize: '.6rem', letterSpacing: '.08em', color: '#8A95A8',
+      }}>
         © {new Date().getFullYear()} SPIKEY® — CHENNAI, INDIA — ALL PIXELS RESERVED
       </p>
     </footer>
