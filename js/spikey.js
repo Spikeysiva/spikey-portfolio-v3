@@ -408,6 +408,9 @@ $$('.tool-item').forEach(item => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
   }, { threshold: 0.1 });
   els.forEach(el => io.observe(el));
+  // Enable the hidden-to-visible CSS state only after the reveal observer
+  // is successfully attached. With JS disabled, content stays visible.
+  document.documentElement.classList.add('motion-ready');
 })();
 
 /* ── PAPER TILT ───────────────────────────────────────── */
