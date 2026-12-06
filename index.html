@@ -15,103 +15,11 @@
 <link rel="stylesheet" href="css/reference-visual-pass.css">
   <link rel="stylesheet" href="css/motion-visual-pass.css">
   <link rel="stylesheet" href="css/finish-visual-pass.css">
-<link rel="stylesheet" href="css/v2-layout-pass.css">
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to main content</a>
 
 <!-- ═══════ NAV ═══════ -->
-
-
-<!-- Mobile drawer -->
-<div class="mobile-drawer" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true">
-  <button class="drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
-  <ul role="list">
-    <li><a href="#s-hero"      class="mobile-link active" data-sec="s-hero">Home</a></li>
-    <li><a href="#s-projects"  class="mobile-link" data-sec="s-projects">My Work</a></li>
-    <li><a href="pages/about.html" class="mobile-link">About</a></li>
-    <li><a href="#s-expertise" class="mobile-link" data-sec="s-expertise">Services</a></li>
-    <li><a href="#contactModal" class="mobile-link" data-contact="true">Contact</a></li>
-  </ul>
-  <button class="nav-cta" id="mobileCtaBtn" style="margin-top:2rem">Let's Talk <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 8L8 2M8 2H3M8 2V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-</div>
-
-<!-- Notebook punch holes -->
-<div class="punch-holes" aria-hidden="true">
-  <span></span><span></span><span></span><span></span><span></span>
-  <span></span><span></span><span></span><span></span>
-</div>
-
-<!-- Side progress dots -->
-<nav class="side-progress" aria-label="Section navigation">
-  <button class="sp-dot active" data-sec="s-hero" aria-label="Home"></button>
-  <button class="sp-dot" data-sec="s-projects" aria-label="Selected Projects"></button>
-  <button class="sp-dot" data-sec="s-lab" aria-label="Experiment Lab"></button>
-  <button class="sp-dot" data-sec="s-expertise" aria-label="Services"></button>
-  <button class="sp-dot" data-sec="s-toolbox" aria-label="Toolbox"></button>
-  <button class="sp-dot" data-sec="s-process" aria-label="Process"></button>
-</nav>
-
-<!-- Back to top -->
-<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
-
-<!-- Toast -->
-<div class="toast" id="toast" role="alert" aria-live="polite" aria-hidden="true"></div>
-
-<!-- ═══════ MAIN ═══════ -->
-<main id="main" tabindex="-1">
-<section id="s-hero" class="v2-intro" aria-labelledby="v2-hero-title">
-  <span class="v2-halftone v2-halftone--left" aria-hidden="true"></span>
-  <span class="v2-halftone v2-halftone--right" aria-hidden="true"></span>
-  <div class="v2-intro__inner">
-    <div class="v2-portrait-stage" id="v2PortraitOrbit">
-      <div class="v2-portrait-circle" aria-hidden="true"></div>
-      <div class="v2-orbit-ring" aria-hidden="true"></div>
-      <div class="v2-orbit-particles" aria-hidden="true">
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-      </div>
-      <img class="v2-portrait" src="assets/images/spikey-portrait-cutout.png"
-           alt="SPIKEY — graphic designer and visual creator"
-           width="700" height="700" fetchpriority="high" loading="eager">
-      <svg class="v2-hero-crown" viewBox="0 0 60 44" aria-hidden="true">
-        <path d="M6 36L4 10L18 22L30 4L42 22L56 10L54 36Z M8 41H52"/>
-      </svg>
-      <p class="v2-orbit-note" aria-hidden="true">that's me!
-        <svg viewBox="0 0 80 50"><path d="M4 8C26 2 52 12 70 38M58 36L71 40L72 26"/></svg>
-      </p>
-      <button type="button" class="v2-orbit-handle" id="v2OrbitHandle"
-              role="slider" aria-label="Spin the orbit around my portrait"
-              aria-valuemin="0" aria-valuemax="359" aria-valuenow="25"
-              aria-valuetext="25 degrees">
-        <span aria-hidden="true"></span>
-      </button>
-      <span class="v2-orbit-hint" id="v2OrbitHint" aria-hidden="true">Drag me!</span>
-    </div>
-
-    <h1 id="v2-hero-title" class="v2-hero-title">
-      <span class="v2-hero-row">Hey! I'm <a class="v2-role v2-role--pink" href="pages/about.html">SPIKEY</a>, a</span>
-      <span class="v2-hero-row v2-hero-row--roles">
-        <a class="v2-role v2-role--green" href="#s-expertise">Graphic Designer</a>
-        <a class="v2-role v2-role--blue" href="#s-lab">Visual Artist</a>
-        <a class="v2-role v2-role--yellow" href="#s-projects">Illustrator</a>
-        <span class="v2-hero-amp">&amp;</span>
-        <a class="v2-role v2-role--purple" href="#s-toolbox">Motion Designer</a>
-      </span>
-      <span class="v2-hero-row v2-hero-row--cta">
-        Got a project in mind?
-        <button type="button" class="v2-chat" id="v2HeroChat" data-contact="true">
-          Let's chat <span aria-hidden="true">↗</span>
-        </button>
-      </span>
-    </h1>
-    <p class="v2-hero-lede">I turn ordinary ideas into powerful visuals, stories and brand experiences.</p>
-    <div class="v2-hero-meta">
-      <a href="pages/about.html">More about me <span aria-hidden="true">↗</span></a>
-      <span>Graphic Design&nbsp; · &nbsp;Video Editing&nbsp; · &nbsp;Motion</span>
-    </div>
-  </div>
-</section>
-
 <header class="site-nav" id="site-nav">
   <div class="nav-inner">
     <a href="#" class="nav-logo" aria-label="SPIKEY home">
@@ -121,8 +29,8 @@
     <nav aria-label="Main navigation">
       <ul class="nav-tabs" role="list">
         <li><a href="#s-hero"      class="nav-tab active" data-sec="s-hero">Home</a></li>
-        <li><a href="#s-projects"  class="nav-tab" data-sec="s-projects">My Work</a></li>
-        <li><a href="pages/about.html" class="nav-tab">About</a></li>
+        <li><a href="#s-about"     class="nav-tab" data-sec="s-about">About</a></li>
+        <li><a href="#s-projects"  class="nav-tab" data-sec="s-projects">Projects</a></li>
         <li><a href="#s-expertise" class="nav-tab" data-sec="s-expertise">Services</a></li>
         <li><a href="#contactModal" class="nav-tab" data-contact="true">Contact</a></li>
       </ul>
@@ -137,6 +45,43 @@
   </div>
 </header>
 
+<!-- Mobile drawer -->
+<div class="mobile-drawer" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="true">
+  <button class="drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
+  <ul role="list">
+    <li><a href="#s-hero"      class="mobile-link active" data-sec="s-hero">Home</a></li>
+    <li><a href="#s-about"     class="mobile-link" data-sec="s-about">About</a></li>
+    <li><a href="#s-projects"  class="mobile-link" data-sec="s-projects">Projects</a></li>
+    <li><a href="#s-expertise" class="mobile-link" data-sec="s-expertise">Services</a></li>
+    <li><a href="#contactModal" class="mobile-link" data-contact="true">Contact</a></li>
+  </ul>
+  <button class="nav-cta" id="mobileCtaBtn" style="margin-top:2rem">Let's Talk <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 8L8 2M8 2H3M8 2V7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<!-- Notebook punch holes -->
+<div class="punch-holes" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span>
+</div>
+
+<!-- Side progress dots -->
+<nav class="side-progress" aria-label="Section navigation">
+  <button class="sp-dot active" data-sec="s-hero"      aria-label="Hero section"></button>
+  <button class="sp-dot" data-sec="s-expertise"   aria-label="Expertise section"></button>
+  <button class="sp-dot" data-sec="s-projects"    aria-label="Projects section"></button>
+  <button class="sp-dot" data-sec="s-lab"         aria-label="Lab section"></button>
+  <button class="sp-dot" data-sec="s-toolbox"     aria-label="Toolbox section"></button>
+  <button class="sp-dot" data-sec="s-process"     aria-label="Process section"></button>
+</nav>
+
+<!-- Back to top -->
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="alert" aria-live="polite" aria-hidden="true"></div>
+
+<!-- ═══════ MAIN ═══════ -->
+<main id="main" tabindex="-1">
 <div class="page-canvas">
 <div class="paper-canvas">
   <div class="paper-edge-tear paper-edge-tear--right" aria-hidden="true"></div>
@@ -144,7 +89,347 @@
 <!-- ══════════════════════════════════════════
      SECTION 1: HERO
      ══════════════════════════════════════════ -->
+<div id="s-hero" class="section section--hero">
+  <div class="hero-grid">
 
+    <!-- ── LEFT: Profile column ── -->
+    <aside class="profile-col reveal-left" aria-label="About SPIKEY">
+
+      <!-- Portrait polaroid -->
+      <div class="polaroid-wrap">
+        <div class="paperclip" aria-hidden="true">
+          <svg width="22" height="44" viewBox="0 0 22 44"><path d="M11 2C6.58 2 3 5.58 3 10v22c0 4.97 4.03 9 9 9s9-4.03 9-9V12c0-3.87-3.13-7-7-7s-7 3.13-7 7v20c0 2.21 1.79 4 4 4s4-1.79 4-4V14" fill="none" stroke="#888" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        <figure class="polaroid">
+          <div class="tape-y tape" style="position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-2.5deg)"></div>
+          <div class="polaroid-portrait" aria-label="SPIKEY portrait">
+            <img src="assets/images/spikey-portrait-cutout.png"
+                 alt="SPIKEY — Graphic Designer &amp; Visual Creator"
+                 width="220" height="293"
+                 loading="eager" fetchpriority="high"
+                 onerror="this.onerror=null;this.closest('figure').classList.add('polaroid--empty')">
+          </div>
+        </figure>
+        <div class="red-strokes" aria-hidden="true">
+          <svg width="90" height="18" viewBox="0 0 90 18"><path d="M4 10 Q22 4 46 12 Q68 4 86 9" fill="none" stroke="#d92b1e" stroke-width="2.5" stroke-linecap="round"/><path d="M8 16 Q32 8 58 15" fill="none" stroke="#d92b1e" stroke-width="1.8" stroke-linecap="round" opacity=".6"/></svg>
+        </div>
+      </div>
+
+      <div class="hero-paper reveal">
+        <div class="hero-tape" aria-hidden="true"></div>
+        <!-- Spinning star sparkle -->
+        <div class="sparkle-deco" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 34 34" class="spin-star"><path d="M17 2 L18.4 13.6 L30 15 L18.4 16.4 L17 28 L15.6 16.4 L4 15 L15.6 13.6 Z" fill="#ffe600"/></svg>
+        </div>
+        <!-- Extra decorative stars -->
+        <div class="hero-stars" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 22 22" class="deco-star-sm" style="top:6px;right:clamp(50px,10vw,120px)"><path d="M11 1L12.5 8.5L20 10L12.5 11.5L11 19L9.5 11.5L2 10L9.5 8.5Z" fill="none" stroke="#111" stroke-width="1.5"/></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16" class="deco-star-sm" style="top:38px;right:clamp(20px,4vw,56px)"><path d="M8 1L9 6.5L14.5 7.5L9 8.5L8 14L7 8.5L1.5 7.5L7 6.5Z" fill="#ffe600"/></svg>
+          <svg width="18" height="18" viewBox="0 0 18 18" class="deco-star-sm" style="bottom:28px;right:clamp(30px,6vw,80px)"><path d="M9 1L10.3 7L16 8.5L10.3 10L9 16L7.7 10L2 8.5L7.7 7Z" fill="none" stroke="#d92b1e" stroke-width="1.5"/></svg>
+        </div>
+
+        <h1 class="hero-title" aria-label="SPIKEY">
+          SPIKEY
+        </h1>
+        <!-- Speed lines decoration -->
+        <div class="motion-lines" aria-hidden="true">
+          <svg width="56" height="72" viewBox="0 0 56 72"><line x1="8" y1="8"  x2="48" y2="8"  stroke="#111" stroke-width="3" stroke-linecap="round"/><line x1="8" y1="20" x2="54" y2="20" stroke="#111" stroke-width="3" stroke-linecap="round"/><line x1="8" y1="32" x2="50" y2="32" stroke="#111" stroke-width="2.5" stroke-linecap="round"/><line x1="8" y1="44" x2="46" y2="44" stroke="#111" stroke-width="2" stroke-linecap="round" opacity=".6"/></svg>
+        </div>
+        <div class="creative-badge" role="text">Creative Designer</div>
+        <p class="hero-bio">Hello everyone, I'm Spikey. A Graphic Designer and Visual Creator who loves turning ideas into powerful visuals, stories and brand experiences.</p>
+        <div class="red-underline-wave" aria-hidden="true">
+          <svg width="260" height="10" viewBox="0 0 260 10" preserveAspectRatio="none"><path d="M2 6 Q65 2 130 6 Q195 10 258 5" fill="none" stroke="#d92b1e" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      
+
+      <div class="profile-details">
+
+      <!-- About Me -->
+      <div class="about-block" id="s-about">
+        <h2 class="section-heading"><span class="hl-yellow">About Me</span></h2>
+        <p>My journey began with a love for drawing slowly turning into a passion for design. Today, I create visuals that not only look good but also connect with emotions, stories and the people behind every <strong>brand.</strong></p>
+      </div>
+
+      <!-- Work Experience -->
+      <div>
+        <h2 class="section-heading">Work Experience</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2024 – Present (3+ Years)</div>
+            <div class="tl-role">FREELANCING</div>
+            <div class="tl-desc"><span class="red-ul">Full time on Fiverr</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div>
+        <h2 class="section-heading">Education</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2019 – 2024</div>
+            <div class="tl-role"><span class="red-ul">YOUTUBE &amp; Self-Study</span></div>
+            <div class="tl-desc">I acquired most of my design skills through YouTube.</div>
+            <ul class="tl-list">
+              <li>Graphic Designing</li><li>Video Editing</li><li>3D Animation</li>
+              <li>Brand Identity Design</li><li>Packaging Design</li><li>Social Media Handling</li>
+            </ul>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2022 – 2023</div>
+            <div class="tl-role">High School</div>
+            <div class="tl-sub">Jaycees Public School, Rudrapur</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2024 – 2025</div>
+            <div class="tl-role">Intermediate</div>
+            <div class="tl-sub">Jaycees Public School, Rudrapur</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Megaphone deco -->
+      <div class="deco-megaphone" aria-hidden="true">
+        <svg viewBox="0 0 110 85" width="82"><g stroke="#111" stroke-width="3.5" stroke-linejoin="round" fill="none"><polygon points="10,28 50,10 50,62 10,52" fill="#ffe600"/><rect x="2" y="32" width="10" height="17" rx="2.5" fill="#ffe600"/><line x1="50" y1="36" x2="80" y2="22"/><line x1="50" y1="36" x2="84" y2="36"/><line x1="50" y1="36" x2="80" y2="50"/><path d="M50 52 L55 74 L64 72 L57 52" fill="#ffe600"/></g></svg>
+      </div>
+
+      <!-- Books deco -->
+      <div class="deco-books" aria-hidden="true">
+        <svg viewBox="0 0 108 70" width="82"><rect x="4" y="18" width="20" height="46" rx="2" fill="#d92b1e" stroke="#111" stroke-width="2"/><rect x="27" y="8" width="18" height="56" rx="2" fill="#ffe600" stroke="#111" stroke-width="2"/><rect x="48" y="14" width="16" height="50" rx="2" fill="#2dba55" stroke="#111" stroke-width="2"/><rect x="67" y="22" width="14" height="42" rx="2" fill="#c8a97a" stroke="#111" stroke-width="2"/><rect x="84" y="28" width="12" height="36" rx="2" fill="#444" stroke="#111" stroke-width="2"/><rect x="4" y="62" width="92" height="6" rx="2" fill="#b8945a" stroke="#111" stroke-width="1.5"/></svg>
+      </div>
+
+      </div><!-- /.profile-details -->
+
+    </aside>
+
+    <!-- ── CENTER: Hero ── -->
+    <div class="hero-col reveal">
+      
+
+      <!-- Note card -->
+      <div class="note-card" style="max-width:280px;position:relative">
+        <p>Please don't hesitate to reach me if this resume doesn't provide enough clarification.</p>
+        <!-- Decorative crown + stars above note -->
+        <div class="note-arrow" aria-hidden="true">
+          <svg width="58" height="38" viewBox="0 0 58 38"><path d="M4 4 Q28 4 40 24 Q46 32 54 34" fill="none" stroke="#d92b1e" stroke-width="2" stroke-linecap="round"/><path d="M48 30 L55 36 L50 26" fill="none" stroke="#d92b1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RIGHT: Contact card ── -->
+    <div class="contact-col reveal-right">
+      <!-- Crown deco above contact card -->
+      <div class="contact-crown" aria-hidden="true">
+        <svg width="44" height="32" viewBox="0 0 44 32"><polygon points="4,28 10,10 22,22 34,4 40,16 44,28" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><circle cx="10" cy="10" r="3" fill="#ffe600" stroke="#111" stroke-width="1.5"/><circle cx="22" cy="22" r="3" fill="#ffe600" stroke="#111" stroke-width="1.5"/><circle cx="34" cy="4" r="3" fill="#ffe600" stroke="#111" stroke-width="1.5"/></svg>
+        <div class="contact-crown-stars">
+          <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1L8.1 5.1L12.5 6L8.1 6.9L7 11L5.9 6.9L1.5 6L5.9 5.1Z" fill="none" stroke="#111" stroke-width="1.5"/></svg>
+          <svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 1L5.9 3.8L8.9 4.5L5.9 5.2L5 8L4.1 5.2L1.1 4.5L4.1 3.8Z" fill="#ffe600"/></svg>
+        </div>
+      </div>
+      <div class="binder-clip" aria-hidden="true">
+        <svg width="30" height="18" viewBox="0 0 30 18"><rect x="2" y="5" width="26" height="11" rx="2" fill="#222"/><rect x="9" y="1" width="12" height="6" rx="1" fill="#333"/><rect x="11" y="0" width="8" height="3" rx="1" fill="#444"/></svg>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card__tape" aria-hidden="true"></div>
+        <h2 class="contact-card__heading">Contact</h2>
+        <div class="contact-row copyable" data-copy="+91 8923828385" role="button" tabindex="0" aria-label="Copy phone number">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72 12 12 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12 12 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          <span>+91 8923828385</span>
+        </div>
+        <div class="contact-row copyable" data-copy="official.spikey@gmail.com" role="button" tabindex="0" aria-label="Copy email address">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>official.spikey@gmail.com</span>
+        </div>
+        <button class="btn-yellow msg-btn" id="messageMeBtn" aria-label="Open contact form">MESSAGE ME <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true" style="flex-shrink:0"><path d="M2 9L9 2M9 2H3.5M9 2V7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+
+    <!-- ── EXPERTISE (row 2, cols 2–3) ── -->
+    <div id="s-expertise" class="section section--expertise">
+      <div class="expertise-section">
+        <div class="expertise-heading">
+          <span class="expertise-heading-text">Area of Expertise</span>
+          <span class="expertise-heading-arrow" aria-hidden="true">↗</span>
+          <span class="expertise-heading-star" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 1L15.2 9.8L24 12L15.2 14.2L13 23L10.8 14.2L2 12L10.8 9.8Z" fill="#ffe600" stroke="#111" stroke-width="1"/></svg>
+          </span>
+        </div>
+
+        <div class="expertise-grid" role="list">
+
+          <!-- Card 01: Logo Design -->
+          <div class="exp-card paper-card--yellow" data-skill="Logo Design" role="listitem button" tabindex="0" aria-label="01 Logo Design">
+            <div class="tape tape-y exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">01</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M18 3L30 14L18 33L6 14Z" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 3L18 33M6 14L30 14" fill="none" stroke="#111" stroke-width="1.7"/><circle cx="18" cy="13" r="3" fill="#111"/><path d="M14 27L18 33L22 27" fill="none" stroke="#111" stroke-width="1.4"/></svg>
+            </span>
+            <span class="exp-card__title">Logo<br>Design</span>
+            <div class="exp-card__tip">Custom logomarks, wordmarks &amp; symbols</div>
+          </div>
+
+          <!-- Card 02: Brand Identity -->
+          <div class="exp-card paper-card--pink" data-skill="Brand Identity" role="listitem button" tabindex="0" aria-label="02 Brand Identity" style="transform:rotate(.8deg)">
+            <div class="tape tape-p exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">02</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M4 10L18 3L32 10L18 17Z" fill="none" stroke="#111" stroke-width="2.3" stroke-linejoin="round"/><path d="M4 18L18 25L32 18M4 25L18 32L32 25" fill="none" stroke="#111" stroke-width="2.3" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="exp-card__title">Brand<br>Identity</span>
+            <div class="exp-card__tip">Full brand systems &amp; guidelines</div>
+          </div>
+
+          <!-- Center kraft collage (cols 3–4, rows 1–2) -->
+          <div class="expertise-collage-center" aria-hidden="true">
+            <div class="exp-center-bg"></div>
+            <div class="exp-center-text">
+              <!-- Camera SVG decoration -->
+              <div class="exp-center-camera">
+                <svg viewBox="0 0 96 72" width="72" aria-hidden="true">
+  <path d="M8 22H88Q92 22 92 26V61Q92 66 87 66H9Q4 66 4 61V27Q4 22 8 22Z" fill="#e4b77e" stroke="#17130f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M27 22L34 11H63L70 22" fill="#d7a86e" stroke="#17130f" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M39 11V7H59V11" fill="none" stroke="#17130f" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="50" cy="44" r="17" fill="#e9d6b8" stroke="#17130f" stroke-width="3"/>
+  <circle cx="50" cy="44" r="11" fill="#9a8469" stroke="#17130f" stroke-width="2"/>
+  <circle cx="50" cy="44" r="6" fill="#25201a" stroke="#17130f" stroke-width="1.5"/>
+  <circle cx="46" cy="40" r="2.2" fill="#f8eedc"/>
+  <rect x="74" y="29" width="10" height="8" rx="1.5" fill="#ffe600" stroke="#17130f" stroke-width="1.6"/>
+  <path d="M12 31H24M12 37H20" stroke="#17130f" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
+  <circle cx="13" cy="57" r="2" fill="#17130f"/>
+  <circle cx="82" cy="57" r="2" fill="#17130f"/>
+</svg>
+              </div>
+              <span class="exp-poster-label">Poster Design</span>
+              <span class="exp-ad-label">Ad Design</span>
+              <div class="exp-tags-row">
+                <span class="exp-carousel-tag">Carousel Design</span>
+                <span class="exp-promo-tag">Promotional<br>Design</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 03: Business Card Design -->
+          <div class="exp-card paper-card--blue" data-skill="Business Card Design" role="listitem button" tabindex="0" aria-label="03 Business Card Design" style="transform:rotate(-1.2deg)">
+            <div class="tape tape-b exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">03</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28"><rect x="2" y="9" width="32" height="18" rx="3" fill="none" stroke="#111" stroke-width="2.5"/><line x1="8" y1="15" x2="20" y2="15" stroke="#111" stroke-width="2"/><line x1="8" y1="21" x2="16" y2="21" stroke="#111" stroke-width="1.5"/></svg>
+            </span>
+            <span class="exp-card__title">Business<br>Card Design</span>
+            <div class="exp-card__tip">Print-ready business card designs</div>
+          </div>
+
+          <!-- Card 04: Brochures & Pamphlets -->
+          <div class="exp-card paper-card--green" data-skill="Brochures & Pamphlets" role="listitem button" tabindex="0" aria-label="04 Brochures and Pamphlets" style="transform:rotate(1.4deg)">
+            <div class="tape tape-t exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">04</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M3 8Q10 5 18 10V31Q10 26 3 29Z" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M33 8Q26 5 18 10V31Q26 26 33 29Z" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 13L14 15M7 18L14 20M22 15L29 13M22 20L29 18" stroke="#111" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            <span class="exp-card__title">Brochures &amp;<br>Pamphlets</span>
+            <div class="exp-card__tip">Multi-page print layouts</div>
+          </div>
+
+          <!-- Card 05: Catalog Editing -->
+          <div class="exp-card paper-card--orange" data-skill="Catalog Design" role="listitem button" tabindex="0" aria-label="05 Catalog Editing" style="transform:rotate(1.2deg)">
+            <div class="tape tape-y exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">05</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M3 7Q11 4 18 9V31Q11 26 3 29Z" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M33 7Q25 4 18 9V31Q25 26 33 29Z" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 13H14M7 18H14M22 13H29M22 18H29" stroke="#111" stroke-width="1.5"/></svg>
+            </span>
+            <span class="exp-card__title">Catalog<br>Editing</span>
+            <div class="exp-card__tip">Product catalog &amp; editorial layouts</div>
+          </div>
+
+          <!-- Card 06: Video Editing -->
+          <div class="exp-card paper-card--purple" data-skill="Video Editing" role="listitem button" tabindex="0" aria-label="06 Video Editing" style="transform:rotate(-1deg)">
+            <div class="tape tape-p exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">06</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28"><rect x="2" y="8" width="22" height="20" rx="3" fill="none" stroke="#111" stroke-width="2.5"/><path d="M24 14 L34 10 L34 26 L24 22 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="exp-card__title">Video<br>Editing</span>
+            <div class="exp-card__tip">YouTube, reels &amp; promo videos</div>
+          </div>
+
+          <!-- Card 07: 2D Animation -->
+          <div class="exp-card paper-card--teal" data-skill="2D Animation" role="listitem button" tabindex="0" aria-label="07 2D Animation" style="transform:rotate(1.8deg)">
+            <div class="tape tape-b exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">07</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><rect x="5" y="7" width="26" height="22" rx="2" fill="none" stroke="#111" stroke-width="2.4"/><path d="M11 7V29M25 7V29M5 13H9M5 23H9M27 13H31M27 23H31" stroke="#111" stroke-width="2"/><rect x="13" y="12" width="9" height="12" rx="1" fill="none" stroke="#111" stroke-width="1.6"/></svg>
+            </span>
+            <span class="exp-card__title">2D<br>Animation</span>
+            <div class="exp-card__tip">Motion graphics &amp; animated logos</div>
+          </div>
+
+          <!-- Card 08: Illustration -->
+          <div class="exp-card paper-card--peach" data-skill="Illustration" role="listitem button" tabindex="0" aria-label="08 Illustration" style="transform:rotate(-1.2deg)">
+            <div class="tape tape-t exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">08</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M7 28L22 8Q25 4 29 7Q32 10 28 14L11 29L6 31Z" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 8L28 14M6 31L7 25L12 29" fill="none" stroke="#111" stroke-width="1.8"/><path d="M25 5L30 2" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="exp-card__title">Illustration</span>
+            <div class="exp-card__tip">Digital illustrations &amp; character art</div>
+          </div>
+
+          <!-- Card 09: Packaging Design -->
+          <div class="exp-card paper-card--rose" data-skill="Packaging Design" role="listitem button" tabindex="0" aria-label="09 Packaging Design" style="transform:rotate(.6deg)">
+            <div class="tape tape-p exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">09</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28"><path d="M18 4 L32 11 L32 25 L18 32 L4 25 L4 11 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 4 L18 32" stroke="#111" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M4 11 L18 18 L32 11" fill="none" stroke="#111" stroke-width="1.5"/></svg>
+            </span>
+            <span class="exp-card__title">Packaging<br>Design</span>
+            <div class="exp-card__tip">Product packaging &amp; dielines</div>
+          </div>
+
+          <!-- Card 10: Product Design -->
+          <div class="exp-card paper-card--lime" data-skill="Product Design" role="listitem button" tabindex="0" aria-label="10 Product Design" style="transform:rotate(-1.4deg)">
+            <div class="tape tape-y exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">10</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28"><path d="M18 4 L30 10 L30 26 L18 32 L6 26 L6 10 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 10 L18 16 L30 10" fill="none" stroke="#111" stroke-width="1.5"/><path d="M18 16 L18 32" stroke="#111" stroke-width="1.5"/></svg>
+            </span>
+            <span class="exp-card__title">Product<br>Design</span>
+            <div class="exp-card__tip">3D mockups &amp; product visualization</div>
+          </div>
+
+          <!-- Card 11: Social Media Content -->
+          <div class="exp-card paper-card--blue" data-skill="Social Media Content" role="listitem button" tabindex="0" aria-label="11 Social Media Content" style="transform:rotate(1deg)">
+            <div class="tape tape-b exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">11</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M8 16V30H3V16Z" fill="none" stroke="#111" stroke-width="2.3" stroke-linejoin="round"/><path d="M8 16L14 13L19 5Q20 3 22 4Q24 5 23 8L21 14H29Q33 14 32 18L29 29Q28 32 25 32H14Q11 32 8 30Z" fill="none" stroke="#111" stroke-width="2.3" stroke-linejoin="round"/><path d="M14 17L14 27" stroke="#111" stroke-width="1.5"/></svg>
+            </span>
+            <span class="exp-card__title">Social Media<br>Content</span>
+            <div class="exp-card__tip">Posts, carousels &amp; reels</div>
+          </div>
+
+          <!-- Card 12: Print Media -->
+          <div class="exp-card paper-card--kraft" data-skill="Print Media" role="listitem button" tabindex="0" aria-label="12 Print Media" style="transform:rotate(-1.8deg)">
+            <div class="tape tape-t exp-card__tape" aria-hidden="true"></div>
+            <span class="exp-card__num">12</span>
+            <span class="exp-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M10 12V4H27V12M9 26H5V14Q5 11 8 11H29Q32 11 32 14V26H27" fill="none" stroke="#111" stroke-width="2.3" stroke-linejoin="round"/><rect x="10" y="21" width="17" height="11" rx="1" fill="none" stroke="#111" stroke-width="2.3"/><path d="M13 25H24M13 28H22" stroke="#111" stroke-width="1.3"/><circle cx="27" cy="16" r="1.5" fill="#111"/></svg>
+            </span>
+            <span class="exp-card__title">Print<br>Media</span>
+            <div class="exp-card__tip">Posters, banners &amp; print layouts</div>
+          </div>
+
+        </div><!-- /.expertise-grid -->
+      </div>
+    </div><!-- /#s-expertise -->
+
+  </div><!-- /.hero-grid -->
+</div><!-- /#s-hero -->
 
 <!-- Torn divider -->
 <div class="section-tear section-tear--paper3" aria-hidden="true"></div>
@@ -158,8 +443,8 @@
     <div class="projects-top">
       <div class="projects-heading-block">
         <div class="section-label">● SELECTED PROJECTS</div>
-        <div class="projects-title">Things I've <span class="all-word">Made</span>.</div>
-        <p class="projects-desc">A little bit of everything. A lot of creativity in every project.</p>
+        <div class="projects-title"><span class="all-word">All</span> Projects</div>
+        <p class="projects-desc">Explore my work by category or browse everything.</p>
       </div>
       <!-- Sparkle deco beside heading -->
       <div class="projects-sparkles" aria-hidden="true">
@@ -762,189 +1047,6 @@
 <!-- Torn divider -->
 <div class="section-tear section-tear--paper3" aria-hidden="true"></div>
 
-<!-- Services / Area of Expertise (V2 homepage order) -->
-<div id="s-expertise" class="section section--expertise">
-      <div class="expertise-section">
-        <div class="expertise-heading">
-          <span class="expertise-heading-text">Area of Expertise</span>
-          <span class="expertise-heading-arrow" aria-hidden="true">↗</span>
-          <span class="expertise-heading-star" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 1L15.2 9.8L24 12L15.2 14.2L13 23L10.8 14.2L2 12L10.8 9.8Z" fill="#ffe600" stroke="#111" stroke-width="1"/></svg>
-          </span>
-        </div>
-
-        <div class="expertise-grid" role="list">
-
-          <!-- Card 01: Logo Design -->
-          <div class="exp-card paper-card--yellow" data-skill="Logo Design" role="listitem button" tabindex="0" aria-label="01 Logo Design">
-            <div class="tape tape-y exp-card__tape" aria-hidden="true"></div>
-            <span class="exp-card__num">01</span>
-            <span class="exp-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M18 3L30 14L18 33L6 14Z" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 3L18 33M6 14L30 14" fill="none" stroke="#111" stroke-width="1.7"/><circle cx="18" cy="13" r="3" fill="#111"/><path d="M14 27L18 33L22 27" fill="none" stroke="#111" stroke-width="1.4"/></svg>
-            </span>
-            <span class="exp-card__title">Logo<br>Design</span>
-            <div class="exp-card__tip">Custom logomarks, wordmarks &amp; symbols</div>
-          </div>
-
-          <!-- Card 02: Brand Identity -->
-          <div class="exp-card paper-card--pink" data-skill="Brand Identity" role="listitem button" tabindex="0" aria-label="02 Brand Identity" style="transform:rotate(.8deg)">
-            <div class="tape tape-p exp-card__tape" aria-hidden="true"></div>
-            <span class="exp-card__num">02</span>
-            <span class="exp-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M4 10L18 3L32 10L18 17Z" fill="none" stroke="#111" stroke-width="2.3" stroke-linejoin="round"/><path d="M4 18L18 25L32 18M4 25L18 32L32 25" fill="none" stroke="#111" stroke-width="2.3" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="exp-card__title">Brand<br>Identity</span>
-            <div class="exp-card__tip">Full brand systems &amp; guidelines</div>
-          </div>
-
-          <!-- Center kraft collage (cols 3–4, rows 1–2) -->
-          <div class="expertise-collage-center" aria-hidden="true">
-            <div class="exp-center-bg"></div>
-            <div class="exp-center-text">
-              <!-- Camera SVG decoration -->
-              <div class="exp-center-camera">
-                <svg viewBox="0 0 96 72" width="72" aria-hidden="true">
-  <path d="M8 22H88Q92 22 92 26V61Q92 66 87 66H9Q4 66 4 61V27Q4 22 8 22Z" fill="#e4b77e" stroke="#17130f" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M27 22L34 11H63L70 22" fill="#d7a86e" stroke="#17130f" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M39 11V7H59V11" fill="none" stroke="#17130f" stroke-width="2.5" stroke-linecap="round"/>
-  <circle cx="50" cy="44" r="17" fill="#e9d6b8" stroke="#17130f" stroke-width="3"/>
-  <circle cx="50" cy="44" r="11" fill="#9a8469" stroke="#17130f" stroke-width="2"/>
-  <circle cx="50" cy="44" r="6" fill="#25201a" stroke="#17130f" stroke-width="1.5"/>
-  <circle cx="46" cy="40" r="2.2" fill="#f8eedc"/>
-  <rect x="74" y="29" width="10" height="8" rx="1.5" fill="#ffe600" stroke="#17130f" stroke-width="1.6"/>
-  <path d="M12 31H24M12 37H20" stroke="#17130f" stroke-width="1.5" stroke-linecap="round" opacity=".65"/>
-  <circle cx="13" cy="57" r="2" fill="#17130f"/>
-  <circle cx="82" cy="57" r="2" fill="#17130f"/>
-</svg>
-              </div>
-              <span class="exp-poster-label">Poster Design</span>
-              <span class="exp-ad-label">Ad Design</span>
-              <div class="exp-tags-row">
-                <span class="exp-carousel-tag">Carousel Design</span>
-                <span class="exp-promo-tag">Promotional<br>Design</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 03: Business Card Design -->
-          <div class="exp-card paper-card--blue" data-skill="Business Card Design" role="listitem button" tabindex="0" aria-label="03 Business Card Design" style="transform:rotate(-1.2deg)">
-            <div class="tape tape-b exp-card__tape" aria-hidden="true"></div>
-            <span class="exp-card__num">03</span>
-            <span class="exp-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" width="28" height="28"><rect x="2" y="9" width="32" height="18" rx="3" fill="none" stroke="#111" stroke-width="2.5"/><line x1="8" y1="15" x2="20" y2="15" stroke="#111" stroke-width="2"/><line x1="8" y1="21" x2="16" y2="21" stroke="#111" stroke-width="1.5"/></svg>
-            </span>
-            <span class="exp-card__title">Business<br>Card Design</span>
-            <div class="exp-card__tip">Print-ready business card designs</div>
-          </div>
-
-          <!-- Card 04: Brochures & Pamphlets -->
-          <div class="exp-card paper-card--green" data-skill="Brochures & Pamphlets" role="listitem button" tabindex="0" aria-label="04 Brochures and Pamphlets" style="transform:rotate(1.4deg)">
-            <div class="tape tape-t exp-card__tape" aria-hidden="true"></div>
-            <span class="exp-card__num">04</span>
-            <span class="exp-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M3 8Q10 5 18 10V31Q10 26 3 29Z" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M33 8Q26 5 18 10V31Q26 26 33 29Z" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 13L14 15M7 18L14 20M22 15L29 13M22 20L29 18" stroke="#111" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </span>
-            <span class="exp-card__title">Brochures &amp;<br>Pamphlets</span>
-            <div class="exp-card__tip">Multi-page print layouts</div>
-          </div>
-
-          <!-- Card 05: Catalog Editing -->
-          <div class="exp-card paper-card--orange" data-skill="Catalog Design" role="listitem button" tabindex="0" aria-label="05 Catalog Editing" style="transform:rotate(1.2deg)">
-            <div class="tape tape-y exp-card__tape" aria-hidden="true"></div>
-            <span class="exp-card__num">05</span>
-            <span class="exp-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M3 7Q11 4 18 9V31Q11 26 3 29Z" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M33 7Q25 4 18 9V31Q25 26 33 29Z" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 13H14M7 18H14M22 13H29M22 18H29" stroke="#111" stroke-width="1.5"/></svg>
-            </span>
-            <span class="exp-card__title">Catalog<br>Editing</span>
-            <div class="exp-card__tip">Product catalog &amp; editorial layouts</div>
-          </div>
-
-          <!-- Card 06: Video Editing -->
-          <div class="exp-card paper-card--purple" data-skill="Video Editing" role="listitem button" tabindex="0" aria-label="06 Video Editing" style="transform:rotate(-1deg)">
-            <div class="tape tape-p exp-card__tape" aria-hidden="true"></div>
-            <span class="exp-card__num">06</span>
-            <span class="exp-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" width="28" height="28"><rect x="2" y="8" width="22" height="20" rx="3" fill="none" stroke="#111" stroke-width="2.5"/><path d="M24 14 L34 10 L34 26 L24 22 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="exp-card__title">Video<br>Editing</span>
-            <div class="exp-card__tip">YouTube, reels &amp; promo videos</div>
-          </div>
-
-          <!-- Card 07: 2D Animation -->
-          <div class="exp-card paper-card--teal" data-skill="2D Animation" role="listitem button" tabindex="0" aria-label="07 2D Animation" style="transform:rotate(1.8deg)">
-            <div class="tape tape-b exp-card__tape" aria-hidden="true"></div>
-            <span class="exp-card__num">07</span>
-            <span class="exp-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><rect x="5" y="7" width="26" height="22" rx="2" fill="none" stroke="#111" stroke-width="2.4"/><path d="M11 7V29M25 7V29M5 13H9M5 23H9M27 13H31M27 23H31" stroke="#111" stroke-width="2"/><rect x="13" y="12" width="9" height="12" rx="1" fill="none" stroke="#111" stroke-width="1.6"/></svg>
-            </span>
-            <span class="exp-card__title">2D<br>Animation</span>
-            <div class="exp-card__tip">Motion graphics &amp; animated logos</div>
-          </div>
-
-          <!-- Card 08: Illustration -->
-          <div class="exp-card paper-card--peach" data-skill="Illustration" role="listitem button" tabindex="0" aria-label="08 Illustration" style="transform:rotate(-1.2deg)">
-            <div class="tape tape-t exp-card__tape" aria-hidden="true"></div>
-            <span class="exp-card__num">08</span>
-            <span class="exp-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M7 28L22 8Q25 4 29 7Q32 10 28 14L11 29L6 31Z" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 8L28 14M6 31L7 25L12 29" fill="none" stroke="#111" stroke-width="1.8"/><path d="M25 5L30 2" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>
-            </span>
-            <span class="exp-card__title">Illustration</span>
-            <div class="exp-card__tip">Digital illustrations &amp; character art</div>
-          </div>
-
-          <!-- Card 09: Packaging Design -->
-          <div class="exp-card paper-card--rose" data-skill="Packaging Design" role="listitem button" tabindex="0" aria-label="09 Packaging Design" style="transform:rotate(.6deg)">
-            <div class="tape tape-p exp-card__tape" aria-hidden="true"></div>
-            <span class="exp-card__num">09</span>
-            <span class="exp-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" width="28" height="28"><path d="M18 4 L32 11 L32 25 L18 32 L4 25 L4 11 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 4 L18 32" stroke="#111" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M4 11 L18 18 L32 11" fill="none" stroke="#111" stroke-width="1.5"/></svg>
-            </span>
-            <span class="exp-card__title">Packaging<br>Design</span>
-            <div class="exp-card__tip">Product packaging &amp; dielines</div>
-          </div>
-
-          <!-- Card 10: Product Design -->
-          <div class="exp-card paper-card--lime" data-skill="Product Design" role="listitem button" tabindex="0" aria-label="10 Product Design" style="transform:rotate(-1.4deg)">
-            <div class="tape tape-y exp-card__tape" aria-hidden="true"></div>
-            <span class="exp-card__num">10</span>
-            <span class="exp-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" width="28" height="28"><path d="M18 4 L30 10 L30 26 L18 32 L6 26 L6 10 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 10 L18 16 L30 10" fill="none" stroke="#111" stroke-width="1.5"/><path d="M18 16 L18 32" stroke="#111" stroke-width="1.5"/></svg>
-            </span>
-            <span class="exp-card__title">Product<br>Design</span>
-            <div class="exp-card__tip">3D mockups &amp; product visualization</div>
-          </div>
-
-          <!-- Card 11: Social Media Content -->
-          <div class="exp-card paper-card--blue" data-skill="Social Media Content" role="listitem button" tabindex="0" aria-label="11 Social Media Content" style="transform:rotate(1deg)">
-            <div class="tape tape-b exp-card__tape" aria-hidden="true"></div>
-            <span class="exp-card__num">11</span>
-            <span class="exp-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M8 16V30H3V16Z" fill="none" stroke="#111" stroke-width="2.3" stroke-linejoin="round"/><path d="M8 16L14 13L19 5Q20 3 22 4Q24 5 23 8L21 14H29Q33 14 32 18L29 29Q28 32 25 32H14Q11 32 8 30Z" fill="none" stroke="#111" stroke-width="2.3" stroke-linejoin="round"/><path d="M14 17L14 27" stroke="#111" stroke-width="1.5"/></svg>
-            </span>
-            <span class="exp-card__title">Social Media<br>Content</span>
-            <div class="exp-card__tip">Posts, carousels &amp; reels</div>
-          </div>
-
-          <!-- Card 12: Print Media -->
-          <div class="exp-card paper-card--kraft" data-skill="Print Media" role="listitem button" tabindex="0" aria-label="12 Print Media" style="transform:rotate(-1.8deg)">
-            <div class="tape tape-t exp-card__tape" aria-hidden="true"></div>
-            <span class="exp-card__num">12</span>
-            <span class="exp-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M10 12V4H27V12M9 26H5V14Q5 11 8 11H29Q32 11 32 14V26H27" fill="none" stroke="#111" stroke-width="2.3" stroke-linejoin="round"/><rect x="10" y="21" width="17" height="11" rx="1" fill="none" stroke="#111" stroke-width="2.3"/><path d="M13 25H24M13 28H22" stroke="#111" stroke-width="1.3"/><circle cx="27" cy="16" r="1.5" fill="#111"/></svg>
-            </span>
-            <span class="exp-card__title">Print<br>Media</span>
-            <div class="exp-card__tip">Posters, banners &amp; print layouts</div>
-          </div>
-
-        </div><!-- /.expertise-grid -->
-      </div>
-    </div><!-- /#s-expertise -->
-
-<!-- Torn divider -->
-<div class="section-tear section-tear--paper3" aria-hidden="true"></div>
-
-
-
 <!-- ══════════════════════════════════════════
      SECTION 4: CREATIVE TOOLBOX
      ══════════════════════════════════════════ -->
@@ -1209,6 +1311,5 @@
 </div>
 
 <script src="js/spikey.js"></script>
-<script src="js/v2-layout-pass.js"></script>
 </body>
 </html>
