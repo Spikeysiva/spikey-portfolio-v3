@@ -315,3 +315,317 @@
 @media(prefers-reduced-motion:reduce){
   .projects-sparkles,.lab-stars,.toolbox-camera-deco{animation:none!important}
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   REFERENCE EFFECT PRESERVATION — keep the handmade scrapbook language
+   This layer protects the original backgrounds, textures, torn edges,
+   cut-out shadows, paper props and interactive states from flat overrides.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Black dotted studio backing around the single cream notebook sheet. */
+body{
+  background-color:#090909;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.12) .85px,transparent 1.15px),
+    radial-gradient(circle,rgba(255,255,255,.035) .75px,transparent 1.1px);
+  background-size:18px 18px,18px 18px;
+  background-position:0 0,9px 9px;
+  background-attachment:fixed;
+}
+.page-canvas{
+  position:relative;
+  overflow:visible;
+}
+.paper-canvas{
+  isolation:isolate;
+  background-color:#f3e8d1;
+  background-image:
+    var(--visual-paper-fiber),
+    radial-gradient(ellipse at 14% 8%,rgba(255,255,255,.58),transparent 43%),
+    radial-gradient(ellipse at 88% 84%,rgba(141,103,57,.075),transparent 46%),
+    linear-gradient(155deg,#fff8e8 0%,#f3e8d1 54%,#e8d9bc 100%);
+  background-blend-mode:multiply,screen,multiply,normal;
+  box-shadow:
+    0 18px 65px rgba(0,0,0,.52),
+    0 3px 12px rgba(0,0,0,.3),
+    inset 0 0 0 1px rgba(104,78,43,.13);
+}
+.paper-canvas::before,
+.paper-canvas::after{
+  filter:drop-shadow(0 3px 3px rgba(42,28,13,.24));
+  pointer-events:none;
+}
+.paper-edge-tear--right{
+  filter:drop-shadow(2px 0 3px rgba(48,31,13,.24));
+}
+
+/* Keep each lower spread on the same paper stock, with only subtle tonal
+   shifts between sheets. The torn joins—not flat colour blocks—define them. */
+.section--hero{
+  background-color:#fff8e9;
+  background-image:var(--visual-paper-fiber),linear-gradient(155deg,#fffaf0 0%,#f8efdd 100%);
+  background-blend-mode:multiply,normal;
+}
+.section--expertise{
+  background-color:#f3e8d1;
+  background-image:var(--visual-paper-fiber),linear-gradient(165deg,#f7efdf 0%,#eee2c8 100%);
+  background-blend-mode:multiply,normal;
+}
+.section--projects{
+  background-color:#eee2cb;
+  background-image:var(--visual-paper-fiber),linear-gradient(160deg,#f6ecd9 0%,#eee2cb 100%);
+  background-blend-mode:multiply,normal;
+}
+.section--lab{
+  background-color:#f0e5ce;
+  background-image:var(--visual-paper-fiber),linear-gradient(155deg,#f5ead4 0%,#e9ddc4 100%);
+  background-blend-mode:multiply,normal;
+}
+.section--toolbox{
+  background-color:#eee2ca;
+  background-image:var(--visual-paper-fiber),linear-gradient(150deg,#eee2ca 0%,#f7edd9 100%);
+  background-blend-mode:multiply,normal;
+}
+.section--process{
+  background-color:#f0e5cf;
+  background-image:var(--visual-paper-fiber),linear-gradient(155deg,#f6ecd9 0%,#e9dcc2 100%);
+  background-blend-mode:multiply,normal;
+}
+
+/* Rough torn fibres and soft paper shadows stay visible at every join. */
+.section-tear{
+  position:relative;
+  z-index:2;
+  height:17px!important;
+  min-height:17px!important;
+  filter:drop-shadow(0 2px 1px rgba(39,27,13,.16));
+}
+.section-tear::before{
+  height:17px!important;
+  border-top:1px solid rgba(94,67,35,.12);
+  border-bottom:1px solid rgba(94,67,35,.12);
+  filter:drop-shadow(0 2px 2px rgba(48,32,14,.17));
+}
+.section-tear::after{
+  content:"";
+  position:absolute;
+  left:5%;right:7%;top:52%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(89,61,28,.18) 18%,rgba(89,61,28,.09) 72%,transparent);
+  transform:rotate(-.42deg);
+  opacity:.7;
+  pointer-events:none;
+}
+
+/* Notebook binding: retain all nine punched holes and their pressed-in rims. */
+.punch-holes{
+  z-index:8;
+  left:clamp(7px,1.2vw,16px);
+  gap:clamp(22px,4.6vh,42px);
+}
+.punch-holes span{
+  width:clamp(12px,1.35vw,18px);
+  height:clamp(12px,1.35vw,18px);
+  background:radial-gradient(circle at 35% 30%,#292521 0%,#090909 65%);
+  border:2px solid rgba(242,228,202,.28);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.06);
+}
+
+/* Preserve the top four-part collage and the expertise overlap. */
+@media(min-width:1025px){
+  .hero-grid{
+    grid-template-columns:
+      minmax(145px,205px)
+      minmax(190px,250px)
+      minmax(245px,1fr)
+      minmax(190px,235px);
+    grid-template-rows:auto auto;
+    align-items:start;
+  }
+  .profile-col{display:contents}
+  .profile-col>.polaroid-wrap{grid-column:1;grid-row:1}
+  .profile-col>.hero-paper{grid-column:2;grid-row:1}
+  .hero-col{grid-column:3;grid-row:1}
+  .contact-col{grid-column:4;grid-row:1}
+  .profile-details{grid-column:1;grid-row:2}
+  .hero-grid>.section--expertise{grid-column:2 / 5;grid-row:2}
+}
+
+/* Keep the portrait as a clipped monochrome print, with the physical
+   paperclip, translucent tape and marker strokes above its edge. */
+.polaroid{
+  position:relative;
+  z-index:2;
+  border:1px solid rgba(42,32,20,.22);
+  background:#fffdf6;
+  box-shadow:3px 5px 0 rgba(0,0,0,.16),6px 11px 18px rgba(35,24,12,.2);
+}
+.polaroid-portrait{
+  overflow:hidden;
+  background:#bdb5a7;
+}
+.polaroid-portrait img{
+  filter:grayscale(1) contrast(1.24) brightness(.93);
+}
+.paperclip,.hero-tape,.contact-card__tape,.exp-card__tape{
+  filter:drop-shadow(1px 2px 1px rgba(30,20,10,.2));
+}
+.paperclip{z-index:6}
+.red-strokes{position:relative;z-index:3}
+.hero-paper{overflow:visible!important}
+.hero-paper .hero-tape{z-index:6}
+
+/* Keep the hand-drawn speed lines, stars, crown and pencil arrow visible
+   around the identity/contact cluster instead of letting parent clipping hide them. */
+.hero-paper .motion-lines{
+  display:block!important;
+  right:-44px;
+  top:12px;
+  z-index:3;
+  transform:scale(.72);
+  transform-origin:top right;
+}
+.hero-paper .hero-stars{
+  display:block!important;
+  z-index:3;
+  pointer-events:none;
+}
+.contact-col{position:relative;z-index:8}
+.contact-crown{
+  display:flex!important;
+  position:absolute;
+  left:clamp(-112px,-9vw,-76px);
+  top:16px;
+  z-index:5;
+  margin:0;
+  filter:drop-shadow(1px 2px 0 rgba(30,20,10,.12));
+}
+.binder-clip{z-index:9}
+.contact-card{
+  position:relative;
+  z-index:8;
+  background-image:var(--visual-paper-fiber),linear-gradient(145deg,#fff9ec 0%,#eee0c5 100%);
+  box-shadow:2px 4px 0 rgba(50,32,12,.13),4px 9px 15px rgba(40,25,10,.13);
+}
+
+/* The note keeps its rough cut perimeter, but the tape and red hand-drawn
+   arrow remain layered above the edge and are no longer clipped away. */
+.note-card{
+  overflow:visible;
+  z-index:4;
+}
+.note-card::before{
+  z-index:4;
+  top:-3px;
+  left:22px;
+  width:44px;
+  height:11px;
+  background:linear-gradient(180deg,rgba(255,242,151,.94),rgba(255,221,64,.76));
+  border:1px solid rgba(118,91,28,.12);
+  box-shadow:0 1px 3px rgba(0,0,0,.12);
+}
+.note-arrow{
+  z-index:5;
+  pointer-events:none;
+}
+
+/* Expertise paper cards keep irregular cut edges and drop shadows.
+   Set the tape inside the cut edge so the clip-path does not slice it off. */
+.expertise-grid>.exp-card{
+  filter:drop-shadow(2px 4px 2px rgba(25,18,12,.32));
+  background-blend-mode:multiply,normal;
+}
+.expertise-grid>.exp-card .exp-card__tape{
+  top:3px;
+  z-index:4;
+  box-shadow:0 2px 3px rgba(0,0,0,.12);
+}
+.expertise-collage-center .exp-center-bg{
+  filter:drop-shadow(2px 4px 3px rgba(25,18,12,.25));
+}
+.expertise-collage-center .exp-center-text{
+  position:relative;
+  z-index:2;
+}
+
+/* Project art remains inside dark, pink-framed prints with a real lift on
+   hover; no placeholder or real-image layers are hidden by this effect pass. */
+.proj-card{
+  border:2px solid #ed1680;
+  border-radius:13px 11px 14px 10px;
+  background:#090909;
+  box-shadow:2px 3px 0 rgba(40,20,20,.2),3px 7px 13px rgba(35,20,20,.14);
+}
+.proj-card__img{background:#151515}
+.proj-card__footer{
+  background:linear-gradient(180deg,#171313 0%,#070707 100%);
+  border-top:1px solid rgba(255,255,255,.1);
+}
+.proj-card__title{color:#fffaf0}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .proj-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+  .proj-card:hover,.proj-card:focus-visible{
+    transform:translateY(-5px) rotate(-.35deg);
+    box-shadow:3px 7px 0 rgba(40,20,20,.18),6px 15px 26px rgba(35,20,20,.24);
+    border-color:#ff1687;
+  }
+}
+
+/* Lab tiles are mounted prints; app marks and paper labels keep their depth. */
+.lab-panel{
+  isolation:isolate;
+  border:4px solid #fff8e9;
+  box-shadow:2px 4px 0 rgba(25,15,10,.18),5px 11px 18px rgba(25,15,10,.2);
+}
+.lab-panel>img.lab-art,.lab-panel .lab-ph{border-radius:inherit}
+.lab-overlay{z-index:10}
+
+/* App icons stay vivid, with raised edges and small paper labels. */
+.tool-icon{
+  border:2px solid rgba(255,255,255,.68);
+  box-shadow:2px 3px 0 rgba(25,15,10,.22),0 7px 15px rgba(25,15,10,.12);
+}
+.tool-name{
+  display:inline-block;
+  padding:2px 5px;
+  color:#17120f;
+  background:rgba(255,250,238,.72);
+  box-shadow:1px 2px 0 rgba(30,20,10,.1);
+}
+
+/* Four pastel process notes retain their clipped paper edges and cast shadows. */
+.process-step{
+  background-blend-mode:multiply,normal;
+  filter:drop-shadow(2px 4px 2px rgba(30,20,10,.24));
+}
+.process-step__arrow{z-index:5}
+
+/* The floating section tracker and pink return button remain part of the
+   notebook interface rather than becoming plain browser controls. */
+.side-progress{
+  z-index:50;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:5px 10px 6px 9px;
+  background:rgba(14,13,12,.78);
+  box-shadow:2px 3px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.2);
+  backdrop-filter:blur(8px);
+}
+.sp-dot.active{background:#ed1680}
+.back-top{
+  background:#ed1680;
+  color:#fff;
+  border:2px solid #fff;
+  box-shadow:2px 3px 0 rgba(0,0,0,.28);
+}
+
+@media(max-width:768px){
+  .hero-paper .motion-lines{display:none!important}
+  .contact-crown{
+    position:relative;
+    left:auto;
+    top:auto;
+    justify-content:center;
+    margin:0 auto 2px;
+  }
+}
