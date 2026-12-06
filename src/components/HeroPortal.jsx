@@ -255,8 +255,38 @@ export default function HeroPortal({ onOpenReel }) {
           </div>
         </div>
 
-        {/* ── Services + Expertise + CTA ─────────────────────── */}
+        {/* ── Services + CTA ─────────────────────────────────── */}
         <div className="mt-16 sm:mt-20 text-center relative z-10">
+
+          {/* "pick one!" callout above Logo Design */}
+          <div className="flex justify-center mb-1.5">
+            <span className="relative inline-flex items-center gap-1.5">
+              {/* Handwritten-style label */}
+              <span
+                style={{ fontFamily: "'Alex Brush', cursive", fontWeight: 400 }}
+                className="text-xl text-[#FF6B1A] leading-none drop-shadow-[0_2px_8px_rgba(255,107,26,0.5)]"
+              >
+                pick one!
+              </span>
+              {/* Looping arrow pointing down-left toward "Logo Design" */}
+              <svg
+                width="22" height="22" viewBox="0 0 22 22" fill="none"
+                className="mt-1" aria-hidden="true"
+              >
+                {/* Arc curving down-left */}
+                <path
+                  d="M18 3 C18 3, 20 10, 14 14 C10 17, 5 16, 4 18"
+                  stroke="white" strokeWidth="1.4" strokeLinecap="round"
+                  fill="none" strokeDasharray="0"
+                />
+                {/* Arrowhead */}
+                <path
+                  d="M4 18 L2 13 M4 18 L9 17.5"
+                  stroke="white" strokeWidth="1.4" strokeLinecap="round"
+                />
+              </svg>
+            </span>
+          </div>
 
           {/* 12 services */}
           <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 px-2">
@@ -270,40 +300,6 @@ export default function HeroPortal({ onOpenReel }) {
                 </button>
                 {i < SERVICES.length - 1 && (
                   <span className="text-[#2962FF]/40 text-[10px] select-none">•</span>
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-
-          {/* Orange down-arrow */}
-          <div className="mt-3 flex justify-center" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-              <path d="M9 3v9M9 12l-3.5-3.5M9 12l3.5-3.5" stroke="#FF6B1A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-
-          {/* EXPERTISE line */}
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-            <span className="font-mono text-[10px] tracking-[0.2em] text-[#FF6B1A]/70 uppercase select-none">
-              Expertise
-            </span>
-            <span className="text-[#2962FF]/30 text-[10px] select-none">—</span>
-            {[
-              'Brand Identity',
-              'Motion & 2D Animation',
-              'Video Editing & Storytelling',
-              'Visual & Print Design',
-            ].map((item, i, arr) => (
-              <React.Fragment key={item}>
-                <button
-                  type="button"
-                  onClick={() => scrollTo('#services')}
-                  className="font-mono text-[10px] sm:text-[11px] tracking-wide text-[#B4B88E] hover:text-[#FF8533] cursor-pointer transition-colors duration-200"
-                >
-                  {item}
-                </button>
-                {i < arr.length - 1 && (
-                  <span className="text-[#FF6B1A]/40 text-[10px] select-none">•</span>
                 )}
               </React.Fragment>
             ))}
