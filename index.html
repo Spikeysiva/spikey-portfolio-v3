@@ -234,61 +234,47 @@
         </div>
       </div>
 
-      <!-- ── BOTTOM CONTROLS ── -->
-      <div class="console-bottom">
-        <!-- Left white knob -->
-        <div class="knob"></div>
-
-        <!-- Heart button (left yellow square) -->
-        <button class="ctrl-btn ctrl-heart" aria-label="Like">
-          <svg viewBox="0 0 24 24" width="22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 21C12 21 3 15 3 9C3 6.5 5 4 7.5 4C9.5 4 11 5.5 12 7C13 5.5 14.5 4 16.5 4C19 4 21 6.5 21 9C21 15 12 21 12 21Z" fill="#1a1a0e" stroke="#1a1a0e" stroke-width="1.5"/>
-          </svg>
-        </button>
-
-        <!-- Center: Clapperboard -->
-        <div class="ctrl-center">
-          <svg viewBox="0 0 80 72" width="72" xmlns="http://www.w3.org/2000/svg">
-            <!-- Board body -->
-            <rect x="4" y="22" width="72" height="46" rx="6" fill="#1a1a0e"/>
-            <rect x="4" y="22" width="72" height="46" rx="6" fill="none" stroke="#d4e835" stroke-width="2.5"/>
-            <!-- Clapper top part -->
-            <rect x="4" y="8"  width="72" height="17" rx="4" fill="#2a2a14"/>
-            <rect x="4" y="8"  width="72" height="17" rx="4" fill="none" stroke="#d4e835" stroke-width="2"/>
-            <!-- Clapper stripes (diagonal black/yellow) -->
-            <clipPath id="clapClip"><rect x="4" y="8" width="72" height="17" rx="4"/></clipPath>
-            <g clip-path="url(#clapClip)">
-              <rect x="4"  y="8" width="12" height="17" fill="#d4e835"/>
-              <rect x="20" y="8" width="12" height="17" fill="#d4e835"/>
-              <rect x="36" y="8" width="12" height="17" fill="#d4e835"/>
-              <rect x="52" y="8" width="12" height="17" fill="#d4e835"/>
-              <rect x="68" y="8" width="12" height="17" fill="#d4e835"/>
-              <line x1="16" y1="8"  x2="4"  y2="25" stroke="#1a1a0e" stroke-width="1"/>
-              <line x1="32" y1="8"  x2="20" y2="25" stroke="#1a1a0e" stroke-width="1"/>
-              <line x1="48" y1="8"  x2="36" y2="25" stroke="#1a1a0e" stroke-width="1"/>
-              <line x1="64" y1="8"  x2="52" y2="25" stroke="#1a1a0e" stroke-width="1"/>
-            </g>
-            <!-- Play button circle -->
-            <circle cx="40" cy="45" r="14" fill="#d4e835"/>
-            <polygon points="36,38 36,52 50,45" fill="#1a1a0e"/>
-          </svg>
-        </div>
-
-        <!-- Share button (right yellow square) -->
-        <button class="ctrl-btn ctrl-share" aria-label="Share">
-          <svg viewBox="0 0 24 24" width="22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 12H19M13 6L19 12L13 18" stroke="#1a1a0e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-
-        <!-- Right white knob -->
-        <div class="knob"></div>
-      </div><!-- /console-bottom -->
-
     </div><!-- /console-frame -->
 
+    <!-- ── BOTTOM CONTROLS (outside frame) ── -->
+    <div class="console-bottom-row">
+      <div class="knob"></div>
+      <button class="ctrl-btn ctrl-heart" aria-label="Like">
+        <svg viewBox="0 0 24 24" width="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 21C12 21 3 15 3 9C3 6.5 5 4 7.5 4C9.5 4 11 5.5 12 7C13 5.5 14.5 4 16.5 4C19 4 21 6.5 21 9C21 15 12 21 12 21Z" fill="#1a1c08"/>
+        </svg>
+      </button>
+      <div class="ctrl-center">
+        <svg viewBox="0 0 80 72" width="80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="22" width="72" height="46" rx="6" fill="#1a1a0e"/>
+          <rect x="4" y="22" width="72" height="46" rx="6" fill="none" stroke="#d4e835" stroke-width="2.5"/>
+          <rect x="4" y="7" width="72" height="18" rx="4" fill="#2a2a14"/>
+          <rect x="4" y="7" width="72" height="18" rx="4" fill="none" stroke="#d4e835" stroke-width="2"/>
+          <clipPath id="cc"><rect x="4" y="7" width="72" height="18" rx="4"/></clipPath>
+          <g clip-path="url(#cc)">
+            <rect x="4"  y="7" width="13" height="18" fill="#d4e835"/>
+            <rect x="21" y="7" width="13" height="18" fill="#d4e835"/>
+            <rect x="38" y="7" width="13" height="18" fill="#d4e835"/>
+            <rect x="55" y="7" width="13" height="18" fill="#d4e835"/>
+            <line x1="17" y1="7" x2="4"  y2="25" stroke="#1a1a0e" stroke-width="1.5"/>
+            <line x1="34" y1="7" x2="21" y2="25" stroke="#1a1a0e" stroke-width="1.5"/>
+            <line x1="51" y1="7" x2="38" y2="25" stroke="#1a1a0e" stroke-width="1.5"/>
+            <line x1="68" y1="7" x2="55" y2="25" stroke="#1a1a0e" stroke-width="1.5"/>
+          </g>
+          <circle cx="40" cy="46" r="15" fill="#d4e835"/>
+          <polygon points="36,39 36,53 51,46" fill="#1a1a0e"/>
+        </svg>
+      </div>
+      <button class="ctrl-btn ctrl-share" aria-label="Share">
+        <svg viewBox="0 0 24 24" width="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 12H19M13 6L19 12L13 18" stroke="#1a1c08" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="knob"></div>
+    </div>
+
     <!-- ══════════════════════════════════════
-         ABOUT ME SECTION (bleeds from hero)
+         ABOUT ME SECTION
     ══════════════════════════════════════ -->
     <div id="about" class="about-panel">
 
