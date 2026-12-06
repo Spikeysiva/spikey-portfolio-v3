@@ -271,8 +271,7 @@ export default function FannedCarousel({ onOpenProject, onViewAll }) {
 
                 {/* Bottom: gradient overlay + title */}
                 <div
-                  className="relative z-10 -mx-4 -mb-4 p-4 pt-8"
-                  style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.45) 60%, transparent 100%)' }}
+                  className="relative z-10 bg-gradient-to-t from-black/85 via-black/45 to-transparent -mx-4 -mb-4 p-4 pt-8"
                 >
                   <h3 className="text-white font-extrabold text-xs sm:text-sm uppercase leading-tight tracking-wide">
                     {project.title}
