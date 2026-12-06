@@ -1,127 +1,129 @@
-# SPIKEY V3 — V2 visual reference reconstruction
+# SPIKEY® Gaming Console Portfolio 🎮
 
-A complete redesign of the SPIKEY graphic design portfolio.
+A modern gaming console-inspired portfolio website with dark olive/yellow theme and smooth animations.
 
-## Design direction
+## 🎨 Design Features
 
-**Dark Grunge Editorial × Creative Scrapbook** — dark textured surfaces, warm cream paper panels (`#F3E5C5`), torn-paper collage details, bold editorial typography (Permanent Marker / Bebas Neue), hot-pink (`#FF006B`) and golden-yellow (`#FFD400`) accents, and responsive layouts that work from 375 px to 1440 px.
+- **Gaming Console UI** - Modern tech aesthetic with rounded panels
+- **Dark Gradient Background** - Olive/khaki with yellow accents
+- **Hero Console Section** - Loading bar, monster character, pixel mascots
+- **Interactive Elements** - Smooth carousel, hover effects, animations
+- **Fully Responsive** - Mobile-first design
+- **Smooth Scrolling** - Parallax effects and transitions
 
-## Safety
+## 📋 Sections
 
-This repository is **independent of `spikey-portfolio-v2`**. Do not copy production secrets, `.env` files, Supabase credentials, or deployment configuration into this repository. Production integrations and deployment require a separate review and explicit approval.
+1. **Hero Console** - Main landing with decorative elements and action buttons
+2. **About Me** - Pixel avatar and bio
+3. **Services** - 6 service cards with hover effects
+4. **Featured Projects** - Carousel with 5 project cards
+5. **Software** - Tool icons grid
+6. **CTA** - Call-to-action with floating mascot
+7. **Quote** - Closing quote section
 
----
+## 🚀 Quick Start
 
-## Project structure
+### View Locally
+```bash
+# Clone the repository
+git clone https://github.com/Spikeysiva/spikey-portfolio-v3.git
+
+# Open index.html in your browser
+open index.html
+```
+
+### Deploy to Vercel
+
+1. Go to [vercel.com](https://vercel.com)
+2. Click "Import Project"
+3. Select `Spikeysiva/spikey-portfolio-v3`
+4. Click "Deploy"
+
+That's it! Your gaming console portfolio is live! 🎉
+
+## 🎯 What's Included
 
 ```
 spikey-portfolio-v3/
-├── index.html                # Homepage
-├── pages/
-│   ├── about.html            # About page
-│   ├── projects.html         # Projects grid + filter
-│   ├── services.html         # Services detail + process
-│   ├── gallery.html          # Masonry gallery + lightbox
-│   └── contact.html          # Contact form + FAQ
+├── index.html          # Main HTML structure
 ├── css/
-│   ├── design-system.css     # Tokens, utilities, a11y, reduced-motion
-│   ├── nav.css               # Navigation (desktop + mobile)
-│   ├── hero.css              # Hero section
-│   └── sections.css          # All other sections
+│   └── style.css       # Gaming console styles
 ├── js/
-│   └── main.js               # Nav, reveal, search overlay, contact form
-└── assets/
-    ├── images/               # ← Add your images here (see below)
-    └── fonts/                # (not used — fonts loaded from Google Fonts)
+│   └── script.js       # Interactive features
+├── assets/
+│   └── images/         # Image assets
+└── README.md           # This file
 ```
 
----
+## 🛠️ Customization
 
-## Running the site
+### Colors
 
-This is a **zero-dependency static site** — no build step, no npm install.
+Edit the CSS variables in `css/style.css`:
 
-### Locally
-
-Open `index.html` directly in your browser, **or** serve it with any static file server to avoid CORS issues with `fetch()` or service workers:
-
-```bash
-# Python (built into macOS and most Linux)
-python3 -m http.server 8080
-# then open http://localhost:8080
-
-# Node.js (if installed)
-npx serve .
-
-# VS Code — use the Live Server extension
+```css
+:root {
+  --olive-dark: #3a3d1a;
+  --olive-mid: #4d5126;
+  --olive-light: #6a7030;
+  --yellow: #d4e835;
+  --yellow-bright: #e8ff40;
+  --dark-bg: #1a1a14;
+  --cream: #f5f1e3;
+}
 ```
 
-### Deploying
+### Content
 
-The site works with any static host:
+Edit `index.html` to update:
+- Your name and bio
+- Services offered
+- Project images and labels
+- Software tools
+- Quote text
 
-| Host | Command / method |
-|------|-----------------|
-| **GitHub Pages** | Push branch → Settings → Pages → select branch + `/` root |
-| **Netlify** | Drag-and-drop the folder onto netlify.com/drop |
-| **Vercel** | `npx vercel` in the project folder |
-| **Cloudflare Pages** | Connect repo, build command: *(none)*, output: `/` |
+## ✨ Key Features
 
-No environment variables or server-side code required.
+✅ **Modern Gaming UI** - Console-style interface
+✅ **Smooth Animations** - CSS transitions and transforms
+✅ **Interactive Carousel** - Project navigation with dots
+✅ **Hover Effects** - Cards lift and rotate on hover
+✅ **Parallax Scrolling** - Monster character moves with scroll
+✅ **Loading Animation** - Pulsing progress bar
+✅ **Responsive Design** - Works on all devices
+✅ **Share Functionality** - Native share API support
 
----
+## 📱 Mobile Responsive
 
-## Images you need to supply
+The design automatically adapts to:
+- Desktop (600px+)
+- Tablet (600px - 400px)
+- Mobile (<400px)
 
-The canonical, working upload map is maintained in [assets/images/ASSET-GUIDE.md](assets/images/ASSET-GUIDE.md). The site now has automatic image slots with illustrated fallbacks:
+## 🎮 Interactions
 
-- Portrait: `assets/images/spikey-portrait-cutout.png` (Home and About).
-- Projects: eight named JPG files in `assets/images/projects/` (Home and Projects; six are also reused in Gallery).
-- Lab: five named square JPG files in `assets/images/lab/` (Home Lab strip).
+- **Navigation** - Smooth scroll to sections
+- **Project Carousel** - Arrow buttons + dots navigation
+- **Service Cards** - Hover to highlight
+- **Control Buttons** - Play, heart, share functionality
+- **CTA Button** - Rotating arrow effect
 
-Use the exact paths and filenames in the asset guide. When an image is present and loads, it replaces its SVG fallback; when it is missing, the placeholder remains. No code edits are needed for these listed slots. The older project sprite is no longer used as the individual card source.
+## 🌐 Browser Support
 
-## Content to verify / fill in
+- Chrome/Edge (latest)
+- Firefox (latest)
+- Safari (latest)
+- Mobile browsers (iOS Safari, Chrome Mobile)
 
-| Item | Location | Status |
-|------|----------|--------|
-| Project names, clients, descriptions | `pages/projects.html` | Marked with placeholder text — fill in real work |
-| Gallery images | `pages/gallery.html` | SVG placeholders — replace with actual exports |
-| Stats / numbers | `index.html` stats bar | Generic figures only — add verified numbers |
-| Fiverr badge / rating | Anywhere | Not included — add once verified |
-| Social profile URLs | All pages | Using `spikeysiva` handle — confirm all are correct |
+## 📄 License
 
----
+© SPIKEY® 2024. All rights reserved.
 
-## Contact form
+## 🤝 Credits
 
-The form uses a **`mailto:` link** that opens the visitor's default mail client pre-filled. This is intentional:
-
-- No backend, no API key, no fake success state.
-- If you want server-side delivery (so the form works without a mail client), integrate a service like [Formspree](https://formspree.io), [EmailJS](https://www.emailjs.com), or [Web3Forms](https://web3forms.com) — all have free tiers and require only a few lines of JS.
-
-To switch, replace the `mailto:` block in `js/main.js` inside `initContactForm()` with a `fetch()` call to your chosen service.
-
----
-
-## Accessibility
-
-- Skip-to-content link on every page
-- `aria-current="page"` on active nav links
-- `aria-label` on icon-only buttons and links
-- `role="dialog" aria-modal="true"` on the mobile menu and search overlay
-- `prefers-reduced-motion` — all animations and transitions are disabled
-- Minimum 44 × 44 px touch targets on interactive elements
-- `tabindex="-1"` on `#main-content` for skip-link focus
+Design inspired by modern gaming console interfaces.
+Built with HTML, CSS, and vanilla JavaScript.
 
 ---
 
-## Browser support
-
-Targets evergreen browsers (Chrome, Firefox, Safari, Edge). Uses:
-- CSS custom properties
-- CSS `clamp()` and `grid`
-- `IntersectionObserver`
-- `prefers-reduced-motion`
-
-No polyfills provided. IE 11 is not supported.
+**Made with ♥ in Chennai, India 🇮🇳**
