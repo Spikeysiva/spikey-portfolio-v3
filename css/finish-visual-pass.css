@@ -912,3 +912,65 @@ body{
     border-width:1.5px!important;
   }
 }
+
+
+/* TORN PAPER — visible short fibres and uneven deckled edge grain.
+   These texture layers are limited to the torn strips and separators. */
+:root{
+  --torn-paper-fiber: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22100%22%20viewBox%3D%220%200%20180%20100%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.035%200.72%22%20numOctaves%3D%222%22%20seed%3D%2219%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D%22table%22%20tableValues%3D%220%200.24%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23967d57%22%20filter%3D%22url(%23n)%22%20opacity%3D%22.42%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23826b48%22%20stroke-width%3D%22.65%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.34%22%3E%3Cpath%20d%3D%22M4%2013l9%201m8-8l13%202m7%2018l16-2m-42%2017l12-1m18%208l14%202m21-36l15%201m-6%2020l12-2m-21%2028l17%201m13-50l15-2m-4%2035l14%202m8%2022l13-2m-5-43l12%201m10%2017l16-2m-2%2028l12%201m6-55l11-1m-1%2041l12%202m-10%2019l13-1%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff9e9%22%20stroke-width%3D%22.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.42%22%3E%3Cpath%20d%3D%22M13%2022l8%201m24-14l9-1m-5%2033l11%201m10-24l10-1m-2%2039l12-1m10-25l10%201m8%2030l12-2m8-40l13%201m-2%2031l12%202m8-18l10-1m9%2035l12-2%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+.paper-canvas::before{
+  background-image:
+    var(--torn-paper-fiber),
+    var(--visual-paper-fiber),
+    repeating-linear-gradient(101deg,transparent 0 8px,rgba(105,78,43,.065) 8px 8.7px,transparent 8.7px 15px),
+    linear-gradient(180deg,var(--scrap-paper-light) 0%,var(--scrap-paper-mid) 100%)!important;
+  background-size:180px 100px,220px 220px,100% 100%,100% 100%!important;
+  background-repeat:repeat,repeat,repeat,no-repeat!important;
+  background-blend-mode:multiply,multiply,multiply,normal!important;
+}
+.paper-canvas::after{
+  background-image:
+    var(--torn-paper-fiber),
+    var(--visual-paper-fiber),
+    repeating-linear-gradient(79deg,transparent 0 7px,rgba(93,68,37,.07) 7px 7.8px,transparent 7.8px 14px),
+    linear-gradient(180deg,var(--scrap-paper-mid) 0%,var(--scrap-paper-shadow) 100%)!important;
+  background-size:180px 100px,220px 220px,100% 100%,100% 100%!important;
+  background-repeat:repeat,repeat,repeat,no-repeat!important;
+  background-blend-mode:multiply,multiply,multiply,normal!important;
+}
+.paper-edge-tear--left,
+.paper-edge-tear--right{
+  overflow:visible;
+  background-image:
+    var(--torn-paper-fiber),
+    var(--visual-paper-fiber),
+    repeating-linear-gradient(90deg,rgba(105,79,47,.13) 0 .6px,transparent .6px 2.8px),
+    linear-gradient(90deg,var(--scrap-paper-light),var(--scrap-paper-shadow))!important;
+  background-size:180px 100px,220px 220px,100% 100%,100% 100%!important;
+  background-repeat:repeat,repeat,repeat,no-repeat!important;
+  background-blend-mode:multiply,multiply,multiply,normal!important;
+}
+.paper-edge-tear--left::after,
+.paper-edge-tear--right::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(82deg,transparent 0 3px,rgba(95,69,38,.18) 3px 3.5px,transparent 3.5px 6px),
+    repeating-linear-gradient(8deg,transparent 0 7px,rgba(255,249,230,.42) 7px 7.5px,transparent 7.5px 11px);
+  opacity:.58;
+  mix-blend-mode:multiply;
+  pointer-events:none;
+}
+.section-tear::before{
+  background-image:
+    var(--torn-paper-fiber),
+    var(--visual-paper-fiber),
+    repeating-linear-gradient(98deg,transparent 0 9px,rgba(96,70,38,.075) 9px 9.8px,transparent 9.8px 16px),
+    linear-gradient(180deg,var(--scrap-paper-light) 0%,var(--scrap-paper-mid) 56%,var(--scrap-paper-shadow) 100%)!important;
+  background-size:180px 100px,220px 220px,100% 100%,100% 100%!important;
+  background-repeat:repeat,repeat,repeat,no-repeat!important;
+  background-blend-mode:multiply,multiply,multiply,normal!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.42),inset 0 -1px rgba(105,78,43,.12);
+}
