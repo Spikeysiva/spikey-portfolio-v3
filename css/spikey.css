@@ -1477,3 +1477,47 @@ button{cursor:pointer;font-family:inherit;border:none}
   .tools-grid{grid-template-columns:repeat(4,1fr)!important}
   .process-steps{grid-template-columns:1fr!important}
 }
+
+
+/* ═══════════════════════════════════════════════════════════
+   FINAL PERFECT REPLICA POLISH — all visual gaps fixed
+   ═══════════════════════════════════════════════════════════ */
+
+/* Projects title sparkle bursts */
+.projects-title{position:relative;display:inline-block}
+.projects-sparkle-left{position:absolute;left:-54px;top:50%;transform:translateY(-50%) rotate(-8deg);opacity:.85;display:inline-block}
+.projects-sparkle-right{position:absolute;right:-54px;top:50%;transform:translateY(-50%) rotate(8deg);opacity:.85;display:inline-block}
+
+/* Lab badge color — yellow/gold not red */
+.lab-section .section-label{background:#d4a300!important;color:#fff!important}
+
+/* Projects "All" word styling */
+.all-word{color:var(--pink)!important;font-style:italic!important;font-family:'Anton',Impact,sans-serif!important;letter-spacing:.01em!important}
+
+/* Process step vivid colors matching reference */
+.paper-card--yellow{background:linear-gradient(135deg,#ffe600 0%,#ffd400 100%)!important;border:1.5px solid rgba(0,0,0,.08)!important}
+.paper-card--pink{background:linear-gradient(135deg,#ff006b 0%,#e8005f 100%)!important;color:#fff!important;border:1.5px solid rgba(0,0,0,.08)!important}
+.paper-card--pink .process-step__num,.paper-card--pink .process-step__title,.paper-card--pink .process-step__desc{color:#fff!important}
+.paper-card--pink .process-step__icon svg{stroke:#fff!important}
+.paper-card--blue{background:linear-gradient(135deg,#00b8ff 0%,#0088cc 100%)!important;border:1.5px solid rgba(0,0,0,.08)!important}
+.paper-card--green{background:linear-gradient(135deg,#2dba55 0%,#1a9d40 100%)!important;border:1.5px solid rgba(0,0,0,.08)!important}
+
+/* View More cursor icon size */
+.view-more-cursor{transform:translateY(2px)}
+.view-more-cursor svg{width:24px;height:24px}
+
+/* Toolbox camera deco positioning */
+.toolbox-camera-deco{margin-top:clamp(20px,3vw,32px);justify-content:flex-end;padding-right:clamp(10px,2vw,24px);opacity:.8}
+.toolbox-camera-deco svg{filter:drop-shadow(2px 3px 0 rgba(0,0,0,.18))}
+
+/* Lab row panel spacing & size */
+.lab-row{gap:clamp(14px,2.2vw,24px)!important}
+.lab-panel{border-radius:18px!important}
+
+/* Expertise grid spacing */
+.expertise-grid{gap:clamp(9px,1.3vw,15px)!important}
+
+/* Mobile hide sparkle bursts */
+@media(max-width:768px){
+  .projects-sparkle-left,.projects-sparkle-right{display:none!important}
+}
