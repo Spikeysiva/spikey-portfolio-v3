@@ -4,26 +4,26 @@ const PORTRAIT_SRC = '/spikey-portrait.png';
 
 const PILL_MODES = {
   Design: { highlight: 'Graphic Design', target: '#projects' },
-  Edit:   { highlight: 'Video Editing',  target: '#projects' },
-  Create: { highlight: '2D Animation',   target: '#services' },
-  Brand:  { highlight: 'Branding',       target: '#services' },
+  Edit: { highlight: 'Video Editing', target: '#projects' },
+  Create: { highlight: '2D Animation', target: '#services' },
+  Brand: { highlight: 'Branding', target: '#services' },
 };
 
 const TAGS = [
-  { label: 'Graphic Design',      mode: 'Design' },
-  { label: 'Video Editing',       mode: 'Edit'   },
-  { label: '2D Animation',        mode: 'Create' },
-  { label: 'Branding',            mode: 'Brand'  },
+  { label: 'Graphic Design', mode: 'Design' },
+  { label: 'Video Editing', mode: 'Edit' },
+  { label: '2D Animation', mode: 'Create' },
+  { label: 'Branding', mode: 'Brand' },
   { label: 'Visual Storytelling', mode: 'Create' },
 ];
 
 export default function HeroPortal({ onOpenReel }) {
-  const [activeMode,    setActiveMode]    = useState('Edit');
-  const [loadCount,     setLoadCount]     = useState(6);
-  const [tagActive,     setTagActive]     = useState(false);
+  const [activeMode, setActiveMode] = useState('Edit');
+  const [loadCount, setLoadCount] = useState(6);
+  const [tagActive, setTagActive] = useState(false);
   const [portraitPulse, setPortraitPulse] = useState(false);
-  const [coinFlip,      setCoinFlip]      = useState(false);
-  const [coinCount,     setCoinCount]     = useState(1);
+  const [coinFlip, setCoinFlip] = useState(false);
+  const [coinCount, setCoinCount] = useState(1);
 
   const handleReloadBar = () => {
     setLoadCount(1);
@@ -52,15 +52,13 @@ export default function HeroPortal({ onOpenReel }) {
   return (
     <section id="home" className="relative mt-7">
       <div className="relative bg-gradient-to-br from-[#2B201B] via-[#171A24] to-[#111522] border border-[#2962FF]/40 rounded-[34px] px-6 sm:px-10 pt-7 pb-14 shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
-
-        {/* Left Orange Capsule — click to recharge loading bar */}
+        {/* Left Orange & Right Cobalt Side Capsules (Interactive) */}
         <button
           type="button"
           onClick={handleReloadBar}
           title="Boost energy"
           className="hidden sm:block absolute left-4 top-1/2 -translate-y-1/2 w-3.5 h-36 rounded-full bg-gradient-to-b from-[#FF8533] to-[#E65100] shadow-[0_0_20px_rgba(255,107,26,0.55)] cursor-pointer hover:scale-y-110 transition-transform"
         />
-        {/* Right Cobalt Capsule — click to collect coin */}
         <button
           type="button"
           onClick={handleCoinClick}
@@ -70,8 +68,7 @@ export default function HeroPortal({ onOpenReel }) {
 
         {/* Top 3-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 items-start gap-6 relative">
-
-          {/* LEFT: Star Tag + Loading Bar */}
+          {/* LEFT: Interactive Hanging Star Tag + Interactive LOADING... Bar */}
           <div className="flex flex-col items-center md:items-start md:pl-5">
             <div className="flex items-center gap-3.5 -mt-2 md:-mt-11">
               <button
@@ -103,6 +100,7 @@ export default function HeroPortal({ onOpenReel }) {
               </button>
             </div>
 
+            {/* Interactive LOADING... Bar on Left */}
             <button
               type="button"
               onClick={handleReloadBar}
@@ -125,7 +123,7 @@ export default function HeroPortal({ onOpenReel }) {
             </button>
           </div>
 
-          {/* CENTER: Portrait Badge */}
+          {/* CENTER: Interactive Portrait Badge */}
           <div className="flex justify-center">
             <button
               type="button"
@@ -138,29 +136,29 @@ export default function HeroPortal({ onOpenReel }) {
                 portraitPulse ? 'scale-105 rotate-2' : 'hover:scale-[1.04]'
               }`}
             >
-              {/* Comic Burst Lines */}
+              {/* Comic Burst Lines — outside clip via absolute + overflow-visible on SVG */}
               <svg className="absolute top-1 -right-7 w-11 h-11 pointer-events-none" viewBox="0 0 50 50" fill="none">
-                <line x1="6"  y1="14" x2="22" y2="4"  stroke="#FF6B1A" strokeWidth="3.5" strokeLinecap="round" />
+                <line x1="6" y1="14" x2="22" y2="4" stroke="#FF6B1A" strokeWidth="3.5" strokeLinecap="round" />
                 <line x1="12" y1="24" x2="36" y2="18" stroke="#FF6B1A" strokeWidth="3.5" strokeLinecap="round" />
                 <line x1="14" y1="34" x2="32" y2="38" stroke="#FF6B1A" strokeWidth="3.5" strokeLinecap="round" />
               </svg>
 
               <img
                 src={PORTRAIT_SRC}
-                alt="Spikey Siva portrait"
-                className="w-full h-full object-cover object-top select-none"
+                alt="Spikey portrait"
+                className="w-[92%] h-[92%] object-cover object-top select-none"
                 draggable={false}
               />
             </button>
           </div>
 
-          {/* RIGHT: Glowing Pixel Coin Badge */}
+          {/* RIGHT: Interactive Glowing Pixel Coin Badge */}
           <div className="flex flex-col items-center md:items-end md:pr-5">
             <button
               type="button"
               onClick={handleCoinClick}
               title="Click to flip coin"
-              className={`group relative mt-1 cursor-pointer transition-all duration-500 hover:scale-110 ${
+              className={`group relative mt-1 cursor-pointer transition-transform duration-500 hover:scale-110 ${
                 coinFlip ? '[transform:rotateY(360deg)]' : ''
               }`}
             >
@@ -176,7 +174,7 @@ export default function HeroPortal({ onOpenReel }) {
           </div>
         </div>
 
-        {/* Center Wordmark */}
+        {/* Center Wordmark (Light Clean Display + Flowing Script Overlay, No Bold) */}
         <div className="text-center mt-2 relative z-10 select-none">
           <div
             onClick={onOpenReel}
@@ -207,7 +205,7 @@ export default function HeroPortal({ onOpenReel }) {
             CREATIVE PORTFOLIO <span className="text-[#FF6B1A] tracking-normal">↗</span>
           </button>
 
-          {/* Discipline Tags */}
+          {/* Interactive Discipline Tags */}
           <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 font-mono text-xs font-normal text-gray-400">
             {TAGS.map((item, i) => {
               const isHighlighted = PILL_MODES[activeMode]?.highlight === item.label;
@@ -229,7 +227,7 @@ export default function HeroPortal({ onOpenReel }) {
           </div>
         </div>
 
-        {/* Bottom Mode Pill */}
+        {/* Interactive Bottom Pill: Design | Edit | Create | Brand */}
         <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 z-20 bg-[#101218] border border-[#FF6B1A] rounded-full p-1.5 flex items-center gap-1 shadow-[0_12px_28px_rgba(0,0,0,0.6)]">
           {Object.keys(PILL_MODES).map((mode, idx, arr) => {
             const isSelected = activeMode === mode;
