@@ -1030,3 +1030,31 @@ body{
 [data-theme="dark"] .paper-canvas{
   background-blend-mode:soft-light,soft-light,screen,multiply,normal!important;
 }
+
+
+/* REAL TORN-PAPER BACKGROUND — user-supplied image.
+   It contains both deckled side edges and the parchment texture.
+   This compact, vertically seamless WebP repeats down the long page. */
+.paper-canvas{
+  background-color:#f4efe3!important;
+  background-image:url("../assets/images/paper-background.webp")!important;
+  background-size:100% auto!important;
+  background-position:center top!important;
+  background-repeat:repeat-y!important;
+  background-attachment:scroll!important;
+  background-blend-mode:normal!important;
+}
+/* The image already includes irregular left and right tears. */
+.paper-canvas::before,
+.paper-canvas::after{
+  display:none!important;
+  content:none!important;
+}
+.paper-edge-tear--left,
+.paper-edge-tear--right{
+  display:none!important;
+}
+/* Keep the notebook binding holes inside the left torn edge. */
+.punch-holes{
+  left:clamp(76px,10.2vw,148px)!important;
+}
