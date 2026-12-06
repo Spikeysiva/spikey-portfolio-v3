@@ -2354,3 +2354,236 @@ body::after{
   body::before{position:absolute;min-height:100vh}
   body::after{display:none}
 }
+
+
+/* ── SPIKEY V3 / VISUAL PASS 03: art-directed project covers ── */
+/* These are clearly labelled concept covers until real portfolio exports arrive. */
+.proj-card{
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:5px;
+  background:#111;
+  box-shadow:0 2px 0 rgba(255,255,255,.08),0 10px 22px rgba(0,0,0,.22);
+  isolation:isolate;
+}
+.proj-card__img{
+  aspect-ratio:4/3;
+  background:#171717;
+  overflow:hidden;
+  isolation:isolate;
+}
+.proj-card__img>svg,.proj-card__img>.proj-ph{display:none!important}
+.proj-card__img::before,.proj-card__img::after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+}
+.proj-card__img::before{
+  inset:0;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  white-space:pre-line;
+  text-align:center;
+  font-family:'Anton',Impact,sans-serif;
+  font-size:clamp(1.65rem,3.1vw,3.1rem);
+  line-height:.84;
+  letter-spacing:-.035em;
+  text-transform:uppercase;
+  text-shadow:0 3px 0 rgba(0,0,0,.12);
+}
+.proj-card__img::after{z-index:0;inset:0}
+.proj-card__cat{z-index:3;top:12px;left:12px;background:#ffe600;color:#171411;border-radius:2px;font-size:.55rem}
+.proj-card__footer{
+  min-height:52px;
+  padding:11px 13px;
+  background:#171513;
+  border-top:1px solid rgba(255,255,255,.13);
+}
+.proj-card__title{color:#fff;font-size:.86rem;letter-spacing:.015em}
+.proj-card .circle-arrow{flex:0 0 auto}
+.proj-card:hover,.proj-card:focus-visible{
+  transform:translateY(-7px) rotate(-.35deg);
+  border-color:rgba(255,230,0,.7);
+  box-shadow:0 3px 0 rgba(255,230,0,.25),0 20px 38px rgba(0,0,0,.38);
+}
+
+/* 01 — Packaging: acid-yellow product label on a sculptural pink pack. */
+.proj-card[data-proj="pkg"] .proj-card__img{
+  background:
+    radial-gradient(ellipse at 50% 110%,rgba(0,0,0,.42),transparent 45%),
+    linear-gradient(135deg,#f3a6b8 0 48%,#e85c86 48% 100%);
+}
+.proj-card[data-proj="pkg"] .proj-card__img::before{
+  content:"GOOD\A THINGS\A INSIDE";
+  width:43%;height:72%;left:28%;top:17%;position:absolute;
+  background:linear-gradient(145deg,#fff9e8,#e8d9c3);
+  color:#191713;font-size:clamp(1.25rem,2.5vw,2.4rem);
+  transform:rotate(-7deg);box-shadow:12px 16px 0 rgba(40,12,24,.2);
+}
+.proj-card[data-proj="pkg"] .proj-card__img::after{
+  background:
+    radial-gradient(circle at 50% 51%,#ffe600 0 9%,transparent 9.5%),
+    radial-gradient(circle at 50% 51%,transparent 0 19%,rgba(255,255,255,.75) 19.5% 20.5%,transparent 21%),
+    linear-gradient(90deg,transparent 0 18%,rgba(255,255,255,.2) 18% 19%,transparent 19% 81%,rgba(255,255,255,.2) 81% 82%,transparent 82%);
+  mix-blend-mode:screen;
+}
+
+/* 02 — Poster: brutalist type, cropped circles and print-registration energy. */
+.proj-card[data-proj="poster"] .proj-card__img{
+  background:
+    linear-gradient(90deg,transparent 49.5%,rgba(255,255,255,.14) 50%,transparent 50.5%),
+    repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.07) 24px 25px),
+    #21142c;
+}
+.proj-card[data-proj="poster"] .proj-card__img::before{
+  content:"NO\A RULES";
+  justify-content:flex-start;text-align:left;padding-left:9%;
+  color:#ffe600;font-size:clamp(2.6rem,5vw,5rem);
+  line-height:.76;letter-spacing:-.07em;
+  transform:rotate(-5deg);
+}
+.proj-card[data-proj="poster"] .proj-card__img::after{
+  background:
+    radial-gradient(circle at 82% 18%,#ff006b 0 16%,transparent 16.5%),
+    radial-gradient(circle at 83% 20%,transparent 0 24%,#fff 24.5% 25.5%,transparent 26%),
+    linear-gradient(130deg,transparent 0 58%,rgba(255,255,255,.12) 58% 59%,transparent 59%);
+}
+
+/* 03 — Motion: dark edit suite with a cinematic frame and timeline strips. */
+.proj-card[data-proj="video"] .proj-card__img{
+  background:
+    linear-gradient(180deg,rgba(5,8,14,.05),rgba(5,8,14,.5)),
+    radial-gradient(ellipse at 50% 30%,#384d5b,#11151d 68%);
+}
+.proj-card[data-proj="video"] .proj-card__img::before{
+  content:"FRAME\A BY\A FRAME";
+  color:#f6f2e9;font-size:clamp(1.8rem,3.6vw,3.5rem);
+  text-align:left;justify-content:flex-start;padding-left:9%;
+  line-height:.8;
+}
+.proj-card[data-proj="video"] .proj-card__img::after{
+  background:
+    linear-gradient(90deg,#ff006b 0 23%,transparent 23% 25%,#ffe600 25% 52%,transparent 52% 55%,#54d7d1 55% 78%,transparent 78%) 0 88%/100% 8px no-repeat,
+    linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px) 0 88%/24px 8px repeat-x,
+    linear-gradient(0deg,rgba(0,0,0,.7),transparent 35%);
+}
+
+/* 04 — Animation: oversized flower geometry with playful motion trails. */
+.proj-card[data-proj="bloom"] .proj-card__img{
+  background:radial-gradient(circle at 50% 45%,#ffb6d3,#ff006b 72%);
+}
+.proj-card[data-proj="bloom"] .proj-card__img::before{
+  content:"BLOOM";
+  align-items:flex-end;padding-bottom:12%;
+  color:#fff;font-size:clamp(2.6rem,5vw,4.8rem);
+  letter-spacing:.02em;text-shadow:3px 4px 0 #a9004c;
+}
+.proj-card[data-proj="bloom"] .proj-card__img::after{
+  background:
+    radial-gradient(ellipse 10% 27% at 50% 25%,#ffe600 0 98%,transparent 100%),
+    radial-gradient(ellipse 10% 27% at 50% 25%,#fff 0 98%,transparent 100%) 50% 50%/100% 100%,
+    radial-gradient(ellipse 10% 27% at 50% 25%,#ff8dbd 0 98%,transparent 100%) 50% 50%/100% 100%;
+  clip-path:polygon(50% 2%,61% 34%,94% 18%,72% 48%,98% 73%,64% 68%,50% 100%,37% 68%,2% 73%,28% 48%,6% 18%,40% 34%);
+  inset:13% 33%;
+  background:#ffe600;
+  filter:drop-shadow(0 9px 0 rgba(125,0,56,.2));
+  transform:rotate(-12deg);
+}
+
+/* 05 — Stationery: cream stock, black ink and a confident monogram. */
+.proj-card[data-proj="bizcard"] .proj-card__img{
+  background:
+    radial-gradient(circle at 12% 15%,rgba(0,0,0,.06) 1px,transparent 1.5px) 0 0/8px 8px,
+    #e9dfcb;
+}
+.proj-card[data-proj="bizcard"] .proj-card__img::before{
+  content:"S.";
+  width:70%;height:58%;top:21%;left:15%;
+  background:#171513;color:#ffe600;
+  font-size:clamp(4rem,8vw,7rem);
+  box-shadow:10px 12px 0 rgba(30,20,10,.18);
+  transform:rotate(4deg);
+}
+.proj-card[data-proj="bizcard"] .proj-card__img::after{
+  inset:0;
+  background:
+    linear-gradient(#d92b1e,#d92b1e) 18% 76%/28% 3px no-repeat,
+    linear-gradient(rgba(23,21,19,.65),rgba(23,21,19,.65)) 18% 82%/42% 2px no-repeat,
+    linear-gradient(rgba(23,21,19,.35),rgba(23,21,19,.35)) 18% 87%/30% 2px no-repeat;
+}
+
+/* 06 — Print: graphic tote silhouette, vivid ink and studio backdrop. */
+.proj-card[data-proj="tote"] .proj-card__img{
+  background:linear-gradient(135deg,#d9edb9,#a9c979);
+}
+.proj-card[data-proj="tote"] .proj-card__img::before{
+  content:"MAKE\A SOME\A NOISE";
+  width:48%;height:68%;left:26%;top:19%;
+  color:#f7f0dc;background:#252b1c;
+  font-size:clamp(1.55rem,3.2vw,3.1rem);
+  line-height:.82;transform:rotate(5deg);
+  box-shadow:12px 13px 0 rgba(30,50,20,.16);
+}
+.proj-card[data-proj="tote"] .proj-card__img::after{
+  background:
+    radial-gradient(circle at 50% 18%,transparent 0 7%,#252b1c 7.5% 8.5%,transparent 9%),
+    linear-gradient(90deg,transparent 0 12%,rgba(255,255,255,.28) 12% 13%,transparent 13% 87%,rgba(255,255,255,.28) 87% 88%,transparent 88%);
+}
+
+/* 07 — Social: modular campaign tiles with a loud editorial headline. */
+.proj-card[data-proj="social"] .proj-card__img{
+  background:#ffe600;
+}
+.proj-card[data-proj="social"] .proj-card__img::before{
+  content:"SCROLL\A STOPPER";
+  color:#171411;font-size:clamp(2.1rem,4.1vw,4rem);
+  line-height:.78;transform:rotate(-4deg);
+  text-shadow:3px 3px 0 #ff006b;
+}
+.proj-card[data-proj="social"] .proj-card__img::after{
+  background:
+    linear-gradient(135deg,#ff006b,#ff006b) 8% 12%/22% 22% no-repeat,
+    linear-gradient(135deg,#171513,#171513) 70% 12%/22% 22% no-repeat,
+    linear-gradient(135deg,#4c73ff,#4c73ff) 8% 68%/22% 22% no-repeat,
+    linear-gradient(135deg,#fff,#fff) 70% 68%/22% 22% no-repeat;
+  opacity:.9;
+}
+
+/* 08 — Brand system: dark canvas, acid ring and oversized wordmark. */
+.proj-card[data-proj="brand"] .proj-card__img{
+  background:
+    radial-gradient(circle at 50% 48%,rgba(255,230,0,.13),transparent 35%),
+    linear-gradient(145deg,#25242a,#090909);
+}
+.proj-card[data-proj="brand"] .proj-card__img::before{
+  content:"SPIKEY";
+  color:#f8f2e7;font-size:clamp(2.2rem,4.5vw,4.4rem);
+  letter-spacing:-.045em;
+}
+.proj-card[data-proj="brand"] .proj-card__img::after{
+  inset:13% 23%;
+  border:2px solid #ffe600;
+  border-radius:50%;
+  transform:rotate(-18deg) scaleY(.76);
+  box-shadow:0 0 0 9px rgba(255,230,0,.08),0 0 35px rgba(255,230,0,.2);
+}
+
+.projects-concept-note{
+  max-width:560px;
+  margin-top:10px;
+  padding:8px 11px;
+  border-left:3px solid #d92b1e;
+  background:rgba(23,21,19,.07);
+  color:#4d4336;
+  font: .67rem/1.5 'DM Mono',monospace;
+}
+@media(max-width:700px){
+  .proj-card__img{aspect-ratio:1/1}
+  .proj-card__img::before{font-size:clamp(1.8rem,8vw,3rem)}
+  .proj-card__footer{padding:10px}
+  .proj-card__title{font-size:.78rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .proj-card,.proj-card__img img{transition:none!important}
+}
