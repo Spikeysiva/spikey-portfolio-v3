@@ -92,8 +92,10 @@
 
 /* Projects heading gets a loose pink marker underline below the ink. */
 .projects-heading-block{position:relative}
+.projects-top{position:relative}
 .projects-title{
   position:relative;
+  isolation:isolate;
   display:inline-block;
   margin:0 0 3px;
   font-size:clamp(2.9rem,5.5vw,5.7rem);
