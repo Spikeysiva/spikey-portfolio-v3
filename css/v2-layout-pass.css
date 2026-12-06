@@ -562,3 +562,22 @@
   .v2-intro *, .v2-intro{animation:none!important;transition:none!important}
   .v2-portrait{translate:0 0!important}
 }
+
+
+/* The expertise collage used to be nested inside the right half of the hero.
+   It now occupies the full-width Services slot, so remove those old offsets. */
+@media(min-width:769px){
+  #s-expertise .expertise-grid{
+    left:0!important;
+    width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+  #s-expertise .expertise-heading{
+    left:auto!important;
+    right:auto!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    transform:rotate(-2deg)!important;
+  }
+}
