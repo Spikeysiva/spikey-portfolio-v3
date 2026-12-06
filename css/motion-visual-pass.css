@@ -22,15 +22,15 @@
     transform var(--motion-slow) var(--motion-ease) !important;
   will-change:opacity,transform;
 }
-.reveal:not(.vis){
+.motion-ready .reveal:not(.vis){
   opacity:0!important;
   transform:translate3d(0,25px,0)!important;
 }
-.reveal-left:not(.vis){
+.motion-ready .reveal-left:not(.vis){
   opacity:0!important;
   transform:translate3d(-28px,0,0)!important;
 }
-.reveal-right:not(.vis){
+.motion-ready .reveal-right:not(.vis){
   opacity:0!important;
   transform:translate3d(28px,0,0)!important;
 }
@@ -230,9 +230,9 @@
   .reveal,.reveal-left,.reveal-right{
     transition-duration:480ms,480ms!important;
   }
-  .reveal:not(.vis){transform:translate3d(0,16px,0)!important}
-  .reveal-left:not(.vis){transform:translate3d(-18px,0,0)!important}
-  .reveal-right:not(.vis){transform:translate3d(18px,0,0)!important}
+  .motion-ready .reveal:not(.vis){transform:translate3d(0,16px,0)!important}
+  .motion-ready .reveal-left:not(.vis){transform:translate3d(-18px,0,0)!important}
+  .motion-ready .reveal-right:not(.vis){transform:translate3d(18px,0,0)!important}
   .proj-page-grid>.proj-page-card.reveal,
   .gallery-grid>.gal-item.reveal{transition-delay:0ms}
   .modal,.lightbox,.modal-backdrop{
