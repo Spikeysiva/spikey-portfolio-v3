@@ -1,6 +1,8 @@
 {
   "version": 2,
+  "buildCommand": "npm install",
   "outputDirectory": "dist",
+  "framework": null,
   "rewrites": [
     { "source": "/api/contact", "destination": "/api/contact.js" },
     { "source": "/api/health",  "destination": "/api/health.js"  },
