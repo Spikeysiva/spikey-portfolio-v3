@@ -184,6 +184,7 @@ button{cursor:pointer;font-family:inherit;border:none}
   min-height:100vh;
   position:relative;
   overflow:visible;
+  background:transparent; /* Allow body's dark dotted canvas to show through */
 }
 
 /* ── Notebook holes ─── */
