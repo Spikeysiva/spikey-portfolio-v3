@@ -21,7 +21,7 @@ export default function App() {
     <>
       <Navbar />
 
-      <main className="w-full mx-auto px-4 md:px-5" style={{ maxWidth: 880 }}>
+      <main className="w-full mx-auto px-4 md:px-5 pb-10" style={{ maxWidth: 880 }}>
         <HeroPortal   onOpenReel={() => setShowreel(true)} />
         <CircuitDivider onShowreel={() => setShowreel(true)} />
         <AboutCard />

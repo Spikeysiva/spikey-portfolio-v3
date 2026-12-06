@@ -101,15 +101,15 @@ export default function HeroPortal({ onOpenReel }) {
   };
 
   return (
-    <section id="home" className="relative mt-7">
+    <section id="home" className="relative mt-7 pb-8">
       {/* ── Bento Card ─────────────────────────────────────── */}
-      <div className="relative bg-[#141720] border border-[#2962FF]/30 rounded-[34px] px-6 sm:px-10 pt-7 pb-16 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+      <div className="relative bg-[#141720] border border-[#2962FF]/30 rounded-[34px] px-6 sm:px-10 pt-7 pb-20 overflow-visible shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
 
-        {/* Subtle radial ambient glows */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[34px]"
-          style={{ background: 'radial-gradient(circle at 10% 50%, rgba(255,107,26,0.08) 0%, transparent 50%)' }} />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[34px]"
-          style={{ background: 'radial-gradient(circle at 90% 50%, rgba(41,98,255,0.08) 0%, transparent 50%)' }} />
+        {/* Subtle radial ambient glows — clipped to card bounds */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[34px] overflow-hidden" style={{ zIndex: 0 }}>
+          <div className="absolute inset-0" style={{ background: 'radial-gradient(circle at 10% 50%, rgba(255,107,26,0.08) 0%, transparent 50%)' }} />
+          <div className="absolute inset-0" style={{ background: 'radial-gradient(circle at 90% 50%, rgba(41,98,255,0.08) 0%, transparent 50%)' }} />
+        </div>
 
         {/* Orange left capsule */}
         <button type="button" onClick={handleReloadBar} title="Boost energy"
@@ -256,7 +256,7 @@ export default function HeroPortal({ onOpenReel }) {
         </div>
 
         {/* ── Services + CTA ─────────────────────────────────── */}
-        <div className="mt-20 sm:mt-24 text-center relative z-10">
+        <div className="mt-16 sm:mt-20 text-center relative z-10">
           {/* 12 services */}
           <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 px-2">
             {SERVICES.map((svc, i) => (

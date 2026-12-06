@@ -11,7 +11,7 @@ export default function Navbar() {
   const [active, setActive] = useState('Home');
 
   return (
-    <header className="w-full max-w-[960px] mx-auto bg-gradient-to-b from-[#FF7A29] to-[#F25C05] rounded-b-[44px] px-5 pt-4 pb-6 shadow-[0_12px_36px_rgba(255,107,26,0.22)]">
+    <header className="w-full max-w-[960px] mx-auto bg-gradient-to-b from-[#FF7A29] to-[#F25C05] rounded-b-[44px] px-5 pt-5 pb-7 shadow-[0_12px_36px_rgba(255,107,26,0.22)]">
       <nav
         aria-label="Primary Navigation"
         className="max-w-[780px] mx-auto bg-[#0E1015] rounded-full px-6 py-2.5 flex items-center justify-between gap-4 shadow-xl"
