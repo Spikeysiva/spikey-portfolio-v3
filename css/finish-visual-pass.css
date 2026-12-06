@@ -1058,3 +1058,51 @@ body{
 .punch-holes{
   left:clamp(76px,10.2vw,148px)!important;
 }
+
+
+/* ZIP TORN-PAPER EDGE SET — six different contours from the supplied pack.
+   Distinct rows for the page frame and each of the four section joins. */
+:root{--paper-tear-sprite:url("../assets/images/paper-tear-sprite.svg")}
+.paper-canvas::before,
+.paper-canvas::after{
+  content:""!important;display:block!important;position:absolute!important;
+  left:0!important;right:0!important;height:30px!important;z-index:2!important;
+  clip-path:none!important;border:0!important;
+  background-image:var(--paper-tear-sprite)!important;
+  background-size:100% 600%!important;background-repeat:no-repeat!important;
+  pointer-events:none!important;
+}
+.paper-canvas::before{
+  top:-16px!important;background-position:center 0%!important;
+  filter:drop-shadow(0 -2px 3px rgba(37,25,12,.25))!important;
+}
+.paper-canvas::after{
+  bottom:-16px!important;background-position:center 100%!important;
+  filter:drop-shadow(0 3px 4px rgba(37,25,12,.26))!important;
+}
+.section-tear{
+  height:19px!important;min-height:19px!important;overflow:visible!important;
+}
+.section-tear::before{
+  content:""!important;display:block!important;position:absolute!important;
+  left:-2%!important;right:-2%!important;top:-4px!important;height:28px!important;
+  clip-path:none!important;border:0!important;
+  background-image:var(--paper-tear-sprite)!important;
+  background-size:100% 600%!important;background-repeat:no-repeat!important;
+  background-position:center 20%!important;
+  filter:drop-shadow(0 2px 3px rgba(48,32,14,.2))!important;
+  pointer-events:none!important;
+}
+.section-tear[data-tear="1"]::before{background-position:center 20%!important}
+.section-tear[data-tear="2"]::before{background-position:center 40%!important}
+.section-tear[data-tear="3"]::before{background-position:center 60%!important}
+.section-tear[data-tear="4"]::before{background-position:center 80%!important}
+.section-tear::after{display:none!important;content:none!important}
+.punch-holes{left:clamp(22px,2.5vw,36px)!important}
+@media(max-width:768px){
+  .paper-canvas::before,.paper-canvas::after{height:22px!important}
+  .paper-canvas::before{top:-12px!important}
+  .paper-canvas::after{bottom:-12px!important}
+  .section-tear::before{top:-3px!important;height:22px!important}
+  .punch-holes{left:18px!important}
+}
