@@ -2712,3 +2712,77 @@ body::after{
   .proj-page-card__img{aspect-ratio:4/3}
   .proj-page-card__body{padding:11px 12px}
 }
+
+
+/* Gallery concept tiles — art-directed variants, still marked as concept work. */
+.gal-item{
+  border-radius:4px;
+  background:#171513;
+  border:1px solid rgba(23,21,19,.16);
+  box-shadow:0 2px 0 rgba(0,0,0,.12),0 12px 26px rgba(0,0,0,.18);
+}
+.gal-item:hover{transform:translateY(-5px) rotate(-.2deg)}
+.gal-item__thumb{aspect-ratio:5/4}
+.gal-ph{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+.gal-ph>svg{display:none!important}
+.gal-ph::before,.gal-ph::after{content:"";position:absolute;pointer-events:none}
+.gal-ph::before{
+  inset:0;z-index:1;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;white-space:pre-line;
+  font:clamp(2.3rem,4.5vw,4.5rem)/.82 'Anton',Impact,sans-serif;
+  letter-spacing:-.04em;
+}
+.gal-ph::after{inset:0;z-index:0}
+.gal-item__label{padding:11px 13px;background:#171513;color:#fff;font-size:.86rem}
+.gal-item__cat{color:#c9bda9;font-size:.55rem}
+.gal-item__overlay{z-index:4;background:rgba(0,0,0,.18);backdrop-filter:blur(1px)}
+.gal-item:hover .gal-item__overlay{background:rgba(0,0,0,.34)}
+.gal-item:nth-child(1) .gal-ph{background:linear-gradient(135deg,#f3a6b8 0 48%,#e85c86 48% 100%)!important}
+.gal-item:nth-child(1) .gal-ph::before{
+  content:"GOOD\A THINGS\A INSIDE";inset:15% 29%;background:#fbf2e2;color:#171411;
+  font-size:clamp(1.7rem,3vw,3rem);transform:rotate(-6deg);box-shadow:12px 16px 0 rgba(40,12,24,.2);
+}
+.gal-item:nth-child(2) .gal-ph{background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(255,255,255,.07) 28px 29px),#21142c!important}
+.gal-item:nth-child(2) .gal-ph::before{
+  content:"NO\A RULES";color:#ffe600;font-size:clamp(3rem,5vw,5.5rem);
+  justify-content:flex-start;text-align:left;padding-left:9%;transform:rotate(-5deg);
+}
+.gal-item:nth-child(2) .gal-ph::after{
+  background:radial-gradient(circle at 83% 18%,#ff006b 0 17%,transparent 17.5%),radial-gradient(circle at 83% 18%,transparent 0 25%,#fff 25.5% 26.5%,transparent 27%);
+}
+.gal-item:nth-child(3) .gal-ph{
+  background:radial-gradient(circle at 12% 15%,rgba(0,0,0,.06) 1px,transparent 1.5px) 0 0/8px 8px,#e9dfcb!important;
+}
+.gal-item:nth-child(3) .gal-ph::before{
+  content:"S.";inset:21% 15%;background:#171513;color:#ffe600;
+  font-size:clamp(5rem,9vw,8rem);transform:rotate(3deg);
+}
+.gal-item:nth-child(4) .gal-ph{
+  background:radial-gradient(circle at 50% 48%,rgba(255,230,0,.13),transparent 35%),linear-gradient(145deg,#25242a,#090909)!important;
+}
+.gal-item:nth-child(4) .gal-ph::before{content:"SPIKEY";color:#f8f2e7}
+.gal-item:nth-child(4) .gal-ph::after{
+  inset:13% 23%;border:2px solid #ffe600;border-radius:50%;
+  transform:rotate(-18deg) scaleY(.76);box-shadow:0 0 0 9px rgba(255,230,0,.08),0 0 35px rgba(255,230,0,.2);
+}
+.gal-item:nth-child(5) .gal-ph{background:radial-gradient(circle at 50% 42%,#ffb6d3,#ff006b 72%)!important}
+.gal-item:nth-child(5) .gal-ph::before{
+  content:"BLOOM";align-items:flex-end;padding-bottom:12%;color:#fff;text-shadow:3px 4px 0 #a9004c;
+}
+.gal-item:nth-child(5) .gal-ph::after{
+  inset:13% 34%;background:#ffe600;
+  clip-path:polygon(50% 2%,61% 34%,94% 18%,72% 48%,98% 73%,64% 68%,50% 100%,37% 68%,2% 73%,28% 48%,6% 18%,40% 34%);
+  transform:rotate(-12deg);filter:drop-shadow(0 9px 0 rgba(125,0,56,.2));
+}
+.gal-item:nth-child(6) .gal-ph{background:#ffe600!important}
+.gal-item:nth-child(6) .gal-ph::before{
+  content:"SCROLL\A STOPPER";color:#171411;text-shadow:3px 3px 0 #ff006b;transform:rotate(-4deg);
+}
+.gal-item:nth-child(6) .gal-ph::after{
+  background:linear-gradient(135deg,#ff006b,#ff006b) 8% 12%/22% 22% no-repeat,linear-gradient(135deg,#171513,#171513) 70% 12%/22% 22% no-repeat,linear-gradient(135deg,#4c73ff,#4c73ff) 8% 68%/22% 22% no-repeat,linear-gradient(135deg,#fff,#fff) 70% 68%/22% 22% no-repeat;
+}
