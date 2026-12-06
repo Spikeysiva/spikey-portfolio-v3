@@ -10,15 +10,15 @@
  *   GET  /api/health        → health-check JSON
  */
 
-const http    = require('http');
-const fs      = require('fs');
-const path    = require('path');
-const { URL } = require('url');
+import http    from 'node:http';
+import fs      from 'node:fs';
+import path    from 'node:path';
+import { fileURLToPath, URL } from 'node:url';
 
 /* ── Config ─────────────────────────────────────────────── */
 const PORT          = process.env.PORT || 3000;
 // When deployed on Vercel / run from repo root, static files live here
-const PORTFOLIO_ROOT = __dirname;
+const PORTFOLIO_ROOT = path.dirname(fileURLToPath(import.meta.url));
 
 /* ── MIME types ─────────────────────────────────────────── */
 const MIME = {
@@ -110,7 +110,19 @@ function resolveStatic(urlPath) {
   const safe = path.normalize(urlPath).replace(/^(\.\.(\/|\\|$))+/, '');
   let   full = path.join(PORTFOLIO_ROOT, safe);
 
+  // Prefer the built app from ./dist when available
+  if (safe === '/' || safe === '.') {
+    const built = path.join(PORTFOLIO_ROOT, 'dist', 'index.html');
+    if (fs.existsSync(built)) return built;
+    const legacy = path.join(PORTFOLIO_ROOT, 'index-legacy.html');
+    if (fs.existsSync(legacy)) return legacy;
+  }
+
   if (fs.existsSync(full) && fs.statSync(full).isFile()) return full;
+
+  // Then try the built app's hashed assets in ./dist
+  const distFull = path.join(PORTFOLIO_ROOT, 'dist', safe);
+  if (fs.existsSync(distFull) && fs.statSync(distFull).isFile()) return distFull;
 
   if (fs.existsSync(full) && fs.statSync(full).isDirectory()) {
     const idx = path.join(full, 'index.html');
@@ -158,7 +170,7 @@ async function handleContact(req, res) {
 
   // Persist locally (best-effort — won't work on Vercel serverless but that's fine)
   try {
-    fs.appendFileSync(path.join(__dirname, 'contacts.jsonl'), JSON.stringify(submission) + '\n');
+    fs.appendFileSync(path.join(PORTFOLIO_ROOT, 'contacts.jsonl'), JSON.stringify(submission) + '\n');
   } catch { /* read-only FS on serverless — ignore */ }
 
   return sendJson(res, 200, { ok: true, message: "Message received! I'll reply within 24 hours." });
@@ -184,8 +196,8 @@ const server = http.createServer(async (req, res) => {
   const filePath = resolveStatic(urlPath);
   if (filePath) return sendFile(res, filePath);
 
-  // Fallback → homepage
-  sendFile(res, path.join(PORTFOLIO_ROOT, 'index.html'));
+  // Fallback → legacy static homepage
+  sendFile(res, path.join(PORTFOLIO_ROOT, 'index-legacy.html'));
 });
 
 server.listen(PORT, () => {

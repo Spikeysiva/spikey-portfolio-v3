@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPIKEY® — Creative Design Studio | Chennai, India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Core Palette */
+      --bg-canvas: #12130A;
+      --bg-deep-olive: #1C1E10;
+      --surface-olive-dark: #2B2E16;
+      --surface-olive-mid: #4E521C;
+      --border-olive: #6D7226;
+
+      /* Accents */
+      --accent-acid-lime: #D6E814;
+      --accent-lime-bright: #E5F820;
+      --accent-warm-gold: #EAB816;
+      --accent-amber-deep: #B58709;
+
+      /* Sand / Cream Surfaces */
+      --surface-sand-cream: #EFE8C8;
+      --surface-sand-warm: #E2D59B;
+
+      /* Typography Colors */
+      --ink-obsidian: #111209;
+      --ink-cream: #F5F2E6;
+      --ink-muted: #B4B88E;
+
+      /* Card Accents */
+      --neon-pink: #FF1E8E;
+      --neon-purple: #9B2CFF;
+
+      /* Fonts */
+      --font-pixel: 'Silkscreen', monospace;
+      --font-sans: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 0% 24%, rgba(234, 184, 22, 0.32) 0%, transparent 32%),
+        radial-gradient(circle at 100% 24%, rgba(234, 184, 22, 0.32) 0%, transparent 32%),
+        radial-gradient(circle at 50% 60%, rgba(78, 82, 28, 0.25) 0%, transparent 65%);
+      color: var(--ink-cream);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 36px;
+    }
+
+    /* ================= 1. TOP SCULPTED ARCH & NAVBAR ================= */
+    .top-arch-wrapper {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #DFF216 0%, #C6D80E 100%);
+      border-bottom-left-radius: 44px;
+      border-bottom-right-radius: 44px;
+      padding: 16px 24px 22px;
+      box-shadow: 0 10px 35px rgba(214, 232, 20, 0.18);
+    }
+
+    .nav-pill {
+      background: var(--ink-obsidian);
+      border-radius: 9999px;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .brand-logo {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: flex-start;
+    }
+
+    .brand-logo sup {
+      font-size: 0.6rem;
+      margin-left: 2px;
+      color: var(--ink-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #E8E6D9;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a.active {
+      background: var(--accent-acid-lime);
+      color: var(--ink-obsidian);
+      font-weight: 700;
+    }
+
+    .nav-links a:not(.active):hover {
+      background: rgba(214, 232, 20, 0.14);
+      color: var(--accent-acid-lime);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .container {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* ================= 2. HERO PORTAL SECTION ================= */
+    .hero-section {
+      position: relative;
+      margin-top: 28px;
+    }
+
+    .hero-card {
+      position: relative;
+      background: linear-gradient(155deg, #585B20 0%, #2C2F15 42%, #1D1F0D 100%);
+      border: 1.5px solid var(--border-olive);
+      border-radius: 34px;
+      padding: 28px 36px 52px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    /* Vertical Gold Side Capsules */
+    .side-capsule {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 155px;
+      background: linear-gradient(180deg, #F5C81B 0%, #D9A20B 100%);
+      border-radius: 999px;
+      box-shadow: 0 0 18px rgba(234, 184, 22, 0.45);
+    }
+    .side-capsule.left { left: 16px; }
+    .side-capsule.right { right: 16px; }
+
+    /* Hero Top Grid */
+    .hero-top-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: start;
+      gap: 16px;
+      position: relative;
+    }
+
+    /* Hanging Key Tag & Loading Bar */
+    .hero-left-widgets {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-left: 22px;
+    }
+
+    .hanging-tag-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: -48px;
+    }
+
+    .ring-hole {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-olive);
+      background: var(--bg-canvas);
+      margin-top: 26px;
+    }
+
+    .key-tag {
+      width: 54px;
+      height: 78px;
+      background: #14150E;
+      border-radius: 14px;
+      transform: rotate(26deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+      border: 1px solid #2F321B;
+    }
+
+    .key-tag::before {
+      content: '';
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 38px;
+      border: 4px solid #E5E4DC;
+      border-radius: 999px;
+    }
+
+    .loading-widget {
+      margin-top: 24px;
+    }
+
+    .loading-bar {
+      width: 132px;
+      height: 14px;
+      border: 1.5px solid #D9D6C5;
+      border-radius: 999px;
+      padding: 2px;
+      display: flex;
+      gap: 2px;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .loading-segment {
+      flex: 1;
+      background: var(--accent-acid-lime);
+      border-radius: 2px;
+      animation: pulseLoad 1.8s infinite ease-in-out;
+    }
+
+    .loading-segment.empty {
+      background: transparent;
+      animation: none;
+    }
+
+    @keyframes pulseLoad {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .loading-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: #E2DFD0;
+      margin-top: 5px;
+      text-align: center;
+    }
+
+    /* Center Mascot Portal */
+    .mascot-portal {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin-top: -12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #E4F71E 0%, #BFD10C 100%);
+      border: 4px solid #16180B;
+      box-shadow: 0 0 0 3px rgba(214, 232, 20, 0.35), 0 16px 35px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .comic-burst {
+      position: absolute;
+      top: 4px;
+      right: -28px;
+      width: 46px;
+      height: 46px;
+    }
+
+    /* Right Studio Info & Pixel Ghost */
+    .hero-right-widgets {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      padding-right: 22px;
+    }
+
+    .studio-location {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--ink-cream);
+      text-align: left;
+    }
+
+    .pixel-ghost-wrap {
+      margin-top: 22px;
+      margin-right: 14px;
+      animation: floatGhost 3s ease-in-out infinite;
+    }
+
+    @keyframes floatGhost {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Hero Center Typography */
+    .hero-title-block {
+      text-align: center;
+      margin-top: -10px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .hero-pixel-title {
+      font-family: var(--font-pixel);
+      font-size: clamp(3rem, 8.5vw, 5.4rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: #F7F4E8;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+      display: inline-flex;
+      align-items: flex-start;
+    }
+
+    .hero-pixel-title sup {
+      font-family: var(--font-sans);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-left: 4px;
+      margin-top: 8px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-mono);
+      font-size: clamp(0.85rem, 2vw, 1.15rem);
+      letter-spacing: 0.34em;
+      color: #EAE7D8;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .hero-subtitle span.arrow {
+      color: var(--accent-acid-lime);
+      letter-spacing: 0;
+    }
+
+    .hero-tags {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+
+    /* Bottom Overlapping Pill */
+    .hero-bottom-pill {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #D5E713 0%, #E3F51D 100%);
+      color: var(--ink-obsidian);
+      border-radius: 999px;
+      padding: 10px 32px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      z-index: 10;
+    }
+
+    .hero-bottom-pill span.sep {
+      opacity: 0.45;
+      font-weight: 400;
+    }
+
+    /* ================= 3. INTERACTIVE CIRCUIT DIVIDER ================= */
+    .circuit-divider {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 34px 0 22px;
+      position: relative;
+    }
+
+    .circuit-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--accent-warm-gold);
+      border: 3px solid #2A2C14;
+      color: var(--ink-obsidian);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      z-index: 2;
+    }
+
+    .circuit-btn:hover {
+      transform: translateY(-2px) scale(1.05);
+      background: var(--accent-acid-lime);
+    }
+
+    .circuit-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(234, 184, 22, 0.35);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .circuit-node {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--surface-sand-cream);
+      box-shadow: 0 0 12px rgba(239, 232, 200, 0.7);
+      margin-top: -28px;
+    }
+
+    .clapper-trigger {
+      background: #14150B;
+      border: 2px solid var(--accent-warm-gold);
+      border-radius: 14px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .clapper-trigger:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 20px rgba(234, 184, 22, 0.45);
+    }
+
+    /* ================= 4. ABOUT ME STEPPED CARD ================= */
+    .about-wrapper {
+      position: relative;
+      margin-top: 26px;
+    }
+
+    .about-tab {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface-sand-cream);
+      color: var(--ink-obsidian);
+      padding: 5px 22px;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 3;
+    }
+
+    .about-card {
+      background: var(--surface-sand-cream);
+      color: var(--ink-obsidian);
+      border-radius: 28px;
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .about-card::before {
+      content: '';
+      position: absolute;
+      left: -14px;
+      top: 12px;
+      bottom: 12px;
+      width: 28px;
+      background: var(--accent-warm-gold);
+      border-radius: 18px;
+      z-index: -1;
+    }
+
+    .pixel-avatar-box {
+      width: 118px;
+      height: 118px;
+      border-radius: 22px;
+      background: #1B1D10;
+      border: 4px solid var(--accent-acid-lime);
+      box-shadow: 0 0 22px rgba(214, 232, 20, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .about-info h2 {
+      font-family: var(--font-pixel);
+      font-size: clamp(1.35rem, 3vw, 1.95rem);
+      color: var(--ink-obsidian);
+      letter-spacing: -0.02em;
+      border-bottom: 1px solid rgba(17, 18, 9, 0.2);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .about-info p {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #262819;
+      font-weight: 500;
+    }
+
+    .role-badge {
+      border: 1px solid #8D8563;
+      border-radius: 18px;
+      padding: 12px 18px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink-obsidian);
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .role-badge div::before {
+      content: '• ';
+      color: var(--accent-warm-gold);
+    }
+
+    /* ================= 5. MY SERVICES SECTION ================= */
+    .services-wrapper {
+      position: relative;
+      margin-top: 32px;
+    }
+
+    .services-tab {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent-acid-lime);
+      color: var(--ink-obsidian);
+      padding: 5px 22px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      z-index: 3;
+    }
+
+    .services-container {
+      background: linear-gradient(135deg, #F0C419 0%, #D9A711 55%, #B88A0A 100%);
+      border-radius: 28px;
+      padding: 28px 20px 22px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .service-tile {
+      background: linear-gradient(180deg, #F5EED3 0%, #E3D69D 100%);
+      color: var(--ink-obsidian);
+      border-radius: 18px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      border: 1.5px solid transparent;
+    }
+
+    .service-tile:hover,
+    .service-tile.selected {
+      transform: translateY(-4px);
+      border-color: var(--ink-obsidian);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .service-tile svg {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 8px;
+      stroke: var(--ink-obsidian);
+    }
+
+    .service-tile span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    /* ================= 6. FEATURED PROJECTS FANNED CAROUSEL ================= */
+    .projects-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 28px;
+      margin-bottom: 12px;
+    }
+
+    .section-pill-gold {
+      background: var(--accent-warm-gold);
+      color: var(--ink-obsidian);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .view-all-btn {
+      background: var(--accent-acid-lime);
+      color: var(--ink-obsidian);
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .view-all-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .carousel-box {
+      background: rgba(78, 82, 28, 0.45);
+      border: 1.5px solid var(--border-olive);
+      border-radius: 28px;
+      padding: 28px 16px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carousel-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 250px;
+      position: relative;
+    }
+
+    .project-card {
+      position: absolute;
+      width: 175px;
+      height: 225px;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .project-card h3 {
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.2;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      z-index: 2;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Card Visual Themes */
+    .card-brand {
+      background: radial-gradient(circle at 50% 30%, #4A4448 0%, #19171A 100%);
+      border: 2px solid var(--neon-pink);
+    }
+    .card-brand::after {
+      content: '';
+      position: absolute;
+      top: 36%;
+      left: 15%;
+      right: 15%;
+      height: 16px;
+      background: var(--neon-pink);
+      transform: rotate(-6deg);
+      box-shadow: 0 0 16px var(--neon-pink);
+    }
+
+    .card-poster {
+      background: repeating-radial-gradient(circle at 20% 20%, #2C2C2C 0, #161616 14px, #353535 28px);
+      border: 1.5px solid #FFFFFF;
+    }
+
+    .card-video {
+      background: radial-gradient(circle at 55% 40%, #9B2CFF 0%, #25134D 55%, #0D0B1A 100%);
+      border: 2.5px solid var(--accent-acid-lime);
+    }
+
+    .card-packaging {
+      background: radial-gradient(circle at 50% 50%, #3E2438 0%, #161218 100%);
+      border: 1.5px solid #FFFFFF;
+    }
+
+    .card-social {
+      background: linear-gradient(135deg, #272924 0%, #141512 100%);
+      border: 1.5px solid #FFFFFF;
+    }
+
+    .card-play-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent-acid-lime);
+      color: var(--ink-obsidian);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-acid-lime);
+      color: var(--ink-obsidian);
+      border: none;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 40;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    .carousel-arrow.prev { left: 14px; }
+    .carousel-arrow.next { right: 14px; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink-muted);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .carousel-dot.active {
+      background: var(--accent-acid-lime);
+      border-color: var(--accent-acid-lime);
+    }
+
+    /* ================= 7. SOFTWARE DOCK & CTA BANNER ================= */
+    .bottom-bento {
+      background: rgba(78, 82, 28, 0.42);
+      border: 1.5px solid var(--border-olive);
+      border-radius: 28px;
+      padding: 20px 22px 24px;
+      margin-top: 24px;
+      position: relative;
+    }
+
+    .software-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .software-icons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .app-ps { background: #001E36; color: #31A8FF; border: 1.5px solid #31A8FF; }
+    .app-ai { background: #330000; color: #FF9A00; border: 1.5px solid #FF9A00; }
+    .app-ae { background: #00005B; color: #9999FF; border: 1.5px solid #9999FF; }
+    .app-pr { background: #2D004D; color: #EA77FF; border: 1.5px solid #EA77FF; }
+    .app-dr { background: #181A20; color: #FFFFFF; border: 1.5px solid #5D6475; }
+    .app-bl { background: #26160C; color: #EA7600; border: 1.5px solid #EA7600; }
+    .app-cc { background: #F5F5F5; color: #111111; border: 1.5px solid #FFFFFF; }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+      gap: 16px;
+      position: relative;
+    }
+
+    .cta-pill-btn {
+      flex: 1;
+      max-width: 540px;
+      background: linear-gradient(90deg, #D5E713 0%, #E5F820 100%);
+      color: var(--ink-obsidian);
+      border: none;
+      border-radius: 22px;
+      padding: 18px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 10px 28px rgba(214, 232, 20, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .cta-pill-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .cta-pill-btn .cta-text {
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .cta-pill-btn .cta-text em {
+      font-style: italic;
+    }
+
+    .cta-arrow-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--ink-obsidian);
+      color: var(--accent-acid-lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .cyclops-mascot {
+      width: 135px;
+      height: 120px;
+      margin-top: -16px;
+      margin-bottom: -24px;
+    }
+
+    /* ================= 8. FOOTER QUOTE STRIP ================= */
+    .quote-footer {
+      background: var(--surface-sand-cream);
+      color: var(--ink-obsidian);
+      border-radius: 18px;
+      padding: 14px 24px;
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .quote-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .quote-mark {
+      font-family: Georgia, serif;
+      font-size: 2.8rem;
+      line-height: 0.7;
+      font-weight: 900;
+      color: var(--ink-obsidian);
+    }
+
+    .quote-text {
+      font-size: 0.84rem;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .quote-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-pixel);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .quote-brand::before {
+      content: '';
+      width: 48px;
+      height: 1.5px;
+      background: var(--ink-obsidian);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .hero-top-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+      .hero-left-widgets, .hero-right-widgets {
+        align-items: center;
+        padding: 0;
+      }
+      .hanging-tag-wrap { margin-top: 0; }
+      .about-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+      .services-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .side-capsule { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP ACID-LIME ARCH & NAVBAR -->
+  <header class="top-arch-wrapper">
+    <nav class="nav-pill" aria-label="Primary Navigation">
+      <a href="#home" class="brand-logo">SPIKEY<sup>®</sup></a>
+      <div class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Studio ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" id="home">
+
+    <!-- 2. HERO PORTAL CARD -->
+    <section class="hero-section">
+      <div class="hero-card">
+        <div class="side-capsule left" aria-hidden="true"></div>
+        <div class="side-capsule right" aria-hidden="true"></div>
+
+        <div class="hero-top-grid">
+          <!-- Left Key Tag & Loading Bar -->
+          <div class="hero-left-widgets">
+            <div class="hanging-tag-wrap">
+              <div class="ring-hole"></div>
+              <div class="key-tag" title="Studio Pass">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF">
+                  <path d="M12 1L14.2 9.8L23 12L14.2 14.2L12 23L9.8 14.2L1 12L9.8 9.8L12 1Z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="loading-widget">
+              <div class="loading-bar">
+                <div class="loading-segment"></div>
+                <div class="loading-segment"></div>
+                <div class="loading-segment"></div>
+                <div class="loading-segment"></div>
+                <div class="loading-segment"></div>
+                <div class="loading-segment"></div>
+                <div class="loading-segment empty"></div>
+                <div class="loading-segment empty"></div>
+                <div class="loading-segment empty"></div>
+              </div>
+              <div class="loading-label">LOADING...</div>
+            </div>
+          </div>
+
+          <!-- Center Purple Monster Mascot Portal -->
+          <div class="mascot-portal">
+            <!-- Comic Burst Lines -->
+            <svg class="comic-burst" viewBox="0 0 50 50" fill="none">
+              <line x1="6" y1="14" x2="22" y2="4" stroke="#E5F820" stroke-width="4" stroke-linecap="round"/>
+              <line x1="12" y1="24" x2="36" y2="18" stroke="#E5F820" stroke-width="4" stroke-linecap="round"/>
+              <line x1="14" y1="34" x2="32" y2="38" stroke="#E5F820" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Inline SVG Furry Purple Monster -->
+            <svg width="196" height="196" viewBox="0 0 200 200">
+              <defs>
+                <radialGradient id="purpleFur" cx="45%" cy="35%" r="60%">
+                  <stop offset="0%" stop-color="#A855F7"/>
+                  <stop offset="65%" stop-color="#6B21A8"/>
+                  <stop offset="100%" stop-color="#3B0764"/>
+                </radialGradient>
+                <linearGradient id="hornGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E9D5FF"/>
+                  <stop offset="100%" stop-color="#7E22CE"/>
+                </linearGradient>
+              </defs>
+              <!-- Horns -->
+              <path d="M56 54 C38 44, 34 26, 44 16 C48 28, 56 36, 68 42 Z" fill="url(#hornGrad)"/>
+              <path d="M144 54 C162 44, 166 26, 156 16 C152 28, 144 36, 132 42 Z" fill="url(#hornGrad)"/>
+              <!-- Arms -->
+              <path d="M44 118 C20 112, 12 96, 22 86 C32 78, 42 92, 54 102 Z" fill="url(#purpleFur)"/>
+              <path d="M156 118 C180 112, 188 96, 178 86 C168 78, 158 92, 146 102 Z" fill="url(#purpleFur)"/>
+              <!-- Fuzzy Body -->
+              <path d="M52 72 Q58 46 82 44 Q100 36 118 44 Q142 46 148 72 Q166 96 158 134 Q152 168 126 174 L74 174 Q48 168 42 134 Q34 96 52 72 Z" fill="url(#purpleFur)"/>
+              <!-- Eyes -->
+              <circle cx="84" cy="76" r="14" fill="#FFFFFF"/>
+              <circle cx="112" cy="78" r="12" fill="#FFFFFF"/>
+              <circle cx="87" cy="76" r="6" fill="#2E1065"/>
+              <circle cx="110" cy="78" r="5" fill="#2E1065"/>
+              <circle cx="89" cy="74" r="2" fill="#FFFFFF"/>
+              <circle cx="112" cy="76" r="1.8" fill="#FFFFFF"/>
+              <!-- Brows -->
+              <path d="M68 62 L96 68" stroke="#3B0764" stroke-width="5" stroke-linecap="round"/>
+              <path d="M128 64 L102 69" stroke="#3B0764" stroke-width="5" stroke-linecap="round"/>
+              <!-- Roaring Mouth -->
+              <path d="M64 106 Q100 94 136 106 Q142 142 100 144 Q58 142 64 106 Z" fill="#1E0736"/>
+              <!-- Tongue -->
+              <path d="M80 134 Q100 120 120 134 Q114 143 100 143 Q86 143 80 134 Z" fill="#F472B6"/>
+              <!-- Sharp Teeth -->
+              <polygon points="74,104 82,116 90,103" fill="#FFFFFF"/>
+              <polygon points="110,103 118,116 126,104" fill="#FFFFFF"/>
+              <polygon points="76,138 83,127 90,139" fill="#FFFFFF"/>
+              <polygon points="110,139 117,127 124,138" fill="#FFFFFF"/>
+            </svg>
+          </div>
+
+          <!-- Right Studio Info & Pixel Wizard Ghost -->
+          <div class="hero-right-widgets">
+            <div class="studio-location">
+              Creative<br/>
+              Design Studio<br/>
+              from Chennai, India.
+            </div>
+            <div class="pixel-ghost-wrap" title="Pixel Ghost Mascot">
+              <svg width="58" height="58" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                <!-- Wizard Hat -->
+                <rect x="7" y="1" width="2" height="1" fill="#9333EA"/>
+                <rect x="6" y="2" width="4" height="1" fill="#7E22CE"/>
+                <rect x="5" y="3" width="6" height="1" fill="#9333EA"/>
+                <rect x="4" y="4" width="8" height="1" fill="#FACC15"/>
+                <rect x="3" y="5" width="10" height="1" fill="#6B21A8"/>
+                <!-- Ghost Body -->
+                <rect x="4" y="6" width="8" height="6" fill="#FFFFFF"/>
+                <rect x="3" y="8" width="10" height="4" fill="#FFFFFF"/>
+                <rect x="4" y="12" width="2" height="2" fill="#FFFFFF"/>
+                <rect x="7" y="12" width="2" height="2" fill="#FFFFFF"/>
+                <rect x="10" y="12" width="2" height="2" fill="#FFFFFF"/>
+                <!-- Eyes -->
+                <rect x="6" y="8" width="1" height="2" fill="#111209"/>
+                <rect x="9" y="8" width="1" height="2" fill="#111209"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Pixel Title -->
+        <div class="hero-title-block">
+          <h1 class="hero-pixel-title">SPIKEY<sup>®</sup></h1>
+          <div class="hero-subtitle">CREATIVE PORTFOLIO <span class="arrow">↗</span></div>
+          <p class="hero-tags">Graphic Design • Video Editing • 2D Animation • Branding • Visual Storytelling</p>
+        </div>
+
+        <!-- Overlapping Bottom Action Pill -->
+        <div class="hero-bottom-pill">
+          <span>Design</span><span class="sep">|</span>
+          <span>Edit</span><span class="sep">|</span>
+          <span>Create</span><span class="sep">|</span>
+          <span>Brand</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE CIRCUIT DIVIDER -->
+    <div class="circuit-divider">
+      <button class="circuit-btn" id="likeBtn" title="Appreciate Studio">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </button>
+
+      <div class="circuit-line"><div class="circuit-node"></div></div>
+
+      <button class="clapper-trigger" id="reelBtn" title="Play Studio Showreel">
+        <svg width="42" height="38" viewBox="0 0 48 44" fill="none">
+          <rect x="4" y="16" width="40" height="24" rx="4" fill="#14150B" stroke="#EAB816" stroke-width="3"/>
+          <path d="M4 14L42 5L44 12L6 21L4 14Z" fill="#EAB816"/>
+          <polygon points="21,22 21,34 31,28" fill="#EAB816"/>
+        </svg>
+      </button>
+
+      <div class="circuit-line"><div class="circuit-node"></div></div>
+
+      <button class="circuit-btn" id="shareBtn" title="Share Portfolio Link">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 4. ABOUT ME STEPPED CARD -->
+    <section class="about-wrapper" id="about">
+      <div class="about-tab">
+        <span>♦</span> ABOUT ME <span style="color: var(--accent-warm-gold);">♦</span>
+      </div>
+      <div class="about-card">
+        <div class="pixel-avatar-box">
+          <!-- Pixel Portrait SVG -->
+          <svg width="104" height="104" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <!-- Hair -->
+            <rect x="4" y="1" width="8" height="2" fill="#141414"/>
+            <rect x="3" y="2" width="10" height="3" fill="#141414"/>
+            <!-- Face -->
+            <rect x="4" y="5" width="8" height="7" fill="#F2B880"/>
+            <rect x="3" y="7" width="1" height="2" fill="#E09F67"/>
+            <rect x="12" y="7" width="1" height="2" fill="#E09F67"/>
+            <!-- Glasses -->
+            <rect x="4" y="6" width="3" height="3" fill="#111111"/>
+            <rect x="9" y="6" width="3" height="3" fill="#111111"/>
+            <rect x="7" y="7" width="2" height="1" fill="#111111"/>
+            <rect x="5" y="7" width="1" height="1" fill="#FFFFFF"/>
+            <rect x="10" y="7" width="1" height="1" fill="#FFFFFF"/>
+            <!-- Beard & Mouth -->
+            <rect x="5" y="10" width="6" height="3" fill="#1C1C1C"/>
+            <rect x="7" y="10" width="2" height="1" fill="#D97757"/>
+            <!-- Shirt -->
+            <rect x="3" y="13" width="10" height="3" fill="#141414"/>
+          </svg>
+        </div>
+
+        <div class="about-info">
+          <h2>SPIKEY SIVA</h2>
+          <p>
+            A Graphic Designer and Visual Creator from Chennai, India.
+            I design visuals, edit videos and build digital experiences
+            that tell a story.
+          </p>
+        </div>
+
+        <div class="role-badge">
+          <div>Creative</div>
+          <div>Designer</div>
+          <div>&amp; Visual Creator</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MY SERVICES SECTION -->
+    <section class="services-wrapper" id="services">
+      <div class="services-tab">◆ MY SERVICES ◆</div>
+      <div class="services-container">
+        <div class="service-tile selected">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+          <span>Logo<br/>Design</span>
+        </div>
+        <div class="service-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>Branding</span>
+        </div>
+        <div class="service-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Video<br/>Editing</span>
+        </div>
+        <div class="service-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="15" cy="12" r="5"/><path d="M3 9h5M2 12h4M4 15h4"/></svg>
+          <span>2D<br/>Animation</span>
+        </div>
+        <div class="service-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <span>Packaging</span>
+        </div>
+        <div class="service-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Social<br/>Media</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FEATURED PROJECTS FANNED CAROUSEL -->
+    <section id="projects">
+      <div class="projects-header">
+        <div class="section-pill-gold">📁 FEATURED PROJECTS</div>
+        <button class="view-all-btn" id="viewAllBtn">View All ↗</button>
+      </div>
+
+      <div class="carousel-box">
+        <button class="carousel-arrow prev" id="prevCard" aria-label="Previous Project">‹</button>
+        <button class="carousel-arrow next" id="nextCard" aria-label="Next Project">›</button>
+
+        <div class="carousel-stage" id="carouselStage">
+          <div class="project-card card-brand" data-idx="0">
+            <h3>Brand<br/>Identity</h3>
+          </div>
+          <div class="project-card card-poster" data-idx="1">
+            <h3>Poster<br/>Design</h3>
+          </div>
+          <div class="project-card card-video" data-idx="2">
+            <div class="card-play-badge">▶</div>
+            <h3>Video<br/>Editing</h3>
+          </div>
+          <div class="project-card card-packaging" data-idx="3">
+            <h3>Packaging<br/>Design</h3>
+          </div>
+          <div class="project-card card-social" data-idx="4">
+            <h3>Social<br/>Media</h3>
+          </div>
+        </div>
+
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+    </section>
+
+    <!-- 7. SOFTWARE DOCK & CTA BANNER -->
+    <section class="bottom-bento" id="contact">
+      <div class="software-row">
+        <div class="section-pill-gold">🖥️ SOFTWARE</div>
+        <div class="software-icons">
+          <div class="app-icon app-ps" title="Adobe Photoshop">Ps</div>
+          <div class="app-icon app-ai" title="Adobe Illustrator">Ai</div>
+          <div class="app-icon app-ae" title="Adobe After Effects">Ae</div>
+          <div class="app-icon app-pr" title="Adobe Premiere Pro">Pr</div>
+          <div class="app-icon app-dr" title="DaVinci Resolve">◉</div>
+          <div class="app-icon app-bl" title="Blender 3D">✦</div>
+          <div class="app-icon app-cc" title="CapCut">✂</div>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <button class="cta-pill-btn" id="ctaBtn">
+          <span class="cta-text">Let's Create<br/>Something <em>Amazing!</em></span>
+          <span class="cta-arrow-circle">→</span>
+        </button>
+
+        <!-- Waving Lime Cyclops Mascot SVG -->
+        <svg class="cyclops-mascot" viewBox="0 0 180 160">
+          <defs>
+            <radialGradient id="limeSkin" cx="45%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#D9F91D"/>
+              <stop offset="70%" stop-color="#84CC16"/>
+              <stop offset="100%" stop-color="#3F6212"/>
+            </radialGradient>
+          </defs>
+          <!-- Burst Lines -->
+          <line x1="12" y1="45" x2="28" y2="54" stroke="#E5F820" stroke-width="4" stroke-linecap="round"/>
+          <line x1="6" y1="68" x2="24" y2="68" stroke="#E5F820" stroke-width="4" stroke-linecap="round"/>
+          <line x1="12" y1="90" x2="28" y2="82" stroke="#E5F820" stroke-width="4" stroke-linecap="round"/>
+          <!-- Horns -->
+          <polygon points="68,36 62,18 78,30" fill="#BEF264"/>
+          <polygon points="112,36 118,18 102,30" fill="#BEF264"/>
+          <!-- Waving Arms -->
+          <path d="M52 88 C30 74, 24 54, 36 46 C46 42, 52 62, 62 74 Z" fill="url(#limeSkin)"/>
+          <path d="M128 84 C148 64, 158 42, 146 34 C136 30, 128 52, 118 68 Z" fill="url(#limeSkin)"/>
+          <!-- Legs -->
+          <rect x="66" y="122" width="16" height="24" rx="8" fill="#65A30D"/>
+          <rect x="98" y="122" width="16" height="24" rx="8" fill="#65A30D"/>
+          <!-- Round Body -->
+          <circle cx="90" cy="84" r="48" fill="url(#limeSkin)"/>
+          <!-- Single Cyclops Eye -->
+          <circle cx="90" cy="64" r="19" fill="#FFFFFF" stroke="#365314" stroke-width="2"/>
+          <circle cx="90" cy="64" r="9" fill="#4D7C0F"/>
+          <circle cx="90" cy="64" r="4.5" fill="#111209"/>
+          <circle cx="93" cy="61" r="2.2" fill="#FFFFFF"/>
+          <!-- Happy Wide Smile -->
+          <path d="M64 92 Q90 124 116 92 Q90 100 64 92 Z" fill="#1A2E05"/>
+          <path d="M76 104 Q90 96 104 104 Q90 112 76 104 Z" fill="#F43F5E"/>
+          <rect x="82" y="94" width="6" height="5" rx="1" fill="#FFFFFF"/>
+          <rect x="92" y="94" width="6" height="5" rx="1" fill="#FFFFFF"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 8. FOOTER QUOTE STRIP -->
+    <footer class="quote-footer">
+      <div class="quote-left">
+        <span class="quote-mark">"</span>
+        <span class="quote-text">"Every design has a story, even if not all of it can be read."</span>
+      </div>
+      <div class="quote-brand">SPIKEY®</div>
+    </footer>
+  </main>
+
+  <script>
+    // 5-Card Fanned Carousel Logic
+    const cards = Array.from(document.querySelectorAll('.project-card'));
+    const dotsContainer = document.getElementById('carouselDots');
+    let activeIndex = 2; // Center 'Video Editing' card by default
+
+    cards.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot' + (i === activeIndex ? ' active' : '');
+      dot.setAttribute('aria-label', `Slide ${i + 1}`);
+      dot.addEventListener('click', () => {
+        activeIndex = i;
+        renderCarousel();
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    function renderCarousel() {
+      const dots = document.querySelectorAll('.carousel-dot');
+      dots.forEach((d, i) => d.classList.toggle('active', i === activeIndex));
+
+      cards.forEach((card, i) => {
+        const offset = i - activeIndex;
+        const abs = Math.abs(offset);
+        const translateX = offset * 128;
+        const translateY = abs * 10;
+        const rotate = offset * 6.5;
+        const scale = offset === 0 ? 1.06 : 1 - abs * 0.05;
+        const zIndex = 30 - abs * 5;
+
+        card.style.transform = `translateX(${translateX}px) translateY(${translateY}px) rotate(${rotate}deg) scale(${scale})`;
+        card.style.zIndex = zIndex;
+        card.style.opacity = abs > 2 ? '0' : '1';
+      });
+    }
+
+    cards.forEach((card, i) => {
+      card.addEventListener('click', () => {
+        activeIndex = i;
+        renderCarousel();
+      });
+    });
+
+    document.getElementById('prevCard').addEventListener('click', () => {
+      activeIndex = (activeIndex - 1 + cards.length) % cards.length;
+      renderCarousel();
+    });
+
+    document.getElementById('nextCard').addEventListener('click', () => {
+      activeIndex = (activeIndex + 1) % cards.length;
+      renderCarousel();
+    });
+
+    // Like button toggle
+    document.getElementById('likeBtn').addEventListener('click', function() {
+      this.style.background = this.style.background === 'rgb(255, 30, 142)' ? '' : '#FF1E8E';
+    });
+
+    // Share button
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: 'SPIKEY® Portfolio', url: location.href });
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(location.href);
+        }
+      } catch {}
+    });
+
+    // CTA scroll to contact
+    document.getElementById('ctaBtn').addEventListener('click', () => {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Service Selection
+    document.querySelectorAll('.service-tile').forEach(tile => {
+      tile.addEventListener('click', () => {
+        document.querySelectorAll('.service-tile').forEach(t => t.classList.remove('selected'));
+        tile.classList.add('selected');
+      });
+    });
+
+    renderCarousel();
+
+    console.log('%c SPIKEY® ✦ Creative Portfolio ', 'color:#D6E814;background:#111209;font-size:16px;font-weight:900;padding:6px 12px;');
+  </script>
+</body>
+</html>

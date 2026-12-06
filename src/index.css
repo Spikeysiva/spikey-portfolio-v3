@@ -3,6 +3,9 @@
 
 @import "tailwindcss";
 
+/* Load the v3-style JS config (custom palette, fonts, radii) into Tailwind v4 */
+@config "../tailwind.config.js";
+
 /* ── Design tokens ── */
 :root {
   --bg-canvas:   #0E1015;

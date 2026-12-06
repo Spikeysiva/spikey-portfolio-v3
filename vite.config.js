@@ -14,9 +14,9 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       // Vite uses the input key as the output HTML filename.
-      // Key 'index' + input 'index-react.html' → dist/index.html ✓
+      // Entry HTML → dist/index.html
       input: {
-        index: resolve(__dirname, 'index-react.html'),
+        index: resolve(__dirname, 'index.html'),
       },
       output: {
         entryFileNames: 'assets/[name]-[hash].js',
