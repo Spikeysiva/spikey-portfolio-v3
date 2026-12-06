@@ -2786,3 +2786,118 @@ body::after{
 .gal-item:nth-child(6) .gal-ph::after{
   background:linear-gradient(135deg,#ff006b,#ff006b) 8% 12%/22% 22% no-repeat,linear-gradient(135deg,#171513,#171513) 70% 12%/22% 22% no-repeat,linear-gradient(135deg,#4c73ff,#4c73ff) 8% 68%/22% 22% no-repeat,linear-gradient(135deg,#fff,#fff) 70% 68%/22% 22% no-repeat;
 }
+
+
+/* ── SPIKEY V3 / VISUAL PASS 04: stronger opening composition ── */
+.hero-grid{
+  grid-template-columns:minmax(215px, .82fr) minmax(0,1.65fr) minmax(220px,.82fr);
+  gap:clamp(18px,2.7vw,38px);
+  padding:clamp(28px,4vw,58px) clamp(18px,4vw,58px) clamp(30px,4.2vw,60px);
+  align-items:center;
+}
+.hero-col{gap:clamp(16px,2vw,24px);min-width:0}
+.hero-paper{
+  padding:clamp(26px,3.4vw,48px) clamp(24px,3.5vw,50px);
+  border-radius:2px 7px 3px 2px;
+  transform:rotate(-.8deg);
+  box-shadow:
+    9px 11px 0 rgba(40,27,12,.12),
+    18px 28px 48px rgba(40,27,12,.24),
+    inset 0 1px 0 rgba(255,255,255,.95);
+}
+.hero-title{
+  font-size:clamp(4.2rem,10.2vw,10.5rem);
+  line-height:.79;
+  letter-spacing:-.035em;
+  text-shadow:2px 3px 0 rgba(0,0,0,.07);
+}
+.creative-badge{
+  font-size:clamp(1.25rem,2.2vw,1.8rem);
+  padding:5px 22px 8px;
+  margin:clamp(14px,2vw,22px) 0 clamp(16px,2vw,22px);
+}
+.hero-bio{
+  font-size:clamp(.92rem,1.05vw,1.08rem);
+  line-height:1.8;
+  max-width:480px;
+}
+.note-card{
+  max-width:340px;
+  padding:16px 20px 18px;
+  border-width:2px;
+}
+.note-card p{font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.45}
+.profile-col{gap:clamp(16px,2vw,24px);padding-top:4px}
+.polaroid{padding:10px 10px 38px}
+.contact-col{padding-top:4px}
+.contact-card{padding:clamp(20px,2.4vw,30px)}
+.contact-card__heading{font-size:clamp(1.8rem,2.5vw,2.3rem)}
+.contact-row{font-size:clamp(.76rem,.9vw,.9rem);overflow-wrap:anywhere}
+
+/* Expertise is the first major visual chapter, not a small afterthought. */
+.expertise-section{
+  padding:clamp(32px,4.5vw,62px) clamp(18px,4vw,58px) clamp(38px,5vw,68px);
+}
+.expertise-heading{
+  gap:16px;
+  margin-bottom:clamp(20px,3vw,34px);
+}
+.expertise-heading-text{
+  font-size:clamp(1.8rem,3.8vw,3rem);
+  padding:7px 24px 9px;
+  box-shadow:4px 5px 0 rgba(0,0,0,.22);
+}
+.expertise-grid{gap:clamp(10px,1.45vw,18px)}
+.exp-card{
+  min-height:clamp(126px,13vw,168px);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:clamp(14px,1.8vw,21px);
+  box-shadow:3px 5px 0 rgba(0,0,0,.16),6px 12px 22px rgba(0,0,0,.14);
+}
+.exp-card__num{font-size:.7rem;margin-bottom:auto;color:rgba(23,21,19,.68)}
+.exp-card__icon{font-size:clamp(1.55rem,2.3vw,2.1rem);margin:10px 0}
+.exp-card__title{font-size:clamp(.86rem,1.05vw,1.05rem);line-height:1.05}
+.expertise-collage-center{min-height:100%}
+.exp-center-bg{
+  box-shadow:5px 7px 0 rgba(0,0,0,.18),10px 18px 30px rgba(0,0,0,.2);
+}
+.exp-center-text{transform:rotate(-1.5deg)}
+.exp-poster-label{font-size:clamp(1.45rem,3vw,2.25rem)}
+.exp-ad-label{font-size:clamp(1.3rem,2.5vw,1.9rem)}
+.exp-carousel-tag,.exp-promo-tag{font-size:clamp(.72rem,.95vw,.9rem);padding:6px 12px}
+@media(max-width:1100px){
+  .hero-grid{grid-template-columns:minmax(190px,.8fr) minmax(0,1.5fr) minmax(190px,.8fr);gap:16px}
+  .hero-title{font-size:clamp(3.8rem,8vw,7.2rem)}
+}
+@media(max-width:820px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:start}
+  .contact-col{grid-column:1/-1;max-width:100%}
+  .contact-card{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;align-items:center}
+  .contact-card__heading{grid-column:1/-1;margin-bottom:4px}
+  .contact-card .msg-btn{grid-column:1/-1}
+  .hero-title{font-size:clamp(4rem,12vw,7rem)}
+  .expertise-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .expertise-collage-center{grid-column:2/4;grid-row:2/4;min-height:240px}
+}
+@media(max-width:560px){
+  .hero-grid{grid-template-columns:1fr;padding:24px 16px 34px}
+  .hero-col{grid-row:1}
+  .profile-col{grid-row:2;display:grid;grid-template-columns:minmax(105px,.7fr) minmax(0,1.3fr);align-items:start;gap:14px}
+  .polaroid-wrap{grid-row:span 2;padding-top:20px}
+  .polaroid{padding:7px 7px 26px}
+  .profile-col>.about-block{align-self:end}
+  .profile-col>.deco-megaphone,.profile-col>.deco-books{display:none}
+  .hero-paper{padding:28px 22px}
+  .hero-title{font-size:clamp(4rem,19vw,6.8rem)}
+  .motion-lines{right:-30px;transform:scale(.75);transform-origin:top right}
+  .note-card{max-width:85%}
+  .contact-col{grid-column:auto}
+  .contact-card{display:block}
+  .expertise-section{padding:30px 16px 40px}
+  .expertise-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .expertise-collage-center{grid-column:1/-1;grid-row:auto;min-height:190px;order:0}
+  .exp-card{min-height:132px}
+  .expertise-heading-text{font-size:clamp(1.6rem,8vw,2.2rem)}
+}
