@@ -629,3 +629,27 @@ body{
     margin:0 auto 2px;
   }
 }
+
+
+/* Let the clarification slip keep its torn silhouette without clipping
+   its tape tab or the red hand-drawn arrow which escapes the lower edge. */
+.note-card{
+  clip-path:none!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  isolation:isolate;
+}
+.note-card::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  border:1px solid rgba(108,76,42,.2);
+  background-image:
+    var(--visual-paper-fiber),
+    linear-gradient(145deg,#fff8e8 0%,#f2e4cb 100%);
+  clip-path:polygon(2% 3%,98% 0,100% 7%,98% 93%,94% 100%,4% 97%,0 90%,1% 12%);
+  filter:drop-shadow(3px 4px 2px rgba(70,42,18,.16));
+  pointer-events:none;
+}
