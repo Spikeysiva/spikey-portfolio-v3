@@ -78,7 +78,7 @@
         global.showToast('Please enter a valid email address.'); return;
       }
       var btn = form.querySelector('[type=submit]');
-      if (btn) { btn.disabled = true; btn.textContent = 'Sending\u2026'; }
+      if (btn) { btn.disabled = true; btn.textContent = 'Opening email app…'; }
       var sub  = encodeURIComponent('New enquiry \u2014 ' + type);
       var body = encodeURIComponent(
         'Hi SPIKEY!\n\nName: ' + name +
