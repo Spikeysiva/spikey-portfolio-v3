@@ -25,7 +25,7 @@ export default function App() {
         <HeroPortal   onShowreel={() => setShowreel(true)} />
         <CircuitDivider onShowreel={() => setShowreel(true)} />
         <AboutCard />
-        <ServicesGrid />
+        <ServicesGrid onSelectService={() => setInquiry(true)} />
         <FannedCarousel onProjectClick={p => setCaseStudy(p)} />
         <SoftwareCtaDock onInquiry={() => setInquiry(true)} />
         <QuoteFooter />
