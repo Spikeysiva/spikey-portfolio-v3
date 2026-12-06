@@ -1,13 +1,22 @@
 {
   "name": "spikey-portfolio-v3",
-  "version": "1.0.0",
-  "description": "SPIKEY® Portfolio V3 — Full-stack Node.js server",
-  "main": "server.js",
+  "version": "3.0.0",
+  "description": "SPIKEY® Portfolio V3 — React + Tailwind + Vite",
+  "type": "module",
+  "engines": { "node": ">=18" },
   "scripts": {
-    "start": "node server.js",
-    "dev":   "node server.js"
+    "dev":     "vite",
+    "build":   "vite build",
+    "preview": "vite preview"
   },
-  "engines": {
-    "node": ">=16"
+  "dependencies": {
+    "react":     "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite":  "^4.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss":        "^4.0.0",
+    "vite":               "^6.0.0"
   }
 }

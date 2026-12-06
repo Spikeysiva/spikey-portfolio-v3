@@ -1,8 +1,11 @@
 {
   "version": 2,
-  "routes": [
-    { "src": "/api/contact", "dest": "/api/contact.js" },
-    { "src": "/api/health",  "dest": "/api/health.js"  },
-    { "src": "/(.*)",        "dest": "/$1"             }
+  "buildCommand": "npm install && npm run build",
+  "outputDirectory": "dist",
+  "framework": null,
+  "rewrites": [
+    { "source": "/api/contact", "destination": "/api/contact.js" },
+    { "source": "/api/health",  "destination": "/api/health.js"  },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

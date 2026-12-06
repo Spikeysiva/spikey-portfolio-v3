@@ -1,0 +1,143 @@
+/* SPIKEY® — Tailwind base + design-system utilities */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas:          #12130A;
+    --bg-deep-olive:      #1C1E10;
+    --surface-olive-dark: #2B2E16;
+    --surface-olive-mid:  #4E521C;
+    --border-olive:       #6D7226;
+    --accent-lime:        #D6E814;
+    --accent-lime-bright: #E5F820;
+    --accent-gold:        #EAB816;
+    --accent-amber:       #B58709;
+    --sand-cream:         #EFE8C8;
+    --sand-warm:          #E2D59B;
+    --ink:                #111209;
+    --ink-cream:          #F5F2E6;
+    --ink-muted:          #B4B88E;
+    --neon-pink:          #FF1E8E;
+    --neon-purple:        #9B2CFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply antialiased overflow-x-hidden;
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(circle at 0% 24%,  rgba(234,184,22,.32) 0%, transparent 32%),
+      radial-gradient(circle at 100% 24%, rgba(234,184,22,.32) 0%, transparent 32%),
+      radial-gradient(circle at 50% 60%,  rgba(78,82,28,.25)  0%, transparent 65%);
+    color: var(--ink-cream);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  ::-webkit-scrollbar       { width: 6px; background: #1C1E10; }
+  ::-webkit-scrollbar-thumb { background: #4E521C; border-radius: 3px; }
+}
+
+@layer components {
+  /* ── Shared pill label ── */
+  .sec-pill {
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-1.5
+           text-xs font-bold tracking-widest uppercase z-10;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  /* ── Loading segments ── */
+  .load-seg  { animation: pulse 1.8s ease-in-out infinite; }
+  .ghost-float { animation: floatGhost 3s ease-in-out infinite; }
+  .mascot-float { animation: floatMascot 4s ease-in-out infinite; }
+
+  /* ── Modal backdrop ── */
+  .modal-backdrop {
+    @apply fixed inset-0 z-[9000] flex items-center justify-center p-4;
+    background: rgba(12,13,8,.88);
+    backdrop-filter: blur(6px);
+    animation: fadeIn .18s ease;
+  }
+  .modal-box {
+    @apply w-full rounded-[28px] overflow-auto relative;
+    background: #1C1E10;
+    border: 1.5px solid #4E521C;
+    max-height: 92vh;
+    box-shadow: 0 32px 80px rgba(0,0,0,.75);
+    animation: slideUp .22s ease;
+  }
+
+  /* ── App icon hover ── */
+  .app-icon {
+    @apply w-12 h-12 rounded-[13px] flex items-center justify-center
+           font-bold text-base transition-transform duration-150 cursor-default
+           select-none;
+    box-shadow: 0 6px 14px rgba(0,0,0,.35);
+  }
+  .app-icon:hover { transform: translateY(-4px) rotate(-3deg); }
+
+  /* ── Service tile ── */
+  .svc-tile {
+    @apply flex flex-col items-center rounded-[18px] py-3.5 px-2
+           text-center cursor-pointer select-none;
+    background: linear-gradient(180deg,#F5EED3 0%,#E3D69D 100%);
+    color: #111209;
+    border: 1.5px solid transparent;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .svc-tile:hover, .svc-tile.selected {
+    transform: translateY(-4px);
+    border-color: #111209;
+    box-shadow: 0 10px 20px rgba(0,0,0,.28);
+  }
+  .svc-tile.selected {
+    background: linear-gradient(180deg,#E8FFBE 0%,#CCEA82 100%);
+  }
+
+  /* ── Project card ── */
+  .fan-card {
+    @apply absolute rounded-[20px] flex flex-col overflow-hidden cursor-pointer select-none;
+    width: 175px; height: 230px;
+    transition: transform .4s cubic-bezier(.22,1,.36,1), opacity .3s, border-color .3s;
+    box-shadow: 0 16px 32px rgba(0,0,0,.55);
+  }
+
+  /* ── Circuit btn ── */
+  .circuit-btn {
+    @apply flex items-center justify-center rounded-[14px] cursor-pointer;
+    width: 52px; height: 52px;
+    background: #EAB816;
+    border: 3px solid #2A2C14;
+    color: #111209;
+    box-shadow: 0 6px 18px rgba(0,0,0,.4);
+    transition: transform .2s, background .2s;
+  }
+  .circuit-btn:hover { transform: translateY(-3px) scale(1.05); background: #D6E814; }
+}
+
+@keyframes pulse      { 0%,100%{opacity:1}     50%{opacity:.45} }
+@keyframes floatGhost { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+@keyframes floatMascot{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@keyframes fadeIn     { from{opacity:0}         to{opacity:1} }
+@keyframes slideUp    { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+@keyframes spin       { to{transform:rotate(360deg)} }
+
+/* Mobile nav */
+@media (max-width:640px) {
+  .nav-links-row { display: none !important; }
+  .nav-ham       { display: flex !important; }
+}
+@media (max-width:768px) {
+  .hero-3col     { grid-template-columns: 1fr !important; justify-items: center !important; }
+  .about-3col    { grid-template-columns: 1fr !important; text-align: center !important; justify-items: center !important; }
+  .svc-6col      { grid-template-columns: repeat(3,1fr) !important; }
+  .hide-mobile   { display: none !important; }
+}
+@media (max-width:460px) {
+  .svc-6col      { grid-template-columns: repeat(2,1fr) !important; }
+}
