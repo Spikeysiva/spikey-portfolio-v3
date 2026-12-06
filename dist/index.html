@@ -773,35 +773,27 @@ function FannedCarousel({onProjectClick}){
                 boxShadow:'0 0 14px rgba(255,107,26,.55)'}},
                 h(IcoPlay))),
 
-            /* Bottom: gradient overlay + category + title + tags */
+            /* Bottom: gradient overlay + title */
             h('div',{style:{position:'relative',zIndex:10,margin:'-16px -16px -16px',padding:'32px 16px 16px',
               background:'linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.45) 60%,transparent 100%)'}},
-              h('p',{style:{fontFamily:'var(--ff-mono)',fontSize:'.44rem',letterSpacing:'.15em',
-                textTransform:'uppercase',color:'rgba(255,255,255,.55)',marginBottom:4,
-                overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}},p.category),
-              h('h3',{style:{fontFamily:'var(--ff-sans)',fontSize:'.88rem',fontWeight:800,
-                lineHeight:1.2,textTransform:'uppercase',color:'#fff',
-                textShadow:'0 2px 10px rgba(0,0,0,.8)'}},p.title),
-              h('div',{style:{display:'flex',gap:4,flexWrap:'wrap',marginTop:6}},
-                p.tags.slice(0,2).map(t=>h('span',{key:t,style:{
-                  fontFamily:'var(--ff-mono)',fontSize:'.42rem',letterSpacing:'.1em',
-                  textTransform:'uppercase',color:'rgba(255,255,255,.65)',
-                  background:'rgba(255,255,255,.1)',borderRadius:999,padding:'2px 6px'}},t))))
+              h('h3',{style:{fontFamily:'var(--ff-sans)',fontSize:'.82rem',fontWeight:800,
+                lineHeight:1.2,textTransform:'uppercase',color:'#fff',letterSpacing:'.04em',
+                textShadow:'0 2px 10px rgba(0,0,0,.8)'}},p.title))
           );})),
 
       /* Active label */
       h('p',{style:{textAlign:'center',fontFamily:'var(--ff-mono)',fontSize:'.72rem',
-        letterSpacing:'.05em',color:'#F5F2E6',marginTop:12}},
-        PROJECTS[active].title.toUpperCase()+' — '+PROJECTS[active].category.toUpperCase()),
+        letterSpacing:'.05em',color:'rgba(243,236,218,.65)',marginTop:12}},
+        PROJECTS[active].category),
 
       /* Pill pagination dots */
       h('div',{style:{display:'flex',alignItems:'center',justifyContent:'center',gap:8,marginTop:12}},
         PROJECTS.map((_,i)=>h('button',{key:i,
           onClick:()=>{setActive(i);reset();},
-          'aria-label':`Slide ${i+1}`,
+          'aria-label':`Select ${PROJECTS[i].title}`,
           style:{
             height:10,borderRadius:999,border:'none',cursor:'pointer',padding:0,
-            transition:'width .3s,background .2s,box-shadow .2s',
+            transition:'width .3s cubic-bezier(.4,0,.2,1),background .2s,box-shadow .2s',
             width:i===active?24:10,
             background:i===active?'#FF6B1A':'rgba(255,255,255,.25)',
             boxShadow:i===active?'0 0 10px rgba(255,107,26,.6)':'none'}})))));}

@@ -10,13 +10,11 @@ export const PROJECTS = [
     tags: ['Logo', 'Guidelines', 'Mockups'],
     accent: '#FF1E8E',
     artType: 'statue',
-    // ── extra fields used by CaseStudyModal ──
+    // modal fields
     subtitle: 'Neon Market Co.',
-    type: 'Branding',
-    year: '2026',
+    type: 'Branding', year: '2026',
     bg: 'radial-gradient(circle at 50% 35%,#3E2A35 0%,#121015 100%)',
-    border: '#FF1E8E',
-    glyph: '◆',
+    border: '#FF1E8E', glyph: '◆',
   },
   {
     id: 'poster-design',
@@ -27,11 +25,9 @@ export const PROJECTS = [
     accent: '#448AFF',
     artType: 'waves',
     subtitle: 'Acid Series Vol. 2',
-    type: 'Print Design',
-    year: '2026',
+    type: 'Print Design', year: '2026',
     bg: 'linear-gradient(135deg,#14161D 0%,#1A1D2A 100%)',
-    border: '#448AFF',
-    glyph: '✂',
+    border: '#448AFF', glyph: '✂',
   },
   {
     id: 'video-editing',
@@ -42,12 +38,9 @@ export const PROJECTS = [
     accent: '#FF6B1A',
     artType: 'astronaut',
     subtitle: 'Motion Cut Reel',
-    type: 'Video',
-    year: '2026',
+    type: 'Video', year: '2026',
     bg: 'radial-gradient(circle at 55% 42%,#7C3AED 0%,#1E1B4B 50%,#0B0D14 100%)',
-    border: '#FF6B1A',
-    glyph: '▶',
-    play: true,
+    border: '#FF6B1A', glyph: '▶', play: true,
   },
   {
     id: 'packaging-design',
@@ -58,11 +51,9 @@ export const PROJECTS = [
     accent: '#2962FF',
     artType: 'cube',
     subtitle: 'Spice Route Box',
-    type: 'Packaging',
-    year: '2025',
+    type: 'Packaging', year: '2025',
     bg: 'linear-gradient(135deg,#131620 0%,#0D1020 100%)',
-    border: '#2962FF',
-    glyph: '⬡',
+    border: '#2962FF', glyph: '⬡',
   },
   {
     id: 'social-media',
@@ -73,11 +64,9 @@ export const PROJECTS = [
     accent: '#FF8533',
     artType: 'collage',
     subtitle: 'Growth Kit 2026',
-    type: 'Digital',
-    year: '2026',
+    type: 'Digital', year: '2026',
     bg: 'linear-gradient(135deg,#15171E 0%,#1A1C26 100%)',
-    border: '#FF8533',
-    glyph: '✦',
+    border: '#FF8533', glyph: '✦',
   },
 ];
 
@@ -175,11 +164,15 @@ export default function FannedCarousel({ onOpenProject, onViewAll }) {
     resetTimer();
   };
 
+  /* Keyboard navigation */
   useEffect(() => {
     const h = e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
     window.addEventListener('keydown', h);
     return () => window.removeEventListener('keydown', h);
   }, []);
+
+  const handlePrev = () => go(-1);
+  const handleNext = () => go(1);
 
   return (
     <section id="projects" className="mt-8">
@@ -198,7 +191,7 @@ export default function FannedCarousel({ onOpenProject, onViewAll }) {
         </button>
       </div>
 
-      {/* Carousel container */}
+      {/* Carousel Container */}
       <div
         className="relative bg-[#181B24] border border-[#2962FF]/35 rounded-[28px] py-7 px-4 overflow-hidden shadow-2xl"
         onMouseEnter={() => clearInterval(timerRef.current)}
@@ -211,20 +204,20 @@ export default function FannedCarousel({ onOpenProject, onViewAll }) {
           touchX.current = null;
         }}
       >
-        {/* Prev */}
+        {/* Left Control */}
         <button
           type="button"
-          onClick={() => go(-1)}
+          onClick={handlePrev}
           aria-label="Previous project"
           className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-40 w-9 h-9 rounded-full bg-[#FF6B1A] hover:bg-[#FF8533] text-[#101218] flex items-center justify-center shadow-lg transition hover:scale-105"
         >
           <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
         </button>
 
-        {/* Next */}
+        {/* Right Control */}
         <button
           type="button"
-          onClick={() => go(1)}
+          onClick={handleNext}
           aria-label="Next project"
           className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-40 w-9 h-9 rounded-full bg-[#FF6B1A] hover:bg-[#FF8533] text-[#101218] flex items-center justify-center shadow-lg transition hover:scale-105"
         >
@@ -240,8 +233,8 @@ export default function FannedCarousel({ onOpenProject, onViewAll }) {
 
             const abs      = Math.abs(offset);
             const isCenter = offset === 0;
-            const tx       = offset * 118;
-            const ty       = abs * 11;
+            const translateX = offset * 118;
+            const translateY = abs * 11;
             const rotate   = offset * 6;
             const scale    = isCenter ? 1.06 : 1 - abs * 0.05;
             const zIndex   = 30 - abs * 6;
@@ -249,11 +242,11 @@ export default function FannedCarousel({ onOpenProject, onViewAll }) {
             return (
               <div
                 key={project.id}
-                onClick={() => isCenter
-                  ? onOpenProject?.(project)
-                  : (setActiveIndex(idx), resetTimer())
-                }
-                style={{ transform: `translateX(${tx}px) translateY(${ty}px) rotate(${rotate}deg) scale(${scale})`, zIndex }}
+                onClick={() => {
+                  if (isCenter) { onOpenProject?.(project); }
+                  else { setActiveIndex(idx); resetTimer(); }
+                }}
+                style={{ transform: `translateX(${translateX}px) translateY(${translateY}px) rotate(${rotate}deg) scale(${scale})`, zIndex }}
                 className={`absolute w-[162px] sm:w-[184px] h-[220px] sm:h-[242px] rounded-[22px] p-4 flex flex-col justify-between cursor-pointer select-none overflow-hidden transition-all duration-300 ease-out shadow-[0_18px_36px_rgba(0,0,0,0.65)] ${
                   isCenter
                     ? 'border-[2.5px] border-[#FF6B1A] ring-4 ring-[#2962FF]/25'
@@ -262,7 +255,7 @@ export default function FannedCarousel({ onOpenProject, onViewAll }) {
               >
                 <CardArtwork type={project.artType} />
 
-                {/* Top: dots + play badge */}
+                {/* Top Status & Play Badge */}
                 <div className="relative z-10 flex items-center justify-between">
                   <div className="flex gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-white block" />
@@ -277,34 +270,20 @@ export default function FannedCarousel({ onOpenProject, onViewAll }) {
                 </div>
 
                 {/* Bottom: gradient overlay + title */}
-                <div className="relative z-10 -mx-4 -mb-4 p-4 pt-8"
-                  style={{ background: 'linear-gradient(to top,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.45) 60%,transparent 100%)' }}>
-                  <p className="font-mono text-[0.46rem] tracking-widest uppercase text-white/55 truncate mb-0.5">
-                    {project.category}
-                  </p>
-                  <h3 className="text-white font-extrabold text-xs sm:text-[0.82rem] uppercase leading-tight tracking-wide">
+                <div
+                  className="relative z-10 -mx-4 -mb-4 p-4 pt-8"
+                  style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.45) 60%, transparent 100%)' }}
+                >
+                  <h3 className="text-white font-extrabold text-xs sm:text-sm uppercase leading-tight tracking-wide">
                     {project.title}
                   </h3>
-                  <div className="flex flex-wrap gap-1 mt-1.5">
-                    {project.tags.slice(0, 2).map(t => (
-                      <span key={t}
-                        className="text-[0.42rem] font-mono tracking-wide uppercase rounded-full px-1.5 py-0.5 bg-white/10 text-white/65">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Active project label */}
-        <p className="text-center font-mono text-[0.72rem] tracking-wide mt-2" style={{ color: '#F5F2E6' }}>
-          {PROJECTS[activeIndex].title.toUpperCase()} — {PROJECTS[activeIndex].category.toUpperCase()}
-        </p>
-
-        {/* Pagination dots — pill for active */}
+        {/* Synced Pagination Dots */}
         <div className="flex items-center justify-center gap-2 mt-3">
           {PROJECTS.map((proj, idx) => (
             <button
