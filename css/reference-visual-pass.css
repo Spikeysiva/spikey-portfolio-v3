@@ -2584,11 +2584,13 @@ body::-webkit-scrollbar-thumb{
 
 
 /* ── Reference fidelity pass 16: canvas scale + compact CV rhythm ────── */
+/* DISABLED: This reduces margins too much, breaking the scrapbook look
 .paper-canvas{
   width:calc(100vw - 16px);
   max-width:1480px;
   margin:10px auto 16px;
 }
+*/
 @media(min-width:769px){
   .hero-grid{
     padding-top:10px;
@@ -2678,10 +2680,12 @@ body::-webkit-scrollbar-thumb{
   .hero-grid>.section--expertise{margin-top:-158px}
 }
 @media(max-width:768px){
+  /* DISABLED: Keeps proper margins from spikey.css
   .paper-canvas{
     width:calc(100vw - 10px);
     margin:7px auto 12px;
   }
+  */
   .profile-details{gap:10px}
   .profile-details .tl-list{display:block}
   .expertise-grid>.exp-card,
