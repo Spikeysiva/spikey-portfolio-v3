@@ -202,7 +202,7 @@ export default function HeroPortal({ onOpenReel }) {
         {/* Center Pixel Wordmark & Tagline */}
         <div className="text-center -mt-1 relative z-10">
           <h1
-            style={{ fontFamily: "'Silkscreen', monospace" }}
+            style={{ fontFamily: "'Alex Brush', cursive" }}
             className="text-5xl sm:text-7xl md:text-[5.2rem] leading-none tracking-tight text-[#F7F4E8] drop-shadow-[0_6px_24px_rgba(0,0,0,0.6)] inline-flex items-start"
           >
             SPIKEY<sup className="font-sans text-lg sm:text-xl font-bold ml-1 mt-2 text-gray-300">®</sup>

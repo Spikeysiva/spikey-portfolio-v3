@@ -22,7 +22,7 @@ export default {
         'neon-purple':'#9B2CFF',
       },
       fontFamily: {
-        pixel: ['Silkscreen', 'monospace'],
+        pixel: ['JetBrains Mono', 'monospace'],
         sans:  ['Space Grotesk', 'sans-serif'],
         mono:  ['JetBrains Mono', 'monospace'],
       },

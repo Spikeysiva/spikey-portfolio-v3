@@ -55,7 +55,7 @@ export default function AboutCard() {
         {/* Bio text */}
         <div>
           <h2 style={{
-            fontFamily: "'Silkscreen',monospace",
+            fontFamily: "'Alex Brush', cursive",
             fontSize: 'clamp(1.35rem,3vw,1.95rem)',
             color: '#101218', letterSpacing: '-.02em',
             borderBottom: '1px solid rgba(16,18,24,.15)',

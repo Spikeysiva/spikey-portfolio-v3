@@ -20,8 +20,8 @@ export default function QuoteFooter() {
         </div>
         <div style={{
           display: 'flex', alignItems: 'center', gap: 12,
-          fontFamily: "'Silkscreen',monospace",
-          fontSize: '.92rem', fontWeight: 700, color: '#101218',
+          fontFamily: "'Alex Brush', cursive",
+          fontSize: '1.6rem', fontWeight: 400, color: '#101218',
         }}>
           {/* Orange rule line */}
           <span style={{ display: 'inline-block', width: 48, height: 2, background: '#FF6B1A', borderRadius: 2 }} />
