@@ -145,10 +145,12 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
             style={{ minHeight: 440 }}
           >
             <Suspense fallback={<LanyardSkeleton />}>
-              <div className="w-full h-full" style={{ minHeight: 440 }}>
+              <div className="hero-lanyard-stage">
                 <Lanyard
                   frontImage="/spikey-portrait.png"
-                  backImage="/spikey-about-card.png"
+                  backImage="/spikey-about-card.svg"
+                  strapImage="/spikey-band.svg"
+                  style={{ width: '100%', height: '100%' }}
                 />
               </div>
             </Suspense>
