@@ -1,50 +1,130 @@
 import { useState, useRef, useEffect } from 'react';
 
-/* ── Purple furry monster mascot (inline SVG) ─────────── */
+/* ── Purple furry monster mascot ─────────────────────────
+   Drop public/purple-monster.png to use the real image,
+   or keep this SVG which matches the 3D character design.
+─────────────────────────────────────────────────────── */
+const MONSTER_SRC = '/purple-monster.png';
+
 function PurpleMonster({ size = 96 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 200 200" aria-label="Purple monster mascot">
+    <svg width={size} height={size} viewBox="0 0 200 220" aria-label="Purple monster mascot">
       <defs>
-        <radialGradient id="pmFur" cx="45%" cy="35%" r="60%">
-          <stop offset="0%"   stopColor="#A855F7" />
-          <stop offset="65%"  stopColor="#6B21A8" />
-          <stop offset="100%" stopColor="#3B0764" />
+        {/* Body fur — rich purple radial */}
+        <radialGradient id="pm_body" cx="50%" cy="42%" r="55%">
+          <stop offset="0%"   stopColor="#8B5CF6"/>
+          <stop offset="55%"  stopColor="#6D28D9"/>
+          <stop offset="100%" stopColor="#3B0764"/>
         </radialGradient>
-        <linearGradient id="pmHorn" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%"   stopColor="#F3E8FF" />
-          <stop offset="100%" stopColor="#7E22CE" />
+        {/* Orange horn */}
+        <linearGradient id="pm_horn" x1="0%" y1="0%" x2="80%" y2="100%">
+          <stop offset="0%"   stopColor="#FFA500"/>
+          <stop offset="100%" stopColor="#D97706"/>
         </linearGradient>
+        {/* Eye whites */}
+        <radialGradient id="pm_eyeW" cx="38%" cy="35%" r="62%">
+          <stop offset="0%"   stopColor="#FFFFFF"/>
+          <stop offset="100%" stopColor="#E8E8E8"/>
+        </radialGradient>
+        {/* Orange iris */}
+        <radialGradient id="pm_iris" cx="40%" cy="38%" r="58%">
+          <stop offset="0%"   stopColor="#FB923C"/>
+          <stop offset="100%" stopColor="#C2410C"/>
+        </radialGradient>
+        {/* Feet / claws orange */}
+        <linearGradient id="pm_claw" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%"   stopColor="#FB923C"/>
+          <stop offset="100%" stopColor="#D97706"/>
+        </linearGradient>
+        {/* Fur texture shadow */}
+        <radialGradient id="pm_shad" cx="50%" cy="60%" r="50%">
+          <stop offset="0%"   stopColor="transparent"/>
+          <stop offset="100%" stopColor="rgba(30,0,80,.35)"/>
+        </radialGradient>
       </defs>
-      {/* Horns */}
-      <path d="M56 54 C38 44,34 26,44 16 C48 28,56 36,68 42 Z" fill="url(#pmHorn)"/>
-      <path d="M144 54 C162 44,166 26,156 16 C152 28,144 36,132 42 Z" fill="url(#pmHorn)"/>
-      {/* Arms */}
-      <path d="M44 118 C20 112,12 96,22 86 C32 78,42 92,54 102 Z" fill="url(#pmFur)"/>
-      <path d="M156 118 C180 112,188 96,178 86 C168 78,158 92,146 102 Z" fill="url(#pmFur)"/>
-      {/* Body */}
-      <path d="M52 72 Q58 46 82 44 Q100 36 118 44 Q142 46 148 72 Q166 96 158 134 Q152 168 126 174 L74 174 Q48 168 42 134 Q34 96 52 72 Z" fill="url(#pmFur)"/>
-      {/* Eyes */}
-      <circle cx="84" cy="76" r="14" fill="#FFFFFF"/>
-      <circle cx="112" cy="78" r="12" fill="#FFFFFF"/>
-      <circle cx="87" cy="76" r="6"  fill="#2E1065"/>
-      <circle cx="110" cy="78" r="5" fill="#2E1065"/>
-      <circle cx="89" cy="74" r="2"  fill="#FFFFFF"/>
-      <circle cx="112" cy="76" r="1.8" fill="#FFFFFF"/>
-      {/* Eyebrows */}
-      <path d="M68 62 L96 68" stroke="#3B0764" strokeWidth="5" strokeLinecap="round"/>
-      <path d="M128 64 L102 69" stroke="#3B0764" strokeWidth="5" strokeLinecap="round"/>
-      {/* Mouth / teeth */}
-      <path d="M64 106 Q100 94 136 106 Q142 142 100 144 Q58 142 64 106 Z" fill="#1E0736"/>
-      <path d="M80 134 Q100 120 120 134 Q114 143 100 143 Q86 143 80 134 Z" fill="#F472B6"/>
-      <polygon points="74,104 82,116 90,103" fill="#FFFFFF"/>
-      <polygon points="110,103 118,116 126,104" fill="#FFFFFF"/>
-      <polygon points="76,138 83,127 90,139" fill="#FFFFFF"/>
-      <polygon points="110,139 117,127 124,138" fill="#FFFFFF"/>
+
+      {/* ── Orange horns ── */}
+      <path d="M68 55 C55 30, 45 10, 60 2 C68 14, 72 32, 78 48 Z"
+        fill="url(#pm_horn)" stroke="#92400E" strokeWidth="1"/>
+      <path d="M132 55 C145 30, 155 10, 140 2 C132 14, 128 32, 122 48 Z"
+        fill="url(#pm_horn)" stroke="#92400E" strokeWidth="1"/>
+
+      {/* ── Main body — big round fluffy circle ── */}
+      <ellipse cx="100" cy="130" rx="80" ry="78" fill="url(#pm_body)"/>
+      {/* Fur shadow overlay */}
+      <ellipse cx="100" cy="140" rx="80" ry="78" fill="url(#pm_shad)"/>
+
+      {/* ── Arms ── */}
+      {/* Left arm */}
+      <ellipse cx="28" cy="140" rx="20" ry="28" fill="url(#pm_body)" transform="rotate(-15 28 140)"/>
+      {/* Right arm */}
+      <ellipse cx="172" cy="140" rx="20" ry="28" fill="url(#pm_body)" transform="rotate(15 172 140)"/>
+
+      {/* ── Orange claws on arms ── */}
+      {/* Left claws */}
+      <ellipse cx="16"  cy="162" rx="5" ry="7" fill="url(#pm_claw)" transform="rotate(-25 16 162)"/>
+      <ellipse cx="26"  cy="168" rx="5" ry="7" fill="url(#pm_claw)" transform="rotate(-5 26 168)"/>
+      <ellipse cx="37"  cy="165" rx="5" ry="7" fill="url(#pm_claw)" transform="rotate(15 37 165)"/>
+      {/* Right claws */}
+      <ellipse cx="184" cy="162" rx="5" ry="7" fill="url(#pm_claw)" transform="rotate(25 184 162)"/>
+      <ellipse cx="174" cy="168" rx="5" ry="7" fill="url(#pm_claw)" transform="rotate(5 174 168)"/>
+      <ellipse cx="163" cy="165" rx="5" ry="7" fill="url(#pm_claw)" transform="rotate(-15 163 165)"/>
+
+      {/* ── Feet ── */}
+      <ellipse cx="68"  cy="204" rx="26" ry="14" fill="url(#pm_body)"/>
+      <ellipse cx="132" cy="204" rx="26" ry="14" fill="url(#pm_body)"/>
+      {/* Foot claws */}
+      {[52,64,76,88].map((x,i) => (
+        <ellipse key={i} cx={x} cy={214} rx="4.5" ry="6.5" fill="url(#pm_claw)"/>
+      ))}
+      {[112,124,136,148].map((x,i) => (
+        <ellipse key={i} cx={x} cy={214} rx="4.5" ry="6.5" fill="url(#pm_claw)"/>
+      ))}
+
+      {/* ── Eye whites ── */}
+      <ellipse cx="78"  cy="108" rx="22" ry="24" fill="url(#pm_eyeW)"/>
+      <ellipse cx="122" cy="108" rx="22" ry="24" fill="url(#pm_eyeW)"/>
+
+      {/* ── Orange iris ── */}
+      <circle cx="80"  cy="110" r="13" fill="url(#pm_iris)"/>
+      <circle cx="120" cy="110" r="13" fill="url(#pm_iris)"/>
+
+      {/* ── Pupils ── */}
+      <circle cx="82"  cy="112" r="8" fill="#111"/>
+      <circle cx="118" cy="112" r="8" fill="#111"/>
+
+      {/* ── Eye shine highlights ── */}
+      <circle cx="77"  cy="106" r="3.5" fill="white" opacity=".9"/>
+      <circle cx="84"  cy="112" r="1.8" fill="white" opacity=".6"/>
+      <circle cx="115" cy="106" r="3.5" fill="white" opacity=".9"/>
+      <circle cx="122" cy="112" r="1.8" fill="white" opacity=".6"/>
+
+      {/* ── Mouth ── */}
+      <path d="M82 136 Q100 148 118 136" fill="none" stroke="#3B0764" strokeWidth="3" strokeLinecap="round"/>
+
+      {/* ── White fangs ── */}
+      <polygon points="93,138 88,152 98,138"  fill="white"/>
+      <polygon points="107,138 102,152 112,138" fill="white"/>
     </svg>
   );
 }
 
-/* ── Specialty text map for each role pill ────────────── */
+/* ── Image component: real photo with SVG fallback ───── */
+function MonsterImage() {
+  const [imgFailed, setImgFailed] = useState(false);
+  if (!imgFailed) {
+    return (
+      <img
+        src={MONSTER_SRC}
+        alt="Purple monster mascot"
+        draggable={false}
+        onError={() => setImgFailed(true)}
+        style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', userSelect: 'none' }}
+      />
+    );
+  }
+  return <PurpleMonster size={96} />;
+}
 const ROLE_SPECIALTY = {
   'Creative':          'Concept-driven thinking that turns ideas into visuals.',
   'Designer':          'Brand identity, print, packaging & digital design.',
@@ -223,7 +303,8 @@ export default function AboutCard() {
                   animation: bouncing ? 'abBounce .7s cubic-bezier(.34,1.56,.64,1) both' : 'none',
                 }}
               >
-                <PurpleMonster size={96} />
+                {/* Uses real photo when public/purple-monster.png exists, falls back to SVG */}
+                <MonsterImage />
               </div>
             </div>
           </div>
