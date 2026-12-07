@@ -308,35 +308,52 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
                 <line x1="14" y1="35" x2="34" y2="40" stroke="#FF6B1A" strokeWidth="3.5" strokeLinecap="round"/>
               </svg>
 
-              {/* Alex Brush flowing orange script wordmark */}
-              <div aria-label="Spikey® wordmark" style={{
-                position:'absolute',
-                /* sit higher: bottom of portrait is 0, move up so top of script overlaps portrait lower edge */
-                bottom:'-1.4rem',
-                left:'50%',
-                transform:'translateX(-50%) rotate(-5deg)',
-                zIndex:30, whiteSpace:'nowrap', pointerEvents:'none', userSelect:'none',
-                /* drop-shadow only — no text-stroke, no outline */
-                filter:'drop-shadow(0 4px 12px rgba(0,0,0,0.75))',
-              }}>
-                {/* Solid vibrant orange fill, 5–6rem, no textShadow outline */}
-                <span style={{
-                  fontFamily:"'Alex Brush', cursive",
-                  fontWeight:400,
-                  fontSize:'clamp(5rem,8.5vw,6rem)',
-                  color:'#FF6B1A',
-                  lineHeight:1,
-                  display:'inline-block',
-                }}>Spikey</span>
-                {/* Clean light-gray ® floated slightly above and right of the final "y" */}
-                <sup style={{
-                  fontFamily:"'Alex Brush', cursive",
-                  fontWeight:400,
-                  fontSize:'clamp(1.4rem,2.4vw,1.9rem)',
-                  color:'rgba(230,228,218,0.85)',
-                  marginLeft:2,
-                  verticalAlign:'super',
-                }}>®</sup>
+              {/* Alex Brush flowing orange script wordmark
+                  — solid fill only, zero stroke/outline, soft drop-shadow */}
+              <div
+                aria-label="Spikey® wordmark"
+                style={{
+                  position: 'absolute',
+                  bottom: '-1.5rem',
+                  left: '50%',
+                  transform: 'translateX(-50%) rotate(-5deg)',
+                  zIndex: 30,
+                  whiteSpace: 'nowrap',
+                  pointerEvents: 'none',
+                  userSelect: 'none',
+                  /* soft dark shadow so orange reads against portrait AND dark bg */
+                  filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.75))',
+                  /* explicit no-stroke on the container */
+                  WebkitTextStroke: 0,
+                  textStroke: 'none',
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: "'Alex Brush', cursive",
+                    fontWeight: 400,
+                    /* 5rem min → 6.5rem desktop — large enough for S-loop to cross portrait lower edge */
+                    fontSize: 'clamp(5rem, 9vw, 6.5rem)',
+                    color: '#FF6B1A',
+                    lineHeight: 1,
+                    display: 'inline-block',
+                    /* zero out any inherited stroke/outline */
+                    WebkitTextStroke: '0px transparent',
+                    textShadow: 'none',
+                  }}
+                >Spikey</span>{/* ® — crisp, clean, slightly smaller, light color, tight to y */}<sup
+                  style={{
+                    fontFamily: 'sans-serif',
+                    fontWeight: 400,
+                    fontSize: '1rem',
+                    color: 'rgba(235,232,220,0.9)',
+                    marginLeft: 3,
+                    verticalAlign: 'top',
+                    lineHeight: 1,
+                    WebkitTextStroke: 0,
+                    textShadow: 'none',
+                  }}
+                >®</sup>
               </div>
             </div>
           </div>
