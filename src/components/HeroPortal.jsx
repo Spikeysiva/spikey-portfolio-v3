@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { HeroSculptedBacking } from './HeroBacking';
 
 /* ─── constants ───────────────────────────────────────── */
 const PORTRAIT = '/spikey-portrait.png';
@@ -144,56 +145,12 @@ export default function HeroPortal({ onOpenReel }) {
     <section id="home" style={{ position:'relative', marginTop:0 }}>
 
       {/* ═══════════════════════════════════════════════
-          LAYER 0 — SCULPTED BACKING PLATE  (z:0)
-          Extends 7px wider on each side than the glass card.
-          Orange left wing, cobalt right wing, cobalt stepped
-          bottom lip with twin circular recessed notches.
+          LAYER 0 — SCULPTED SVG BACKING PLATE (z:0)
+          HeroSculptedBacking: exact SVG paths for orange wing,
+          cobalt wing, stepped bottom lip with twin circular notches.
+          Extends 3px wider on x and 2px taller on y (-inset-x-3 -inset-y-2).
       ═══════════════════════════════════════════════ */}
-      <div aria-hidden="true" style={{
-        position:'absolute',
-        inset:'0 -7px',
-        bottom:34,            /* stops so bottom pill floats free */
-        zIndex:0,
-        borderRadius:'0 0 46px 46px',
-        overflow:'hidden',
-      }}>
-        {/* Orange left wing */}
-        <div style={{
-          position:'absolute', left:0, top:'5%', bottom:'7%', width:22,
-          background:'linear-gradient(180deg,#FF8533 0%,#FF6B1A 50%,#CC4A08 100%)',
-          borderRadius:'0 13px 13px 0',
-          boxShadow:'7px 0 30px rgba(255,107,26,.8)',
-        }}/>
-        {/* Cobalt right wing */}
-        <div style={{
-          position:'absolute', right:0, top:'5%', bottom:'7%', width:22,
-          background:'linear-gradient(180deg,#448AFF 0%,#2962FF 50%,#1D4ED8 100%)',
-          borderRadius:'13px 0 0 13px',
-          boxShadow:'-7px 0 30px rgba(41,98,255,.8)',
-        }}/>
-        {/* Cobalt stepped bottom lip */}
-        <div style={{
-          position:'absolute', left:0, right:0, bottom:0, height:60,
-          background:'linear-gradient(180deg,rgba(13,20,54,0) 0%,#0a1232 55%,#060e28 100%)',
-          borderRadius:'0 0 46px 46px',
-        }}>
-          {/* Twin circular recessed notches flanking center */}
-          <div style={{
-            position:'absolute', bottom:12, left:'50%',
-            transform:'translateX(-50%)',
-            display:'flex', alignItems:'center', gap:116,
-          }}>
-            {[0,1].map(k=>(
-              <div key={k} style={{
-                width:34, height:34, borderRadius:'50%',
-                background:'#0E1015',
-                border:'1.5px solid rgba(41,98,255,.4)',
-                boxShadow:'inset 0 2px 8px rgba(0,0,0,.85),0 0 10px rgba(41,98,255,.28)',
-              }}/>
-            ))}
-          </div>
-        </div>
-      </div>
+      <HeroSculptedBacking />
 
       {/* ═══════════════════════════════════════════════
           LAYER 10 — SEMI-TRANSPARENT GLASS HERO CARD
