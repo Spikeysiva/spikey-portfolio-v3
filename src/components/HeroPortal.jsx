@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { HeroSculptedBacking } from './HeroBacking';
+import { HeroSculptedBacking } from './SculptedBentoFrame';
 
 /* ─── constants ───────────────────────────────────────── */
 const PORTRAIT = '/spikey-portrait.png';
@@ -154,27 +154,23 @@ export default function HeroPortal({ onOpenReel }) {
 
       {/* ═══════════════════════════════════════════════
           LAYER 10 — SEMI-TRANSPARENT GLASS HERO CARD
-          rgba(14,17,27,.76), backdrop-blur:16px,
-          1px translucent border, soft radial orange/cobalt tints.
-          overflow:visible → hanging tag + wordmark don't clip.
+          bg-[#0E111B]/80 backdrop-blur-md border border-white/10
+          Soft orange left + cobalt right radial inner glow so the
+          sculpted SVG backing wings show through the glass surface.
+          overflow:visible → hanging tag + pill + wordmark don't clip.
       ═══════════════════════════════════════════════ */}
       <div
+        className="relative z-10 mb-[38px] rounded-[30px] border border-white/10 bg-[#0E111B]/80 backdrop-blur-md overflow-visible"
         style={{
-          position:'relative', zIndex:10,
-          marginBottom:38,
-          background:'rgba(14,17,27,.75)',
-          backdropFilter:'blur(16px)',
-          WebkitBackdropFilter:'blur(16px)',
-          border:'1px solid rgba(255,255,255,.10)',
-          borderRadius:30,
-          padding:'24px 28px 72px',
-          overflow:'visible',
-          boxShadow:[
-            'inset 10px 0 50px rgba(255,107,26,.09)',
-            'inset -10px 0 50px rgba(41,98,255,.09)',
-            'inset 0 1px 0 rgba(255,255,255,.06)',
-            '0 16px 56px rgba(0,0,0,.65)',
-          ].join(','),
+          boxShadow: [
+            /* soft orange glow bleeds in from left — backing wing shows through */
+            'inset 10px 0 60px rgba(255,107,26,0.10)',
+            /* soft cobalt glow bleeds in from right — backing wing shows through */
+            'inset -10px 0 60px rgba(41,98,255,0.10)',
+            'inset 0 1px 0 rgba(255,255,255,0.06)',
+            '0 16px 56px rgba(0,0,0,0.65)',
+          ].join(', '),
+          padding: '24px 28px 72px',
         }}
       >
         {/* Inner radial tints — clipped */}

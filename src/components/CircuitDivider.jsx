@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { HeroBottomActionStrip } from './HeroBacking';
+import { HeroBottomActionStrip } from './SculptedBentoFrame';
 
 function toast(msg) {
   const el = document.createElement('div');
