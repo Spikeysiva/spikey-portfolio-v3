@@ -1,0 +1,26 @@
+.lanyard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.lanyard-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hero sizing: desktop uses the requested 600px interactive stage. */
+.hero-lanyard-stage {
+  width: 100%;
+  height: 600px;
+  min-height: 600px;
+  position: relative;
+}
+@media (max-width: 767px) {
+  .hero-lanyard-stage {
+    height: 460px;
+    min-height: 460px;
+  }
+}

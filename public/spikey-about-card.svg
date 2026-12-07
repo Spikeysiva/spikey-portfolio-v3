@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1440" viewBox="0 0 1024 1440">
+  <defs><pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="5" r="1" fill="#F5F0E1" opacity=".09"/><circle cx="13" cy="14" r=".8" fill="#F5F0E1" opacity=".06"/></pattern></defs>
+  <rect width="1024" height="1440" fill="#11131B"/>
+  <rect width="1024" height="1440" fill="url(#grain)"/>
+  <path d="M0 0H1024V22H0Z" fill="#FF6B1A"/>
+  <path d="M0 1418H1024V1440H0Z" fill="#2962FF"/>
+  <text x="512" y="210" fill="#F5F0E1" font-family="Arial,sans-serif" font-size="82" font-weight="900" text-anchor="middle" letter-spacing="7">SPIKEY</text>
+  <text x="512" y="270" fill="#FF8533" font-family="monospace" font-size="25" text-anchor="middle" letter-spacing="8">CREATIVE PORTFOLIO</text>
+  <path d="M150 330H874" stroke="#F5F0E1" stroke-opacity=".25" stroke-width="2"/>
+  <text x="150" y="430" fill="#F5F0E1" font-family="Arial,sans-serif" font-size="38" font-weight="700">WHAT I CREATE</text>
+  <g font-family="monospace" font-size="31" fill="#F5F0E1">
+    <text x="170" y="535">01  BRAND IDENTITY</text><text x="170" y="630">02  GRAPHIC DESIGN</text>
+    <text x="170" y="725">03  ILLUSTRATION</text><text x="170" y="820">04  MOTION DESIGN</text>
+    <text x="170" y="915">05  VIDEO EDITING</text><text x="170" y="1010">06  PACKAGING</text>
+  </g>
+  <g fill="#FF6B1A"><circle cx="120" cy="523" r="9"/><circle cx="120" cy="618" r="9"/><circle cx="120" cy="713" r="9"/><circle cx="120" cy="808" r="9"/><circle cx="120" cy="903" r="9"/><circle cx="120" cy="998" r="9"/></g>
+  <path d="M150 1090H874" stroke="#F5F0E1" stroke-opacity=".25" stroke-width="2"/>
+  <text x="512" y="1190" fill="#FF8533" font-family="monospace" font-size="27" text-anchor="middle" letter-spacing="5">DESIGN · EDIT · ANIMATE</text>
+  <text x="512" y="1270" fill="#F5F0E1" font-family="Arial,sans-serif" font-size="36" font-weight="700" text-anchor="middle">CHENNAI, INDIA</text>
+  <text x="512" y="1340" fill="#F5F0E1" opacity=".55" font-family="monospace" font-size="20" text-anchor="middle" letter-spacing="4">TURN IDEAS INTO VISUALS</text>
+</svg>
