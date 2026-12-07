@@ -19,10 +19,13 @@ export default function App() {
 
   return (
     <>
-      <Navbar />
+      {/* Navbar + Hero share the same max-width container so the orange depth frame is flush */}
+      <div className="w-full mx-auto px-4 md:px-5" style={{ maxWidth: 960 }}>
+        <Navbar />
+        <HeroPortal onOpenReel={() => setShowreel(true)} />
+      </div>
 
       <main className="w-full mx-auto px-4 md:px-5 pb-10" style={{ maxWidth: 880 }}>
-        <HeroPortal   onOpenReel={() => setShowreel(true)} />
         <CircuitDivider onShowreel={() => setShowreel(true)} />
         <AboutCard />
         <ServicesGrid onSelectService={() => setInquiry(true)} />
