@@ -20,17 +20,17 @@ export default function App() {
   return (
     <>
       {/*
-        Navbar + HeroPortal: full-width with max-width cap.
-        No side padding — the orange header banner + outer depth frame
-        are designed to be flush with the container edges.
+        Navbar: sculpted orange rounded-bottom bar, contained in max-width wrapper.
+        HeroPortal: depth frame starts directly below, also max-width capped.
+        Both use side padding so they align with the rest of the page.
       */}
-      <div style={{ width: '100%', maxWidth: 960, margin: '0 auto' }}>
+      <div style={{ width: '100%', maxWidth: 960, margin: '0 auto', padding: '0 16px' }}>
         <Navbar />
         <HeroPortal onOpenReel={() => setShowreel(true)} />
       </div>
 
-      {/* Rest of page — standard padding */}
-      <main className="w-full mx-auto pb-12" style={{ maxWidth: 920, padding: '0 20px 48px' }}>
+      {/* Rest of page */}
+      <main style={{ width: '100%', maxWidth: 920, margin: '0 auto', padding: '0 20px 48px' }}>
         <CircuitDivider onShowreel={() => setShowreel(true)} />
         <AboutCard />
         <ServicesGrid onSelectService={() => setInquiry(true)} />

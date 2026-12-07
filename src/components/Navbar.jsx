@@ -12,18 +12,20 @@ export default function Navbar() {
 
   return (
     /*
-      Full-width orange header banner — solid vivid orange top bar.
-      Contains the floating dark glass pill nav centred inside.
+      Sculpted orange top bar: rounded bottom corners, sits above
+      the hero depth frame which also has a flat-top.
+      The orange header + depth frame read as one connected sculpted shape.
     */
     <header style={{
       width: '100%',
-      background: 'linear-gradient(180deg, #FF6B1A 0%, #E05A0A 100%)',
-      padding: '10px 20px 16px',
+      background: 'linear-gradient(180deg, #FF7A29 0%, #E8530A 100%)',
+      padding: '12px 20px 18px',
+      borderRadius: '0 0 36px 36px',
       position: 'relative',
       zIndex: 50,
-      boxShadow: '0 6px 32px rgba(255,107,26,0.45), 0 2px 0 rgba(255,140,60,0.5)',
+      boxShadow: '0 8px 36px rgba(255,107,26,0.35), 0 2px 0 rgba(255,140,60,0.4)',
     }}>
-      {/* Floating pill nav */}
+      {/* Dark pill nav */}
       <nav
         aria-label="Primary Navigation"
         style={{
@@ -33,13 +35,11 @@ export default function Navbar() {
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 12,
-          background: 'rgba(8, 10, 18, 0.92)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          border: '1px solid rgba(255,255,255,0.08)',
+          background: '#0E1015',
+          border: '1px solid rgba(255,255,255,0.06)',
           borderRadius: 999,
           padding: '8px 10px 8px 22px',
-          boxShadow: '0 0 0 1px rgba(255,255,255,0.04), 0 8px 32px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05)',
+          boxShadow: '0 4px 24px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05)',
         }}
       >
         {/* Logo */}
@@ -48,7 +48,7 @@ export default function Navbar() {
           onClick={() => setActive('Home')}
           style={{
             fontFamily: "'Space Grotesk', sans-serif",
-            fontWeight: 800, fontSize: '1.08rem',
+            fontWeight: 800, fontSize: '1.1rem',
             letterSpacing: '0.08em', color: '#FFFFFF',
             textDecoration: 'none',
             display: 'inline-flex', alignItems: 'flex-start',
@@ -56,10 +56,10 @@ export default function Navbar() {
           }}
         >
           SPIKEY
-          <sup style={{ fontSize: '0.5rem', marginLeft: 2, marginTop: 2, color: '#FF6B1A' }}>®</sup>
+          <sup style={{ fontSize: '0.5rem', marginLeft: 2, marginTop: 3, color: '#FF6B1A' }}>®</sup>
         </a>
 
-        {/* Links */}
+        {/* Nav links */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
           {NAV_ITEMS.map((item) => {
             const isActive = active === item.label;
@@ -71,20 +71,20 @@ export default function Navbar() {
                 style={{
                   padding: '7px 16px',
                   borderRadius: 999,
-                  fontSize: '0.76rem',
+                  fontSize: '0.78rem',
                   fontFamily: "'Space Grotesk', sans-serif",
                   fontWeight: isActive ? 700 : 500,
                   textDecoration: 'none',
                   cursor: 'pointer',
                   transition: 'all 0.2s',
                   background: isActive ? '#FF6B1A' : 'transparent',
-                  color: isActive ? '#080A12' : 'rgba(230,228,215,0.88)',
+                  color: isActive ? '#080A12' : 'rgba(232,230,218,0.88)',
                   boxShadow: isActive
-                    ? '0 0 20px rgba(255,107,26,0.55), inset 0 1px 0 rgba(255,255,255,0.18)'
+                    ? '0 0 18px rgba(255,107,26,0.5), inset 0 1px 0 rgba(255,255,255,0.15)'
                     : 'none',
                 }}
                 onMouseEnter={e => { if (!isActive) { e.currentTarget.style.background = 'rgba(255,107,26,0.12)'; e.currentTarget.style.color = '#FF8533'; }}}
-                onMouseLeave={e => { if (!isActive) { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'rgba(230,228,215,0.88)'; }}}
+                onMouseLeave={e => { if (!isActive) { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'rgba(232,230,218,0.88)'; }}}
               >
                 {item.label}
               </a>

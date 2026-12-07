@@ -126,11 +126,11 @@ export default function HeroPortal({ onOpenReel }) {
       <div style={{
         position: 'relative',
         borderRadius: '0 0 44px 44px',
-        padding: '0 10px 12px',          /* no top padding — card sits against navbar */
-        background: 'linear-gradient(170deg, #0d0a04 0%, #080c18 50%, #030610 100%)',
+        padding: '8px 10px 12px',
+        background: 'linear-gradient(170deg, #0d0a04 0%, #080c18 55%, #030610 100%)',
         boxShadow: [
-          '-10px 16px 48px rgba(255,107,26,0.3)',
-          '10px 16px 48px rgba(41,98,255,0.28)',
+          '-10px 16px 48px rgba(255,107,26,0.28)',
+          '10px 16px 48px rgba(41,98,255,0.26)',
           '0 32px 80px rgba(0,0,0,0.8)',
         ].join(', '),
       }}>
@@ -160,12 +160,11 @@ export default function HeroPortal({ onOpenReel }) {
             position: 'relative',
             background: 'rgba(10,13,22,0.84)',
             border: '1px solid rgba(255,255,255,0.07)',
-            borderTop: '1px solid rgba(255,107,26,0.2)',   /* subtle orange top seam */
             borderRadius: 30,
             padding: '24px 28px 76px',
             overflow: 'visible',
             boxShadow: [
-              'inset 0 1px 0 rgba(255,107,26,0.08)',
+              'inset 0 1px 0 rgba(255,255,255,0.05)',
               'inset 2px 0 40px rgba(255,107,26,0.06)',
               'inset -2px 0 40px rgba(41,98,255,0.06)',
               '0 12px 60px rgba(0,0,0,0.6)',
