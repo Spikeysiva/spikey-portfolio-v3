@@ -253,7 +253,10 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
               </button>
             </div>
 
-          {/* ── Bottom interactive mode pill ── */}
+          </div>{/* end right column */}
+        </div>{/* end split layout */}
+
+        {/* ── Bottom interactive mode pill ── */}
         <div style={{
           position:'absolute', bottom:-24, left:'50%', transform:'translateX(-50%)',
           zIndex:20, display:'inline-flex', alignItems:'center', gap:4,
