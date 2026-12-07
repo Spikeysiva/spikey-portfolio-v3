@@ -8,7 +8,6 @@
 
 import { Suspense, useRef, useState, useEffect, useMemo } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Environment } from '@react-three/drei';
 import * as THREE from 'three';
 
 /* ── constants ─────────────────────────────────────────── */
@@ -314,11 +313,10 @@ function LanyardScene({ frontSrc, backSrc }) {
 
   return (
     <>
-      <ambientLight intensity={0.6} />
-      <directionalLight position={[3, 6, 4]} intensity={1.2} castShadow />
-      <pointLight position={[-4, 2, 2]} color="#FF6B1A" intensity={0.4} />
-      <pointLight position={[ 4, 2, 2]} color="#2962FF" intensity={0.4} />
-      <Environment preset="city" />
+      <ambientLight intensity={0.7} />
+      <directionalLight position={[3, 6, 4]} intensity={1.4} />
+      <pointLight position={[-4, 2, 2]} color="#FF6B1A" intensity={0.5} />
+      <pointLight position={[ 4, 2, 2]} color="#2962FF" intensity={0.5} />
 
       {/* Clip hook at top */}
       <mesh position={[0, 4.5, 0]}>
