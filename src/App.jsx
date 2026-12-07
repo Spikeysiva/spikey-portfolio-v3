@@ -3,7 +3,6 @@ import Navbar          from './components/Navbar';
 import HeroPortal      from './components/HeroPortal';
 import CircuitDivider  from './components/CircuitDivider';
 import AboutCard       from './components/AboutCard';
-import ServicesGrid    from './components/ServicesGrid';
 import FannedCarousel  from './components/FannedCarousel';
 import SoftwareCtaDock from './components/SoftwareCtaDock';
 import QuoteFooter     from './components/QuoteFooter';
@@ -50,7 +49,6 @@ export default function App() {
       ──────────────────────────────────────────────────── */}
       <main className="w-full max-w-[960px] mx-auto px-3 sm:px-6 lg:px-8 pb-12">
         <AboutCard onContact={() => setInquiry(true)} />
-        <ServicesGrid onSelectService={() => setInquiry(true)} />
         <FannedCarousel onOpenProject={p => setCaseStudy(p)} />
         <SoftwareCtaDock onInquiry={() => setInquiry(true)} />
         <QuoteFooter />

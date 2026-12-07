@@ -57,7 +57,7 @@ function Pill({ id, label, active, onClick, colours, big = false }) {
         display:        'inline-flex',
         alignItems:     'center',
         gap:            6,
-        padding:        big ? '0.35em 0.9em' : '0.25em 0.75em',
+        padding:        big ? '0.28em 0.8em' : '0.18em 0.6em',
         borderRadius:   999,
         border:         `2px solid ${on ? c.bg : 'transparent'}`,
         background:     hovered || on ? c.hoverBg : c.bg,
@@ -145,12 +145,12 @@ export default function AboutCard({ onContact }) {
   };
 
   return (
-    <section id="about" className="relative mt-10">
+    <section id="about" className="relative mt-7">
       <style>{KF}</style>
 
-      {/* Glass-bento container */}
+      {/* Glass-bento container — compact padding */}
       <div
-        className="rounded-[28px] px-5 sm:px-10 py-8 sm:py-10 overflow-visible"
+        className="rounded-[24px] px-4 sm:px-8 py-5 sm:py-7 overflow-visible"
         style={{
           background:         'rgba(14,17,27,.72)',
           backdropFilter:     'blur(14px)',
@@ -166,9 +166,9 @@ export default function AboutCard({ onContact }) {
       >
 
         {/* ── Top badge ──────────────────────────────── */}
-        <div className="flex justify-center mb-6">
+        <div className="flex justify-center mb-4">
           <span
-            className="inline-flex items-center gap-2 rounded-full px-5 py-1.5 text-xs tracking-widest uppercase font-extrabold"
+            className="inline-flex items-center gap-2 rounded-full px-4 py-1 text-[0.65rem] tracking-widest uppercase font-extrabold"
             style={{
               background: 'rgba(255,255,255,.06)',
               border: '1px solid rgba(255,255,255,.12)',
@@ -183,13 +183,13 @@ export default function AboutCard({ onContact }) {
 
         {/* ── Typography block ───────────────────────── */}
         <div
-          className="flex flex-col items-center gap-4 text-center"
-          style={{ fontSize: 'clamp(1.6rem, 5vw, 3.2rem)' }}
+          className="flex flex-col items-center gap-2.5 text-center"
+          style={{ fontSize: 'clamp(1.1rem, 3.2vw, 2rem)' }}
         >
 
           {/* LINE 1: HEY! I'M [SPIKEY], A */}
           <div
-            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2"
+            className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5"
             style={TS}
           >
             <span>HEY! I'M</span>
@@ -240,7 +240,7 @@ export default function AboutCard({ onContact }) {
 
           {/* LINE 2: role pills */}
           <div
-            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2"
+            className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5"
             style={TS}
           >
             <Pill id="visual"      label="→ VISUAL ARTIST"  active={activePill} onClick={toggleRole} colours={PILLS} />
@@ -272,7 +272,7 @@ export default function AboutCard({ onContact }) {
 
           {/* LINE 3: CTA with spark accents */}
           <div
-            className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 mt-1"
+            className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 mt-0.5"
             style={TS}
           >
             <Sparks />
