@@ -149,6 +149,21 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
                 <Lanyard
                   frontImage="/spikey-portrait.png"
                   backImage="/spikey-about-card.png"
+                  cardColor="#F5F0E1"
+                  strapColor="#141720"
+                  orientation="portrait"
+                  finish="glossy"
+                  metal="silver"
+                  size={0.82}
+                  strapLength={0.35}
+                  strapWidth={0.65}
+                  cornerRadius={0.3}
+                  gravity={1}
+                  damping={0.5}
+                  elasticity={0.5}
+                  breeze={0.3}
+                  interactive={true}
+                  intro={true}
                 />
               </div>
             </Suspense>
