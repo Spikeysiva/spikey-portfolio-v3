@@ -117,12 +117,18 @@ export default function HeroPortal({ onOpenReel }) {
   const [flip,  setFlip]  = useState(false);
   const [coins, setCoins] = useState(1);
 
+  const rechargeRef = React.useRef(null);
   const recharge = () => {
+    if (rechargeRef.current) return; // prevent stacking
     setBars(1);
     let s = 1;
-    const t = setInterval(() => {
+    rechargeRef.current = setInterval(() => {
       s++; setBars(s);
-      if (s >= 9) { clearInterval(t); setTimeout(() => setBars(6), 700); }
+      if (s >= 9) {
+        clearInterval(rechargeRef.current);
+        rechargeRef.current = null;
+        setTimeout(() => setBars(6), 700);
+      }
     }, 85);
   };
 
@@ -196,11 +202,10 @@ export default function HeroPortal({ onOpenReel }) {
           overflow:visible → hanging tag + wordmark don't clip.
       ═══════════════════════════════════════════════ */}
       <div
-        className="backdrop-blur-md"
         style={{
           position:'relative', zIndex:10,
           marginBottom:38,
-          background:'rgba(14,17,27,.76)',
+          background:'rgba(14,17,27,.75)',
           backdropFilter:'blur(16px)',
           WebkitBackdropFilter:'blur(16px)',
           border:'1px solid rgba(255,255,255,.10)',
@@ -328,17 +333,21 @@ export default function HeroPortal({ onOpenReel }) {
                 }}
               >
                 <Halftone/>
-                {/* Orange burst lines */}
-                <svg style={{ position:'absolute', top:-5, right:-36, width:54, height:54, overflow:'visible', zIndex:20, pointerEvents:'none' }} viewBox="0 0 50 50" fill="none">
-                  <line x1="6"  y1="14" x2="22" y2="4"  stroke="#FF6B1A" strokeWidth="3.5" strokeLinecap="round"/>
-                  <line x1="12" y1="24" x2="38" y2="17" stroke="#FF6B1A" strokeWidth="3.5" strokeLinecap="round"/>
-                  <line x1="14" y1="35" x2="34" y2="40" stroke="#FF6B1A" strokeWidth="3.5" strokeLinecap="round"/>
-                </svg>
                 <img src={PORTRAIT} alt="Spikey Siva"
                   style={{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover', objectPosition:'top', userSelect:'none', zIndex:1 }}
                   draggable={false}
                 />
               </button>
+              {/* Orange burst lines — OUTSIDE portrait button so overflow:hidden doesn't clip them */}
+              <svg
+                aria-hidden="true"
+                style={{ position:'absolute', top:-5, right:-36, width:54, height:54, overflow:'visible', zIndex:20, pointerEvents:'none' }}
+                viewBox="0 0 50 50" fill="none"
+              >
+                <line x1="6"  y1="14" x2="22" y2="4"  stroke="#FF6B1A" strokeWidth="3.5" strokeLinecap="round"/>
+                <line x1="12" y1="24" x2="38" y2="17" stroke="#FF6B1A" strokeWidth="3.5" strokeLinecap="round"/>
+                <line x1="14" y1="35" x2="34" y2="40" stroke="#FF6B1A" strokeWidth="3.5" strokeLinecap="round"/>
+              </svg>
 
               {/* Alex Brush flowing orange script wordmark */}
               <div aria-label="Spikey® wordmark" style={{
