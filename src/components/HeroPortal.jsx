@@ -142,7 +142,7 @@ export default function HeroPortal({ onOpenReel }) {
   });
 
   return (
-    <section id="home" style={{ position:'relative', marginTop:0 }}>
+    <section id="home" style={{ position:'relative', marginTop:0, paddingTop:12 }}>
 
       {/* ═══════════════════════════════════════════════
           LAYER 0 — SCULPTED SVG BACKING PLATE (z:0)
@@ -311,13 +311,28 @@ export default function HeroPortal({ onOpenReel }) {
                 <span style={{
                   fontFamily:"'Alex Brush',cursive", fontWeight:400,
                   fontSize:'clamp(4rem,7.5vw,5.5rem)', color:'#FF6B1A', lineHeight:1,
-                  textShadow:'0 0 30px rgba(255,107,26,.6),0 0 60px rgba(255,107,26,.22),0 4px 20px rgba(0,0,0,.95)',
+                  textShadow: [
+                    /* crisp dark outline — 1px in all 4 directions */
+                    '-1px -1px 0 rgba(0,0,0,0.9)',
+                    ' 1px -1px 0 rgba(0,0,0,0.9)',
+                    '-1px  1px 0 rgba(0,0,0,0.9)',
+                    ' 1px  1px 0 rgba(0,0,0,0.9)',
+                    /* soft orange outer glow */
+                    '0 0 24px rgba(255,107,26,0.65)',
+                    '0 0 48px rgba(255,107,26,0.22)',
+                  ].join(', '),
                 }}>Spikey</span>
                 <sup style={{
                   fontFamily:"'Alex Brush',cursive", fontWeight:400,
                   fontSize:'clamp(1.5rem,2.8vw,2.2rem)', color:'#FF8533', marginLeft:-6,
                   verticalAlign:'super',
-                  textShadow:'0 0 14px rgba(255,107,26,.55),0 2px 8px rgba(0,0,0,.9)',
+                  textShadow: [
+                    '-1px -1px 0 rgba(0,0,0,0.9)',
+                    ' 1px -1px 0 rgba(0,0,0,0.9)',
+                    '-1px  1px 0 rgba(0,0,0,0.9)',
+                    ' 1px  1px 0 rgba(0,0,0,0.9)',
+                    '0 0 12px rgba(255,107,26,0.5)',
+                  ].join(', '),
                 }}>®</sup>
               </div>
             </div>

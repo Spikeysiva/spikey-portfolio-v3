@@ -27,11 +27,12 @@ export default function App() {
       <div style={{ width: '100%', maxWidth: 960, margin: '0 auto', padding: '0 16px' }}>
         <Navbar />
         <HeroPortal onOpenReel={() => setShowreel(true)} />
+        {/* Action strip sits immediately below the hero card, inside the same container */}
+        <CircuitDivider onShowreel={() => setShowreel(true)} />
       </div>
 
       {/* Rest of page */}
       <main style={{ width: '100%', maxWidth: 920, margin: '0 auto', padding: '0 20px 48px' }}>
-        <CircuitDivider onShowreel={() => setShowreel(true)} />
         <AboutCard />
         <ServicesGrid onSelectService={() => setInquiry(true)} />
         <FannedCarousel onOpenProject={p => setCaseStudy(p)} />
