@@ -23,6 +23,39 @@
 
 html { scroll-behavior: smooth; }
 
+/* ── Global responsive base ────────────────────────────
+   Mobile-first fluid sizing, touch-friendly tap targets,
+   and consistent spacing scale.
+──────────────────────────────────────────────────────── */
+
+/* Fluid base font: 15px on 375px → 16px on 1440px */
+html {
+  font-size: clamp(15px, calc(15px + 0.07vw), 16px);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Minimum 44px tap targets on interactive elements */
+button, a, [role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+/* Exception: purely decorative / icon-only elements can be smaller */
+button.no-min, a.no-min { min-height: unset; min-width: unset; }
+
+/* Box-model sanity */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Images never overflow */
+img, svg, video { max-width: 100%; display: block; }
+
+/* Fluid section spacing */
+section { margin-top: clamp(2rem, 5vw, 4rem); }
+
+/* Readable line-length cap for text blocks */
+p, li { max-width: 72ch; }
+
 /*
   ══════════════════════════════════════════════════════════
   BACKGROUND SYSTEM

@@ -118,16 +118,16 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
       {/* ── Split two-column layout ── */}
       <div
         className="relative z-10 flex flex-col lg:flex-row gap-6"
-        style={{ minHeight:460, padding:'16px 28px 0' }}
+        style={{ minHeight:'clamp(360px,60vw,520px)', padding:'clamp(8px,2vw,24px) clamp(16px,3vw,36px) 0' }}
       >
 
         {/* LEFT: 3D Lanyard — open on canvas */}
         <div
           className="flex-1 lg:max-w-[48%] relative"
-          style={{ minHeight:440 }}
+          style={{ minHeight:'clamp(300px,45vw,480px)' }}
         >
           <Suspense fallback={<LanyardSkeleton />}>
-            <div className="w-full h-full" style={{ minHeight:440 }}>
+            <div className="w-full h-full" style={{ minHeight:'clamp(300px,45vw,480px)' }}>
               <Lanyard
                 frontImage="/spikey-portrait.png"
                 backImage="/spikey-about-card.png"
@@ -185,7 +185,7 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
           {/* TechText SPIKEY */}
           <div
             className="w-full relative"
-            style={{ height:'clamp(160px,22vw,260px)', overflowX:'clip', flexShrink:0 }}
+            style={{ height:'clamp(120px,18vw,260px)', overflowX:'clip', flexShrink:0 }}
           >
             <TechText
               text="SPIKEY"
