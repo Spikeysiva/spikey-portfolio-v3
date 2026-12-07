@@ -1,0 +1,25 @@
+/* TechText — React Bits (MIT + Commons Clause, David Haz / reactbits.dev) */
+/* Content rephrased for compliance with licensing restrictions */
+
+.tech-text {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Prevent the canvas from leaking outside on mobile */
+  overflow: clip;
+  /* touch-action: none lets pointer events work correctly on touch */
+  touch-action: none;
+  /* font inherited from the parent; TechText reads it via getComputedStyle */
+  font-family: inherit;
+}
+
+.tech-text-canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Canvas is sized in JS; CSS width/height must stay 100% */
+  pointer-events: none; /* pointer events are on the container div */
+}

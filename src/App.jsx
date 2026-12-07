@@ -6,6 +6,7 @@ import AboutCard       from './components/AboutCard';
 import FannedCarousel  from './components/FannedCarousel';
 import ThingsMade      from './components/ThingsMade';
 import SoftwareCtaDock from './components/SoftwareCtaDock';
+import TechTextSection from './components/TechTextSection';
 import QuoteFooter     from './components/QuoteFooter';
 
 import ShowreelModal   from './components/modals/ShowreelModal';
@@ -53,6 +54,7 @@ export default function App() {
         <FannedCarousel onOpenProject={p => setCaseStudy(p)} />
         <ThingsMade onExplore={p => setCaseStudy(p)} />
         <SoftwareCtaDock onInquiry={() => setInquiry(true)} />
+        <TechTextSection />
         <QuoteFooter />
       </main>
 
