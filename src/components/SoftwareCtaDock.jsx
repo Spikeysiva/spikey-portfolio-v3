@@ -1,166 +1,218 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import CyclopsWaving from './svgs/CyclopsWaving';
 
-/* ── CorelDRAW hot-air balloon SVG ───────────────────── */
-function CoreldrawBadge() {
+/* ════════════════════════════════════════════════════════
+   TOOL DATA — colours matched to reference screenshots
+════════════════════════════════════════════════════════ */
+const TOOLS = [
+  {
+    key: 'ps',
+    abbr: 'Ps',
+    name: 'Adobe Photoshop',
+    tag: 'Photo & Compositing',
+    card: '#FF0F7B',          /* hot pink */
+    icon: '#1F3DC8',          /* Ps blue-dark */
+    iconBg: 'rgba(0,0,0,.18)',
+    accent: '#FF0F7B',
+    tilt: -6,
+    /* clapperboard stripe on top-left corner */
+    stripe: true,
+  },
+  {
+    key: 'ae',
+    abbr: 'Ae',
+    name: 'Adobe After Effects',
+    tag: 'Motion Graphics',
+    card: '#CC00FF',          /* magenta-purple */
+    icon: '#00005B',
+    iconBg: 'rgba(0,0,0,.18)',
+    accent: '#CC00FF',
+    tilt: -3,
+    /* crown accent */
+    crown: true,
+  },
+  {
+    key: 'lr',
+    abbr: 'Lr',
+    name: 'Adobe Lightroom',
+    tag: 'Photo Grading',
+    card: '#BAFF00',          /* lime */
+    icon: '#1A3A6C',
+    iconBg: 'rgba(0,0,0,.18)',
+    textColor: '#141720',     /* dark text on bright bg */
+    accent: '#BAFF00',
+    tilt: -1,
+  },
+  {
+    key: 'pr',
+    abbr: 'Pr',
+    name: 'Adobe Premiere Pro',
+    tag: 'Video Editing',
+    card: '#2962FF',          /* cobalt — center hero card */
+    icon: '#000D33',
+    iconBg: 'rgba(0,0,0,.18)',
+    accent: '#2962FF',
+    tilt: 0,
+    hero: true,               /* taller / lifted center card */
+    stripe: true,
+  },
+  {
+    key: 'ai',
+    abbr: 'Ai',
+    name: 'Adobe Illustrator',
+    tag: 'Vector & Logos',
+    card: '#6B00CC',          /* deep purple */
+    icon: '#3D0000',
+    iconBg: 'rgba(0,0,0,.18)',
+    accent: '#6B00CC',
+    tilt: 2,
+  },
+  {
+    key: 'cd',
+    abbr: null,
+    name: 'CorelDRAW',
+    tag: 'Print & Layout',
+    card: '#1A3A1A',          /* dark forest green */
+    icon: '#1A3A1A',
+    iconBg: 'transparent',
+    accent: '#44DD44',
+    tilt: 4,
+  },
+  {
+    key: 'dv',
+    abbr: null,
+    name: 'DaVinci Resolve',
+    tag: 'Edit & Colour',
+    card: '#2D1055',          /* dark violet */
+    icon: '#2D1055',
+    iconBg: 'transparent',
+    accent: '#AA66FF',
+    tilt: 7,
+  },
+];
+
+/* ── Clapperboard stripes (top-left corner decoration) ── */
+function Stripes({ color = '#fff' }) {
   return (
-    <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-label="CorelDRAW">
-      {/* cream rounded square background */}
-      <rect width="52" height="52" rx="13" fill="#F5F0E1"/>
-      {/* balloon body */}
-      <ellipse cx="26" cy="22" rx="10" ry="12" fill="#141720"/>
-      {/* balloon highlight stripes */}
-      <path d="M20 14 Q23 11 26 14 Q29 11 32 14" fill="none" stroke="#F5F0E1" strokeWidth="1.2" strokeLinecap="round"/>
-      <ellipse cx="26" cy="22" rx="10" ry="12" fill="none" stroke="#141720" strokeWidth="0.5"/>
-      {/* balloon vertical segments */}
-      <line x1="26" y1="10" x2="26" y2="34" stroke="#F5F0E1" strokeWidth="0.8" opacity=".4"/>
-      <line x1="19" y1="13" x2="23" y2="34" stroke="#F5F0E1" strokeWidth="0.8" opacity=".3"/>
-      <line x1="33" y1="13" x2="29" y2="34" stroke="#F5F0E1" strokeWidth="0.8" opacity=".3"/>
-      {/* basket */}
-      <rect x="22.5" y="34" width="7" height="5" rx="2" fill="#141720" stroke="#F5F0E1" strokeWidth="1"/>
-      {/* ropes */}
-      <line x1="23" y1="34" x2="20.5" y2="34" stroke="#F5F0E1" strokeWidth="0.9" strokeLinecap="round"/>
-      <line x1="29" y1="34" x2="31.5" y2="34" stroke="#F5F0E1" strokeWidth="0.9" strokeLinecap="round"/>
-      {/* bottom dots */}
-      <circle cx="22" cy="43" r="1" fill="#141720" opacity=".5"/>
-      <circle cx="26" cy="44" r="1" fill="#141720" opacity=".5"/>
-      <circle cx="30" cy="43" r="1" fill="#141720" opacity=".5"/>
+    <svg width="44" height="22" viewBox="0 0 44 22" aria-hidden="true"
+      style={{ position:'absolute', top:0, left:0, borderTopLeftRadius:16, overflow:'hidden', pointerEvents:'none' }}>
+      {[0,1,2,3,4].map(i => (
+        <rect key={i} x={i*9-4} y={-2} width="6" height="26"
+          fill={i%2===0 ? color : '#000'} opacity={i%2===0 ? .9 : .7}
+          transform={`rotate(-20 ${i*9} 11)`}/>
+      ))}
     </svg>
   );
 }
 
-/* ── DaVinci Resolve aperture color wheel ────────────── */
-function DaVinciBadge() {
-  const COLORS = ['#FF3B3B','#FF9900','#FFE600','#4BDE80','#3BAAFF','#9B5CFF','#FF3B8F'];
+/* ── Crown accent ─────────────────────────────────────── */
+function Crown({ color = '#FFE000' }) {
   return (
-    <svg width="52" height="52" viewBox="0 0 52 52" fill="none" aria-label="DaVinci Resolve">
-      {/* dark circle bg */}
-      <circle cx="26" cy="26" r="26" fill="#141720"/>
-      <circle cx="26" cy="26" r="25" fill="none" stroke="rgba(255,255,255,.12)" strokeWidth="1"/>
-      {/* 7-segment color wheel */}
-      {COLORS.map((color, i) => {
-        const startAngle = (i * 360) / COLORS.length - 90;
-        const endAngle   = startAngle + 360 / COLORS.length;
-        const toRad = a => (a * Math.PI) / 180;
-        const r = 18;
-        const cx = 26, cy = 26;
-        const x1 = cx + r * Math.cos(toRad(startAngle));
-        const y1 = cy + r * Math.sin(toRad(startAngle));
-        const x2 = cx + r * Math.cos(toRad(endAngle));
-        const y2 = cy + r * Math.sin(toRad(endAngle));
-        const large = endAngle - startAngle > 180 ? 1 : 0;
-        return (
-          <path
-            key={i}
-            d={`M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${large},1 ${x2},${y2} Z`}
-            fill={color}
-            opacity={0.88}
-          />
-        );
-      })}
-      {/* center dark circle */}
-      <circle cx="26" cy="26" r="10" fill="#141720"/>
-      <circle cx="26" cy="26" r="9"  fill="none" stroke="rgba(255,255,255,.18)" strokeWidth="1"/>
-      {/* center dot */}
-      <circle cx="26" cy="26" r="3"  fill="rgba(255,255,255,.7)"/>
+    <svg width="28" height="18" viewBox="0 0 28 18" aria-hidden="true"
+      style={{ position:'absolute', top:-10, left:'50%', transform:'translateX(-50%)', pointerEvents:'none' }}>
+      <path d="M4 18 L4 8 L10 14 L14 2 L18 14 L24 8 L24 18 Z"
+        fill={color} stroke="rgba(0,0,0,.3)" strokeWidth=".8"/>
     </svg>
   );
 }
 
-/* ── Pr special: orange→cobalt glass aura badge ──────── */
-function PrBadge({ lifted }) {
-  return (
-    <div style={{ position: 'relative', display: 'inline-flex' }}>
-      {/* glow aura — only visible when lifted/active */}
-      <div style={{
-        position: 'absolute',
-        inset: -8,
-        borderRadius: 20,
-        background: 'linear-gradient(135deg, rgba(255,107,26,.55) 0%, rgba(41,98,255,.55) 100%)',
-        filter: 'blur(14px)',
-        opacity: lifted ? 1 : 0,
-        transition: 'opacity .3s',
-        zIndex: 0,
-        pointerEvents: 'none',
-      }}/>
-      {/* always-on subtle rim */}
-      <div style={{
-        position: 'absolute',
-        inset: -3,
-        borderRadius: 17,
-        background: 'linear-gradient(135deg, #FF6B1A 0%, #2962FF 100%)',
-        opacity: lifted ? 0.9 : 0.4,
-        transition: 'opacity .3s',
-        zIndex: 0,
-        pointerEvents: 'none',
-      }}/>
-      {/* badge face */}
-      <div style={{
-        position: 'relative', zIndex: 1,
-        width: 64, height: 64, borderRadius: 15,
-        background: lifted
-          ? 'linear-gradient(145deg,#1a0540 0%,#0d2080 100%)'
-          : 'linear-gradient(145deg,#120330 0%,#0a1860 100%)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        transition: 'background .25s',
-      }}>
-        <span style={{
-          fontFamily: "'Space Grotesk', sans-serif",
-          fontWeight: 900, fontSize: 22,
-          fontStyle: 'italic',
-          color: '#FFFFFF',
-          letterSpacing: '-0.5px',
-          textShadow: '0 2px 8px rgba(41,98,255,.5)',
-        }}>Pr</span>
-      </div>
-    </div>
-  );
-}
-
-/* ── Cream square badge (Ps, Ae, Lr, Ai) ────────────── */
-function CreamBadge({ label, lifted }) {
-  const accent = lifted ? '#FF6B1A' : '#141720';
+/* ── Ps / Ae / Lr / Pr / Ai app icon ─────────────────── */
+function AdobeIcon({ abbr, card }) {
+  const dark = card === '#BAFF00'; /* lime needs dark icon bg */
   return (
     <div style={{
-      width: 64, height: 64, borderRadius: 15,
-      background: lifted
-        ? 'linear-gradient(145deg,#fff8f0 0%,#F5F0E1 100%)'
-        : '#F5F0E1',
-      boxShadow: lifted
-        ? '0 0 0 2px rgba(255,107,26,.6), 0 0 20px rgba(255,107,26,.35), 0 8px 24px rgba(0,0,0,.45)'
-        : '0 4px 16px rgba(0,0,0,.35)',
+      width: 52, height: 52, borderRadius: 12,
+      background: dark ? 'rgba(0,0,0,.55)' : 'rgba(0,0,0,.35)',
+      border: '1px solid rgba(255,255,255,.18)',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
-      transition: 'background .2s, box-shadow .25s',
+      boxShadow: '0 2px 8px rgba(0,0,0,.35)',
     }}>
       <span style={{
         fontFamily: "'Space Grotesk', sans-serif",
         fontWeight: 900, fontSize: 20,
         fontStyle: 'italic',
-        color: accent,
+        color: '#FFFFFF',
         letterSpacing: '-0.5px',
-        transition: 'color .2s',
+        lineHeight: 1,
       }}>
-        {label}
+        {abbr}
       </span>
     </div>
   );
 }
 
-/* ── Tool data ─────────────────────────────────────────  */
-const TOOLS = [
-  { key:'ps', label:'Ps',  name:'Photoshop',    note:'Photo compositing, retouching & raster artwork for social, print, and web.' },
-  { key:'ae', label:'Ae',  name:'After Effects', note:'Motion graphics, logo stings, animated infographics, and VFX compositing.' },
-  { key:'lr', label:'Lr',  name:'Lightroom',     note:'Non-destructive editing, batch processing, and professional color grading.' },
-  { key:'pr', label:'Pr',  name:'Premiere Pro',  note:'Primary video edit — multicam, color grades, pacing, music sync, delivery.' },
-  { key:'ai', label:'Ai',  name:'Illustrator',   note:'All vector work — logos, icons, type, packaging, and print-ready exports.' },
-  { key:'cd', label:null,  name:'CorelDRAW',     note:'Page layout, vector illustration, and commercial print production.' },
-  { key:'dv', label:null,  name:'DaVinci',       note:'Professional color grading and film-look finishing for high-end video.' },
-];
+/* ── CorelDRAW balloon icon ──────────────────────────── */
+function CorelIcon() {
+  return (
+    <div style={{
+      width: 52, height: 52, borderRadius: 12,
+      background: 'rgba(0,0,0,.2)',
+      border: '1px solid rgba(255,255,255,.12)',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+    }}>
+      <svg width="34" height="38" viewBox="0 0 34 38" fill="none">
+        {/* balloon */}
+        <ellipse cx="17" cy="15" rx="11" ry="13" fill="#44DD44"/>
+        <ellipse cx="17" cy="15" rx="11" ry="13" fill="none" stroke="rgba(255,255,255,.3)" strokeWidth="1"/>
+        {/* balloon shine */}
+        <ellipse cx="13" cy="10" rx="3.5" ry="5" fill="rgba(255,255,255,.25)"/>
+        {/* seams */}
+        <line x1="17" y1="2" x2="17" y2="28" stroke="rgba(255,255,255,.3)" strokeWidth=".8"/>
+        <line x1="10" y1="5" x2="14" y2="28" stroke="rgba(255,255,255,.2)" strokeWidth=".8"/>
+        <line x1="24" y1="5" x2="20" y2="28" stroke="rgba(255,255,255,.2)" strokeWidth=".8"/>
+        {/* basket */}
+        <rect x="13" y="28" width="8" height="6" rx="2" fill="#2A6B2A" stroke="#44DD44" strokeWidth=".8"/>
+        {/* ropes */}
+        <line x1="13" y1="28" x2="10" y2="28" stroke="#44DD44" strokeWidth=".9"/>
+        <line x1="21" y1="28" x2="24" y2="28" stroke="#44DD44" strokeWidth=".9"/>
+        {/* string to basket */}
+        <line x1="10" y1="28" x2="13" y2="30" stroke="#44DD44" strokeWidth=".7"/>
+        <line x1="24" y1="28" x2="21" y2="30" stroke="#44DD44" strokeWidth=".7"/>
+      </svg>
+    </div>
+  );
+}
 
-/* ── Single tool item ─────────────────────────────────── */
-function ToolItem({ tool, active, onSelect }) {
+/* ── DaVinci color wheel icon ────────────────────────── */
+function DaVinciIcon() {
+  const SEGS = [
+    '#FF3B3B','#FF9900','#FFE600','#4BDE80','#3BAAFF','#9B5CFF','#FF3B8F',
+  ];
+  return (
+    <div style={{
+      width: 52, height: 52, borderRadius: 12,
+      background: 'rgba(0,0,0,.2)',
+      border: '1px solid rgba(255,255,255,.12)',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+    }}>
+      <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+        {SEGS.map((c, i) => {
+          const a0 = (i * 360) / SEGS.length - 90;
+          const a1 = a0 + 360 / SEGS.length;
+          const r2d = a => a * Math.PI / 180;
+          const r = 17, cx = 19, cy = 19;
+          const x1 = cx + r * Math.cos(r2d(a0)), y1 = cy + r * Math.sin(r2d(a0));
+          const x2 = cx + r * Math.cos(r2d(a1)), y2 = cy + r * Math.sin(r2d(a1));
+          return (
+            <path key={i}
+              d={`M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z`}
+              fill={c} opacity=".9"/>
+          );
+        })}
+        <circle cx="19" cy="19" r="8"  fill="#2D1055"/>
+        <circle cx="19" cy="19" r="7"  fill="none" stroke="rgba(255,255,255,.2)" strokeWidth="1"/>
+        <circle cx="19" cy="19" r="2.5" fill="rgba(255,255,255,.75)"/>
+      </svg>
+    </div>
+  );
+}
+
+/* ── Single tool card ─────────────────────────────────── */
+function ToolCard({ tool, active, onSelect, dragging }) {
   const [hov, setHov] = useState(false);
-  const lifted = hov || active;
+  const lifted = (hov || active) && !dragging;
+  const dark = tool.textColor === '#141720';
+  const textC = dark ? '#141720' : '#FFFFFF';
 
   return (
     <button
@@ -171,36 +223,83 @@ function ToolItem({ tool, active, onSelect }) {
       title={tool.name}
       aria-pressed={active}
       style={{
-        display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
-        background: 'none', border: 'none',
-        padding: '8px 10px',
-        cursor: 'pointer', userSelect: 'none',
-        transform: lifted ? 'translateY(-6px) scale(1.06)' : 'translateY(0) scale(1)',
-        transition: 'transform .25s cubic-bezier(.34,1.56,.64,1)',
+        position: 'relative',
+        display: 'flex', flexDirection: 'column',
+        alignItems: 'center', justifyContent: 'flex-end',
+        gap: 0,
+        width: tool.hero ? 148 : 128,
+        minHeight: tool.hero ? 220 : 190,
+        borderRadius: 20,
+        background: tool.card,
+        border: `2px solid ${active ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.12)'}`,
+        boxShadow: lifted
+          ? `0 0 0 3px rgba(255,255,255,.18), 0 20px 48px rgba(0,0,0,.7), 0 0 32px ${tool.accent}66`
+          : `0 8px 24px rgba(0,0,0,.55)`,
+        transform: lifted
+          ? `rotate(0deg) translateY(-10px) scale(1.05)`
+          : `rotate(${tool.tilt}deg) translateY(0) scale(1)`,
+        transition: 'transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s, border-color .2s',
+        cursor: 'pointer',
+        userSelect: 'none',
+        padding: '14px 12px 14px',
+        overflow: 'hidden',
         flexShrink: 0,
       }}
     >
-      {/* Badge */}
-      {tool.key === 'pr' ? (
-        <PrBadge lifted={lifted} />
-      ) : tool.key === 'cd' ? (
-        <CoreldrawBadge />
-      ) : tool.key === 'dv' ? (
-        <DaVinciBadge />
-      ) : (
-        <CreamBadge label={tool.label} lifted={lifted} />
-      )}
+      {/* Corner decoration */}
+      {tool.stripe && <Stripes color={dark ? '#000' : '#fff'} />}
+      {tool.crown && <Crown />}
 
-      {/* Name label */}
-      <span style={{
-        fontFamily: 'monospace',
-        fontSize: 9, fontWeight: 700,
-        letterSpacing: '.1em', textTransform: 'uppercase',
-        color: lifted ? 'rgba(245,240,225,.9)' : 'rgba(245,240,225,.4)',
-        transition: 'color .2s',
+      {/* Halftone dots bg pattern */}
+      <div aria-hidden="true" style={{
+        position: 'absolute', inset: 0, opacity: .12, pointerEvents: 'none',
+        backgroundImage: 'radial-gradient(circle, rgba(255,255,255,.8) 1px, transparent 1px)',
+        backgroundSize: '10px 10px',
+        borderRadius: 18,
+      }}/>
+
+      {/* App icon — top area */}
+      <div style={{ position: 'absolute', top: 18, left: 0, right: 0, display:'flex', justifyContent:'center' }}>
+        {tool.abbr       ? <AdobeIcon abbr={tool.abbr} card={tool.card}/> :
+         tool.key==='cd' ? <CorelIcon/> :
+                           <DaVinciIcon/>}
+      </div>
+
+      {/* Bottom text block */}
+      <div style={{ width: '100%', textAlign: 'center', paddingTop: 70 }}>
+        <div style={{
+          fontFamily: "'Space Grotesk',sans-serif",
+          fontWeight: 900, fontSize: tool.hero ? 15 : 13,
+          fontStyle: 'italic',
+          color: textC,
+          lineHeight: 1.25,
+          marginBottom: 4,
+        }}>
+          {tool.name}
+        </div>
+        {/* Divider */}
+        <div style={{ width: 28, height: 1.5, background:'rgba(255,255,255,.35)', margin:'0 auto 5px' }}/>
+        <div style={{
+          fontFamily: 'monospace', fontSize: 9,
+          letterSpacing: '.08em', textTransform: 'uppercase',
+          color: dark ? 'rgba(0,0,0,.65)' : 'rgba(255,255,255,.7)',
+        }}>
+          {tool.tag}
+        </div>
+      </div>
+
+      {/* Corner drag handle dots */}
+      <div aria-hidden="true" style={{
+        position: 'absolute', bottom: 6, right: 7,
+        display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2.5,
       }}>
-        {tool.name}
-      </span>
+        {[0,1,2,3].map(i => (
+          <div key={i} style={{
+            width: 3.5, height: 3.5, borderRadius: '50%',
+            background: dark ? 'rgba(0,0,0,.35)' : 'rgba(255,255,255,.35)',
+          }}/>
+        ))}
+      </div>
     </button>
   );
 }
@@ -209,130 +308,133 @@ function ToolItem({ tool, active, onSelect }) {
 export default function SoftwareCtaDock({ onInquiry }) {
   const [active, setActive] = useState(null);
   const activeTool = TOOLS.find(t => t.key === active);
+  const dragRef = useRef(false);
 
-  const handleSelect = key => setActive(a => a === key ? null : key);
-  const handleReset  = () => setActive(null);
+  const handleSelect = key => {
+    if (dragRef.current) return;
+    setActive(a => a === key ? null : key);
+  };
+  const handleReset = () => setActive(null);
 
   return (
-    <section
-      id="contact"
-      className="mt-10"
-      style={{ overflowX: 'clip' }}
-    >
-      {/* ── Header: glass pill centered + Reset right ── */}
-      <div className="relative flex items-center justify-center mb-6">
-        {/* Glass pill — centered */}
-        <div
-          className="inline-flex items-center gap-2 rounded-full px-4 py-1.5"
+    <section id="contact" className="mt-10" style={{ overflowX: 'clip' }}>
+
+      {/* ── Header ── */}
+      <div className="relative flex flex-col items-center mb-6 gap-3">
+        {/* Top badge */}
+        <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5"
           style={{
-            background: 'rgba(255,255,255,.06)',
-            backdropFilter: 'blur(10px)',
-            WebkitBackdropFilter: 'blur(10px)',
-            border: '1px solid rgba(255,255,255,.12)',
-            boxShadow: '0 2px 12px rgba(0,0,0,.3)',
+            background:'rgba(255,255,255,.07)',
+            backdropFilter:'blur(10px)',
+            border:'1px solid rgba(255,255,255,.14)',
           }}
         >
-          <span style={{
-            width: 7, height: 7, borderRadius: '50%',
-            background: '#FF6B1A', display: 'inline-block',
-            boxShadow: '0 0 8px rgba(255,107,26,.8)',
-            flexShrink: 0,
-          }}/>
-          <span style={{
-            fontFamily: "'Space Grotesk',sans-serif",
-            fontSize: '0.68rem', fontWeight: 800,
-            letterSpacing: '.18em', textTransform: 'uppercase',
-            color: 'rgba(245,240,225,.75)',
-          }}>
+          <span style={{ width:7, height:7, borderRadius:'50%', background:'#FF6B1A', display:'inline-block', boxShadow:'0 0 8px rgba(255,107,26,.8)' }}/>
+          <span style={{ fontFamily:"'Space Grotesk',sans-serif", fontSize:'0.68rem', fontWeight:800, letterSpacing:'.18em', textTransform:'uppercase', color:'rgba(245,240,225,.75)' }}>
             TOOLBOX
           </span>
         </div>
 
-        {/* Reset — absolute right */}
+        {/* Title */}
+        <h2 style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:900, fontStyle:'italic', fontSize:'clamp(1.6rem,4vw,2.4rem)', color:'#F5F0E1', letterSpacing:'-0.02em', textAlign:'center', lineHeight:1.1, margin:0 }}>
+          My Creative Toolbox{' '}
+          <span style={{ display:'inline-block', background:'#FFE000', color:'#141720', borderRadius:10, padding:'0 10px 2px', fontStyle:'italic', fontSize:'.85em', verticalAlign:'middle', marginLeft:4 }}>
+            Toolbox
+          </span>
+        </h2>
+
+        <p style={{ fontFamily:"'Space Grotesk',sans-serif", fontSize:'.85rem', color:'rgba(245,240,225,.5)', margin:0 }}>
+          These are the tools I use to bring my ideas to life.
+        </p>
+
+        {/* Reset — absolute top-right */}
         <button
           type="button"
           onClick={handleReset}
           style={{
-            position: 'absolute', right: 0,
-            fontFamily: "'Space Grotesk',sans-serif",
-            fontSize: '0.68rem', fontWeight: 700,
-            letterSpacing: '.06em',
-            color: active ? 'rgba(245,240,225,.65)' : 'rgba(245,240,225,.2)',
-            background: 'none', border: 'none',
+            position:'absolute', top:0, right:0,
+            fontFamily:"'Space Grotesk',sans-serif",
+            fontSize:'0.68rem', fontWeight:700, letterSpacing:'.06em',
+            color: active ? 'rgba(245,240,225,.65)' : 'rgba(245,240,225,.22)',
+            background:'none', border:'none',
             cursor: active ? 'pointer' : 'default',
-            transition: 'color .2s',
-            padding: '4px 2px',
+            transition:'color .2s', padding:'4px 2px',
+            display:'flex', alignItems:'center', gap:4,
           }}
-          aria-label="Clear selection"
+          aria-label="Reset layout"
         >
-          Reset ×
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+            <path d="M11 2.5A5.5 5.5 0 1 0 12 7h-1.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
+            <path d="M12 2.5 L11 4.5 L9 2.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          Reset Layout
         </button>
       </div>
 
-      {/* ── 7 icons in a centered row ── */}
-      <div className="flex flex-wrap justify-center items-end gap-2 sm:gap-4">
+      {/* ── 7 Cards — horizontal scroll mobile, fan row desktop ── */}
+      <div
+        className="flex items-end justify-center gap-3 sm:gap-4"
+        style={{
+          overflowX: 'auto',
+          scrollbarWidth: 'none', msOverflowStyle: 'none',
+          paddingBottom: 16, paddingTop: 20,
+          paddingLeft: 12, paddingRight: 12,
+        }}
+      >
         {TOOLS.map(tool => (
-          <ToolItem
+          <ToolCard
             key={tool.key}
             tool={tool}
             active={active === tool.key}
             onSelect={handleSelect}
+            dragging={dragRef.current}
           />
         ))}
       </div>
 
       {/* ── Active tool note ── */}
-      <div
-        className="min-h-[1.5em] text-center mt-3 px-4"
-        aria-live="polite" aria-atomic="true"
-      >
+      <div className="min-h-[1.5em] text-center mt-2 px-4" aria-live="polite">
         {activeTool && (
           <p style={{
-            fontFamily: "'Space Grotesk',sans-serif",
-            fontSize: '0.76rem', fontWeight: 500,
-            color: 'rgba(245,240,225,.6)',
-            letterSpacing: '.01em',
-            animation: 'tmIn .15s ease both',
+            fontFamily:"'Space Grotesk',sans-serif", fontSize:'.76rem', fontWeight:500,
+            color:'rgba(245,240,225,.6)', letterSpacing:'.01em',
+            animation:'tmIn .15s ease both',
           }}>
             <style>{`@keyframes tmIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}`}</style>
-            <span style={{ color:'#FF6B1A', marginRight: 6 }}>→</span>
-            {activeTool.note}
+            <span style={{ color:'#FF6B1A', marginRight:6 }}>→</span>
+            {activeTool.tag} — {activeTool.name}
           </p>
         )}
       </div>
 
       {/* ── Workflow line ── */}
-      <div
-        className="flex items-center justify-center gap-2 sm:gap-3 mt-6"
-        style={{ opacity: .6 }}
-      >
+      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mt-6" style={{ opacity:.8 }}>
         {[
-          { t:'DESIGN',  c:'#FF6B1A' },
-          { t:'•',       c:'rgba(255,107,26,.4)', sm:true },
+          { t:'DESIGN',  c:'#FF6B1A', star:true },
           { t:'EDIT',    c:'#F5F0E1', bold:true },
-          { t:'•',       c:'rgba(41,98,255,.4)',  sm:true },
-          { t:'ANIMATE', c:'#2962FF' },
-          { t:'•',       c:'rgba(255,107,26,.4)', sm:true },
+          { t:'ANIMATE', c:'#2962FF', star:true },
           { t:'CREATE',  c:'#FF6B1A' },
-        ].map((w,i) => (
-          <span key={i} style={{
-            fontFamily: w.sm ? undefined : "'Space Grotesk',sans-serif",
-            fontWeight: w.sm ? undefined : (w.bold ? 900 : 800),
-            fontStyle: w.bold ? 'italic' : undefined,
-            fontSize: w.sm ? 10 : '0.72rem',
-            letterSpacing: w.sm ? undefined : '.15em',
-            textTransform: w.sm ? undefined : 'uppercase',
-            color: w.c, lineHeight: 1,
-          }}>
-            {w.t}
-          </span>
+        ].map((w, i, arr) => (
+          <>
+            <span key={w.t} style={{
+              fontFamily:"'Space Grotesk',sans-serif",
+              fontWeight: w.bold ? 900 : 800,
+              fontStyle: w.bold ? 'italic' : undefined,
+              fontSize:'0.75rem', letterSpacing:'.18em',
+              textTransform:'uppercase', color: w.c,
+            }}>
+              {w.t}
+            </span>
+            {i < arr.length-1 && (
+              <span key={`sep-${i}`} style={{ color:'rgba(255,107,26,.6)', fontSize:14, lineHeight:1 }}>✦</span>
+            )}
+          </>
         ))}
       </div>
 
       {/* ── CTA + Cyclops ── */}
       <div className="mt-8 flex flex-col sm:flex-row items-center sm:justify-between gap-4">
-        <button
-          onClick={onInquiry}
+        <button onClick={onInquiry}
           className="w-full sm:flex-1 sm:max-w-[540px] rounded-[22px] flex items-center justify-between cursor-pointer text-left transition-transform duration-200 hover:-translate-y-0.5"
           style={{
             background:'linear-gradient(90deg,#FF6B1A 0%,#FF8533 100%)',
