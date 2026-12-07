@@ -49,7 +49,7 @@ export default function App() {
           Shares the same responsive horizontal padding.
       ──────────────────────────────────────────────────── */}
       <main className="w-full max-w-[960px] mx-auto px-3 sm:px-6 lg:px-8 pb-12">
-        <AboutCard />
+        <AboutCard onContact={() => setInquiry(true)} />
         <ServicesGrid onSelectService={() => setInquiry(true)} />
         <FannedCarousel onOpenProject={p => setCaseStudy(p)} />
         <SoftwareCtaDock onInquiry={() => setInquiry(true)} />
