@@ -14,8 +14,9 @@ import InquiryModal    from './components/modals/InquiryModal';
 
 export default function App() {
   const [showreel,   setShowreel]   = useState(false);
-  const [caseStudy,  setCaseStudy]  = useState(null);   // project | null
+  const [caseStudy,  setCaseStudy]  = useState(null);
   const [inquiry,    setInquiry]    = useState(false);
+  const [heroMode,   setHeroMode]   = useState('Design'); // lifted from HeroPortal
 
   return (
     <>
@@ -26,9 +27,9 @@ export default function App() {
       */}
       <div style={{ width: '100%', maxWidth: 960, margin: '0 auto', padding: '0 16px' }}>
         <Navbar />
-        <HeroPortal onOpenReel={() => setShowreel(true)} />
+        <HeroPortal onOpenReel={() => setShowreel(true)} activeMode={heroMode} onModeChange={setHeroMode} />
         {/* Action strip sits immediately below the hero card, inside the same container */}
-        <CircuitDivider onShowreel={() => setShowreel(true)} />
+        <CircuitDivider onShowreel={() => setShowreel(true)} activeMode={heroMode} />
       </div>
 
       {/* Rest of page */}

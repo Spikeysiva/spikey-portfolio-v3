@@ -110,8 +110,14 @@ function Halftone() {
 }
 
 /* ═══════════════════════════════════════════════════════ */
-export default function HeroPortal({ onOpenReel }) {
-  const [mode,  setMode]  = useState('Design');
+export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
+  const [mode,  setMode]  = useState(activeMode ?? 'Design');
+
+  // Keep internal state in sync when parent changes it
+  const handleModeChange = (m) => {
+    setMode(m);
+    onModeChange?.(m);
+  };
   const [bars,  setBars]  = useState(6);
   const [tag,   setTag]   = useState(false);
   const [pulse, setPulse] = useState(false);
@@ -401,7 +407,7 @@ export default function HeroPortal({ onOpenReel }) {
             const on = mode === m;
             return (
               <React.Fragment key={m}>
-                <button onClick={()=>setMode(m)}
+                <button onClick={()=>handleModeChange(m)}
                   style={{
                     padding:'7px 20px', borderRadius:999,
                     fontSize:12, fontFamily:"'Space Grotesk',sans-serif",
