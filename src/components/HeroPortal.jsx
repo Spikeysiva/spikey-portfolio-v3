@@ -369,10 +369,16 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
           <div style={{ display:'flex', flexWrap:'wrap', alignItems:'center', justifyContent:'center', gap:'4px 6px', padding:'0 14px' }}>
             {SERVICES.map((s,i) => (
               <React.Fragment key={s}>
-                <span style={{ fontFamily:'monospace', fontSize:10, letterSpacing:'.05em', color:'#8A95A8', textTransform:'uppercase', cursor:'default' }}>
+                <span
+                  role="button"
+                  tabIndex={0}
+                  style={{ fontFamily:'monospace', fontSize:10, letterSpacing:'.05em', color:'#8A95A8', textTransform:'uppercase', cursor:'pointer', transition:'color .18s' }}
+                  onMouseEnter={e => { e.currentTarget.style.color = '#FF8533'; }}
+                  onMouseLeave={e => { e.currentTarget.style.color = '#8A95A8'; }}
+                >
                   {s}
                 </span>
-                {i < SERVICES.length-1 && <span style={{ color:'rgba(41,98,255,.4)', fontSize:10 }}>•</span>}
+                {i < SERVICES.length-1 && <span aria-hidden="true" style={{ color:'rgba(41,98,255,.4)', fontSize:10 }}>•</span>}
               </React.Fragment>
             ))}
           </div>
