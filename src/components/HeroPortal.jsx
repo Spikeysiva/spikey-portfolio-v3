@@ -310,35 +310,32 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
 
               {/* Alex Brush flowing orange script wordmark */}
               <div aria-label="Spikey® wordmark" style={{
-                position:'absolute', bottom:'-1.75rem', left:'50%',
+                position:'absolute',
+                /* sit higher: bottom of portrait is 0, move up so top of script overlaps portrait lower edge */
+                bottom:'-1.4rem',
+                left:'50%',
                 transform:'translateX(-50%) rotate(-5deg)',
                 zIndex:30, whiteSpace:'nowrap', pointerEvents:'none', userSelect:'none',
+                /* drop-shadow only — no text-stroke, no outline */
+                filter:'drop-shadow(0 4px 12px rgba(0,0,0,0.75))',
               }}>
+                {/* Solid vibrant orange fill, 5–6rem, no textShadow outline */}
                 <span style={{
-                  fontFamily:"'Alex Brush',cursive", fontWeight:400,
-                  fontSize:'clamp(4rem,7.5vw,5.5rem)', color:'#FF6B1A', lineHeight:1,
-                  textShadow: [
-                    /* crisp dark outline — 1px in all 4 directions */
-                    '-1px -1px 0 rgba(0,0,0,0.9)',
-                    ' 1px -1px 0 rgba(0,0,0,0.9)',
-                    '-1px  1px 0 rgba(0,0,0,0.9)',
-                    ' 1px  1px 0 rgba(0,0,0,0.9)',
-                    /* soft orange outer glow */
-                    '0 0 24px rgba(255,107,26,0.65)',
-                    '0 0 48px rgba(255,107,26,0.22)',
-                  ].join(', '),
+                  fontFamily:"'Alex Brush', cursive",
+                  fontWeight:400,
+                  fontSize:'clamp(5rem,8.5vw,6rem)',
+                  color:'#FF6B1A',
+                  lineHeight:1,
+                  display:'inline-block',
                 }}>Spikey</span>
+                {/* Clean light-gray ® floated slightly above and right of the final "y" */}
                 <sup style={{
-                  fontFamily:"'Alex Brush',cursive", fontWeight:400,
-                  fontSize:'clamp(1.5rem,2.8vw,2.2rem)', color:'#FF8533', marginLeft:-6,
+                  fontFamily:"'Alex Brush', cursive",
+                  fontWeight:400,
+                  fontSize:'clamp(1.4rem,2.4vw,1.9rem)',
+                  color:'rgba(230,228,218,0.85)',
+                  marginLeft:2,
                   verticalAlign:'super',
-                  textShadow: [
-                    '-1px -1px 0 rgba(0,0,0,0.9)',
-                    ' 1px -1px 0 rgba(0,0,0,0.9)',
-                    '-1px  1px 0 rgba(0,0,0,0.9)',
-                    ' 1px  1px 0 rgba(0,0,0,0.9)',
-                    '0 0 12px rgba(255,107,26,0.5)',
-                  ].join(', '),
                 }}>®</sup>
               </div>
             </div>
