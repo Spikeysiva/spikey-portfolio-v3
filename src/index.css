@@ -8,7 +8,7 @@
 
 /* ── Design tokens ── */
 :root {
-  --bg-canvas:   #0E1015;
+  --bg-canvas:   #141720;
   --surface:     #181B24;
   --surface-2:   #1F2330;
   --orange:      #FF6B1A;
@@ -23,18 +23,86 @@
 
 html { scroll-behavior: smooth; }
 
+/*
+  ══════════════════════════════════════════════════════════
+  BACKGROUND SYSTEM
+  Base: deep charcoal-navy #141720
+  Texture: brushed/concrete noise via SVG filter (sharp, dark)
+  Glows:
+    • Warm orange #FF6B1A — wide diffuse from top-left
+    • Cobalt blue #2962FF  — wide diffuse from bottom-right
+  No light spill over content — glows stay at canvas edges.
+  ══════════════════════════════════════════════════════════
+*/
+
+/* Hidden SVG that provides the brushed-metal noise filter */
+#bg-texture-filter {
+  position: absolute;
+  width: 0; height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 body {
-  background-color: var(--bg-canvas);
+  /* 1. Base canvas colour */
+  background-color: #141720;
+
+  /*
+    2. Layered background-image stack (front to back):
+       a. Noise/grain texture via SVG data URI — sharp brushed look
+       b. Orange glow  — top-left, wide ellipse, low opacity
+       c. Cobalt glow  — bottom-right, wide ellipse, low opacity
+       d. Very subtle cross-grain for concrete depth
+  */
   background-image:
-    radial-gradient(ellipse 60% 40% at 0% 20%,  rgba(255,107,26,.14) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(41,98,255,.12)  0%, transparent 55%),
-    radial-gradient(ellipse 80% 60% at 50% 80%,  rgba(255,107,26,.06) 0%, transparent 60%);
+    /* Brushed metallic grain — SVG turbulence filter baked as data URI */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72 0.08' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeBlend in='SourceGraphic' mode='overlay'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E"),
+    /* Warm orange top-left corner glow */
+    radial-gradient(ellipse 72% 55% at -4% -2%,  rgba(255,107,26,.18) 0%, rgba(255,107,26,.06) 38%, transparent 68%),
+    /* Cobalt blue bottom-right corner glow */
+    radial-gradient(ellipse 72% 55% at 104% 102%, rgba(41,98,255,.16) 0%, rgba(41,98,255,.05) 38%, transparent 68%),
+    /* Subtle cross-axis grain lines for concrete/brushed depth */
+    repeating-linear-gradient(
+      92deg,
+      transparent 0px,
+      transparent 3px,
+      rgba(255,255,255,.0028) 3px,
+      rgba(255,255,255,.0028) 4px
+    ),
+    repeating-linear-gradient(
+      178deg,
+      transparent 0px,
+      transparent 7px,
+      rgba(255,255,255,.0018) 7px,
+      rgba(255,255,255,.0018) 8px
+    );
+
   color: var(--ink-cream);
   font-family: 'Space Grotesk', sans-serif;
   min-height: 100vh;
   overflow-x: clip;
   padding-bottom: 40px;
   -webkit-font-smoothing: antialiased;
+
+  /* Texture tiles; glows cover full viewport */
+  background-size:
+    400px 400px,   /* noise grain */
+    100% 100%,     /* orange glow */
+    100% 100%,     /* cobalt glow */
+    100% 100%,     /* cross-grain H */
+    100% 100%;     /* cross-grain V */
+  background-attachment:
+    fixed,         /* grain stays fixed (no scroll shift) */
+    fixed,
+    fixed,
+    fixed,
+    fixed;
+  background-repeat:
+    repeat,        /* tile the noise */
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat;
 }
 
 ::-webkit-scrollbar       { width: 6px; background: #181B24; }
