@@ -82,15 +82,7 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
     }, 85);
   };
 
-  /* Glass card style shared by right mini-cards */
-  const glassCard = {
-    background: 'rgba(14,17,27,.72)',
-    backdropFilter: 'blur(12px)',
-    WebkitBackdropFilter: 'blur(12px)',
-    border: '1px solid rgba(255,255,255,.08)',
-    borderRadius: 20,
-    boxShadow: '0 8px 32px rgba(0,0,0,.45)',
-  };
+  /* glassCard style removed — no inner sub-boxes */
 
   return (
     <section
@@ -139,43 +131,49 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
         {/* ══════════════════════════════════════════════════
             SPLIT TWO-COLUMN BENTO
             Left: Lanyard  |  Right: TechText + services + bar
+            NO inner sub-card boxes — elements sit directly on the
+            main hero glass surface.
         ══════════════════════════════════════════════════ */}
         <div
-          className="relative z-10 flex flex-col lg:flex-row gap-4"
-          style={{ minHeight: 420 }}
+          className="relative z-10 flex flex-col lg:flex-row gap-6"
+          style={{ minHeight: 460 }}
         >
 
-          {/* ── LEFT CARD: 3D Lanyard ── */}
+          {/* ── LEFT: 3D Lanyard stage (no box) ── */}
           <div
-            className="flex-1 lg:max-w-[48%]"
-            style={{
-              ...glassCard,
-              minHeight: 380,
-              overflow: 'hidden',
-              position: 'relative',
-            }}
+            className="flex-1 lg:max-w-[48%] relative"
+            style={{ minHeight: 440 }}
           >
             <Suspense fallback={<LanyardSkeleton />}>
-              <div className="w-full" style={{ height: '100%', minHeight: 380 }}>
+              <div className="w-full h-full" style={{ minHeight: 440 }}>
                 <Lanyard
                   frontImage="/spikey-portrait.png"
                   backImage="/spikey-about-card.png"
                 />
               </div>
             </Suspense>
+            {/* "Try dragging" hint — bottom-right of Lanyard area */}
+            <div
+              aria-hidden="true"
+              style={{
+                position:'absolute', bottom:12, right:16,
+                fontFamily:'monospace', fontSize:10,
+                letterSpacing:'.12em', textTransform:'uppercase',
+                color:'rgba(245,240,225,.3)',
+                pointerEvents:'none', userSelect:'none',
+              }}
+            >
+              Try dragging ↕
+            </div>
           </div>
 
-          {/* ── RIGHT COLUMN: 3 stacked mini-cards ── */}
-          <div className="flex-1 lg:max-w-[52%] flex flex-col gap-3">
+          {/* ── RIGHT COLUMN: open layout, no sub-card boxes ── */}
+          <div className="flex-1 lg:max-w-[52%] flex flex-col justify-between gap-5 py-2">
 
-            {/* RIGHT TOP: TechText SPIKEY wordmark */}
+            {/* TechText SPIKEY wordmark — open, no border */}
             <div
-              className="w-full relative"
-              style={{
-                ...glassCard,
-                height: 150,
-                overflow: 'clip',
-              }}
+              className="w-full h-[150px] sm:h-[185px] lg:h-[210px] relative"
+              style={{ overflowX: 'clip' }}
             >
               <TechText
                 text="SPIKEY"
@@ -204,11 +202,8 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
               />
             </div>
 
-            {/* RIGHT MIDDLE: 12 services + CTA */}
-            <div
-              className="w-full flex-1 flex flex-col items-center justify-center px-4 py-4 text-center"
-              style={glassCard}
-            >
+            {/* 12 services + CTA — open, no border */}
+            <div className="flex flex-col items-center text-center">
               <div style={{ display:'flex', flexWrap:'wrap', alignItems:'center', justifyContent:'center', gap:'4px 6px', padding:'0 8px' }}>
                 {SERVICES.map((s,i) => (
                   <React.Fragment key={s}>
@@ -222,7 +217,6 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
                   </React.Fragment>
                 ))}
               </div>
-
               <button onClick={onOpenReel}
                 style={{
                   display:'inline-flex', alignItems:'center', gap:8,
@@ -238,11 +232,8 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
               </button>
             </div>
 
-            {/* RIGHT BOTTOM: Loading bar */}
-            <div
-              className="w-full flex flex-col items-center justify-center py-4"
-              style={glassCard}
-            >
+            {/* LOADING bar — open, no border, centered */}
+            <div className="flex flex-col items-center">
               <button onClick={recharge} title="Click to recharge"
                 style={{ cursor:'pointer', background:'none', border:'none', padding:0, textAlign:'center' }}
                 className="group hover:scale-105 transition-transform duration-200"
@@ -262,10 +253,7 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
               </button>
             </div>
 
-          </div>
-        </div>
-
-        {/* ── Bottom interactive mode pill ── */}
+          {/* ── Bottom interactive mode pill ── */}
         <div style={{
           position:'absolute', bottom:-24, left:'50%', transform:'translateX(-50%)',
           zIndex:20, display:'inline-flex', alignItems:'center', gap:4,
