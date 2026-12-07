@@ -2,7 +2,6 @@ import { useState } from 'react';
 import Navbar          from './components/Navbar';
 import HeroPortal      from './components/HeroPortal';
 import CircuitDivider  from './components/CircuitDivider';
-import AboutCard       from './components/AboutCard';
 import FannedCarousel  from './components/FannedCarousel';
 import ThingsMade      from './components/ThingsMade';
 import SoftwareCtaDock from './components/SoftwareCtaDock';
@@ -45,13 +44,13 @@ export default function App() {
         />
       </div>
 
-      {/* ── Main content ─────────────────────────────────
-          Slightly narrower cap (960px) keeps text readable.
-          Shares the same responsive horizontal padding.
-      ──────────────────────────────────────────────────── */}
-      <main className="w-full max-w-[960px] mx-auto px-3 sm:px-6 lg:px-8 pb-12">
-        <AboutCard onContact={() => setInquiry(true)} />
+      {/* Featured Projects — centered on open canvas, full width of hero container */}
+      <div className="w-full max-w-[1160px] mx-auto px-3 sm:px-6 lg:px-8">
         <FannedCarousel onOpenProject={p => setCaseStudy(p)} />
+      </div>
+
+      {/* ── Main content ── */}
+      <main className="w-full max-w-[960px] mx-auto px-3 sm:px-6 lg:px-8 pb-12">
         <ThingsMade onExplore={p => setCaseStudy(p)} />
         <SoftwareCtaDock onInquiry={() => setInquiry(true)} />
         <TechTextSection />

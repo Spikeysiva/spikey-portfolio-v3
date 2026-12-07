@@ -10,11 +10,9 @@ const NAV = [
 const S = {
   header: {
     width: '100%',
-    background: 'linear-gradient(180deg,#FF7A29 0%,#E8530A 100%)',
-    padding: '11px 20px 17px',
-    borderRadius: '0 0 36px 36px',
+    background: 'transparent',
+    padding: '12px 20px 14px',
     position: 'relative', zIndex: 50,
-    boxShadow: '0 8px 36px rgba(255,107,26,0.35)',
   },
   nav: {
     maxWidth: 820, margin: '0 auto',

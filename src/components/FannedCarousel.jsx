@@ -193,7 +193,7 @@ export default function FannedCarousel({ onOpenProject, onViewAll }) {
 
       {/* Carousel Container */}
       <div
-        className="relative bg-[#181B24] border border-[#2962FF]/35 rounded-[28px] py-7 px-4 overflow-hidden shadow-2xl"
+        className="relative py-7 px-4 overflow-hidden"
         onMouseEnter={() => clearInterval(timerRef.current)}
         onMouseLeave={resetTimer}
         onTouchStart={e => { touchX.current = e.touches[0].clientX; }}
