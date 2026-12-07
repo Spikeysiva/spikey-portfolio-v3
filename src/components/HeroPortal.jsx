@@ -23,39 +23,57 @@ function PixelBar({ n = 6, total = 9 }) {
             : 'rgba(255,107,26,.1)',
           border: `1px solid ${i < n ? 'rgba(255,107,26,.55)' : 'rgba(255,107,26,.12)'}`,
           boxShadow: i < n ? '0 0 5px rgba(255,107,26,.4)' : 'none',
+          transition: 'background .15s, box-shadow .15s',
         }} />
       ))}
     </div>
   );
 }
 
-/* ─── micro: glowing gold coin ────────────────────────── */
+/* ─── micro: glowing gold coin — larger hero-proportioned ─ */
 function Coin({ flipped, count, onClick }) {
   return (
     <button onClick={onClick} title="Flip coin"
       style={{ background:'none', border:'none', cursor:'pointer', padding:0, textAlign:'center', display:'block' }}
-      className="group"
+      className="group hover:scale-110 transition-transform duration-300"
     >
+      {/* Dark glass backing ring */}
       <div style={{
-        width:66, height:66, borderRadius:'50%',
-        background:'conic-gradient(from 180deg,#FFE87A,#FFB703,#E88000,#FFE87A)',
-        padding:3, border:'2px solid rgba(255,230,100,.65)',
-        boxShadow:'0 0 30px rgba(255,183,3,.65)',
+        width:92, height:92, borderRadius:'50%',
+        background:'rgba(10,13,22,.85)',
+        border:'2px solid rgba(255,183,3,.35)',
+        boxShadow:'0 0 0 1px rgba(41,98,255,.2), 0 0 36px rgba(255,183,3,.22)',
         display:'flex', alignItems:'center', justifyContent:'center',
-        transition:'transform .5s',
-        transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+        padding:5,
       }}>
+        {/* Coin face */}
         <div style={{
           width:'100%', height:'100%', borderRadius:'50%',
-          background:'radial-gradient(circle at 38% 36%,#FFD54F,#E65100)',
-          border:'2px solid rgba(120,53,15,.6)',
+          background:'conic-gradient(from 180deg,#FFE87A,#FFB703,#E88000,#FFD54F,#FFE87A)',
+          border:'2px solid rgba(255,230,100,.7)',
+          boxShadow:'0 0 28px rgba(255,183,3,.7), inset 0 2px 0 rgba(255,255,255,.3)',
           display:'flex', alignItems:'center', justifyContent:'center',
-          fontFamily:'monospace', fontWeight:900, fontSize:21, color:'#78350F',
+          transition:'transform .5s',
+          transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
         }}>
-          {flipped ? '₹' : 'C'}
+          <div style={{
+            width:'80%', height:'80%', borderRadius:'50%',
+            background:'radial-gradient(circle at 38% 36%,#FFD54F,#E65100)',
+            border:'2px solid rgba(120,53,15,.55)',
+            display:'flex', alignItems:'center', justifyContent:'center',
+            fontFamily:'monospace', fontWeight:900, fontSize:26, color:'#78350F',
+            letterSpacing:'-1px',
+          }}>
+            {flipped ? '₹' : 'C'}
+          </div>
         </div>
       </div>
-      <div style={{ fontFamily:'monospace', fontSize:10, letterSpacing:'.15em', color:'#FFB703', marginTop:5 }}>
+      {/* Counter */}
+      <div style={{
+        fontFamily:'monospace', fontSize:11, letterSpacing:'.2em',
+        color:'#FFB703', marginTop:6,
+        textShadow:'0 0 10px rgba(255,183,3,.5)',
+      }}>
         ×{count}
       </div>
     </button>
@@ -119,6 +137,7 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
     onModeChange?.(m);
   };
   const [bars,  setBars]  = useState(6);
+  const [boost, setBoost] = useState(false);   // brief "READY!" flash state
   const [tag,   setTag]   = useState(false);
   const [pulse, setPulse] = useState(false);
   const [flip,  setFlip]  = useState(false);
@@ -127,6 +146,7 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
   const rechargeRef = React.useRef(null);
   const recharge = () => {
     if (rechargeRef.current) return; // prevent stacking
+    setBoost(false);
     setBars(1);
     let s = 1;
     rechargeRef.current = setInterval(() => {
@@ -134,7 +154,8 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
       if (s >= 9) {
         clearInterval(rechargeRef.current);
         rechargeRef.current = null;
-        setTimeout(() => setBars(6), 700);
+        setBoost(true);
+        setTimeout(() => { setBoost(false); setBars(6); }, 900);
       }
     }, 85);
   };
@@ -250,14 +271,22 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
             </div>
 
             {/* Pixel LOADING bar */}
-            <button onClick={recharge} title="Recharge"
+            <button onClick={recharge} title="Click to recharge"
               style={{ marginTop:22, cursor:'pointer', background:'none', border:'none', padding:0 }}
               className="group hover:scale-105 transition-transform duration-200"
             >
               <PixelBar n={bars}/>
-              <div style={{ fontFamily:'monospace', fontSize:10, letterSpacing:'.22em', color:'#8A95A8', marginTop:7 }}
-                className="group-hover:text-[#FF8533] transition-colors">
-                {bars>=9 ? 'READY!' : 'LOADING...'}
+              <div
+                style={{
+                  fontFamily:'monospace', fontSize:10, letterSpacing:'.22em',
+                  marginTop:7,
+                  color: boost ? '#FF8533' : '#8A95A8',
+                  transition: 'color .3s',
+                  textShadow: boost ? '0 0 8px rgba(255,107,26,.55)' : 'none',
+                }}
+                className="group-hover:text-[#FF8533] transition-colors"
+              >
+                {boost ? 'READY 100%' : bars >= 9 ? 'BOOSTING!' : 'LOADING...'}
               </div>
             </button>
 

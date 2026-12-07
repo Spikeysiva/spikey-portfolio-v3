@@ -148,9 +148,9 @@ export default function AboutCard({ onContact }) {
     <section id="about" className="relative mt-7">
       <style>{KF}</style>
 
-      {/* Glass-bento container — compact padding */}
+      {/* Glass-bento container — badge straddles top border */}
       <div
-        className="rounded-[18px] px-4 sm:px-6 py-3 sm:py-4 overflow-visible"
+        className="rounded-[18px] px-4 sm:px-6 pt-6 pb-4 overflow-visible"
         style={{
           background:         'rgba(14,17,27,.72)',
           backdropFilter:     'blur(14px)',
@@ -165,10 +165,10 @@ export default function AboutCard({ onContact }) {
         }}
       >
 
-        {/* ── Top badge ──────────────────────────────── */}
-        <div className="flex justify-center mb-2.5">
+        {/* ── Top badge — straddles the top border edge ── */}
+        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10">
           <span
-            className="inline-flex items-center gap-2 rounded-full px-4 py-1 text-[0.65rem] tracking-widest uppercase font-extrabold"
+            className="inline-flex items-center gap-2 rounded-full px-4 py-1 text-[0.65rem] tracking-widest uppercase font-extrabold whitespace-nowrap"
             style={{
               background: 'rgba(255,255,255,.06)',
               border: '1px solid rgba(255,255,255,.12)',
