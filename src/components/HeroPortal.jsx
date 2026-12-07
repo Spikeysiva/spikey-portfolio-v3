@@ -179,7 +179,7 @@ export default function HeroPortal({ onOpenReel }) {
               <button type="button"
                 onClick={() => { setPortraitPulse(true); setTimeout(() => setPortraitPulse(false), 500); }}
                 title="Hi, I'm Spikey!"
-                className={`relative w-56 h-56 sm:w-60 sm:h-60 -mt-2 rounded-full border-4 border-[#0E1015] flex items-end justify-center overflow-hidden cursor-pointer transition-transform duration-300 ${
+                className={`relative w-60 h-60 sm:w-64 sm:h-64 -mt-2 rounded-full border-4 border-[#0E1015] flex items-end justify-center overflow-hidden cursor-pointer transition-transform duration-300 ${
                   portraitPulse ? 'scale-105 rotate-2' : 'hover:scale-[1.03]'
                 }`}
                 style={{
@@ -255,39 +255,14 @@ export default function HeroPortal({ onOpenReel }) {
         </div>
 
         {/* ── Services + CTA ─────────────────────────────────── */}
-        <div className="mt-16 sm:mt-20 text-left relative z-10">
+        <div className="mt-16 sm:mt-20 text-center relative z-10">
 
-          {/* "pick one!" callout — left-aligned above "Logo Design" */}
-          <div className="flex justify-start mb-1.5 pl-2 sm:pl-4">
-            <span className="relative inline-flex items-center gap-1.5">
-              <span
-                style={{ fontFamily: "'Alex Brush', cursive", fontWeight: 400 }}
-                className="text-xl text-[#FF6B1A] leading-none drop-shadow-[0_2px_8px_rgba(255,107,26,0.5)]"
-              >
-                pick one!
-              </span>
-              {/* Looping arrow curving down-right toward "Logo Design" */}
-              <svg
-                width="22" height="22" viewBox="0 0 22 22" fill="none"
-                className="mt-1" aria-hidden="true"
-              >
-                <path
-                  d="M4 3 C4 3, 2 10, 8 14 C12 17, 17 16, 18 18"
-                  stroke="white" strokeWidth="1.4" strokeLinecap="round" fill="none"
-                />
-                <path
-                  d="M18 18 L20 13 M18 18 L13 17.5"
-                  stroke="white" strokeWidth="1.4" strokeLinecap="round"
-                />
-              </svg>
-            </span>
-          </div>
-
-          {/* 12 services */}
-          <div className="flex flex-wrap items-center justify-start gap-x-1.5 gap-y-1 px-2 sm:px-4">
+          {/* 12 services — centered dots */}
+          <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 px-2">
             {SERVICES.map((svc, i) => (
               <React.Fragment key={svc}>
-                <button type="button"
+                <button
+                  type="button"
                   onClick={() => scrollTo('#services')}
                   className="font-mono text-[10px] sm:text-[11px] tracking-wide text-[#8A95A8] hover:text-[#FF8533] cursor-pointer transition-colors duration-200"
                 >
@@ -301,8 +276,10 @@ export default function HeroPortal({ onOpenReel }) {
           </div>
 
           {/* CTA */}
-          <button type="button" onClick={onOpenReel}
-            className="mt-3 ml-2 sm:ml-4 font-mono text-xs sm:text-sm tracking-[0.32em] text-[#EAE7D8] hover:text-[#FF8533] transition-colors duration-200 flex items-center gap-2 cursor-pointer"
+          <button
+            type="button"
+            onClick={onOpenReel}
+            className="mx-auto mt-3 font-mono text-xs sm:text-sm tracking-[0.32em] text-[#EAE7D8] hover:text-[#FF8533] transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer"
           >
             CREATIVE PORTFOLIO <span className="text-[#FF6B1A] tracking-normal text-sm">↗</span>
           </button>
