@@ -152,28 +152,45 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
                 />
               </div>
             </Suspense>
-            {/* "Try dragging" hint — bottom-right of Lanyard area */}
+            {/* "Try dragging" hint — handwritten style, bottom-right of Lanyard area */}
             <div
               aria-hidden="true"
               style={{
-                position:'absolute', bottom:12, right:16,
-                fontFamily:'monospace', fontSize:10,
-                letterSpacing:'.12em', textTransform:'uppercase',
-                color:'rgba(245,240,225,.3)',
+                position:'absolute', bottom:14, right:12,
                 pointerEvents:'none', userSelect:'none',
+                display:'flex', flexDirection:'column', alignItems:'flex-end', gap:2,
               }}
             >
-              Try dragging ↕
+              {/* Curved arrows */}
+              <svg width="52" height="28" viewBox="0 0 52 28" fill="none" style={{ opacity:.55 }}>
+                {/* left arrow curving down-right */}
+                <path d="M4 6 C4 6, 2 14, 10 20 C14 23, 20 24, 24 22"
+                  stroke="#F5F0E1" strokeWidth="1.3" strokeLinecap="round" fill="none"/>
+                <path d="M24 22 L20 18 M24 22 L22 26"
+                  stroke="#F5F0E1" strokeWidth="1.3" strokeLinecap="round"/>
+                {/* right arrow */}
+                <path d="M36 4 C36 4, 44 8, 46 16 C47 20, 46 24, 42 26"
+                  stroke="#F5F0E1" strokeWidth="1.3" strokeLinecap="round" fill="none"/>
+                <path d="M42 26 L38 23 M42 26 L44 22"
+                  stroke="#F5F0E1" strokeWidth="1.3" strokeLinecap="round"/>
+              </svg>
+              <span style={{
+                fontFamily:"'Alex Brush', cursive",
+                fontSize:15, color:'rgba(245,240,225,.65)',
+                lineHeight:1, letterSpacing:'.02em',
+              }}>
+                TRY DRAGGING
+              </span>
             </div>
           </div>
 
           {/* ── RIGHT COLUMN: open layout, no sub-card boxes ── */}
-          <div className="flex-1 lg:max-w-[52%] flex flex-col justify-between gap-5 py-2">
+          <div className="flex-1 lg:max-w-[52%] flex flex-col justify-between gap-4 py-2">
 
-            {/* TechText SPIKEY wordmark — open, no border */}
+            {/* TechText SPIKEY wordmark — open, full height, no border */}
             <div
-              className="w-full h-[150px] sm:h-[185px] lg:h-[210px] relative"
-              style={{ overflowX: 'clip' }}
+              className="w-full relative"
+              style={{ height:'clamp(160px,22vw,260px)', overflowX: 'clip', flexShrink:0 }}
             >
               <TechText
                 text="SPIKEY"
@@ -187,7 +204,7 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
                 draggable={true}
                 bounce={0.4}
                 sweep={true}
-                fontSize={110}
+                fontSize={150}
                 fontWeight={700}
                 align="center"
                 softness={0.7}
@@ -204,31 +221,31 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
 
             {/* 12 services + CTA — open, no border */}
             <div className="flex flex-col items-center text-center">
-              <div style={{ display:'flex', flexWrap:'wrap', alignItems:'center', justifyContent:'center', gap:'4px 6px', padding:'0 8px' }}>
+              <div style={{ display:'flex', flexWrap:'wrap', alignItems:'center', justifyContent:'center', gap:'3px 5px', padding:'0 8px' }}>
                 {SERVICES.map((s,i) => (
                   <React.Fragment key={s}>
                     <span
                       role="button" tabIndex={0}
-                      style={{ fontFamily:'monospace', fontSize:10, letterSpacing:'.05em', color:'#8A95A8', textTransform:'uppercase', cursor:'pointer', transition:'color .18s' }}
+                      style={{ fontFamily:'monospace', fontSize:10, letterSpacing:'.08em', color:'rgba(200,205,220,.75)', textTransform:'uppercase', cursor:'pointer', transition:'color .18s' }}
                       onMouseEnter={e => { e.currentTarget.style.color = '#FF8533'; }}
-                      onMouseLeave={e => { e.currentTarget.style.color = '#8A95A8'; }}
+                      onMouseLeave={e => { e.currentTarget.style.color = 'rgba(200,205,220,.75)'; }}
                     >{s}</span>
-                    {i < SERVICES.length-1 && <span aria-hidden="true" style={{ color:'rgba(41,98,255,.4)', fontSize:10 }}>•</span>}
+                    {i < SERVICES.length-1 && <span aria-hidden="true" style={{ color:'rgba(200,205,220,.4)', fontSize:10 }}>·</span>}
                   </React.Fragment>
                 ))}
               </div>
               <button onClick={onOpenReel}
                 style={{
-                  display:'inline-flex', alignItems:'center', gap:8,
+                  display:'inline-flex', alignItems:'center', gap:6,
                   marginTop:10, background:'none', border:'none', cursor:'pointer',
-                  fontFamily:'monospace', fontSize:11, letterSpacing:'.32em',
+                  fontFamily:'monospace', fontSize:11, fontWeight:700, letterSpacing:'.28em',
                   textTransform:'uppercase', color:'#EAE7D8', transition:'color .2s',
                 }}
                 onMouseEnter={e=>{e.currentTarget.style.color='#FF8533';}}
                 onMouseLeave={e=>{e.currentTarget.style.color='#EAE7D8';}}
               >
                 CREATIVE PORTFOLIO
-                <span style={{ color:'#FF6B1A', letterSpacing:0, fontSize:14 }}>↗</span>
+                <span style={{ color:'#FF6B1A', letterSpacing:0, fontSize:16, fontWeight:700 }}>↗</span>
               </button>
             </div>
 
@@ -255,6 +272,14 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
 
           </div>{/* end right column */}
         </div>{/* end split layout */}
+
+        {/* Bottom-right sparkle ✦ */}
+        <div aria-hidden="true" style={{ position:'absolute', bottom:14, right:20, zIndex:5, pointerEvents:'none' }}>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 1 L10.2 7.8 L17 9 L10.2 10.2 L9 17 L7.8 10.2 L1 9 L7.8 7.8 Z"
+              fill="rgba(245,240,225,.22)"/>
+          </svg>
+        </div>
 
         {/* ── Bottom interactive mode pill ── */}
         <div style={{
