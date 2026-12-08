@@ -196,325 +196,83 @@ function OrbitalIcons() {
 }
 
 /* ═══════════════════════════════════════════════════════
-   FLIP CARD FRONT — interactive 3D pop-out composition
+   FLIP CARD FRONT — two-PNG layer 3D composition
+   Layer 1: cream base card
+   Layer 2: /assets/spikey-color-portrait.png   (z:35px)
+   Layer 3: /assets/spikey-3d-props-overlay.png (z:75px)
+   All old CSS/SVG props, AppBadge, Cube3D etc. removed.
 ═══════════════════════════════════════════════════════ */
-
-/* ── Software badge ───────────────────────────────────── */
-function AppBadge({ abbr, name, bg, textColor='#fff', glow, style: s }) {
-  const [hov, setHov] = useState(false);
-  return (
-    <div
-      style={{ position:'absolute', cursor:'default', zIndex:5, ...s }}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
-    >
-      <div style={{
-        width:40, height:40, borderRadius:10,
-        background: bg,
-        boxShadow: hov ? `0 0 0 2px ${glow}, 0 0 20px ${glow}` : `0 4px 14px rgba(0,0,0,.45)`,
-        display:'flex', alignItems:'center', justifyContent:'center',
-        fontFamily:"'Space Grotesk',sans-serif", fontWeight:900, fontSize:14,
-        fontStyle:'italic', color:textColor,
-        backdropFilter:'blur(6px)',
-        transform: hov ? 'scale(1.18) translateZ(10px)' : 'scale(1)',
-        transition:'transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s',
-      }}>
-        {abbr}
-      </div>
-      {hov && (
-        <div style={{
-          position:'absolute', bottom:'calc(100% + 5px)', left:'50%',
-          transform:'translateX(-50%)',
-          background:'rgba(10,12,20,.95)', backdropFilter:'blur(8px)',
-          border:`1px solid ${glow}66`, borderRadius:7,
-          padding:'3px 8px', whiteSpace:'nowrap',
-          fontFamily:"'Space Grotesk',sans-serif", fontWeight:700,
-          fontSize:'.58rem', letterSpacing:'.05em', textTransform:'uppercase',
-          color: glow, boxShadow:`0 0 10px ${glow}44`,
-          animation:'orbitLabelIn .15s ease both',
-          pointerEvents:'none',
-        }}>
-          {name}
-        </div>
-      )}
-    </div>
-  );
-}
-
-/* ── Design prop: 3D cube ─────────────────────────────── */
-function Cube3D({ color, x, y, sz=18, delay=0 }) {
-  return (
-    <div style={{
-      position:'absolute', left:x, top:y,
-      width:sz, height:sz,
-      animation:`propFloat 3.2s ${delay}s ease-in-out infinite`,
-      pointerEvents:'none', zIndex:4,
-    }}>
-      <svg width={sz} height={sz} viewBox="0 0 20 20" fill="none">
-        <path d="M10 2 L18 6 L18 14 L10 18 L2 14 L2 6 Z" fill={color} opacity=".85"/>
-        <path d="M10 2 L10 10 L18 6" fill="none" stroke="rgba(255,255,255,.4)" strokeWidth="1"/>
-        <path d="M10 10 L10 18" stroke="rgba(0,0,0,.3)" strokeWidth=".8"/>
-        <path d="M10 10 L2 6"  stroke="rgba(255,255,255,.25)" strokeWidth=".8"/>
-      </svg>
-    </div>
-  );
-}
-
-/* ── Design prop: easel ───────────────────────────────── */
-function EaselProp({ style: s }) {
-  return (
-    <div style={{ position:'absolute', animation:'propFloat 4s .6s ease-in-out infinite', zIndex:4, ...s }}>
-      <svg width="52" height="58" viewBox="0 0 52 58" fill="none">
-        {/* Legs */}
-        <line x1="10" y1="14" x2="4" y2="54"  stroke="#8B6914" strokeWidth="2" strokeLinecap="round"/>
-        <line x1="42" y1="14" x2="48" y2="54" stroke="#8B6914" strokeWidth="2" strokeLinecap="round"/>
-        <line x1="26" y1="40" x2="26" y2="54" stroke="#8B6914" strokeWidth="2" strokeLinecap="round"/>
-        {/* Cross bar */}
-        <line x1="8" y1="38" x2="44" y2="38"  stroke="#8B6914" strokeWidth="1.5"/>
-        {/* Canvas */}
-        <rect x="8" y="6" width="36" height="30" rx="3" fill="#F5F0E1" stroke="#C4A97D" strokeWidth="1.5"/>
-        {/* Sketch lines */}
-        <path d="M14 24 Q22 15 32 20 Q38 23 36 28" fill="none" stroke="#888" strokeWidth="1" opacity=".6"/>
-        <circle cx="20" cy="20" r="3" fill="#FFB020" opacity=".5"/>
-      </svg>
-    </div>
-  );
-}
-
-/* ── Design prop: color swatches ──────────────────────── */
-function SwatchDeck({ style: s }) {
-  const cols = ['#FF6B1A','#2962FF','#FACC15','#EC4899','#4ADE80','#A78BFA'];
-  return (
-    <div style={{ position:'absolute', animation:'propFloat 3.6s 1s ease-in-out infinite', zIndex:4, ...s }}>
-      {cols.map((c, i) => (
-        <div key={c} style={{
-          position:'absolute',
-          left: i * 7, top: i * 2,
-          width:28, height:40, borderRadius:6,
-          background: c,
-          boxShadow:'0 2px 6px rgba(0,0,0,.35)',
-          transform:`rotate(${(i - 2.5) * 7}deg)`,
-        }}/>
-      ))}
-    </div>
-  );
-}
-
-/* ── Design prop: drawing tablet ──────────────────────── */
-function TabletProp({ style: s }) {
-  return (
-    <div style={{ position:'absolute', animation:'propFloat 3.8s .2s ease-in-out infinite', zIndex:4, ...s }}>
-      <svg width="58" height="40" viewBox="0 0 58 40" fill="none">
-        {/* Tablet body */}
-        <rect x="1" y="1" width="56" height="38" rx="6" fill="#1a1f2e" stroke="#2962FF" strokeWidth="1.5"/>
-        {/* Active area */}
-        <rect x="8" y="7" width="38" height="26" rx="3" fill="#141720" stroke="rgba(41,98,255,.4)" strokeWidth="1"/>
-        {/* Mesh lines */}
-        {[0,1,2,3].map(i => <line key={i} x1="8" y1={12+i*5} x2="46" y2={12+i*5} stroke="rgba(41,98,255,.15)" strokeWidth=".5"/>)}
-        {/* Nib indicator dot */}
-        <circle cx="28" cy="20" r="2.5" fill="#2962FF" opacity=".8"/>
-        <circle cx="28" cy="20" r="5"   fill="none" stroke="#2962FF" strokeWidth=".8" opacity=".4"/>
-        {/* Side buttons */}
-        <rect x="52" y="12" width="4" height="6" rx="2" fill="#2962FF" opacity=".7"/>
-        <rect x="52" y="22" width="4" height="6" rx="2" fill="#2962FF" opacity=".5"/>
-      </svg>
-    </div>
-  );
-}
-
-/* ── Figma icon ───────────────────────────────────────── */
-function FigmaIcon({ style: s }) {
-  const [hov, setHov] = useState(false);
-  return (
-    <div
-      style={{ position:'absolute', cursor:'default', zIndex:5, ...s }}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
-    >
-      <div style={{
-        width:40, height:40, borderRadius:10,
-        background:'rgba(14,17,27,.88)',
-        boxShadow: hov ? '0 0 0 2px rgba(255,100,80,.8), 0 0 20px rgba(255,100,80,.5)' : '0 4px 14px rgba(0,0,0,.45)',
-        display:'flex', alignItems:'center', justifyContent:'center',
-        backdropFilter:'blur(6px)',
-        transform: hov ? 'scale(1.18)' : 'scale(1)',
-        transition:'transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s',
-      }}>
-        <svg width="20" height="24" viewBox="0 0 20 24" fill="none">
-          <rect x="0"  y="0"  width="10" height="8" rx="4" fill="#FF7262"/>
-          <rect x="10" y="0"  width="10" height="8" rx="4" fill="#1ABCFE"/>
-          <rect x="0"  y="8"  width="10" height="8" rx="4" fill="#A259FF"/>
-          <rect x="0"  y="16" width="10" height="8" rx="4" fill="#0ACF83"/>
-          <circle cx="15" cy="12" r="5" fill="#1ABCFE"/>
-        </svg>
-      </div>
-      {hov && (
-        <div style={{
-          position:'absolute', bottom:'calc(100% + 5px)', left:'50%',
-          transform:'translateX(-50%)',
-          background:'rgba(10,12,20,.95)', backdropFilter:'blur(8px)',
-          border:'1px solid rgba(255,100,80,.4)', borderRadius:7,
-          padding:'3px 8px', whiteSpace:'nowrap',
-          fontFamily:"'Space Grotesk',sans-serif", fontWeight:700,
-          fontSize:'.58rem', letterSpacing:'.05em', textTransform:'uppercase',
-          color:'#FF7262', pointerEvents:'none',
-          animation:'orbitLabelIn .15s ease both',
-        }}>Figma</div>
-      )}
-    </div>
-  );
-}
-
-/* ── Rainbow aura ribbon ──────────────────────────────── */
-function RainbowAura() {
-  return (
-    <div style={{
-      position:'absolute', bottom:'-8%', left:'-10%', right:'-10%',
-      height:'52%', zIndex:3, pointerEvents:'none', overflow:'visible',
-    }}>
-      <svg viewBox="0 0 300 120" style={{ width:'100%', height:'100%', overflow:'visible' }}>
-        <defs>
-          <linearGradient id="aura1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%"   stopColor="#FF6B1A"/>
-            <stop offset="35%"  stopColor="#EC4899"/>
-            <stop offset="65%"  stopColor="#3B82F6"/>
-            <stop offset="100%" stopColor="#A78BFA"/>
-          </linearGradient>
-          <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        </defs>
-        {/* Main ribbon */}
-        <path d="M-20 60 C40 20, 120 80, 180 40 C220 15, 260 60, 320 50"
-          fill="none" stroke="url(#aura1)" strokeWidth="12" strokeLinecap="round"
-          opacity=".75" filter="url(#glow)"/>
-        {/* Thinner shimmer */}
-        <path d="M-20 70 C60 30, 130 90, 190 50 C230 25, 265 70, 325 58"
-          fill="none" stroke="url(#aura1)" strokeWidth="5" strokeLinecap="round"
-          opacity=".5"/>
-        {/* Paint drips */}
-        <path d="M220 55 C224 70, 222 85, 226 95 C228 102, 232 105, 230 112" fill="none" stroke="#EC4899" strokeWidth="2.5" strokeLinecap="round" opacity=".7"/>
-        <ellipse cx="230" cy="114" rx="4" ry="2.5" fill="#EC4899" opacity=".6"/>
-        <path d="M252 50 C255 62, 253 75, 258 83 C260 89, 264 92, 262 100" fill="none" stroke="#3B82F6" strokeWidth="2" strokeLinecap="round" opacity=".6"/>
-        <ellipse cx="262" cy="102" rx="3.5" ry="2" fill="#3B82F6" opacity=".55"/>
-      </svg>
-    </div>
-  );
-}
-
-/* ── Atom/node wireframe ──────────────────────────────── */
-function AtomIcon({ style: s }) {
-  return (
-    <div style={{ position:'absolute', animation:'propFloat 3s .4s ease-in-out infinite', pointerEvents:'none', zIndex:4, ...s }}>
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-        <ellipse cx="14" cy="14" rx="12" ry="5"  stroke="#FF6B1A" strokeWidth="1.2" opacity=".7"/>
-        <ellipse cx="14" cy="14" rx="12" ry="5"  stroke="#2962FF" strokeWidth="1" opacity=".6" transform="rotate(60 14 14)"/>
-        <ellipse cx="14" cy="14" rx="12" ry="5"  stroke="#EC4899" strokeWidth="1" opacity=".5" transform="rotate(120 14 14)"/>
-        <circle cx="14" cy="14" r="2.5" fill="#FACC15"/>
-      </svg>
-    </div>
-  );
-}
-
-/* ── The main front face ──────────────────────────────── */
-function FlipCardFront({ cardFlipped }) {
+function FlipCardFront() {
   return (
     <div style={{
       position:'absolute', inset:0,
       backfaceVisibility:'hidden', WebkitBackfaceVisibility:'hidden',
       borderRadius:24,
       background:'#F5F0E1',
-      boxShadow:'0 32px 80px rgba(0,0,0,.55)',
+      boxShadow:'0 25px 60px rgba(0,0,0,0.65)',
       overflow:'visible',
       transformStyle:'preserve-3d',
     }}>
       <style>{`
-        @keyframes propFloat {
-          0%,100% { transform: translateY(0px) rotate(0deg); }
-          50%      { transform: translateY(-6px) rotate(2deg); }
-        }
-        @keyframes propFloatR {
-          0%,100% { transform: translateY(0px) rotate(0deg); }
-          50%      { transform: translateY(-8px) rotate(-2deg); }
+        @keyframes propsFloat {
+          0%,100% { transform: translateZ(75px) translateY(0px); }
+          50%      { transform: translateZ(75px) translateY(-4px); }
         }
       `}</style>
 
-      {/* Layer 1: Base card (clipped for card bg) */}
+      {/* Layer 1 — base cream surface with soft inner highlight */}
       <div style={{
         position:'absolute', inset:0, borderRadius:24,
-        background:'linear-gradient(160deg,#F8F3E8 0%,#EDE8D8 100%)',
-        boxShadow:'inset 0 2px 12px rgba(0,0,0,.08)',
-        overflow:'hidden', zIndex:1,
-      }}>
-        {/* Inner ambient warm shadow */}
-        <div style={{ position:'absolute', inset:0, background:'radial-gradient(circle at 50% 115%, rgba(255,107,26,.12) 0%, transparent 65%)', pointerEvents:'none' }}/>
-      </div>
+        background:'linear-gradient(160deg,#F9F5EC 0%,#EDE8D8 100%)',
+        boxShadow:'inset 0 2px 12px rgba(0,0,0,.07)',
+        zIndex:1,
+      }}/>
 
-      {/* Rainbow aura ribbon (Layer 1 overlay, z:3) */}
-      <RainbowAura />
-
-      {/* Layer 2: Portrait — head pops above card top */}
-      <div style={{
-        position:'absolute',
-        bottom:'-4%', left:'50%',
-        transform:'translateX(-50%) translateZ(35px)',
-        width:'88%', height:'108%',
-        zIndex:6, pointerEvents:'none',
-      }}>
-        <img
-          src="/spikey-portrait-cutout.png"
-          alt="Spikey Siva"
-          style={{
-            width:'100%', height:'100%',
-            objectFit:'contain', objectPosition:'bottom center',
-            display:'block', userSelect:'none',
-            filter:'drop-shadow(0 12px 28px rgba(0,0,0,.55))',
-          }}
-          draggable={false}
-          onError={e => {
-            /* Fallback: show regular portrait if cutout missing */
-            e.currentTarget.src = '/spikey-portrait.png';
-            e.currentTarget.style.objectFit = 'cover';
-            e.currentTarget.style.objectPosition = 'top center';
-            e.currentTarget.style.borderRadius = '20px';
-          }}
-        />
-      </div>
-
-      {/* Layer 3: Design props */}
-      {/* Bottom-left props */}
-      <TabletProp style={{ bottom:'6%', left:'-8%', transform:'translateZ(65px) rotate(-8deg)' }}/>
-      <Cube3D color="#FF6B1A" x="-2%" y="52%" sz={16} delay={0}/>
-      <Cube3D color="#3B82F6" x="4%"  y="62%" sz={13} delay={0.5}/>
-      <Cube3D color="#FACC15" x="10%" y="68%" sz={11} delay={1}/>
-      <AtomIcon style={{ left:'2%', top:'30%' }}/>
-
-      {/* Bottom-right props */}
-      <EaselProp style={{ bottom:'4%', right:'-10%', transform:'translateZ(65px) rotate(6deg)' }}/>
-      <SwatchDeck style={{ bottom:'12%', right:'-5%', transform:'translateZ(60px) rotate(-4deg)' }}/>
-      <Cube3D color="#A78BFA" x="80%" y="58%" sz={12} delay={0.3}/>
-      <Cube3D color="#EC4899" x="86%" y="66%" sz={10} delay={0.8}/>
-
-      {/* Layer 4: Software badges — high z */}
-      {/* Left side */}
-      <AppBadge abbr="Ai" name="Illustrator"
-        bg="linear-gradient(145deg,#FF9A00,#FF6B1A)" textColor="#141720" glow="#FF9A00"
-        style={{ left:'-12%', top:'28%', transform:'translateZ(85px)' }}
-      />
-      <AppBadge abbr="Ps" name="Photoshop"
-        bg="linear-gradient(145deg,#001E36,#003260)" textColor="#31A8FF" glow="#31A8FF"
-        style={{ left:'-16%', top:'46%', transform:'translateZ(85px)' }}
+      {/* Layer 2 — full-colour transparent portrait (translateZ:35px) */}
+      {/* Head breaks above card top; torso aligns with card bottom */}
+      <img
+        src="/assets/spikey-color-portrait.png"
+        alt="SPIKEY Designer Portrait"
+        style={{
+          position:'absolute',
+          bottom:'-5%', left:'50%',
+          transform:'translateX(-50%) translateZ(35px)',
+          width:'90%', height:'110%',
+          objectFit:'contain', objectPosition:'bottom center',
+          display:'block', userSelect:'none',
+          filter:'drop-shadow(0 14px 28px rgba(0,0,0,.55))',
+          zIndex:3, pointerEvents:'none',
+        }}
+        draggable={false}
+        onError={e => {
+          /* Fallback: regular portrait if cutout not yet uploaded */
+          e.currentTarget.src = '/spikey-portrait.png';
+          e.currentTarget.style.objectFit = 'cover';
+          e.currentTarget.style.objectPosition = 'top center';
+          e.currentTarget.style.height = '100%';
+          e.currentTarget.style.bottom = '0';
+        }}
       />
 
-      {/* Right side */}
-      <FigmaIcon style={{ right:'-12%', top:'24%', transform:'translateZ(85px)' }}/>
-      <AppBadge abbr="Ae" name="After Effects"
-        bg="linear-gradient(145deg,#00005B,#1A006E)" textColor="#9999FF" glow="#9999FF"
-        style={{ right:'-14%', top:'43%', transform:'translateZ(85px)' }}
-      />
-
-      {/* Top badge */}
-      <AppBadge abbr="Pr" name="Premiere Pro"
-        bg="linear-gradient(145deg,#2D004D,#4A0075)" textColor="#EA77FF" glow="#EA77FF"
-        style={{ right:'8%', top:'-6%', transform:'translateZ(85px)' }}
+      {/* Layer 3 — 3D props & software badges overlay (translateZ:75px) */}
+      {/* Idle float animation; pointer-events:none so flip click passes through */}
+      <img
+        src="/assets/spikey-3d-props-overlay.png"
+        alt="3D Creative Tools Overlay"
+        style={{
+          position:'absolute',
+          inset:'-20% -18%',          /* bleed outside card edges */
+          width:'136%', height:'140%',
+          objectFit:'contain',
+          display:'block', userSelect:'none',
+          animation:'propsFloat 4s ease-in-out infinite',
+          zIndex:5, pointerEvents:'none',
+        }}
+        draggable={false}
+        onError={e => {
+          /* Overlay not yet uploaded — hide gracefully */
+          e.currentTarget.style.display = 'none';
+        }}
       />
     </div>
   );
@@ -624,7 +382,7 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
                 }}
               >
                 {/* Front — Interactive 3D layered composition */}
-                <FlipCardFront cardFlipped={cardFlipped} />
+                <FlipCardFront />
                 {/* Back */}
                 <div style={{ position:'absolute', inset:0, backfaceVisibility:'hidden', WebkitBackfaceVisibility:'hidden', transform:'rotateY(180deg)', borderRadius:24, background:'#F5F0E1', boxShadow:'0 32px 80px rgba(0,0,0,.55)', padding:'clamp(16px,2.5vw,24px)', display:'flex', flexDirection:'column', justifyContent:'space-between', overflow:'hidden' }}>
                   <div style={{ height:4, background:'linear-gradient(90deg,#FF6B1A,#2962FF)', borderRadius:2, marginBottom:12 }}/>
