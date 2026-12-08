@@ -1,6 +1,7 @@
 {
   "version": 2,
-  "buildCommand": "rm -rf node_modules && npm install --legacy-peer-deps && npm run build",
+  "nodeVersion": "20.x",
+  "buildCommand": "npm install --legacy-peer-deps && npm run build",
   "outputDirectory": "dist",
   "framework": null,
   "rewrites": [
