@@ -1,6 +1,5 @@
 {
   "version": 2,
-  "nodeVersion": "22.x",
   "buildCommand": "npm install --legacy-peer-deps && npm run build",
   "outputDirectory": "dist",
   "framework": null,
