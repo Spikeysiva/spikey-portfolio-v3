@@ -293,17 +293,14 @@ function ContactModal({ open, onClose }) {
 ═══════════════════════════════════════════════════════ */
 
 const ORBIT_TOOLS = [
-  { slug:'premiere-pro',   name:'Premiere Pro',    color:'#FF6B1A', size:56 },
-  { slug:'illustrator',    name:'Illustrator',     color:'#FF9A00', size:46 },
-  { slug:'coreldraw',      name:'CorelDRAW',       color:'#5BBD2B', size:40 },
-  { slug:'davinci-resolve',name:'DaVinci Resolve', color:'#5DD8F5', size:40 },
-  { slug:'github',         name:'GitHub',          color:'#F5F0E1', size:38 },
-  { slug:'docker',         name:'Docker',          color:'#2496ED', size:36 },
-  { slug:'blender',        name:'Blender',         color:'#E87D0D', size:36 },
-  { slug:'react',          name:'React',           color:'#61DAFB', size:40 },
-  { slug:'photoshop',      name:'Photoshop',       color:'#31A8FF', size:46 },
-  { slug:'after-effects',  name:'After Effects',   color:'#9999FF', size:46 },
-  { slug:'lightroom',      name:'Lightroom',       color:'#4FC3F7', size:52 },
+  { slug:'premiere-pro',    name:'Premiere Pro',    color:'#FF6B1A', size:60 },
+  { slug:'illustrator',     name:'Illustrator',     color:'#FF9A00', size:50 },
+  { slug:'coreldraw',       name:'CorelDRAW',       color:'#5BBD2B', size:44 },
+  { slug:'davinci-resolve', name:'DaVinci Resolve', color:'#5DD8F5', size:44 },
+  { slug:'github',          name:'GitHub',          color:'#F5F0E1', size:42 },
+  { slug:'photoshop',       name:'Photoshop',       color:'#31A8FF', size:50 },
+  { slug:'after-effects',   name:'After Effects',   color:'#9999FF', size:50 },
+  { slug:'lightroom',       name:'Lightroom',       color:'#4FC3F7', size:56 },
 ];
 
 const SW=500, SH=540, CX=SW/2, CY=SH/2+20, RX=210, RY=155;
@@ -329,36 +326,37 @@ function buildOrbitPath(){
 }
 const ORBIT_PATH = buildOrbitPath();
 
-/* ── Orbiting badge chip ── */
-function OrbitBadge({ slug, name, color, finalSize, isActive, isFront, opacity,
-                      onEnter, onLeave }){
+/* ── Box-less orbiting icon — just the SVG, no chip/border ── */
+function OrbitIcon({ slug, name, color, finalSize, isActive, isFront, opacity,
+                     onEnter, onLeave }){
   return (
     <div
-      style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:4,
+      style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:5,
                cursor:'pointer' }}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
     >
+      {/* Raw SVG — no box, no background, no border */}
       <div style={{
         width:finalSize, height:finalSize,
-        borderRadius:Math.round(finalSize*0.22),
-        background: isActive ? 'rgba(20,24,40,0.98)' : 'rgba(20,24,40,0.84)',
-        border: isActive ? `2px solid ${color}` : '1px solid rgba(255,255,255,0.09)',
-        boxShadow: isActive
-          ? `0 0 0 3px ${color}30,0 0 22px ${color}88,0 0 44px rgba(41,98,255,.25)`
-          : '0 4px 16px rgba(0,0,0,.55)',
         display:'flex', alignItems:'center', justifyContent:'center',
-        backdropFilter:'blur(10px)',
         opacity,
-        filter: isActive ? 'none' : isFront ? 'none' : 'grayscale(.65) brightness(.65)',
-        transition:'border-color .25s,box-shadow .25s,filter .3s',
+        filter: isActive
+          ? `drop-shadow(0 0 10px ${color}cc) drop-shadow(0 0 22px ${color}66)`
+          : isFront
+          ? 'none'
+          : 'grayscale(.7) brightness(.55)',
+        transition:'filter .3s, opacity .3s',
+        transform: isActive ? 'scale(1.18)' : 'scale(1)',
+        transformOrigin:'center',
+        transitionProperty:'filter,opacity,transform',
+        transitionDuration:'.25s',
       }}>
         <img
           src={`/logos/${slug}.svg`} alt={name}
-          width={Math.round(finalSize*0.60)} height={Math.round(finalSize*0.60)}
+          width={finalSize} height={finalSize}
           style={{ display:'block', userSelect:'none', pointerEvents:'none',
-                   filter: isActive||isFront ? 'none' : 'grayscale(.5) brightness(.7)',
-                   transition:'filter .3s' }}
+                   objectFit:'contain' }}
           onError={e=>{
             if(!e.currentTarget.src.endsWith('.png'))
               e.currentTarget.src=`/logos/${slug}.png`;
@@ -366,6 +364,7 @@ function OrbitBadge({ slug, name, color, finalSize, isActive, isFront, opacity,
           }}
         />
       </div>
+      {/* Tooltip label — only when active */}
       {isActive&&(
         <div style={{
           background:'rgba(8,10,18,.97)',
@@ -443,7 +442,7 @@ function OrbitalPortrait(){
   const sorted=[...badges].sort((a,b)=>a.zIndex-b.zIndex);
 
   /* ── CARD dimensions ── */
-  const CW=240, CH=320;   /* px, logical */
+  const CW=290, CH=390;   /* larger card */
 
   return (
     <div style={{position:'relative',width:SW,height:SH,flexShrink:0,overflow:'visible'}}>
@@ -470,7 +469,7 @@ function OrbitalPortrait(){
         <div key={b.slug+'_back'}
           style={{position:'absolute',left:b.x,top:b.y,
                   transform:'translate(-50%,-50%)',zIndex:5}}>
-          <OrbitBadge {...b}
+          <OrbitIcon {...b}
             onEnter={()=>{pausedRef.current=true; setHovered(b.slug);}}
             onLeave={()=>{pausedRef.current=false; setHovered(null);}}
           />
@@ -625,7 +624,7 @@ function OrbitalPortrait(){
         <div key={b.slug+'_front'}
           style={{position:'absolute',left:b.x,top:b.y,
                   transform:'translate(-50%,-50%)',zIndex:30}}>
-          <OrbitBadge {...b}
+          <OrbitIcon {...b}
             onEnter={()=>{pausedRef.current=true; setHovered(b.slug);}}
             onLeave={()=>{pausedRef.current=false; setHovered(null);}}
           />
