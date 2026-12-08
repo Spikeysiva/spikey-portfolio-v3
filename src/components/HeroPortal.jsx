@@ -5,7 +5,6 @@ import TechText from './TechText';
 const Lanyard = lazy(() => import('./Lanyard'));
 
 /* ─── constants ───────────────────────────────────────── */
-const MODES    = ['Design', 'Edit', 'Create', 'Brand'];
 const SERVICES = [
   'Logo Design','Brand Identity','Business Card Design',
   'Brochures & Pamphlets','Catalog Design','Video Editing',
@@ -61,6 +60,7 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
   const [bars,  setBars]  = useState(6);
   const [boost, setBoost] = useState(false);
 
+  /* Keep mode in sync with App but no longer render pill locally */
   const handleModeChange = (m) => { setMode(m); onModeChange?.(m); };
 
   const rechargeRef = React.useRef(null);
@@ -88,7 +88,7 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
     */
     <section
       id="home"
-      style={{ position:'relative', overflowX:'clip', paddingBottom:38 }}
+      style={{ position:'relative', overflowX:'clip', paddingBottom:8 }}
     >
 
       {/* ── Orange left capsule — floats on open canvas ── */}
@@ -267,49 +267,6 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
 
         </div>{/* end right column */}
       </div>{/* end split layout */}
-
-      {/* Bottom-right sparkle ✦ */}
-      <div aria-hidden="true" style={{ position:'absolute', bottom:20, right:20, zIndex:5, pointerEvents:'none' }}>
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-          <path d="M9 1 L10.2 7.8 L17 9 L10.2 10.2 L9 17 L7.8 10.2 L1 9 L7.8 7.8 Z"
-            fill="rgba(245,240,225,.22)"/>
-        </svg>
-      </div>
-
-      {/* ── Bottom interactive mode pill ── */}
-      <div style={{
-        position:'absolute', bottom:4, left:'50%', transform:'translateX(-50%)',
-        zIndex:20, display:'inline-flex', alignItems:'center', gap:4,
-        borderRadius:999,
-        background:'rgba(8,10,18,.97)',
-        backdropFilter:'blur(12px)',
-        border:'1.5px solid rgba(255,107,26,.72)',
-        padding:'7px 8px',
-        boxShadow:'0 0 22px rgba(255,107,26,.18),0 14px 38px rgba(0,0,0,.7)',
-        whiteSpace:'nowrap',
-      }}>
-        {MODES.map((m, idx) => {
-          const on = mode === m;
-          return (
-            <React.Fragment key={m}>
-              <button onClick={()=>handleModeChange(m)}
-                style={{
-                  padding:'7px 20px', borderRadius:999,
-                  fontSize:12, fontFamily:"'Space Grotesk',sans-serif",
-                  fontWeight: on ? 700 : 500, letterSpacing:'.04em',
-                  cursor:'pointer', border:'none', transition:'all .2s',
-                  background: on ? '#FF6B1A' : 'transparent',
-                  color: on ? '#0A0B10' : 'rgba(243,236,218,.85)',
-                  boxShadow: on ? '0 0 20px rgba(255,107,26,.55),inset 0 1px 0 rgba(255,255,255,.15)' : 'none',
-                }}
-                onMouseEnter={e=>{if(!on){e.currentTarget.style.color='#FF8533';e.currentTarget.style.background='rgba(255,107,26,.08)';}}}
-                onMouseLeave={e=>{if(!on){e.currentTarget.style.color='rgba(243,236,218,.85)';e.currentTarget.style.background='transparent';}}}
-              >{m}</button>
-              {idx < MODES.length-1 && <span style={{ color:'rgba(255,255,255,.18)', fontSize:12 }}>|</span>}
-            </React.Fragment>
-          );
-        })}
-      </div>
 
     </section>
   );

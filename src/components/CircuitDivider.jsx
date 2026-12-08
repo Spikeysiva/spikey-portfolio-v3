@@ -156,9 +156,6 @@ function MicroToast({ msg, anchorRef }) {
 export default function CircuitDivider({ onShowreel, activeMode = 'Design' }) {
   const [liked,       setLiked]      = useState(false);
   const [showBadge,   setShowBadge]  = useState(false);
-  const [showToast,   setShowToast]  = useState(false);
-  const toastTimerRef = useRef(null);
-  const shareRef      = useRef(null);
   const badgeTimerRef = useRef(null);
 
   const glowC = modeColour[activeMode] ?? '#2962FF';
@@ -171,22 +168,8 @@ export default function CircuitDivider({ onShowreel, activeMode = 'Design' }) {
     badgeTimerRef.current = setTimeout(() => setShowBadge(false), 1200);
   }, []);
 
-  /* Share: clipboard + inline React toast */
-  const handleShare = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-    } catch {
-      // fallback: navigator.share if available
-      try { await navigator.share({ title: 'SPIKEY® Portfolio', url: window.location.href }); } catch {}
-    }
-    setShowToast(true);
-    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = setTimeout(() => setShowToast(false), 2000);
-  }, []);
-
   /* Cleanup timers on unmount */
   useEffect(() => () => {
-    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     if (badgeTimerRef.current) clearTimeout(badgeTimerRef.current);
   }, []);
 
@@ -253,16 +236,6 @@ export default function CircuitDivider({ onShowreel, activeMode = 'Design' }) {
 
         {/* ── Right connector ── */}
         <ConnectorLine glowColour={glowC} />
-
-        {/* ── Right: share tile with toast ── */}
-        <div style={{ position: 'relative', flexShrink: 0 }} ref={shareRef}>
-          {showToast && <MicroToast msg="Link copied!" anchorRef={shareRef} />}
-          <ActionTile onClick={handleShare} label="Share portfolio">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="rgba(255,255,255,.8)">
-              <path d="M14 9V5l7 7-7 7v-4.1c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z"/>
-            </svg>
-          </ActionTile>
-        </div>
 
       </div>
     </>

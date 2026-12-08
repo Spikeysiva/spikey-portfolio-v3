@@ -46,7 +46,7 @@ export default function Navbar() {
           boxShadow:'0 4px 24px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.05)',
         }}
       >
-        {/* Logo */}
+        {/* Logo — minimal mark only, text already shown in hero SPIKEY wordmark */}
         <a
           href="#home"
           onClick={() => handleNav('Home')}
@@ -54,14 +54,18 @@ export default function Navbar() {
           style={{
             fontFamily:"'Space Grotesk',sans-serif",
             fontWeight:800, fontSize:'clamp(0.9rem,2vw,1.08rem)',
-            letterSpacing:'0.08em', color:'#FFFFFF',
-            textDecoration:'none', display:'inline-flex', alignItems:'flex-start',
+            letterSpacing:'0.08em', color:'#FF6B1A',
+            textDecoration:'none', display:'inline-flex', alignItems:'center',
             cursor:'pointer', userSelect:'none', flexShrink:0,
             minHeight:'unset', minWidth:'unset',
+            gap:5,
           }}
         >
-          SPIKEY
-          <sup style={{ fontSize:'0.48rem', marginLeft:2, marginTop:3, color:'#FF6B1A' }}>®</sup>
+          {/* Orange diamond mark */}
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 0 L14 7 L7 14 L0 7 Z" fill="#FF6B1A"/>
+          </svg>
+          <sup style={{ fontSize:'0.65rem', color:'rgba(245,240,225,.75)', fontWeight:600, letterSpacing:'.06em' }}>SPIKEY®</sup>
         </a>
 
         {/* Desktop links — hidden on mobile */}
