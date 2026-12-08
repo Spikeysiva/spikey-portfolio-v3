@@ -309,8 +309,8 @@ function PortraitFrame({ portraitSrc = '/images/spikey-portrait.png' }) {
   const toggle = () => setIsFlipped(f => !f);
   const onKey  = (e) => { if (e.key==='Enter'||e.key===' '){e.preventDefault();toggle();} };
 
-  /* orbit radius — large enough to travel around the card perimeter */
-  const R = 232;
+  /* orbit radius — just outside the card perimeter, matching screenshot */
+  const R = 190;
 
   return (
     <>
@@ -326,7 +326,7 @@ function PortraitFrame({ portraitSrc = '/images/spikey-portrait.png' }) {
       <div style={{
         position:'relative',
         display:'flex', alignItems:'center', justifyContent:'center',
-        width:'clamp(400px,52vw,560px)',
+        width:'clamp(380px,48vw,520px)',
         aspectRatio:'1/1',
         userSelect:'none',
         flexShrink:0,
@@ -356,9 +356,9 @@ function PortraitFrame({ portraitSrc = '/images/spikey-portrait.png' }) {
           pointerEvents:'none',
         }}>
           {/* Dashed orbit track SVG */}
-          <svg viewBox="0 0 500 500" aria-hidden="true"
-            style={{ position:'absolute', width:'100%', height:'100%', overflow:'visible' }}>
-            <circle cx="250" cy="250" r="224"
+          <svg viewBox="0 0 420 420" aria-hidden="true"
+            style={{ position:'absolute', width:'96%', height:'96%', overflow:'visible' }}>
+            <circle cx="210" cy="210" r="190"
               fill="none" stroke="rgba(245,240,225,0.16)"
               strokeWidth="1.25" strokeDasharray="4 6"/>
           </svg>
@@ -368,7 +368,7 @@ function PortraitFrame({ portraitSrc = '/images/spikey-portrait.png' }) {
             className="orbit-track"
             style={{
               position:'absolute',
-              width:500, height:500,
+              width:420, height:420,
               borderRadius:'50%',
               animation: `orbit-spin 32s linear infinite`,
               animationPlayState: hoveredId ? 'paused' : 'running',
@@ -399,26 +399,40 @@ function PortraitFrame({ portraitSrc = '/images/spikey-portrait.png' }) {
                     onMouseEnter={() => setHoveredId(logo.id)}
                     onMouseLeave={() => setHoveredId(null)}
                   >
-                    {/* Box-less SVG icon — no background, no border, no box */}
-                    <img
-                      src={logo.src} alt={logo.name} draggable={false}
-                      width={36} height={36}
-                      style={{
-                        display:'block', objectFit:'contain',
-                        background:'transparent', border:0, padding:0,
-                        pointerEvents:'none', userSelect:'none',
-                        transform: isHov ? 'scale(1.18)' : 'scale(1)',
-                        transition:'transform .2s, filter .2s',
-                        filter: isHov
-                          ? `drop-shadow(0 0 10px ${logo.glow}) drop-shadow(0 0 22px ${logo.glow})`
-                          : 'drop-shadow(0 2px 8px rgba(0,0,0,.7))',
-                      }}
-                      onError={e => {
-                        if (!e.currentTarget.src.endsWith('.png'))
-                          e.currentTarget.src = logo.src.replace('.svg','.png');
-                        else e.currentTarget.style.display='none';
-                      }}
-                    />
+                    {/* Dark rounded-square badge chip — matches screenshot exactly */}
+                    <div style={{
+                      width:40, height:40,
+                      borderRadius:10,
+                      background: isHov ? 'rgba(16,20,34,0.98)' : 'rgba(16,20,34,0.82)',
+                      border: isHov
+                        ? `1.5px solid ${logo.glow.replace(/[\d.]+\)$/,'0.9)')}`
+                        : '1px solid rgba(255,255,255,0.08)',
+                      boxShadow: isHov
+                        ? `0 0 0 2px ${logo.glow},0 0 18px ${logo.glow},0 0 36px ${logo.glow}`
+                        : '0 4px 14px rgba(0,0,0,.55)',
+                      display:'flex', alignItems:'center', justifyContent:'center',
+                      backdropFilter:'blur(8px)',
+                      transition:'border-color .22s,box-shadow .22s,background .22s',
+                    }}>
+                      <img
+                        src={logo.src} alt={logo.name} draggable={false}
+                        width={26} height={26}
+                        style={{
+                          display:'block', objectFit:'contain',
+                          pointerEvents:'none', userSelect:'none',
+                          transform: isHov ? 'scale(1.15)' : 'scale(1)',
+                          transition:'transform .2s, filter .2s',
+                          filter: isHov
+                            ? `drop-shadow(0 0 8px ${logo.glow})`
+                            : 'none',
+                        }}
+                        onError={e => {
+                          if (!e.currentTarget.src.endsWith('.png'))
+                            e.currentTarget.src = logo.src.replace('.svg','.png');
+                          else e.currentTarget.style.display='none';
+                        }}
+                      />
+                    </div>
                     {/* Hover label */}
                     {isHov && (
                       <span style={{
