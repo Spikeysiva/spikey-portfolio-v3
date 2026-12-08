@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import TechText from './TechText';
 
 /* ─── constants ───────────────────────────────────────── */
@@ -28,170 +28,299 @@ function PixelBar({ n = 6, total = 9 }) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   ORBITAL ICONS — animated, hover/click interactive
+   STATIC 3D PROPS LAYER — fixed positions, NO orbit ring,
+   NO orbital motion. Subtle parallax driven by card tilt.
+   Upper cluster: Ps, Ae, CorelDRAW balloon (left) —
+                   Pr, Ai, DaVinci aperture (right)
+   Lower edge:   pen tablet, easel, swatch fan, paint sweep
 ═══════════════════════════════════════════════════════ */
-const ORBIT_TOOLS = [
-  /* Far bottom-left — Ps */
-  { key:'ps', abbr:'Ps', name:'Photoshop',    ac:'#31A8FF', x: 2,  y:80 },
-  /* Left lower — Ae */
-  { key:'ae', abbr:'Ae', name:'After Effects', ac:'#9999FF', x: 8,  y:60 },
-  /* Left mid — Lr */
-  { key:'lr', abbr:'Lr', name:'Lightroom',     ac:'#4FCCFF', x:12,  y:38 },
-  /* Top — Pr (the hero "active" icon, slightly above card top-center) */
-  { key:'pr', abbr:'Pr', name:'Premiere Pro',  ac:'#FF6B1A', x:36,  y: 4 },
-  /* Top-right — Ai */
-  { key:'ai', abbr:'Ai', name:'Illustrator',   ac:'#FF9A00', x:60,  y:10 },
-  /* Right upper — CorelDRAW */
-  { key:'cd', abbr:null, name:'CorelDRAW',     ac:'#44DD44', x:78,  y:24 },
-  /* Right mid — DaVinci */
-  { key:'dv', abbr:null, name:'DaVinci',       ac:'#AA66FF', x:84,  y:46 },
-];
 
-function CorelIcon({ s=22 }) {
+/* Interactive software tile — hover scale / click glow */
+function ToolTile({ abbr, name, ac, x, y, sz = 48, tiltDeg = 0, delay = 0 }) {
+  const [on, setOn]     = useState(false);
+  const [hov, setHov]   = useState(false);
+  const lit = on || hov;
   return (
-    <svg width={s} height={s} viewBox="0 0 22 22" fill="none" aria-hidden="true">
-      <ellipse cx="11" cy="9" rx="6" ry="7" fill="#44DD44" opacity=".9"/>
-      <ellipse cx="8.5" cy="6.5" rx="2" ry="3.5" fill="rgba(255,255,255,.25)"/>
-      <line x1="11" y1="2" x2="11" y2="16" stroke="rgba(255,255,255,.22)" strokeWidth=".7"/>
-      <rect x="8" y="15" width="6" height="4" rx="1.5" fill="#2A6B2A" stroke="#44DD44" strokeWidth=".6"/>
-      <line x1="8" y1="15" x2="6" y2="15" stroke="#44DD44" strokeWidth=".8"/>
-      <line x1="14" y1="15" x2="16" y2="15" stroke="#44DD44" strokeWidth=".8"/>
-    </svg>
+    <button
+      type="button"
+      onClick={() => setOn(a => !a)}
+      onMouseEnter={() => setHov(true)}
+      onMouseLeave={() => setHov(false)}
+      title={name}
+      aria-pressed={on}
+      className="hero-prop"
+      style={{
+        position:'absolute', left:`${x}%`, top:`${y}%`,
+        transform:`translate(-50%,-50%) rotate(${tiltDeg}deg)`,
+        zIndex:20, background:'none', border:'none', cursor:'pointer', padding:0,
+        display:'flex', flexDirection:'column', alignItems:'center', gap:5,
+        animationDelay:`${delay}s`,
+        pointerEvents:'auto',
+      }}
+    >
+      <div style={{
+        width:`clamp(${sz*0.72}px, ${sz*0.11}vw, ${sz}px)`,
+        aspectRatio:'1/1', borderRadius:'30%',
+        background: lit
+          ? `linear-gradient(145deg, ${ac}30, rgba(14,17,27,.96))`
+          : 'rgba(14,17,27,0.82)',
+        border:`1.5px solid ${lit ? ac : 'rgba(245,240,225,0.16)'}`,
+        boxShadow: on
+          ? `0 0 0 3px ${ac}66, 0 0 26px ${ac}88`
+          : hov
+          ? `0 0 0 2px ${ac}55, 0 0 16px ${ac}55`
+          : '0 6px 18px rgba(0,0,0,.55)',
+        display:'flex', alignItems:'center', justifyContent:'center',
+        transition:'all .25s cubic-bezier(.34,1.56,.64,1)',
+        backdropFilter:'blur(10px)',
+        transform: on ? 'rotate(-6deg) scale(1.06)' : hov ? 'scale(1.14)' : 'scale(1)',
+      }}>
+        <span style={{
+          fontFamily:"'Space Grotesk',sans-serif", fontWeight:900,
+          fontStyle:'italic', letterSpacing:'-.3px',
+          fontSize:`clamp(${sz*0.24}px, ${sz*0.037}vw, ${sz*0.33}px)`,
+          color: lit ? ac : 'rgba(245,240,225,.72)',
+          transition:'color .2s',
+        }}>{abbr}</span>
+      </div>
+      {lit && (
+        <div style={{
+          background:'rgba(10,12,20,.96)', backdropFilter:'blur(8px)',
+          border:`1px solid ${ac}55`, borderRadius:8, padding:'3px 8px',
+          fontFamily:"'Space Grotesk',sans-serif", fontWeight:700,
+          fontSize:'.6rem', letterSpacing:'.05em', textTransform:'uppercase',
+          color:ac, whiteSpace:'nowrap', boxShadow:`0 0 10px ${ac}44`,
+        }}>{name}</div>
+      )}
+    </button>
   );
 }
-function DaVinciIcon({ s=22 }) {
-  const C=['#FF3B3B','#FF9900','#FFE600','#4BDE80','#3BAAFF','#9B5CFF','#FF3B8F'];
+
+/* CorelDRAW — green hot-air balloon, gentle hover lift */
+function CorelBalloon({ x, y, s = 1, delay = 0 }) {
+  const [hov, setHov] = useState(false);
   return (
-    <svg width={s} height={s} viewBox="0 0 22 22" fill="none" aria-hidden="true">
-      {C.map((c,i)=>{
-        const a0=(i*360/C.length-90)*Math.PI/180, a1=a0+2*Math.PI/C.length;
-        const r=9,cx=11,cy=11;
-        const x1=cx+r*Math.cos(a0),y1=cy+r*Math.sin(a0),x2=cx+r*Math.cos(a1),y2=cy+r*Math.sin(a1);
-        return <path key={i} d={`M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z`} fill={c} opacity=".88"/>;
-      })}
-      <circle cx="11" cy="11" r="4" fill="#141720"/>
-      <circle cx="11" cy="11" r="1.5" fill="rgba(255,255,255,.7)"/>
-    </svg>
-  );
-}
-
-function OrbitalIcons() {
-  const [active, setActive] = useState(null);
-  const [hov, setHov]       = useState(null);
-  /* Animated float offset per icon */
-  const offsets = useRef(ORBIT_TOOLS.map((_,i) => ({ t: i * 0.9, vy: 0 })));
-  const animRef = useRef(null);
-  const divRefs = useRef({});
-
-  useEffect(() => {
-    let last = performance.now();
-    const tick = () => {
-      const now = performance.now();
-      const dt  = Math.min((now - last) / 1000, 0.05);
-      last = now;
-      offsets.current.forEach((o, i) => {
-        o.t += dt * (0.5 + i * 0.08);
-        const dy = Math.sin(o.t) * 5; // px float amplitude
-        const el = divRefs.current[ORBIT_TOOLS[i].key];
-        if (el) {
-          el.style.transform = `translate(-50%, calc(-50% + ${dy}px))`;
-        }
-      });
-      animRef.current = requestAnimationFrame(tick);
-    };
-    animRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animRef.current);
-  }, []);
-
-  return (
-    <>
-      {/* Arc track SVG — wider ellipse matching new icon positions */}
-      <svg aria-hidden="true" style={{ position:'absolute', inset:0, width:'100%', height:'100%', pointerEvents:'none', zIndex:1 }} viewBox="0 0 480 540" preserveAspectRatio="xMidYMid meet">
-        <ellipse cx="235" cy="275" rx="220" ry="240" fill="none" stroke="rgba(245,240,225,0.055)" strokeWidth="1" strokeDasharray="4 8"/>
-        {ORBIT_TOOLS.map((t,i) => {
-          if (!i) return null;
-          const p = ORBIT_TOOLS[i-1];
-          return <line key={t.key} x1={p.x/100*480} y1={p.y/100*540} x2={t.x/100*480} y2={t.y/100*540} stroke="rgba(245,240,225,0.08)" strokeWidth=".6"/>;
-        })}
-        {ORBIT_TOOLS.map(t => <circle key={t.key} cx={t.x/100*480} cy={t.y/100*540} r="2" fill="rgba(245,240,225,0.12)"/>)}
+    <button type="button" aria-label="CorelDRAW"
+      onMouseEnter={() => setHov(true)}
+      onMouseLeave={() => setHov(false)}
+      className="hero-prop"
+      style={{
+        position:'absolute', left:`${x}%`, top:`${y}%`,
+        transform:`translate(-50%,-50%) scale(${hov ? s*1.12 : s})`,
+        zIndex:15, background:'none', border:'none', padding:0, cursor:'pointer',
+        transition:'transform .25s cubic-bezier(.34,1.56,.64,1)',
+        filter: hov ? 'drop-shadow(0 0 14px rgba(68,221,68,.6))' : 'drop-shadow(0 8px 16px rgba(0,0,0,.5))',
+        animationDelay:`${delay}s`, pointerEvents:'auto',
+      }}
+    >
+      <svg width="60" height="78" viewBox="0 0 60 78" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="balloonG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#7CFF7C"/>
+            <stop offset=".55" stopColor="#44DD44"/>
+            <stop offset="1" stopColor="#1F8B3A"/>
+          </linearGradient>
+        </defs>
+        <path d="M30 2c14 0 24 11 24 25 0 9-5 16-11 21l-3 4h-20l-3-4C11 43 6 36 6 27 6 13 16 2 30 2z" fill="url(#balloonG)"/>
+        <path d="M30 2v50" stroke="rgba(255,255,255,.25)" strokeWidth="1"/>
+        <path d="M18 6c6 8 6 34 4 46M42 6c-6 8-6 34-4 46" stroke="rgba(20,40,20,.35)" strokeWidth="1.2" fill="none"/>
+        <rect x="24" y="56" width="12" height="9" rx="2" fill="#2A6B2A" stroke="#7CFF7C" strokeWidth=".8"/>
+        <line x1="24" y1="56" x2="21" y2="52" stroke="#7CFF7C" strokeWidth=".9"/>
+        <line x1="36" y1="56" x2="39" y2="52" stroke="#7CFF7C" strokeWidth=".9"/>
+        <line x1="30" y1="65" x2="30" y2="72" stroke="#7CFF7C" strokeWidth="1" strokeDasharray="2 2"/>
       </svg>
+    </button>
+  );
+}
 
-      {/* Icon buttons */}
-      {ORBIT_TOOLS.map(t => {
-        const on  = active === t.key;
-        const hovering = hov === t.key;
-        const lit = on || hovering;
-        const sz  = lit ? 52 : 44;
-        return (
-          <button
-            key={t.key}
-            ref={el => { divRefs.current[t.key] = el; }}
-            type="button"
-            onClick={() => setActive(a => a===t.key ? null : t.key)}
-            onMouseEnter={() => setHov(t.key)}
-            onMouseLeave={() => setHov(null)}
-            title={t.name}
-            aria-pressed={on}
-            style={{
-              position:'absolute', left:`${t.x}%`, top:`${t.y}%`,
-              transform:'translate(-50%,-50%)',
-              zIndex:20, background:'none', border:'none', cursor:'pointer', padding:0,
-              display:'flex', flexDirection:'column', alignItems:'center', gap:5,
-            }}
-          >
-            {/* Glow ring for active */}
-            {on && (
-              <div style={{
-                position:'absolute', inset:-8, borderRadius:16, zIndex:-1,
-                background:`radial-gradient(circle, ${t.ac}33 0%, transparent 70%)`,
-                animation:'orbitGlowPulse 1.2s ease-in-out infinite alternate',
-              }}/>
-            )}
-            <div style={{
-              width:sz, height:sz, borderRadius:14,
-              background: lit
-                ? `linear-gradient(145deg, ${t.ac}22, rgba(14,17,27,.96))`
-                : 'rgba(14,17,27,0.80)',
-              border:`1.5px solid ${lit ? t.ac : 'rgba(245,240,225,0.14)'}`,
-              boxShadow: on
-                ? t.key==='pr'
-                  ? `0 0 0 3px rgba(255,107,26,.55), 0 0 0 5px rgba(41,98,255,.3), 0 0 28px rgba(255,107,26,.8)`
-                  : `0 0 0 3px ${t.ac}55, 0 0 24px ${t.ac}77`
-                : hovering
-                ? `0 0 0 2px ${t.ac}44, 0 0 14px ${t.ac}44`
-                : '0 4px 16px rgba(0,0,0,.5)',
-              display:'flex', alignItems:'center', justifyContent:'center',
-              transition:'all .25s cubic-bezier(.34,1.56,.64,1)',
-              backdropFilter:'blur(10px)',
-              transform: on ? 'rotate(8deg)' : hovering ? 'scale(1.1)' : 'scale(1)',
-            }}>
-              {t.abbr
-                ? <span style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:900, fontSize:lit?16:13, fontStyle:'italic', color:lit?t.ac:'rgba(245,240,225,.7)', transition:'all .2s', letterSpacing:'-.3px' }}>{t.abbr}</span>
-                : t.key==='cd' ? <CorelIcon s={lit?24:18}/> : <DaVinciIcon s={lit?24:18}/>
-              }
-            </div>
-            {lit && (
-              <div style={{
-                background:'rgba(10,12,20,.96)', backdropFilter:'blur(8px)',
-                border:`1px solid ${t.ac}55`,
-                borderRadius:8, padding:'3px 8px',
-                fontFamily:"'Space Grotesk',sans-serif", fontWeight:700,
-                fontSize:'.6rem', letterSpacing:'.05em', textTransform:'uppercase',
-                color:t.ac, whiteSpace:'nowrap',
-                boxShadow:`0 0 10px ${t.ac}44`,
-                animation:'orbitLabelIn .15s ease both',
-              }}>
-                {t.name}
-              </div>
-            )}
-          </button>
-        );
-      })}
+/* DaVinci Resolve — colour aperture wheel */
+function DaVinciAperture({ x, y, s = 1, delay = 0 }) {
+  const C = ['#FF3B3B','#FF9900','#FFE600','#4BDE80','#3BAAFF','#9B5CFF','#FF3B8F'];
+  const [hov, setHov] = useState(false);
+  return (
+    <button type="button" aria-label="DaVinci Resolve"
+      onMouseEnter={() => setHov(true)}
+      onMouseLeave={() => setHov(false)}
+      className="hero-prop"
+      style={{
+        position:'absolute', left:`${x}%`, top:`${y}%`,
+        transform:`translate(-50%,-50%) scale(${hov ? s*1.14 : s})`,
+        zIndex:15, background:'none', border:'none', padding:0, cursor:'pointer',
+        transition:'transform .25s cubic-bezier(.34,1.56,.64,1)',
+        filter: hov ? 'drop-shadow(0 0 16px rgba(170,102,255,.65))' : 'drop-shadow(0 8px 16px rgba(0,0,0,.5))',
+        animationDelay:`${delay}s`, pointerEvents:'auto',
+      }}
+    >
+      <svg width="54" height="54" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        {C.map((c,i)=>{
+          const a0=(i*360/C.length-90)*Math.PI/180, a1=a0+2*Math.PI/C.length;
+          const r=9,cx=11,cy=11;
+          const x1=cx+r*Math.cos(a0),y1=cy+r*Math.sin(a0),x2=cx+r*Math.cos(a1),y2=cy+r*Math.sin(a1);
+          return <path key={i} d={`M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z`} fill={c} opacity=".9"/>;
+        })}
+        <circle cx="11" cy="11" r="4" fill="#141720"/>
+        <circle cx="11" cy="11" r="1.6" fill="rgba(255,255,255,.75)"/>
+      </svg>
+    </button>
+  );
+}
+
+/* ── decorative lower-edge props (pointer-events:none) ── */
+
+/* 3D pen tablet with stylus */
+function PenTabletProp({ x, y, s = 1, tiltDeg = -10, delay = 0 }) {
+  return (
+    <div className="hero-prop" style={{
+      position:'absolute', left:`${x}%`, top:`${y}%`,
+      transform:`translate(-50%,-50%) rotate(${tiltDeg}deg) scale(${s})`,
+      zIndex:12, pointerEvents:'none', animationDelay:`${delay}s`,
+      filter:'drop-shadow(0 10px 18px rgba(0,0,0,.55))',
+    }}>
+      <svg width="120" height="84" viewBox="0 0 120 84" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="tabBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#2B3242"/>
+            <stop offset="1" stopColor="#141720"/>
+          </linearGradient>
+          <linearGradient id="tabScreen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#2962FF" stopOpacity=".28"/>
+            <stop offset="1" stopColor="#FF6B1A" stopOpacity=".28"/>
+          </linearGradient>
+        </defs>
+        <rect x="6" y="8" width="108" height="66" rx="10" fill="url(#tabBody)" stroke="rgba(245,240,225,.18)" strokeWidth="1.5"/>
+        <rect x="16" y="16" width="76" height="50" rx="5" fill="url(#tabScreen)" stroke="rgba(245,240,225,.1)"/>
+        <circle cx="101" cy="41" r="7" fill="#1B2030" stroke="#FF6B1A" strokeWidth="1.4"/>
+        <circle cx="101" cy="41" r="2.4" fill="#FF6B1A"/>
+        {/* stylus resting on top */}
+        <g transform="rotate(-24 60 6)">
+          <rect x="22" y="2" width="62" height="7" rx="3.5" fill="#F5F0E1"/>
+          <rect x="80" y="3.2" width="9" height="4.6" rx="1.6" fill="#FF6B1A"/>
+          <rect x="19" y="2" width="6" height="7" rx="2" fill="#2962FF"/>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+/* Artist easel with small canvas */
+function EaselProp({ x, y, s = 1, tiltDeg = 8, delay = 0 }) {
+  return (
+    <div className="hero-prop" style={{
+      position:'absolute', left:`${x}%`, top:`${y}%`,
+      transform:`translate(-50%,-50%) rotate(${tiltDeg}deg) scale(${s})`,
+      zIndex:12, pointerEvents:'none', animationDelay:`${delay}s`,
+      filter:'drop-shadow(0 10px 18px rgba(0,0,0,.55))',
+    }}>
+      <svg width="86" height="112" viewBox="0 0 86 112" fill="none" aria-hidden="true">
+        {/* canvas with orange-to-cobalt gradient art */}
+        <defs>
+          <linearGradient id="easelArt" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#FF6B1A"/>
+            <stop offset=".5" stopColor="#FFB35C" stopOpacity=".8"/>
+            <stop offset="1" stopColor="#2962FF"/>
+          </linearGradient>
+        </defs>
+        <rect x="20" y="14" width="46" height="44" rx="2" fill="#F5F0E1" stroke="rgba(20,23,32,.4)" strokeWidth="1.5"/>
+        <path d="M23 46 L34 34 L42 41 L50 30 L63 44 L63 55 L23 55 Z" fill="url(#easelArt)"/>
+        <circle cx="55" cy="26" r="4" fill="#FF6B1A"/>
+        {/* easel legs */}
+        <path d="M43 60 L30 106 M43 60 L56 106 M43 60 L43 100" stroke="#8A6A45" strokeWidth="4" strokeLinecap="round"/>
+        <rect x="30" y="62" width="26" height="5" rx="2.5" fill="#8A6A45"/>
+      </svg>
+    </div>
+  );
+}
+
+/* Color swatch fan */
+function SwatchFanProp({ x, y, s = 1, tiltDeg = -6, delay = 0 }) {
+  const colors = ['#FF6B1A','#FFB35C','#F5F0E1','#7FB0FF','#2962FF','#9B5CFF'];
+  return (
+    <div className="hero-prop" style={{
+      position:'absolute', left:`${x}%`, top:`${y}%`,
+      transform:`translate(-50%,-50%) rotate(${tiltDeg}deg) scale(${s})`,
+      zIndex:12, pointerEvents:'none', animationDelay:`${delay}s`,
+      filter:'drop-shadow(0 10px 18px rgba(0,0,0,.55))',
+    }}>
+      <svg width="104" height="66" viewBox="0 0 104 66" fill="none" aria-hidden="true">
+        {colors.map((c, i) => {
+          const a = -34 + i * 13.5;
+          return (
+            <g key={i} transform={`rotate(${a} 52 60)`}>
+              <rect x="47" y="10" width="10" height="50" rx="3" fill={c}
+                stroke="rgba(20,23,32,.45)" strokeWidth="1"/>
+              <circle cx="52" cy="16" r="1.6" fill="rgba(20,23,32,.4)"/>
+            </g>
+          );
+        })}
+        <circle cx="52" cy="60" r="5.5" fill="#141720" stroke="#F5F0E1" strokeWidth="1.5"/>
+      </svg>
+    </div>
+  );
+}
+
+/* Flowing orange→cobalt paint sweep along the lower edge */
+function PaintSweep() {
+  return (
+    <svg aria-hidden="true"
+      viewBox="0 0 900 170" preserveAspectRatio="none"
+      style={{
+        position:'absolute', left:'-4%', right:'-4%', bottom:'-6px',
+        width:'108%', height:'clamp(90px,14vw,150px)',
+        zIndex:2, pointerEvents:'none', opacity:.85,
+      }}
+    >
+      <defs>
+        <linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0"   stopColor="#FF6B1A" stopOpacity="0"/>
+          <stop offset=".18" stopColor="#FF6B1A" stopOpacity=".85"/>
+          <stop offset=".5"  stopColor="#FFB35C" stopOpacity=".55"/>
+          <stop offset=".8"  stopColor="#2962FF" stopOpacity=".8"/>
+          <stop offset="1"   stopColor="#2962FF" stopOpacity="0"/>
+        </linearGradient>
+        <linearGradient id="sweepG2" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0"   stopColor="#FF6B1A" stopOpacity="0"/>
+          <stop offset=".3"  stopColor="#FF6B1A" stopOpacity=".3"/>
+          <stop offset=".7"  stopColor="#9B5CFF" stopOpacity=".3"/>
+          <stop offset="1"   stopColor="#2962FF" stopOpacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 108 C 140 68, 260 128, 400 96 C 540 64, 660 118, 780 84 C 850 64, 900 72, 900 72 L 900 170 L 0 170 Z" fill="url(#sweepG2)" opacity=".35"/>
+      <path d="M0 128 C 150 92, 290 148, 430 112 C 570 76, 690 132, 900 88 L 900 170 L 0 170 Z" fill="url(#sweepG)"/>
+    </svg>
+  );
+}
+
+/* Assembled static props layer — fixed spots, idle bob only */
+function StaticPropsLayer({ propsRef }) {
+  return (
+    <div ref={propsRef} style={{
+      position:'absolute', inset:0, pointerEvents:'none',
+      willChange:'transform',
+    }}>
       <style>{`
-        @keyframes orbitLabelIn{from{opacity:0;transform:translateY(-4px) scale(.9)}to{opacity:1;transform:none}}
-        @keyframes orbitGlowPulse{from{opacity:.6}to{opacity:1}}
+        .hero-prop { animation: heroPropBob 5s ease-in-out infinite; }
+        @keyframes heroPropBob {
+          0%,100% { margin-top: 0px; }
+          50%     { margin-top: -6px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .hero-prop { animation: none; } }
       `}</style>
-    </>
+
+      {/* ── upper-left cluster ── */}
+      <ToolTile abbr="Ps" name="Photoshop"      ac="#31A8FF" x={14} y={16} sz={52} tiltDeg={-7} delay={0}/>
+      <ToolTile abbr="Ae" name="After Effects"  ac="#9999FF" x={26} y={34} sz={44} tiltDeg={6}  delay={.6}/>
+      <CorelBalloon  x={7}  y={47} s={1} delay={1.2}/>
+
+      {/* ── upper-right cluster ── */}
+      <ToolTile abbr="Pr" name="Premiere Pro"   ac="#FF6B1A" x={80} y={12} sz={52} tiltDeg={8}  delay={.4}/>
+      <ToolTile abbr="Ai" name="Illustrator"    ac="#FF9A00" x={90} y={30} sz={46} tiltDeg={-5} delay={.9}/>
+      <DaVinciAperture x={92} y={48} s={1} delay={1.5}/>
+
+      {/* ── lower edge framing ── */}
+      <PenTabletProp  x={16} y={82} s={1}   tiltDeg={-10} delay={.3}/>
+      <EaselProp      x={82} y={84} s={.95}  tiltDeg={8}  delay={.8}/>
+      <SwatchFanProp  x={66} y={90} s={.9}  tiltDeg={-6} delay={1.1}/>
+    </div>
   );
 }
 
@@ -200,7 +329,6 @@ function OrbitalIcons() {
    Layer 1: cream base card
    Layer 2: /assets/spikey-color-portrait.png   (z:35px)
    Layer 3: /assets/spikey-3d-props-overlay.png (z:75px)
-   All old CSS/SVG props, AppBadge, Cube3D etc. removed.
 ═══════════════════════════════════════════════════════ */
 function FlipCardFront() {
   return (
@@ -229,7 +357,6 @@ function FlipCardFront() {
       }}/>
 
       {/* Layer 2 — full-colour transparent portrait (translateZ:35px) */}
-      {/* Head breaks above card top; torso aligns with card bottom */}
       <img
         src="/assets/spikey-color-portrait.png"
         alt="SPIKEY Designer Portrait"
@@ -255,13 +382,12 @@ function FlipCardFront() {
       />
 
       {/* Layer 3 — 3D props & software badges overlay (translateZ:75px) */}
-      {/* Idle float animation; pointer-events:none so flip click passes through */}
       <img
         src="/assets/spikey-3d-props-overlay.png"
         alt="3D Creative Tools Overlay"
         style={{
           position:'absolute',
-          inset:'-20% -18%',          /* bleed outside card edges */
+          inset:'-20% -18%',
           width:'136%', height:'140%',
           objectFit:'contain',
           display:'block', userSelect:'none',
@@ -284,12 +410,27 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
   const [bars,        setBars]        = useState(6);
   const [boost,       setBoost]       = useState(false);
   const [cardFlipped, setCardFlipped] = useState(false);
-  /* Mouse-tilt for the front card */
+
+  /* Mouse-tilt for the front card + subtle parallax for props */
   const tiltRef   = useRef({ rx:0, ry:0 });
   const tiltDiv   = useRef(null);
+  const propsDiv  = useRef(null);
   const tiltRaf   = useRef(null);
+  const flipTimer = useRef(null);
 
-  /* Smooth lerp tilt on mouse-move over the left column */
+  const applyTilt = () => {
+    const { rx, ry } = tiltRef.current;
+    if (tiltDiv.current) {
+      tiltDiv.current.style.transform =
+        `rotate(-8deg) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    }
+    /* props drift opposite, fraction of the tilt → depth parallax */
+    if (propsDiv.current) {
+      propsDiv.current.style.transform =
+        `translate(${(ry * -1.4).toFixed(2)}px, ${(rx * 1.4).toFixed(2)}px)`;
+    }
+  };
+
   const handleTiltMove = (e) => {
     if (cardFlipped) return;
     const rect = e.currentTarget.getBoundingClientRect();
@@ -300,30 +441,39 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
     const tick = () => {
       tiltRef.current.rx = lerp(tiltRef.current.rx, target.rx, 0.12);
       tiltRef.current.ry = lerp(tiltRef.current.ry, target.ry, 0.12);
-      if (tiltDiv.current) {
-        tiltDiv.current.style.transform =
-          `rotate(-8deg) rotateX(${tiltRef.current.rx}deg) rotateY(${tiltRef.current.ry}deg)`;
-      }
+      applyTilt();
       const dr = Math.abs(tiltRef.current.rx - target.rx) + Math.abs(tiltRef.current.ry - target.ry);
       if (dr > 0.05) tiltRaf.current = requestAnimationFrame(tick);
     };
     cancelAnimationFrame(tiltRaf.current);
     tiltRaf.current = requestAnimationFrame(tick);
   };
+
   const handleTiltLeave = () => {
     if (cardFlipped) return;
     const reset = () => {
       tiltRef.current.rx *= 0.85; tiltRef.current.ry *= 0.85;
-      if (tiltDiv.current) {
-        tiltDiv.current.style.transform =
-          `rotate(-8deg) rotateX(${tiltRef.current.rx}deg) rotateY(${tiltRef.current.ry}deg)`;
-      }
+      applyTilt();
       if (Math.abs(tiltRef.current.rx) + Math.abs(tiltRef.current.ry) > 0.05) {
         tiltRaf.current = requestAnimationFrame(reset);
       }
     };
     cancelAnimationFrame(tiltRaf.current);
     tiltRaf.current = requestAnimationFrame(reset);
+  };
+
+  /* Flip both directions with the full .7s easing */
+  const handleFlip = () => {
+    cancelAnimationFrame(tiltRaf.current);
+    clearTimeout(flipTimer.current);
+    const el = tiltDiv.current;
+    if (el) {
+      tiltRef.current = { rx:0, ry:0 };
+      el.style.transition = 'transform .7s cubic-bezier(.4,0,.2,1)';
+      el.style.transform  = `rotate(-8deg) rotateY(${cardFlipped ? '0' : '180'}deg)`;
+      flipTimer.current = setTimeout(() => { el.style.transition = 'none'; }, 750);
+    }
+    setCardFlipped(f => !f);
   };
 
   const handleModeChange = (m) => { setMode(m); onModeChange?.(m); };
@@ -348,13 +498,22 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
       id="home"
       style={{ position:'relative', overflowX:'clip', paddingBottom:48 }}
     >
+      {/* ── ambient canvas lighting — orange / cobalt wash on #141720 ── */}
+      <div aria-hidden="true" style={{
+        position:'absolute', inset:0, zIndex:0, pointerEvents:'none',
+        background:
+          'radial-gradient(38% 42% at 12% 30%, rgba(255,107,26,.14) 0%, transparent 70%),' +
+          'radial-gradient(34% 40% at 88% 62%, rgba(41,98,255,.13) 0%, transparent 70%),' +
+          'radial-gradient(24% 26% at 55% 8%,  rgba(245,240,225,.05) 0%, transparent 70%)',
+      }}/>
+
       {/* ── Split two-column layout ── */}
       <div
         className="relative flex flex-col lg:flex-row gap-6"
         style={{ minHeight:'clamp(360px,60vw,520px)', padding:'clamp(8px,2vw,24px) clamp(16px,3vw,36px) 0', zIndex:1 }}
       >
 
-        {/* ── LEFT: Orbital icons + flip card ── */}
+        {/* ── LEFT: static 3D props + slanted flip card ── */}
         <div
           className="flex-1 lg:max-w-[52%] relative flex items-center justify-center"
           style={{ minHeight:'clamp(300px,45vw,500px)' }}
@@ -363,27 +522,32 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
         >
           <div style={{ position:'relative', width:'clamp(300px,42vw,480px)', height:'clamp(340px,50vw,540px)' }}>
 
-            <OrbitalIcons />
+            {/* Static props — no orbit, no track lines */}
+            <StaticPropsLayer propsRef={propsDiv}/>
 
-            {/* ── Flip card centered ── */}
+            {/* Paint sweep along lower edge */}
+            <PaintSweep/>
+
+            {/* ── Slightly slanted flip card, centered ── */}
             <div style={{ position:'absolute', top:'50%', left:'50%', transform:'translate(-50%,-50%)', perspective:'1200px', zIndex:10 }}>
               <div
                 ref={tiltDiv}
-                onClick={() => { setCardFlipped(f => !f); cancelAnimationFrame(tiltRaf.current); if(tiltDiv.current){tiltRef.current={rx:0,ry:0};tiltDiv.current.style.transform='rotate(-8deg) rotateY('+(cardFlipped?'0':'180')+'deg)';} }}
+                onClick={handleFlip}
                 role="button" tabIndex={0}
                 aria-label={cardFlipped ? 'Click to see portrait' : 'Click to see About Me'}
-                onKeyDown={e => { if (e.key==='Enter'||e.key===' ') setCardFlipped(f=>!f); }}
+                onKeyDown={e => { if (e.key==='Enter'||e.key===' ') handleFlip(); }}
                 style={{
                   position:'relative',
                   width:'clamp(190px,24vw,270px)', aspectRatio:'3/4',
                   cursor:'pointer', transformStyle:'preserve-3d',
-                  transform:`rotate(-8deg) ${cardFlipped?'rotateY(180deg)':'rotateY(0deg)'}`,
-                  transition: cardFlipped ? 'transform .7s cubic-bezier(.4,0,.2,1)' : 'none',
+                  transform:`rotate(-8deg) rotateY(${cardFlipped ? '180deg' : '0deg'})`,
+                  transition:'none',
                 }}
               >
-                {/* Front — Interactive 3D layered composition */}
+                {/* Front — layered 3D portrait composition */}
                 <FlipCardFront />
-                {/* Back */}
+
+                {/* Back — About Me */}
                 <div style={{ position:'absolute', inset:0, backfaceVisibility:'hidden', WebkitBackfaceVisibility:'hidden', transform:'rotateY(180deg)', borderRadius:24, background:'#F5F0E1', boxShadow:'0 32px 80px rgba(0,0,0,.55)', padding:'clamp(16px,2.5vw,24px)', display:'flex', flexDirection:'column', justifyContent:'space-between', overflow:'hidden' }}>
                   <div style={{ height:4, background:'linear-gradient(90deg,#FF6B1A,#2962FF)', borderRadius:2, marginBottom:12 }}/>
                   <div style={{ marginBottom:8 }}>
