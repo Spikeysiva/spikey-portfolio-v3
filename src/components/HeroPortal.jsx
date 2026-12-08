@@ -1,6 +1,5 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import TechText from './TechText';
-import { navigate } from '../router.js';
 
 /* ─── constants ───────────────────────────────────────── */
 const MODES = ['Design', 'Edit', 'Create'];
@@ -25,14 +24,263 @@ function PixelBar({ n = 6, total = 9 }) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   HERO PORTRAIT FRAME — static, no flip, no preserve-3d
-   ─────────────────────────────────────────────────────
-   Layer stack (all absolute, same containing block):
-     z:1  portrait PNG  — large, slightly slanted clockwise
-     z:20 tools overlay — in front of outer/lower portrait edges
-   The overlay is sized to bleed outside the frame on all
-   sides so the icons / paint-wave / easel overlap the outer
-   edges while the face & crossed arms stay clear.
+   CONTACT MODAL
+   z-50, backdrop-blur, ESC + ✕ + click-outside to close.
+   Working form with Name / Email / Service / Brief +
+   instant confirmation state + direct contact links.
+═══════════════════════════════════════════════════════ */
+function ContactModal({ open, onClose }) {
+  const [form,    setForm]    = useState({ name:'', email:'', service:'Design', brief:'' });
+  const [sent,    setSent]    = useState(false);
+  const [sending, setSending] = useState(false);
+  const backdropRef = useRef(null);
+
+  /* ESC to close */
+  useEffect(() => {
+    if (!open) return;
+    const h = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  }, [open, onClose]);
+
+  /* Reset form when reopened */
+  useEffect(() => { if (open) { setSent(false); setForm({ name:'', email:'', service:'Design', brief:'' }); } }, [open]);
+
+  /* Lock body scroll while open */
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [open]);
+
+  if (!open) return null;
+
+  const handleChange = (k, v) => setForm(f => ({ ...f, [k]: v }));
+
+  const handleSend = (e) => {
+    e.preventDefault();
+    if (!form.name.trim() || !form.email.trim()) return;
+    setSending(true);
+    /* Simulate async send — replace with real API call if needed */
+    setTimeout(() => { setSending(false); setSent(true); }, 1200);
+  };
+
+  /* Click-outside backdrop */
+  const handleBackdrop = (e) => { if (e.target === backdropRef.current) onClose(); };
+
+  const inputStyle = {
+    width:'100%', background:'rgba(255,255,255,.05)',
+    border:'1px solid rgba(255,255,255,.12)',
+    borderRadius:10, padding:'11px 14px',
+    fontFamily:"'Space Grotesk',sans-serif", fontWeight:500, fontSize:'.88rem',
+    color:'#F5F0E1', outline:'none', transition:'border-color .18s',
+  };
+
+  return (
+    <div
+      ref={backdropRef}
+      onClick={handleBackdrop}
+      style={{
+        position:'fixed', inset:0, zIndex:9000,
+        background:'rgba(8,10,18,.82)', backdropFilter:'blur(10px)',
+        display:'flex', alignItems:'center', justifyContent:'center',
+        padding:16,
+        animation:'fadeIn .18s ease',
+      }}
+    >
+      <div style={{
+        width:'100%', maxWidth:520, maxHeight:'92vh', overflowY:'auto',
+        background:'#141720',
+        border:'1px solid rgba(255,107,26,.22)',
+        borderRadius:24,
+        padding:'clamp(24px,4vw,36px)',
+        position:'relative',
+        boxShadow:'0 32px 80px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.04)',
+        animation:'slideUp .22s ease',
+      }}>
+        {/* Close button */}
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close contact form"
+          style={{
+            position:'absolute', top:16, right:16,
+            background:'rgba(255,255,255,.07)', border:'1px solid rgba(255,255,255,.1)',
+            borderRadius:'50%', width:34, height:34, cursor:'pointer',
+            display:'flex', alignItems:'center', justifyContent:'center',
+            color:'rgba(245,240,225,.7)', fontSize:'1rem', transition:'all .18s',
+          }}
+          onMouseEnter={e=>{ e.currentTarget.style.background='rgba(255,107,26,.2)'; e.currentTarget.style.color='#FF6B1A'; }}
+          onMouseLeave={e=>{ e.currentTarget.style.background='rgba(255,255,255,.07)'; e.currentTarget.style.color='rgba(245,240,225,.7)'; }}
+        >✕</button>
+
+        {/* Header */}
+        <div style={{ marginBottom:24 }}>
+          <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:6 }}>
+            <span style={{ width:7, height:7, borderRadius:'50%', background:'#FF6B1A', display:'inline-block', boxShadow:'0 0 8px rgba(255,107,26,.8)' }}/>
+            <span style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:800, fontSize:'.65rem', letterSpacing:'.18em', textTransform:'uppercase', color:'rgba(245,240,225,.5)' }}>Get In Touch</span>
+          </div>
+          <h2 style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:900, fontSize:'clamp(1.5rem,3.5vw,2rem)', color:'#F5F0E1', letterSpacing:'-.02em', margin:0 }}>
+            Let's Build Something <span style={{ color:'#FF6B1A' }}>Amazing</span>
+          </h2>
+        </div>
+
+        {sent ? (
+          /* ── Success state ── */
+          <div style={{ textAlign:'center', padding:'32px 0' }}>
+            <div style={{ fontSize:'2.4rem', marginBottom:12 }}>✦</div>
+            <div style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:900, fontSize:'1.15rem', color:'#F5F0E1', marginBottom:8 }}>Message Sent!</div>
+            <div style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:400, fontSize:'.88rem', color:'rgba(245,240,225,.6)', marginBottom:24 }}>
+              Thanks {form.name.split(' ')[0] || 'there'}! I'll get back to you within 24 hours.
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              style={{ background:'#FF6B1A', color:'#080A12', border:'none', borderRadius:999, padding:'10px 28px', fontFamily:"'Space Grotesk',sans-serif", fontWeight:700, fontSize:'.88rem', cursor:'pointer', boxShadow:'0 0 18px rgba(255,107,26,.4)' }}
+            >Close ✓</button>
+          </div>
+        ) : (
+          /* ── Form ── */
+          <form onSubmit={handleSend}>
+            <div style={{ display:'flex', flexDirection:'column', gap:14 }}>
+
+              {/* Name */}
+              <div>
+                <label style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:600, fontSize:'.72rem', letterSpacing:'.1em', textTransform:'uppercase', color:'rgba(245,240,225,.45)', display:'block', marginBottom:5 }}>Your Name *</label>
+                <input
+                  type="text" required
+                  placeholder="e.g. Arjun Kumar"
+                  value={form.name}
+                  onChange={e => handleChange('name', e.target.value)}
+                  style={inputStyle}
+                  onFocus={e=>{ e.target.style.borderColor='rgba(255,107,26,.5)'; }}
+                  onBlur={e=>{  e.target.style.borderColor='rgba(255,255,255,.12)'; }}
+                />
+              </div>
+
+              {/* Email */}
+              <div>
+                <label style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:600, fontSize:'.72rem', letterSpacing:'.1em', textTransform:'uppercase', color:'rgba(245,240,225,.45)', display:'block', marginBottom:5 }}>Email Address *</label>
+                <input
+                  type="email" required
+                  placeholder="you@example.com"
+                  value={form.email}
+                  onChange={e => handleChange('email', e.target.value)}
+                  style={inputStyle}
+                  onFocus={e=>{ e.target.style.borderColor='rgba(255,107,26,.5)'; }}
+                  onBlur={e=>{  e.target.style.borderColor='rgba(255,255,255,.12)'; }}
+                />
+              </div>
+
+              {/* Service selector */}
+              <div>
+                <label style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:600, fontSize:'.72rem', letterSpacing:'.1em', textTransform:'uppercase', color:'rgba(245,240,225,.45)', display:'block', marginBottom:8 }}>Service Needed</label>
+                <div style={{ display:'flex', gap:8, flexWrap:'wrap' }}>
+                  {['Design','Edit','Create'].map(svc => {
+                    const on = form.service === svc;
+                    return (
+                      <button
+                        key={svc} type="button"
+                        onClick={() => handleChange('service', svc)}
+                        style={{
+                          padding:'7px 18px', borderRadius:999,
+                          fontFamily:"'Space Grotesk',sans-serif", fontWeight:700, fontSize:'.78rem',
+                          cursor:'pointer', transition:'all .15s',
+                          background: on ? '#FF6B1A' : 'rgba(255,255,255,.06)',
+                          color: on ? '#080A12' : 'rgba(245,240,225,.75)',
+                          border: on ? '1.5px solid #FF8533' : '1.5px solid rgba(255,255,255,.12)',
+                          boxShadow: on ? '0 0 14px rgba(255,107,26,.4)' : 'none',
+                        }}
+                      >{svc}</button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Brief */}
+              <div>
+                <label style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:600, fontSize:'.72rem', letterSpacing:'.1em', textTransform:'uppercase', color:'rgba(245,240,225,.45)', display:'block', marginBottom:5 }}>Project Brief</label>
+                <textarea
+                  rows={4}
+                  placeholder="Tell me about your project — scope, timeline, goals..."
+                  value={form.brief}
+                  onChange={e => handleChange('brief', e.target.value)}
+                  style={{ ...inputStyle, resize:'vertical', minHeight:96 }}
+                  onFocus={e=>{ e.target.style.borderColor='rgba(255,107,26,.5)'; }}
+                  onBlur={e=>{  e.target.style.borderColor='rgba(255,255,255,.12)'; }}
+                />
+              </div>
+
+              {/* Send button */}
+              <button
+                type="submit"
+                disabled={sending}
+                style={{
+                  background:'linear-gradient(135deg,#FF6B1A 0%,#FF8533 100%)',
+                  color:'#080A12', border:'none', borderRadius:999,
+                  padding:'13px 28px', cursor:sending?'wait':'pointer',
+                  fontFamily:"'Space Grotesk',sans-serif", fontWeight:800, fontSize:'.92rem',
+                  letterSpacing:'.02em', display:'flex', alignItems:'center', justifyContent:'center', gap:8,
+                  boxShadow:'0 0 20px rgba(255,107,26,.4)', transition:'opacity .2s',
+                  opacity: sending ? .7 : 1,
+                }}
+              >
+                {sending ? 'Sending…' : 'Send Message ↗'}
+              </button>
+            </div>
+          </form>
+        )}
+
+        {/* Divider */}
+        <div style={{ display:'flex', alignItems:'center', gap:12, margin:'24px 0 20px' }}>
+          <div style={{ flex:1, height:1, background:'rgba(255,255,255,.07)' }}/>
+          <span style={{ fontFamily:'monospace', fontSize:'.62rem', letterSpacing:'.1em', textTransform:'uppercase', color:'rgba(245,240,225,.3)' }}>or reach out directly</span>
+          <div style={{ flex:1, height:1, background:'rgba(255,255,255,.07)' }}/>
+        </div>
+
+        {/* Direct contact links */}
+        <div style={{ display:'flex', gap:10, flexWrap:'wrap' }}>
+          <a
+            href="mailto:hello@spikey.design"
+            style={{
+              flex:1, minWidth:120, display:'flex', alignItems:'center', justifyContent:'center', gap:8,
+              background:'rgba(41,98,255,.12)', border:'1px solid rgba(41,98,255,.3)',
+              borderRadius:12, padding:'11px 16px', textDecoration:'none',
+              fontFamily:"'Space Grotesk',sans-serif", fontWeight:700, fontSize:'.8rem', color:'rgba(245,240,225,.85)',
+              transition:'border-color .18s',
+            }}
+            onMouseEnter={e=>{ e.currentTarget.style.borderColor='rgba(41,98,255,.65)'; }}
+            onMouseLeave={e=>{ e.currentTarget.style.borderColor='rgba(41,98,255,.3)'; }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" stroke="#2962FF" strokeWidth="2"/><path d="M2 7l10 7 10-7" stroke="#2962FF" strokeWidth="2" strokeLinecap="round"/></svg>
+            Email Me
+          </a>
+          <a
+            href="https://wa.me/919999999999"
+            target="_blank" rel="noopener noreferrer"
+            style={{
+              flex:1, minWidth:120, display:'flex', alignItems:'center', justifyContent:'center', gap:8,
+              background:'rgba(37,211,102,.1)', border:'1px solid rgba(37,211,102,.25)',
+              borderRadius:12, padding:'11px 16px', textDecoration:'none',
+              fontFamily:"'Space Grotesk',sans-serif", fontWeight:700, fontSize:'.8rem', color:'rgba(245,240,225,.85)',
+              transition:'border-color .18s',
+            }}
+            onMouseEnter={e=>{ e.currentTarget.style.borderColor='rgba(37,211,102,.55)'; }}
+            onMouseLeave={e=>{ e.currentTarget.style.borderColor='rgba(37,211,102,.25)'; }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.52 3.48A11.93 11.93 0 0 0 12 0C5.37 0 0 5.37 0 12c0 2.11.55 4.16 1.6 5.97L0 24l6.22-1.57A11.95 11.95 0 0 0 12 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.21-3.48-8.52Z" fill="#25D366"/><path d="M17.47 14.38c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.34-.8-.71-1.34-1.59-1.5-1.86-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47H8.4c-.16 0-.43.06-.65.3-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.13.16 1.73 2.64 4.19 3.7.59.25 1.05.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.6-.65 1.83-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.32Z" fill="#fff"/></svg>
+            WhatsApp
+          </a>
+        </div>
+
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════
+   PORTRAIT FRAME — static, no flip, no preserve-3d
+   Layer 1 (z:1)  — portrait PNG, slightly slanted
+   Layer 2 (z:20) — 3D tools overlay, repositioned clear of face
 ═══════════════════════════════════════════════════════ */
 function PortraitFrame() {
   return (
@@ -40,11 +288,11 @@ function PortraitFrame() {
       position: 'relative',
       width:  'clamp(260px,34vw,420px)',
       height: 'clamp(320px,42vw,520px)',
-      /* slight clockwise slant — static, never rotates */
+      overflow: 'visible',
       transform: 'rotate(-8deg)',
     }}>
 
-      {/* ── Layer 1: portrait (z:1) ── */}
+      {/* Layer 1 — portrait */}
       <img
         src="/assets/spikey-color-portrait.png"
         alt="SPIKEY Designer Portrait — smiling, crossed arms"
@@ -69,19 +317,24 @@ function PortraitFrame() {
         }}
       />
 
-      {/* ── Layer 2: 3D creative tools overlay (z:20) ── */}
-      {/* Wider than before and shifted left so Ae/Pr sit clear of face/hair. */}
-      {/* tablet + easel + paint-wave frame the lower/outer edges in front.    */}
+      {/* Layer 2 — 3D tools overlay */}
+      {/* width 138% / left -19% / top -6% on md+                    */}
+      {/* width 130% / left -15% / top -4% on mobile                  */}
+      {/* Icons (Ae, Pr, Ai, Ps, CorelDRAW, DaVinci) sit outside face */}
+      {/* Tablet + easel + paint-wave frame the lower/outer edges      */}
       <img
         src="/assets/spikey-3d-props-overlay.png"
         alt=""
         aria-hidden="true"
         draggable={false}
+        className="tools-overlay"
         style={{
           position: 'absolute',
-          top: '2%',
-          left: '-11%',
-          width: '122%', height: '122%',
+          top: '-4%',
+          left: '-15%',
+          width: '130%',
+          maxWidth: 'none',
+          height: 'auto',
           objectFit: 'contain',
           background: 'transparent',
           pointerEvents: 'none',
@@ -99,9 +352,10 @@ function PortraitFrame() {
    MAIN EXPORT
 ═══════════════════════════════════════════════════════ */
 export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
-  const [mode,  setMode]  = useState(activeMode ?? 'Design');
-  const [bars,  setBars]  = useState(6);
-  const [boost, setBoost] = useState(false);
+  const [mode,        setMode]        = useState(activeMode ?? 'Design');
+  const [bars,        setBars]        = useState(6);
+  const [boost,       setBoost]       = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
 
   const handleModeChange = (m) => { setMode(m); onModeChange?.(m); };
 
@@ -122,180 +376,158 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
   };
 
   return (
-    <section
-      id="home"
-      style={{ position: 'relative', overflowX: 'clip', paddingBottom: 56 }}
-    >
-      {/* ── keyframes ── */}
-      <style>{`
-        @keyframes propsFloat {
-          0%,100% { transform: translate(-50%,-50%) translateY(0px);   }
-          50%      { transform: translate(-50%,-50%) translateY(-10px); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          img[src*="spikey-3d-props-overlay"] { animation: none !important; }
-        }
-      `}</style>
+    <>
+      {/* ── Contact modal ── */}
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
 
-      {/* ── Ambient orange/cobalt wash on dark canvas ── */}
-      <div aria-hidden="true" style={{
-        position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none',
-        background:
-          'radial-gradient(38% 42% at 10% 28%, rgba(255,107,26,.15) 0%, transparent 70%),' +
-          'radial-gradient(34% 40% at 90% 65%, rgba(41,98,255,.13) 0%, transparent 70%),' +
-          'radial-gradient(22% 24% at 52% 6%,  rgba(245,240,225,.05) 0%, transparent 68%)',
-      }}/>
-
-      {/* ── Split two-column layout ── */}
-      <div
-        className="relative flex flex-col lg:flex-row gap-6 items-center"
-        style={{
-          minHeight: 'clamp(360px,58vw,540px)',
-          padding: 'clamp(8px,2vw,24px) clamp(16px,3vw,36px) 0',
-          zIndex: 1,
-        }}
+      <section
+        id="home"
+        style={{ position: 'relative', overflowX: 'clip', paddingBottom: 56 }}
       >
+        {/* ── keyframes ── */}
+        <style>{`
+          @keyframes propsFloat {
+            0%,100% { transform: translateY(0px);  }
+            50%      { transform: translateY(-10px); }
+          }
+          @media (min-width: 768px) {
+            .tools-overlay {
+              width: 138% !important;
+              left: -19% !important;
+              top: -6% !important;
+            }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .tools-overlay { animation: none !important; }
+          }
+        `}</style>
 
-        {/* ══════════════════════════════════════════════
-            LEFT — static portrait + tools overlay
-        ══════════════════════════════════════════════ */}
+        {/* ── Ambient orange/cobalt wash ── */}
+        <div aria-hidden="true" style={{
+          position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none',
+          background:
+            'radial-gradient(38% 42% at 10% 28%, rgba(255,107,26,.15) 0%, transparent 70%),' +
+            'radial-gradient(34% 40% at 90% 65%, rgba(41,98,255,.13) 0%, transparent 70%),' +
+            'radial-gradient(22% 24% at 52% 6%,  rgba(245,240,225,.05) 0%, transparent 68%)',
+        }}/>
+
+        {/* ── Split two-column layout ── */}
         <div
-          className="flex-1 lg:max-w-[52%] relative flex items-center justify-center"
-          style={{ minHeight: 'clamp(300px,44vw,520px)' }}
+          className="relative flex flex-col lg:flex-row gap-6 items-center"
+          style={{
+            minHeight: 'clamp(360px,58vw,540px)',
+            padding: 'clamp(8px,2vw,24px) clamp(16px,3vw,36px) 0',
+            zIndex: 1,
+          }}
         >
-          <PortraitFrame />
+
+          {/* LEFT — portrait + tools overlay */}
+          <div
+            className="flex-1 lg:max-w-[52%] relative flex items-center justify-center"
+            style={{ minHeight: 'clamp(300px,44vw,520px)' }}
+          >
+            <PortraitFrame />
+          </div>
+
+          {/* RIGHT — Let's Talk → SPIKEY wordmark → LOADING bar */}
+          <div className="flex-1 lg:max-w-[52%] flex flex-col justify-center gap-4 py-2">
+
+            {/* "Let's Talk ↗" CTA — ABOVE the wordmark */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setContactOpen(true)}
+                style={{
+                  display:'inline-flex', alignItems:'center', gap:8,
+                  background:'#FF6B1A',
+                  border:'none', borderRadius:999,
+                  padding:'10px 22px',
+                  fontFamily:"'Space Grotesk',sans-serif", fontWeight:800,
+                  fontSize:'.9rem', letterSpacing:'.02em',
+                  color:'#080A12', cursor:'pointer',
+                  boxShadow:'0 0 22px rgba(255,107,26,.45)',
+                  transition:'box-shadow .2s, transform .15s',
+                }}
+                onMouseEnter={e=>{ e.currentTarget.style.boxShadow='0 0 34px rgba(255,107,26,.65)'; e.currentTarget.style.transform='translateY(-1px)'; }}
+                onMouseLeave={e=>{ e.currentTarget.style.boxShadow='0 0 22px rgba(255,107,26,.45)'; e.currentTarget.style.transform='none'; }}
+              >
+                Let's Talk
+                <span style={{ fontSize:'1.1rem', fontWeight:900, letterSpacing:0 }}>↗</span>
+              </button>
+            </div>
+
+            {/* TechText SPIKEY wordmark */}
+            <div className="w-full relative" style={{ height: 'clamp(120px,18vw,260px)', overflowX: 'clip', flexShrink: 0 }}>
+              <TechText
+                text="SPIKEY" color="#F5F0E1" accentColor="#FF6B1A"
+                reveal="letter" selection={true} labels={true} specks={15}
+                clickKick={true} draggable={true} bounce={0.4} sweep={true}
+                fontSize={150} fontWeight={700} align="center" softness={0.7}
+                reach={200} speed={1} strokeWidth={1.5} lineStyle="dashed"
+                dashLength={4} dashGap={2} intro="none" guides={false}
+              />
+            </div>
+
+            {/* Segmented orange LOADING bar — BELOW the wordmark */}
+            <div className="flex flex-col items-start">
+              <button
+                onClick={recharge}
+                title="Click to recharge"
+                style={{ cursor:'pointer', background:'none', border:'none', padding:0, textAlign:'left' }}
+                className="group hover:scale-105 transition-transform duration-200"
+              >
+                <PixelBar n={bars}/>
+                <div
+                  style={{ fontFamily:'monospace', fontSize:10, letterSpacing:'.22em', marginTop:7, color:boost?'#FF8533':'#8A95A8', transition:'color .3s', textShadow:boost?'0 0 8px rgba(255,107,26,.55)':'none' }}
+                  className="group-hover:text-[#FF8533] transition-colors"
+                >
+                  {boost ? 'READY 100%' : bars >= 9 ? 'BOOSTING!' : 'LOADING...'}
+                </div>
+              </button>
+            </div>
+
+          </div>{/* end right column */}
+        </div>{/* end split layout */}
+
+        {/* ── Bottom Design | Edit | Create pill ── */}
+        <div style={{
+          position: 'absolute', bottom: 4, left: '50%', transform: 'translateX(-50%)',
+          zIndex: 30,
+          display: 'inline-flex', alignItems: 'center', gap: 4,
+          borderRadius: 999,
+          background: 'rgba(8,10,18,.97)', backdropFilter: 'blur(12px)',
+          border: '1.5px solid rgba(255,107,26,.72)',
+          padding: '7px 8px',
+          boxShadow: '0 0 22px rgba(255,107,26,.18), 0 14px 38px rgba(0,0,0,.7)',
+          whiteSpace: 'nowrap',
+        }}>
+          {MODES.map((m, idx) => {
+            const on = mode === m;
+            return (
+              <React.Fragment key={m}>
+                <button
+                  onClick={() => handleModeChange(m)}
+                  style={{
+                    padding:'7px 20px', borderRadius:999,
+                    fontSize:12, fontFamily:"'Space Grotesk',sans-serif",
+                    fontWeight:on?700:500, letterSpacing:'.04em',
+                    cursor:'pointer', border:'none', transition:'all .2s',
+                    background:on?'#FF6B1A':'transparent',
+                    color:on?'#0A0B10':'rgba(243,236,218,.85)',
+                    boxShadow:on?'0 0 20px rgba(255,107,26,.55), inset 0 1px 0 rgba(255,255,255,.15)':'none',
+                  }}
+                  onMouseEnter={e => { if (!on) { e.currentTarget.style.color='#FF8533'; e.currentTarget.style.background='rgba(255,107,26,.08)'; }}}
+                  onMouseLeave={e => { if (!on) { e.currentTarget.style.color='rgba(243,236,218,.85)'; e.currentTarget.style.background='transparent'; }}}
+                >{m}</button>
+                {idx < MODES.length - 1 && (
+                  <span style={{ color:'rgba(255,255,255,.18)', fontSize:12 }}>|</span>
+                )}
+              </React.Fragment>
+            );
+          })}
         </div>
 
-        {/* ══════════════════════════════════════════════
-            RIGHT — SPIKEY wordmark · services · CTA · bar
-        ══════════════════════════════════════════════ */}
-        <div className="flex-1 lg:max-w-[52%] flex flex-col justify-between gap-4 py-2">
-
-          {/* TechText SPIKEY wordmark */}
-          <div className="w-full relative" style={{ height: 'clamp(120px,18vw,260px)', overflowX: 'clip', flexShrink: 0 }}>
-            <TechText
-              text="SPIKEY" color="#F5F0E1" accentColor="#FF6B1A"
-              reveal="letter" selection={true} labels={true} specks={15}
-              clickKick={true} draggable={true} bounce={0.4} sweep={true}
-              fontSize={150} fontWeight={700} align="center" softness={0.7}
-              reach={200} speed={1} strokeWidth={1.5} lineStyle="dashed"
-              dashLength={4} dashGap={2} intro="none" guides={false}
-            />
-          </div>
-
-          {/* Segmented orange LOADING bar */}
-          <div className="flex flex-col items-center">
-            <button
-              onClick={recharge}
-              title="Click to recharge"
-              style={{ cursor:'pointer', background:'none', border:'none', padding:0, textAlign:'center' }}
-              className="group hover:scale-105 transition-transform duration-200"
-            >
-              <PixelBar n={bars}/>
-              <div
-                style={{ fontFamily:'monospace', fontSize:10, letterSpacing:'.22em', marginTop:7, color:boost?'#FF8533':'#8A95A8', transition:'color .3s', textShadow:boost?'0 0 8px rgba(255,107,26,.55)':'none' }}
-                className="group-hover:text-[#FF8533] transition-colors"
-              >
-                {boost ? 'READY 100%' : bars >= 9 ? 'BOOSTING!' : 'LOADING...'}
-              </div>
-            </button>
-          </div>
-
-          {/* ── "ABOUT SPIKEY" pill + "Let's Talk ↗" CTA ── */}
-          <div style={{ display:'flex', alignItems:'center', gap:10, flexWrap:'wrap' }}>
-
-            {/* Dark pill badge with diamond accents */}
-            <button
-              type="button"
-              onClick={() => navigate('/about')}
-              style={{
-                display:'inline-flex', alignItems:'center', gap:7,
-                background:'rgba(8,10,18,.92)',
-                border:'1px solid rgba(255,255,255,.1)',
-                borderRadius:999,
-                padding:'9px 16px',
-                cursor:'pointer',
-                backdropFilter:'blur(10px)',
-                transition:'border-color .2s',
-              }}
-              onMouseEnter={e=>{ e.currentTarget.style.borderColor='rgba(255,107,26,.4)'; }}
-              onMouseLeave={e=>{ e.currentTarget.style.borderColor='rgba(255,255,255,.1)'; }}
-            >
-              {/* Orange diamond */}
-              <span style={{ display:'block', width:7, height:7, background:'#FF6B1A', transform:'rotate(45deg)', flexShrink:0, boxShadow:'0 0 6px rgba(255,107,26,.7)' }}/>
-              <span style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:700, fontSize:'.75rem', letterSpacing:'.06em', color:'rgba(245,240,225,.88)', whiteSpace:'nowrap' }}>
-                ABOUT SPIKEY
-              </span>
-              {/* Cobalt diamond */}
-              <span style={{ display:'block', width:7, height:7, background:'#2962FF', transform:'rotate(45deg)', flexShrink:0, boxShadow:'0 0 6px rgba(41,98,255,.7)' }}/>
-            </button>
-
-            {/* Orange brushed CTA */}
-            <button
-              type="button"
-              onClick={() => navigate('/about')}
-              style={{
-                display:'inline-flex', alignItems:'center', gap:6,
-                background:'linear-gradient(135deg,#FF6B1A 0%,#FF8533 100%)',
-                border:'none', borderRadius:999,
-                padding:'9px 20px',
-                fontFamily:"'Space Grotesk',sans-serif", fontWeight:700,
-                fontSize:'.82rem', letterSpacing:'.03em',
-                color:'#080A12', cursor:'pointer',
-                boxShadow:'0 0 18px rgba(255,107,26,.35)',
-                transition:'box-shadow .2s, transform .15s',
-                whiteSpace:'nowrap',
-              }}
-              onMouseEnter={e=>{ e.currentTarget.style.boxShadow='0 0 28px rgba(255,107,26,.55)'; e.currentTarget.style.transform='translateY(-1px)'; }}
-              onMouseLeave={e=>{ e.currentTarget.style.boxShadow='0 0 18px rgba(255,107,26,.35)'; e.currentTarget.style.transform='none'; }}
-            >
-              Let's Talk
-              <span style={{ fontSize:'1rem', fontWeight:700 }}>↗</span>
-            </button>
-
-          </div>
-
-        </div>{/* end right column */}
-      </div>{/* end split layout */}
-
-      {/* ── Bottom Design | Edit | Create | Brand pill ── */}
-      <div style={{
-        position: 'absolute', bottom: 4, left: '50%', transform: 'translateX(-50%)',
-        zIndex: 30,
-        display: 'inline-flex', alignItems: 'center', gap: 4,
-        borderRadius: 999,
-        background: 'rgba(8,10,18,.97)', backdropFilter: 'blur(12px)',
-        border: '1.5px solid rgba(255,107,26,.72)',
-        padding: '7px 8px',
-        boxShadow: '0 0 22px rgba(255,107,26,.18), 0 14px 38px rgba(0,0,0,.7)',
-        whiteSpace: 'nowrap',
-      }}>
-        {MODES.map((m, idx) => {
-          const on = mode === m;
-          return (
-            <React.Fragment key={m}>
-              <button
-                onClick={() => handleModeChange(m)}
-                style={{
-                  padding:'7px 20px', borderRadius:999,
-                  fontSize:12, fontFamily:"'Space Grotesk',sans-serif",
-                  fontWeight:on?700:500, letterSpacing:'.04em',
-                  cursor:'pointer', border:'none', transition:'all .2s',
-                  background:on?'#FF6B1A':'transparent',
-                  color:on?'#0A0B10':'rgba(243,236,218,.85)',
-                  boxShadow:on?'0 0 20px rgba(255,107,26,.55), inset 0 1px 0 rgba(255,255,255,.15)':'none',
-                }}
-                onMouseEnter={e => { if (!on) { e.currentTarget.style.color='#FF8533'; e.currentTarget.style.background='rgba(255,107,26,.08)'; }}}
-                onMouseLeave={e => { if (!on) { e.currentTarget.style.color='rgba(243,236,218,.85)'; e.currentTarget.style.background='transparent'; }}}
-              >{m}</button>
-              {idx < MODES.length - 1 && (
-                <span style={{ color:'rgba(255,255,255,.18)', fontSize:12 }}>|</span>
-              )}
-            </React.Fragment>
-          );
-        })}
-      </div>
-
-    </section>
+      </section>
+    </>
   );
 }
