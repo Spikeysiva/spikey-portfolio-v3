@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import TechText from './TechText';
+import { navigate } from '../router.js';
 
 /* ─── constants ───────────────────────────────────────── */
 const MODES    = ['Design', 'Edit', 'Create', 'Brand'];
@@ -208,7 +209,7 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
               ))}
             </div>
             <button
-              onClick={onOpenReel}
+              onClick={() => navigate('/projects')}
               style={{ display:'inline-flex', alignItems:'center', gap:6, marginTop:10, background:'none', border:'none', cursor:'pointer', fontFamily:'monospace', fontSize:11, fontWeight:700, letterSpacing:'.28em', textTransform:'uppercase', color:'#EAE7D8', transition:'color .2s' }}
               onMouseEnter={e => { e.currentTarget.style.color = '#FF8533'; }}
               onMouseLeave={e => { e.currentTarget.style.color = '#EAE7D8'; }}

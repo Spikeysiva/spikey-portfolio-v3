@@ -1,17 +1,26 @@
 import { useState } from 'react';
+import { navigate } from '../router.js';
 
+/* Three links only — Services removed */
 const NAV = [
-  { label: 'Home',     href: '#home'     },
-  { label: 'About',    href: '#about'    },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Services', href: '#services' },
+  { label: 'Home',     path: '/'         },
+  { label: 'About',    path: '/about'    },
+  { label: 'Projects', path: '/projects' },
 ];
 
-export default function Navbar() {
-  const [active,   setActive]  = useState('Home');
-  const [menuOpen, setMenu]    = useState(false);
+/** Accept activePath prop from parent so active state is driven by real route */
+export default function Navbar({ activePath = '/' }) {
+  const [menuOpen, setMenu] = useState(false);
 
-  const handleNav = (label) => { setActive(label); setMenu(false); };
+  const handleNav = (path) => {
+    navigate(path);
+    setMenu(false);
+  };
+
+  const isActive = (path) =>
+    path === '/'
+      ? activePath === '/'
+      : activePath.startsWith(path);
 
   const linkStyle = (on) => ({
     padding: '8px 18px',
@@ -27,12 +36,13 @@ export default function Navbar() {
     background: on ? '#FF6B1A' : 'transparent',
     color: on ? '#080A12' : 'rgba(232,230,218,.88)',
     boxShadow: on ? '0 0 18px rgba(255,107,26,.5)' : 'none',
+    border: 'none',
   });
 
   return (
     <header style={{ width:'100%', background:'transparent', padding:'12px 0 14px', position:'relative', zIndex:50 }}>
 
-      {/* ── Centered nav pill — links only, no logo, no extra icons ── */}
+      {/* ── Centered nav pill ── */}
       <nav
         aria-label="Primary Navigation"
         style={{
@@ -43,23 +53,23 @@ export default function Navbar() {
           borderRadius: 999,
           padding:'6px 10px',
           boxShadow:'0 4px 24px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.05)',
-          /* Center the pill horizontally */
           position:'relative', left:'50%', transform:'translateX(-50%)',
         }}
       >
         {/* Desktop links */}
         <div className="hidden sm:flex items-center gap-1">
-          {NAV.map(({ label, href }) => {
-            const on = active === label;
+          {NAV.map(({ label, path }) => {
+            const on = isActive(path);
             return (
-              <a
-                key={label} href={href}
-                onClick={() => handleNav(label)}
+              <button
+                key={label}
+                type="button"
+                onClick={() => handleNav(path)}
                 className="no-min"
                 style={linkStyle(on)}
                 onMouseEnter={e => { if (!on) { e.currentTarget.style.background='rgba(255,107,26,.12)'; e.currentTarget.style.color='#FF8533'; }}}
                 onMouseLeave={e => { if (!on) { e.currentTarget.style.background='transparent'; e.currentTarget.style.color='rgba(232,230,218,.88)'; }}}
-              >{label}</a>
+              >{label}</button>
             );
           })}
         </div>
@@ -104,23 +114,27 @@ export default function Navbar() {
             boxShadow:'0 20px 40px rgba(0,0,0,.7)',
           }}
         >
-          {NAV.map(({ label, href }) => {
-            const on = active === label;
+          {NAV.map(({ label, path }) => {
+            const on = isActive(path);
             return (
-              <a
-                key={label} href={href}
-                onClick={() => handleNav(label)}
+              <button
+                key={label}
+                type="button"
+                onClick={() => handleNav(path)}
                 style={{
-                  display:'block', padding:'14px 20px',
+                  display:'block', width:'100%', textAlign:'left',
+                  padding:'14px 20px',
                   fontFamily:"'Space Grotesk',sans-serif",
                   fontWeight: on ? 700 : 500, fontSize:'0.9rem',
-                  textDecoration:'none',
                   color: on ? '#FF6B1A' : 'rgba(232,230,218,.85)',
                   borderBottom:'1px solid rgba(255,255,255,.05)',
                   background: on ? 'rgba(255,107,26,.08)' : 'transparent',
+                  border: 'none', borderBottomWidth: 1,
+                  borderBottomStyle: 'solid',
+                  borderBottomColor: 'rgba(255,255,255,.05)',
                   cursor:'pointer',
                 }}
-              >{label}</a>
+              >{label}</button>
             );
           })}
         </div>
