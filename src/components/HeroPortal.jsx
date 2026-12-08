@@ -1,7 +1,5 @@
-import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import TechText from './TechText';
-
-const FloatingAssets = lazy(() => import('./FloatingAssets'));
 
 /* ─── constants ───────────────────────────────────────── */
 const MODES    = ['Design', 'Edit', 'Create', 'Brand'];
@@ -226,13 +224,6 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
       id="home"
       style={{ position:'relative', overflowX:'clip', paddingBottom:48 }}
     >
-      {/* ── 3D Floating assets background (pointer-events:none) ── */}
-      <div style={{ position:'absolute', inset:0, zIndex:0, pointerEvents:'none' }}>
-        <Suspense fallback={null}>
-          <FloatingAssets />
-        </Suspense>
-      </div>
-
       {/* ── Split two-column layout ── */}
       <div
         className="relative flex flex-col lg:flex-row gap-6"
