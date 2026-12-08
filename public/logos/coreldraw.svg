@@ -1,15 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <circle cx="50" cy="50" r="50" fill="#5BBD2B"/>
-  <!-- balloon body outline panels -->
-  <path d="M50 10 C28 10 14 28 14 48 C14 64 24 76 36 82 L50 90 L64 82 C76 76 86 64 86 48 C86 28 72 10 50 10Z" fill="none" stroke="white" stroke-width="3.5"/>
-  <!-- center panel -->
-  <path d="M50 10 C44 24 42 56 44 82 M50 10 C56 24 58 56 56 82" fill="none" stroke="white" stroke-width="3.5"/>
-  <!-- inner panels -->
-  <path d="M35 14 C26 28 24 60 30 82" fill="none" stroke="white" stroke-width="2.8"/>
-  <path d="M65 14 C74 28 76 60 70 82" fill="none" stroke="white" stroke-width="2.8"/>
-  <!-- outer edges -->
-  <path d="M24 24 C18 36 16 60 22 80" fill="none" stroke="white" stroke-width="2.2" opacity=".8"/>
-  <path d="M76 24 C82 36 84 60 78 80" fill="none" stroke="white" stroke-width="2.2" opacity=".8"/>
-  <!-- basket -->
-  <rect x="39" y="84" width="22" height="11" rx="4" fill="white"/>
+  <path d="M50 10C30 10 15 27 15 48c0 17 10 31 23 38l12 8 12-8c13-7 23-21 23-38 0-21-15-38-35-38z" fill="none" stroke="white" stroke-width="3.5"/>
+  <path d="M50 10c-5 18-5 54-2 80M50 10c5 18 5 54 2 80" fill="none" stroke="white" stroke-width="3.5"/>
+  <path d="M33 13C25 29 23 64 29 86" fill="none" stroke="white" stroke-width="2.8"/>
+  <path d="M67 13C75 29 77 64 71 86" fill="none" stroke="white" stroke-width="2.8"/>
+  <rect x="40" y="84" width="20" height="10" rx="3" fill="white"/>
 </svg>
