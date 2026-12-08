@@ -1,6 +1,6 @@
 {
   "name": "spikey-portfolio-v3",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "SPIKEY® Portfolio V3 — React + Tailwind + Vite",
   "type": "module",
   "engines": { "node": ">=18" },
