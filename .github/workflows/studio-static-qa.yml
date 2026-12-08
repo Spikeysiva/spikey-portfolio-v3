@@ -1,0 +1,140 @@
+name: Studio static QA
+
+on:
+  pull_request:
+    paths:
+      - "studio/**"
+      - "css/studio.css"
+      - ".github/workflows/studio-static-qa.yml"
+  push:
+    branches:
+      - main
+      - feat/studio-clean-integration
+    paths:
+      - "studio/**"
+      - "css/studio.css"
+      - ".github/workflows/studio-static-qa.yml"
+
+jobs:
+  static-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate Studio HTML references and JavaScript syntax
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const os = require('node:os');
+          const { spawnSync } = require('node:child_process');
+
+          const htmlPath = path.join('studio', 'index.html');
+          const html = fs.readFileSync(htmlPath, 'utf8');
+          const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
+          const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
+          if (duplicates.length) throw new Error('Duplicate IDs: ' + [...new Set(duplicates)].join(', '));
+
+          const refs = [...html.matchAll(/getElementById\(['"]([^'"]+)['"]\)/g)].map(m => m[1]);
+          const missing = [...new Set(refs.filter(id => !ids.includes(id)))];
+          if (missing.length) throw new Error('Missing DOM IDs: ' + missing.join(', '));
+
+          const stylesheet = path.resolve('studio', '../css/studio.css');
+          if (!fs.existsSync(stylesheet)) throw new Error('Studio stylesheet missing: ' + stylesheet);
+
+          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+            .map(m => m[1]).filter(s => s.trim());
+          if (!scripts.length) throw new Error('No inline Studio JavaScript found');
+
+          const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'spikey-studio-'));
+          for (let i = 0; i < scripts.length; i++) {
+            const file = path.join(dir, 'inline-' + i + '.js');
+            fs.writeFileSync(file, scripts[i]);
+            const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
+            if (result.status !== 0) {
+              process.stderr.write(result.stderr || result.stdout);
+              process.exit(result.status || 1);
+            }
+          }
+          console.log('Studio static QA passed: unique IDs, DOM references, stylesheet path, and ' + scripts.length + ' inline script(s).');
+          NODE
+
+  browser-smoke:
+    runs-on: ubuntu-24.04
+    needs: static-qa
+    timeout-minutes: 12
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Start local static server
+        run: |
+          python3 -m http.server 4173 --directory . >/tmp/spikey-studio-server.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:4173/studio/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/spikey-studio-server.log
+          exit 1
+      - name: Run desktop and mobile browser smoke tests
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+            const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            await page.goto('http://127.0.0.1:4173/studio/', { waitUntil: 'domcontentloaded' });
+            await page.locator('#studio-canvas').waitFor({ state: 'visible' });
+            const canvas = await page.$eval('#studio-canvas', el => ({ width: el.width, height: el.height, rect: el.getBoundingClientRect().toJSON() }));
+            if (!canvas.width || !canvas.height || canvas.rect.width <= 0 || canvas.rect.height <= 0) throw new Error('Canvas did not initialize visibly');
+
+            await page.locator('[data-tool="rect"]').click();
+            const box = canvas.rect;
+            await page.mouse.move(box.x + box.width * 0.25, box.y + box.height * 0.25);
+            await page.mouse.down();
+            await page.mouse.move(box.x + box.width * 0.55, box.y + box.height * 0.50, { steps: 4 });
+            await page.mouse.up();
+            const shapes = await page.locator('.layer-item').count();
+            if (shapes !== 1) throw new Error('Rectangle tool did not create one layer; found ' + shapes);
+
+            let promptCalled = false;
+            await page.evaluate(() => {
+              window.__qaPromptCalled = false;
+              window.prompt = () => { window.__qaPromptCalled = true; return 'QA heading'; };
+            });
+            await page.locator('[data-tool="text"]').click();
+            const canvasBox = await page.locator('#studio-canvas').boundingBox();
+            await page.locator('#studio-canvas').click({
+              position: { x: Math.round(canvasBox.width * 0.35), y: Math.round(canvasBox.height * 0.65) }
+            });
+            await page.waitForFunction(() => window.__qaPromptCalled === true);
+            await page.waitForTimeout(150);
+            const layerState = await page.evaluate(() => ({
+              items: document.querySelectorAll('.layer-item').length,
+              count: document.querySelector('#layer-count')?.textContent,
+              status: document.querySelector('#status-layers')?.textContent
+            }));
+            if (errors.length) throw new Error('Browser errors after text prompt: ' + errors.join(' | ') + '; layer state: ' + JSON.stringify(layerState));
+            if (layerState.items !== 2 || layerState.count !== '2') throw new Error('Text tool did not add a layer; state: ' + JSON.stringify(layerState));
+
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.waitForTimeout(250);
+            const mobile = await page.$eval('#studio-canvas', el => ({ visible: !!(el.offsetWidth && el.offsetHeight), viewport: window.innerWidth }));
+            if (!mobile.visible || mobile.viewport !== 390) throw new Error('Mobile canvas layout failed');
+            console.log('Browser smoke passed: canvas initialization, rectangle creation, text creation, no uncaught errors, and mobile viewport.');
+            await browser.close();
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
