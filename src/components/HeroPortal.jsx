@@ -84,16 +84,22 @@ function FlipCardFront() {
 }
 
 /* ═══════════════════════════════════════════════════════
-   PROPS FRAME OVERLAY — split into two z-layers
+   PROPS FRAME OVERLAY
+   ─────────────────────────────────────────────────────
+   The PNG is rendered as a SINGLE layer, positioned as a
+   sibling of the stage div inside the left column.
 
-   Same PNG rendered twice with clip-path:
-     BACK  (z:5)  — upper 55%: icon cluster, behind card (z:10)
-     FRONT (z:30) — lower 45%: tablet/wave/easel, in front of card
+   KEY: the stage wrapper has `position:relative` but NO
+   transform/perspective on itself — those live only on
+   the inner flip card div. This means the overlay's
+   z-index is compared directly against the flip card
+   wrapper (z:10) with no stacking-context interference.
 
-   Both layers: pointer-events:none, no border, transparent bg.
+   z-index: 20  — above the card wrapper (z:10)
+   pointer-events: none — clicks pass through to card
+   no background, no border, no box
 ═══════════════════════════════════════════════════════ */
-
-function PropsFrameBack() {
+function PropsFrameOverlay() {
   return (
     <img
       src="/assets/spikey-3d-props-overlay.png"
@@ -101,38 +107,14 @@ function PropsFrameBack() {
       style={{
         position: 'absolute',
         top: '50%', left: '50%',
-        width: '165%', height: '165%',
+        width: '170%', height: '170%',
         transform: 'translate(-50%, -50%)',
         objectFit: 'contain',
         background: 'transparent',
         pointerEvents: 'none',
         userSelect: 'none',
+        zIndex: 20,
         animation: 'propsFrameFloat 6s ease-in-out infinite',
-        zIndex: 5,
-        clipPath: 'polygon(0% 0%, 100% 0%, 100% 55%, 0% 55%)',
-      }}
-      onError={e => { e.currentTarget.style.display = 'none'; }}
-    />
-  );
-}
-
-function PropsFrameFront() {
-  return (
-    <img
-      src="/assets/spikey-3d-props-overlay.png"
-      alt="" aria-hidden="true" draggable={false}
-      style={{
-        position: 'absolute',
-        top: '50%', left: '50%',
-        width: '165%', height: '165%',
-        transform: 'translate(-50%, -50%)',
-        objectFit: 'contain',
-        background: 'transparent',
-        pointerEvents: 'none',
-        userSelect: 'none',
-        animation: 'propsFrameFloat 6s ease-in-out infinite',
-        zIndex: 30,
-        clipPath: 'polygon(0% 48%, 100% 48%, 100% 100%, 0% 100%)',
       }}
       onError={e => { e.currentTarget.style.display = 'none'; }}
     />
@@ -281,9 +263,6 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
             height: 'clamp(340px,50vw,540px)',
           }}>
 
-            {/* ── Back layer: upper icon cluster (z:5, behind card) ── */}
-            <PropsFrameBack />
-
             {/* ── Slanted flip card (z:10) ── */}
             <div style={{
               position: 'absolute', top: '50%', left: '50%',
@@ -358,10 +337,12 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
               </div>
             </div>{/* end flip card perspective wrapper */}
 
-            {/* ── Front layer: lower tablet/wave/easel (z:30, in front of card) ── */}
-            <PropsFrameFront />
-
           </div>
+
+          {/* ── PNG overlay (z:20) — above card, below nothing, pointer-events:none ── */}
+          {/* Positioned relative to the left column (position:relative), not the stage */}
+          {/* This keeps it outside the card's preserve-3d stacking context entirely   */}
+          <PropsFrameOverlay />
 
         </div>{/* end left column */}
 
