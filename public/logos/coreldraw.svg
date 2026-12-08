@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#44CC44"/><ellipse cx="18" cy="14" rx="8" ry="10" fill="none" stroke="white" stroke-width="2"/><line x1="13" y1="4" x2="11" y2="24" stroke="white" stroke-width="1.2" opacity=".7"/><line x1="18" y1="4" x2="18" y2="24" stroke="white" stroke-width="1.2" opacity=".7"/><line x1="23" y1="4" x2="25" y2="24" stroke="white" stroke-width="1.2" opacity=".7"/><rect x="15" y="24" width="6" height="4" rx="1" fill="white" opacity=".9"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="50" fill="#5BBD2B"/>
+  <!-- balloon body outline panels -->
+  <path d="M50 10 C28 10 14 28 14 48 C14 64 24 76 36 82 L50 90 L64 82 C76 76 86 64 86 48 C86 28 72 10 50 10Z" fill="none" stroke="white" stroke-width="3.5"/>
+  <!-- center panel -->
+  <path d="M50 10 C44 24 42 56 44 82 M50 10 C56 24 58 56 56 82" fill="none" stroke="white" stroke-width="3.5"/>
+  <!-- inner panels -->
+  <path d="M35 14 C26 28 24 60 30 82" fill="none" stroke="white" stroke-width="2.8"/>
+  <path d="M65 14 C74 28 76 60 70 82" fill="none" stroke="white" stroke-width="2.8"/>
+  <!-- outer edges -->
+  <path d="M24 24 C18 36 16 60 22 80" fill="none" stroke="white" stroke-width="2.2" opacity=".8"/>
+  <path d="M76 24 C82 36 84 60 78 80" fill="none" stroke="white" stroke-width="2.2" opacity=".8"/>
+  <!-- basket -->
+  <rect x="39" y="84" width="22" height="11" rx="4" fill="white"/>
+</svg>

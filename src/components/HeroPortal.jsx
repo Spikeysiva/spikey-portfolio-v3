@@ -278,141 +278,161 @@ function ContactModal({ open, onClose }) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   ORBITAL TOOL BADGES — SVG files from /logos/, PNG fallback
-   Left side:  Lr, Ae, Ps, React, Blender
-   Right side: Pr (spotlight default), Ai, CorelDRAW,
-               DaVinci Resolve, GitHub, Figma
-   Portrait sits on a tilted cream card (#F5F0E1)
+   HERO PORTRAIT — exact match to reference screenshot
+   ─────────────────────────────────────────────────────
+   Layout (positions are % of the 500×580 stage):
+     Cream tilted card, B&W portrait on top.
+     LEFT  badges (top→bottom): Lr, Ae, Ps, React, Docker
+     RIGHT badges (top→bottom): Pr (spotlight), Ai,
+                                  CorelDRAW, DaVinci, GitHub
+   Thin dot-line SVG connectors between adjacent badges.
+   Badges load /logos/{slug}.svg → .png fallback.
+   Pr gets orange/cobalt glowing border + "Premiere Pro"
+   dark pill label underneath — matches reference exactly.
 ═══════════════════════════════════════════════════════ */
 
-/* Tool badge — loads /logos/{slug}.svg with .png fallback */
-function ToolBadge({ slug, name, active, size = 44 }) {
+/* One badge chip — dark rounded square, svg icon inside */
+function Badge({ slug, name, spotlight, size = 56 }) {
+  const [hov, setHov] = useState(false);
+  const lit = spotlight || hov;
   return (
-    <div style={{
-      width: size, height: size,
-      borderRadius: 11,
-      background: 'rgba(28,32,46,0.90)',
-      border: active
-        ? '1.5px solid #FF6B1A'
-        : '1px solid rgba(255,255,255,0.10)',
-      boxShadow: active
-        ? '0 0 0 3px rgba(255,107,26,.22), 0 0 20px rgba(255,107,26,.55), 0 0 36px rgba(41,98,255,.28)'
-        : '0 4px 14px rgba(0,0,0,.55)',
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      transition: 'border-color .25s, box-shadow .25s',
-      backdropFilter: 'blur(8px)',
-      cursor: 'pointer',
-      flexShrink: 0,
-    }}>
-      <img
-        src={`/logos/${slug}.svg`}
-        alt={name}
-        width={size * 0.6}
-        height={size * 0.6}
-        style={{ display: 'block', userSelect: 'none', pointerEvents: 'none' }}
-        onError={e => {
-          /* .svg missing → try .png */
-          if (!e.currentTarget.src.endsWith('.png')) {
-            e.currentTarget.src = `/logos/${slug}.png`;
-          } else {
-            e.currentTarget.style.display = 'none';
-          }
-        }}
-      />
+    <div
+      style={{ position: 'relative', display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: 5 }}
+      onMouseEnter={() => setHov(true)}
+      onMouseLeave={() => setHov(false)}
+    >
+      <div style={{
+        width: size, height: size,
+        borderRadius: Math.round(size * 0.24),
+        background: lit ? 'rgba(28,32,46,0.98)' : 'rgba(28,32,46,0.86)',
+        border: lit
+          ? '2px solid #FF6B1A'
+          : '1px solid rgba(255,255,255,0.11)',
+        boxShadow: lit
+          ? '0 0 0 3px rgba(255,107,26,.22), 0 0 22px rgba(255,107,26,.6), 0 0 40px rgba(41,98,255,.3)'
+          : '0 4px 16px rgba(0,0,0,.55)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        backdropFilter: 'blur(8px)',
+        cursor: 'pointer',
+        transition: 'border-color .22s, box-shadow .22s',
+        flexShrink: 0,
+      }}>
+        <img
+          src={`/logos/${slug}.svg`}
+          alt={name}
+          width={Math.round(size * 0.62)}
+          height={Math.round(size * 0.62)}
+          style={{ display:'block', userSelect:'none', pointerEvents:'none' }}
+          onError={e => {
+            if (!e.currentTarget.src.endsWith('.png'))
+              e.currentTarget.src = `/logos/${slug}.png`;
+            else
+              e.currentTarget.style.display = 'none';
+          }}
+        />
+      </div>
+      {lit && (
+        <div style={{
+          background: 'rgba(8,10,18,.97)',
+          border: '1px solid rgba(255,107,26,.4)',
+          borderRadius: 999, padding: '3px 10px',
+          fontFamily: "'Space Grotesk',sans-serif",
+          fontWeight: 700, fontSize: '.6rem', letterSpacing: '.06em',
+          color: '#FF6B1A', whiteSpace: 'nowrap',
+          boxShadow: '0 0 10px rgba(255,107,26,.3)',
+        }}>{name}</div>
+      )}
     </div>
   );
 }
 
-/* Ellipse parametric point */
-function ellipsePoint(cx, cy, rx, ry, angle) {
-  return { x: cx + rx * Math.cos(angle), y: cy + ry * Math.sin(angle) };
-}
+/* Stage dimensions (px, logical) */
+const SW = 500, SH = 580;
 
-/* Tools — slug maps to /logos/{slug}.svg */
-const TOOLS = [
-  /* ── left / lower-left cluster ── */
-  { slug: 'lightroom',     name: 'Lightroom',       startFrac: 0.62 },
-  { slug: 'after-effects', name: 'After Effects',   startFrac: 0.72 },
-  { slug: 'photoshop',     name: 'Photoshop',        startFrac: 0.82 },
-  { slug: 'react',         name: 'React',            startFrac: 0.90 },
-  { slug: 'blender',       name: 'Blender',          startFrac: 0.97 },
-  /* ── right cluster ── */
-  { slug: 'premiere-pro',  name: 'Premiere Pro',     startFrac: 0.08 },  /* top-right spotlight */
-  { slug: 'illustrator',   name: 'Illustrator',      startFrac: 0.18 },
-  { slug: 'coreldraw',     name: 'CorelDRAW',        startFrac: 0.28 },
-  { slug: 'davinci-resolve',name:'DaVinci Resolve',  startFrac: 0.38 },
-  { slug: 'github',        name: 'GitHub',           startFrac: 0.47 },
-  { slug: 'figma',         name: 'Figma',            startFrac: 0.55 },
+/* Badge positions [left%, top%] — matching reference screenshot */
+const LEFT_BADGES = [
+  { slug:'lightroom',    name:'Lightroom',    pos:[2,  14] },
+  { slug:'after-effects',name:'After Effects',pos:[-5, 36] },
+  { slug:'photoshop',    name:'Photoshop',    pos:[0,  58] },
+  { slug:'react',        name:'React',        pos:[4,  76] },
+  { slug:'docker',       name:'Docker',       pos:[22, 90] },
+];
+const RIGHT_BADGES = [
+  { slug:'premiere-pro', name:'Premiere Pro',   pos:[62, 6],  spotlight: true },
+  { slug:'illustrator',  name:'Illustrator',    pos:[76, 20] },
+  { slug:'coreldraw',    name:'CorelDRAW',      pos:[82, 38] },
+  { slug:'davinci-resolve',name:'DaVinci Resolve',pos:[80,57]},
+  { slug:'github',       name:'GitHub',         pos:[72, 74] },
 ];
 
-function OrbitalRing() {
-  const rafRef      = useRef(null);
-  const angleRef    = useRef(0);
-  const pausedRef   = useRef(false);
-  const badgeRefs   = useRef([]);
-  const [hovered,   setHovered]   = useState(null);
-  const [spotlight, setSpotlight] = useState(5); /* Premiere Pro default */
+/* Dot-connector SVG between adjacent badge centres */
+function DotLine({ x1, y1, x2, y2 }) {
+  return (
+    <line
+      x1={x1} y1={y1} x2={x2} y2={y2}
+      stroke="rgba(245,240,225,0.22)"
+      strokeWidth="1.4"
+      strokeDasharray="3 6"
+    />
+  );
+}
 
-  const W = 500, H = 500;
-  const CX = W / 2, CY = H / 2;
-  const RX = 206, RY = 174;
-  const BADGE = 44;
-  const SPEED = 0.00024; /* rad/ms */
+function PortraitFrame() {
+  const BADGE_SZ = 52;
+  const HALF = BADGE_SZ / 2;
 
-  /* Auto spotlight every 1.8s */
-  useEffect(() => {
-    const id = setInterval(() => {
-      if (!pausedRef.current) setSpotlight(s => (s + 1) % TOOLS.length);
-    }, 1800);
-    return () => clearInterval(id);
-  }, []);
-
-  /* rAF orbit — direct DOM writes for 60fps, zero re-renders */
-  useEffect(() => {
-    let last = performance.now();
-    const tick = now => {
-      const dt = now - last; last = now;
-      if (!pausedRef.current) angleRef.current += SPEED * dt;
-      TOOLS.forEach((t, i) => {
-        const angle = angleRef.current + t.startFrac * 2 * Math.PI;
-        const { x, y } = ellipsePoint(CX, CY, RX, RY, angle);
-        const el = badgeRefs.current[i];
-        if (el) {
-          el.setAttribute('x', String(x - BADGE / 2));
-          el.setAttribute('y', String(y - BADGE / 2));
-        }
-      });
-      rafRef.current = requestAnimationFrame(tick);
-    };
-    rafRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, []);
-
-  const activeIndex = hovered !== null
-    ? TOOLS.findIndex(t => t.name === hovered)
-    : spotlight;
+  /* Centre point of a badge given its [left%, top%] position in the stage */
+  const c = ([lp, tp]) => ({
+    x: (lp / 100) * SW + HALF,
+    y: (tp / 100) * SH + HALF,
+  });
 
   return (
     <div style={{
       position: 'relative',
-      width:  'clamp(300px,42vw,500px)',
-      height: 'clamp(300px,42vw,500px)',
+      width: SW, height: SH,
       flexShrink: 0,
+      overflow: 'visible',
+      /* whole frame tilted clockwise, matching reference */
+      transform: 'rotate(-5deg)',
     }}>
 
-      {/* ── Cream tilted card behind portrait ── */}
+      {/* ── Dot-line connectors (behind everything) ── */}
+      <svg
+        viewBox={`0 0 ${SW} ${SH}`}
+        style={{ position:'absolute', inset:0, width:'100%', height:'100%',
+                 overflow:'visible', zIndex:2, pointerEvents:'none' }}
+        aria-hidden="true"
+      >
+        {/* Left chain: Lr→Ae→Ps→React→Docker */}
+        {LEFT_BADGES.slice(0,-1).map((b,i) => {
+          const a = c(b.pos), next = c(LEFT_BADGES[i+1].pos);
+          return <DotLine key={b.slug} x1={a.x} y1={a.y} x2={next.x} y2={next.y}/>;
+        })}
+        {/* Right chain: Pr→Ai→CorelDRAW→DaVinci→GitHub */}
+        {RIGHT_BADGES.slice(0,-1).map((b,i) => {
+          const a = c(b.pos), next = c(RIGHT_BADGES[i+1].pos);
+          return <DotLine key={b.slug} x1={a.x} y1={a.y} x2={next.x} y2={next.y}/>;
+        })}
+        {/* Connect bottom of left chain to Pr (top-right) — the arc connector */}
+        <DotLine
+          x1={c(LEFT_BADGES[0].pos).x} y1={c(LEFT_BADGES[0].pos).y}
+          x2={c(RIGHT_BADGES[0].pos).x} y2={c(RIGHT_BADGES[0].pos).y}
+        />
+      </svg>
+
+      {/* ── Cream tilted card ── */}
       <div style={{
         position: 'absolute',
         top: '8%', left: '14%',
-        width: '72%', height: '82%',
-        background: 'linear-gradient(160deg, #F9F5EC 0%, #EDE8D8 100%)',
-        borderRadius: 28,
-        boxShadow: '0 20px 60px rgba(0,0,0,.55)',
-        transform: 'rotate(-6deg)',
+        width: '70%', height: '82%',
+        background: 'linear-gradient(155deg,#F9F5EC 0%,#EDE8D8 100%)',
+        borderRadius: 32,
+        boxShadow: '0 24px 64px rgba(0,0,0,.52)',
         zIndex: 5,
       }}/>
 
-      {/* ── Portrait — z:20, over the cream card ── */}
+      {/* ── Portrait ── */}
       <img
         src="/assets/spikey-color-portrait.png"
         alt="Spikey Portrait"
@@ -420,90 +440,46 @@ function OrbitalRing() {
           position: 'absolute',
           bottom: '1%', left: '50%',
           transform: 'translateX(-50%)',
-          width: '68%', height: '95%',
+          width: '66%', height: '95%',
           objectFit: 'contain', objectPosition: 'bottom center',
           zIndex: 20,
           pointerEvents: 'none', userSelect: 'none',
-          filter: 'drop-shadow(0 10px 24px rgba(0,0,0,.5))',
+          filter: 'drop-shadow(0 8px 20px rgba(0,0,0,.45))',
         }}
         draggable={false}
         onError={e => { e.currentTarget.src = '/spikey-portrait.png'; }}
       />
 
-      {/* ── Orbital SVG ── */}
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', overflow: 'visible', zIndex: 30 }}
-        aria-label="Orbiting creative tools"
-      >
-        {/* Orbital ring */}
-        <ellipse
-          cx={CX} cy={CY} rx={RX} ry={RY}
-          fill="none"
-          stroke="rgba(245,240,225,0.16)"
-          strokeWidth="1.5"
-          strokeDasharray="4 9"
-        />
+      {/* ── Left badges ── */}
+      {LEFT_BADGES.map(b => (
+        <div key={b.slug} style={{
+          position: 'absolute',
+          left: `${b.pos[0]}%`,
+          top: `${b.pos[1]}%`,
+          zIndex: 30,
+        }}>
+          <Badge slug={b.slug} name={b.name} spotlight={false} size={BADGE_SZ}/>
+        </div>
+      ))}
 
-        {/* Badge foreignObjects — rAF positioned */}
-        {TOOLS.map((t, i) => {
-          const isActive = i === activeIndex;
-          return (
-            <foreignObject
-              key={t.slug}
-              ref={el => { badgeRefs.current[i] = el; }}
-              width={BADGE}
-              height={isActive ? BADGE + 24 : BADGE}
-              style={{ overflow: 'visible', zIndex: 30 }}
-              onMouseEnter={() => { pausedRef.current = true;  setHovered(t.name); }}
-              onMouseLeave={() => { pausedRef.current = false; setHovered(null); }}
-            >
-              <ToolBadge slug={t.slug} name={t.name} active={isActive} size={BADGE} />
-              {isActive && (
-                <div style={{
-                  marginTop: 5, textAlign: 'center',
-                  background: 'rgba(8,10,18,.97)',
-                  border: '1px solid rgba(255,107,26,.4)',
-                  borderRadius: 999, padding: '3px 10px',
-                  fontFamily: "'Space Grotesk',sans-serif",
-                  fontWeight: 700, fontSize: '.58rem',
-                  letterSpacing: '.06em', color: '#FF6B1A',
-                  whiteSpace: 'nowrap',
-                  boxShadow: '0 0 10px rgba(255,107,26,.3)',
-                  display: 'inline-block',
-                }}>
-                  {t.name}
-                </div>
-              )}
-            </foreignObject>
-          );
-        })}
-      </svg>
+      {/* ── Right badges ── */}
+      {RIGHT_BADGES.map(b => (
+        <div key={b.slug} style={{
+          position: 'absolute',
+          left: `${b.pos[0]}%`,
+          top: `${b.pos[1]}%`,
+          zIndex: 30,
+        }}>
+          <Badge slug={b.slug} name={b.name} spotlight={!!b.spotlight} size={BADGE_SZ}/>
+        </div>
+      ))}
 
       {/* Ambient orange glow */}
       <div aria-hidden="true" style={{
-        position: 'absolute', inset: 0,
-        background: 'radial-gradient(ellipse 60% 60% at 50% 55%, rgba(255,107,26,.08) 0%, transparent 70%)',
-        zIndex: 0, pointerEvents: 'none',
+        position:'absolute', inset:0,
+        background:'radial-gradient(ellipse 55% 55% at 50% 50%, rgba(255,107,26,.07) 0%, transparent 70%)',
+        zIndex:0, pointerEvents:'none',
       }}/>
-    </div>
-  );
-}
-
-/* ═══════════════════════════════════════════════════════
-   PORTRAIT FRAME — slight clockwise slant, wraps OrbitalRing
-═══════════════════════════════════════════════════════ */
-function PortraitFrame() {
-  return (
-    <div style={{
-      position: 'relative',
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      transform: 'rotate(-6deg)',
-      overflow: 'visible',
-    }}>
-      <OrbitalRing />
     </div>
   );
 }
