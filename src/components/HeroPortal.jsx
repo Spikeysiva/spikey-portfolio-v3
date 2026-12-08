@@ -363,6 +363,8 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
 
           </div>
 
+        </div>{/* end left column */}
+
         {/* ══════════════════════════════════════════════
             RIGHT — SPIKEY wordmark · services · CTA · bar
         ══════════════════════════════════════════════ */}
