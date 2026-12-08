@@ -278,99 +278,150 @@ function ContactModal({ open, onClose }) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   FLOATING TOOL BADGES — scattered above portrait
-   Matches reference image: icons float at fixed positions
-   around the portrait with glow, hover interaction.
-   No circular orbit ring. All icons z:30 above portrait.
+   ORBITAL TOOL BADGES
+   • 8 tools orbit via rAF perspective depth projection
+   • ALL icons z:30 — above portrait z:20
+   • Dark rounded-square chip badges, hover glow + tooltip
+   • SVGs from public/logos/ (.png fallback, skip .eps)
 ═══════════════════════════════════════════════════════ */
 
-/* 8 tools — exact set from uploaded PNGs */
-const TOOL_BADGES = [
-  /* Upper-left cluster */
-  { slug:'illustrator',    name:'Illustrator',    color:'#FF9A00', top:'4%',  left:'-2%',  size:56 },
-  { slug:'premiere-pro',   name:'Premiere Pro',   color:'#9999FF', top:'24%', left:'-8%',  size:52 },
-  { slug:'coreldraw',      name:'CorelDRAW',      color:'#5BBD2B', top:'2%',  left:'28%',  size:50 },
-  /* Right cluster */
-  { slug:'behance',        name:'Behance',        color:'#F5F0E1', top:'10%', left:'80%',  size:50 },
-  { slug:'lightroom',      name:'Lightroom',      color:'#4FC3F7', top:'30%', left:'86%',  size:50 },
-  { slug:'after-effects',  name:'After Effects',  color:'#9999FF', top:'52%', left:'78%',  size:52 },
-  /* Lower cluster */
-  { slug:'photoshop',      name:'Photoshop',      color:'#4FC3F7', top:'56%', left:'38%',  size:54 },
-  { slug:'davinci-resolve',name:'DaVinci Resolve',color:'#5DD8F5', top:'42%', left:'62%',  size:50 },
+const ORBIT_LOGOS = [
+  { slug:'illustrator',    name:'Illustrator',    color:'#FF9A00' },
+  { slug:'premiere-pro',   name:'Premiere Pro',   color:'#9999FF' },
+  { slug:'coreldraw',      name:'CorelDRAW',      color:'#5BBD2B' },
+  { slug:'behance',        name:'Behance',        color:'#F5F0E1' },
+  { slug:'lightroom',      name:'Lightroom',      color:'#4FC3F7' },
+  { slug:'after-effects',  name:'After Effects',  color:'#9999FF' },
+  { slug:'photoshop',      name:'Photoshop',      color:'#4FC3F7' },
+  { slug:'davinci-resolve',name:'DaVinci Resolve',color:'#5DD8F5' },
 ];
 
-function FloatingBadge({ slug, name, color, top, left, size }) {
-  const [hov, setHov] = useState(false);
+function LogoOrbit({ radius = 192, speed = 0.52, badgeSize = 50 }) {
+  const rafRef    = useRef(null);
+  const angleRef  = useRef(0);
+  const pausedRef = useRef(false);
+  const [active, setActive] = useState(null);
+
+  const DEPTH = radius * 5;
+  const ALPHA = 0.38;
+
+  const project = (angleDeg) => {
+    const a  = (angleDeg * Math.PI) / 180;
+    const x3 = radius * Math.sin(a);
+    const y3 = -radius * Math.sin(ALPHA) * Math.cos(a);
+    const z3 =  radius * Math.cos(ALPHA) * Math.cos(a);
+    const pf = DEPTH / (DEPTH - z3);
+    return { x: x3 * pf, y: y3 * pf, pf, z: z3 };
+  };
+
+  useEffect(() => {
+    const DEG_PER_MS = speed * 0.018;
+    let last = performance.now();
+    const tick = (now) => {
+      if (!pausedRef.current)
+        angleRef.current = (angleRef.current + DEG_PER_MS * (now - last)) % 360;
+      last = now;
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [speed]);
+
+  const [, forceRender] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => forceRender(n => n + 1), 16);
+    return () => clearInterval(id);
+  }, []);
+
+  const N = ORBIT_LOGOS.length;
+  const badges = ORBIT_LOGOS.map((logo, i) => {
+    const angleDeg = angleRef.current + (i * 360) / N;
+    const { x, y, pf, z } = project(angleDeg);
+    const isFront = z < 0;
+    const scale   = pf * 0.78 + 0.22;
+    const opacity = isFront ? 1 : 0.42;
+    const isActive = active === logo.slug;
+    return { ...logo, x, y, scale, opacity, isFront, isActive,
+             sz: Math.round(badgeSize * scale * (isActive ? 1.12 : 1)) };
+  });
+
+  /* All icons render above portrait (z:30) — depth only affects scale/opacity */
+  const sorted = [...badges].sort((a, b) => a.scale - b.scale); /* back items render first */
+
   return (
-    <div
-      style={{
-        position:'absolute', top, left,
-        display:'flex', flexDirection:'column', alignItems:'center', gap:4,
-        zIndex:30, cursor:'pointer',
-        animation:`badgeFloat ${2.5 + Math.random() * 1.5}s ease-in-out infinite`,
-        animationDelay:`${Math.random() * 2}s`,
-      }}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
-    >
-      {/* Badge chip */}
-      <div style={{
-        width:size, height:size,
-        borderRadius: Math.round(size * 0.22),
-        background: hov ? 'rgba(22,26,42,0.98)' : 'rgba(22,26,42,0.88)',
-        border: hov ? `2px solid ${color}` : '1px solid rgba(255,255,255,0.12)',
-        boxShadow: hov
-          ? `0 0 0 3px ${color}30, 0 0 22px ${color}99, 0 0 44px ${color}44`
-          : `0 0 14px ${color}22, 0 6px 18px rgba(0,0,0,.6)`,
-        display:'flex', alignItems:'center', justifyContent:'center',
-        backdropFilter:'blur(10px)',
-        transform: hov ? 'scale(1.14)' : 'scale(1)',
-        transition:'border-color .22s, box-shadow .22s, transform .2s',
-      }}>
-        <img
-          src={`/logos/${slug}.svg`} alt={name} draggable={false}
-          width={Math.round(size * 0.68)} height={Math.round(size * 0.68)}
-          style={{ display:'block', objectFit:'contain', userSelect:'none', pointerEvents:'none' }}
-          onError={e => {
-            if (!e.currentTarget.src.endsWith('.png'))
-              e.currentTarget.src = `/logos/${slug}.png`;
-            else e.currentTarget.style.display = 'none';
-          }}
-        />
-      </div>
-      {/* Hover tooltip */}
-      {hov && (
-        <span style={{
-          padding:'2px 10px', borderRadius:999, fontSize:'11px', fontWeight:600,
-          letterSpacing:'.04em', whiteSpace:'nowrap',
-          background:'rgba(8,10,18,.97)', color:'#F5F0E1',
-          border:`1px solid ${color}55`,
-          boxShadow:`0 0 10px ${color}44`,
-          fontFamily:"'Space Grotesk',sans-serif",
-        }}>{name}</span>
-      )}
+    <div style={{ position:'relative', width:'100%', height:'100%' }}>
+      {sorted.map(b => {
+        const lit = b.isActive;
+        return (
+          <div
+            key={b.slug}
+            onMouseEnter={() => { pausedRef.current = true;  setActive(b.slug); }}
+            onMouseLeave={() => { pausedRef.current = false; setActive(null);   }}
+            style={{
+              position:'absolute', left:'50%', top:'50%',
+              width:b.sz, height:b.sz,
+              transform:`translate(calc(${b.x}px - 50%), calc(${b.y}px - 50%))`,
+              zIndex:30,
+              cursor:'pointer',
+              display:'flex', flexDirection:'column', alignItems:'center', gap:5,
+            }}
+          >
+            {/* Dark rounded-square chip */}
+            <div style={{
+              width:b.sz, height:b.sz,
+              borderRadius:Math.round(b.sz * 0.22),
+              background: lit ? 'rgba(22,26,42,0.98)' : 'rgba(22,26,42,0.88)',
+              border: lit
+                ? `2px solid ${b.color}`
+                : '1px solid rgba(255,255,255,0.10)',
+              boxShadow: lit
+                ? `0 0 0 3px ${b.color}30, 0 0 20px ${b.color}99, 0 0 44px ${b.color}44`
+                : '0 4px 16px rgba(0,0,0,.60)',
+              display:'flex', alignItems:'center', justifyContent:'center',
+              backdropFilter:'blur(8px)',
+              opacity:b.opacity,
+              filter: lit ? 'none' : b.isFront ? 'none' : 'grayscale(0.5) brightness(0.65)',
+              transition:'border-color .22s, box-shadow .22s, filter .3s',
+            }}>
+              <img
+                src={`/logos/${b.slug}.svg`} alt={b.name} draggable={false}
+                width={Math.round(b.sz * 0.68)} height={Math.round(b.sz * 0.68)}
+                style={{ display:'block', objectFit:'contain',
+                         userSelect:'none', pointerEvents:'none' }}
+                onError={e => {
+                  if (!e.currentTarget.src.endsWith('.png'))
+                    e.currentTarget.src = `/logos/${b.slug}.png`;
+                  else e.currentTarget.style.display = 'none';
+                }}
+              />
+            </div>
+            {lit && (
+              <div style={{
+                background:'rgba(8,10,18,.97)',
+                border:`1px solid ${b.color}66`,
+                borderRadius:999, padding:'3px 10px',
+                fontFamily:"'Space Grotesk',sans-serif",
+                fontWeight:700, fontSize:'.58rem',
+                letterSpacing:'.06em', color:b.color,
+                whiteSpace:'nowrap', boxShadow:`0 0 10px ${b.color}44`,
+                pointerEvents:'none',
+              }}>{b.name}</div>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }
 
 /* ═══════════════════════════════════════════════════════
-   PORTRAIT FRAME — static portrait + floating badges above
+   PORTRAIT FRAME — static portrait + orbital badges above
 ═══════════════════════════════════════════════════════ */
 function PortraitFrame() {
+  const STAGE = 480;
   return (
-    <div style={{
-      position:'relative', width:520, height:520,
-      flexShrink:0, overflow:'visible',
-    }}>
-      <style>{`
-        @keyframes badgeFloat {
-          0%,100% { transform: translateY(0px); }
-          50%      { transform: translateY(-8px); }
-        }
-        @media (prefers-reduced-motion:reduce) {
-          .floating-badge { animation:none !important; }
-        }
-      `}</style>
+    <div style={{ position:'relative', width:STAGE, height:STAGE,
+                  flexShrink:0, overflow:'visible' }}>
 
       {/* ambient glows */}
       <div aria-hidden="true" style={{ pointerEvents:'none', position:'absolute',
@@ -395,13 +446,14 @@ function PortraitFrame() {
         onError={e => { e.currentTarget.src='/spikey-portrait.png'; }}
       />
 
-      {/* Floating badges — z:30, all above portrait */}
-      {TOOL_BADGES.map(b => (
-        <FloatingBadge key={b.slug} {...b} />
-      ))}
+      {/* Orbit — ALL icons z:30, above portrait z:20 */}
+      <div style={{ position:'absolute', inset:0, overflow:'visible', zIndex:0 }}>
+        <LogoOrbit />
+      </div>
 
-      {/* ambient orange glow centre */}
-      <div aria-hidden="true" style={{ pointerEvents:'none', position:'absolute', inset:0, zIndex:0,
+      {/* ambient orange glow */}
+      <div aria-hidden="true" style={{ pointerEvents:'none', position:'absolute',
+        inset:0, zIndex:0,
         background:'radial-gradient(ellipse 55% 55% at 50% 55%, rgba(255,107,26,.07) 0%, transparent 70%)' }}/>
     </div>
   );
