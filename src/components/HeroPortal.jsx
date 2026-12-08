@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import TechText from './TechText';
 
 /* ─── constants ───────────────────────────────────────── */
@@ -278,170 +278,229 @@ function ContactModal({ open, onClose }) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   PORTRAIT + BOX-LESS ORBIT  v4
+   LOGO ORBIT — React Bits LogoLoop orbit layout clone
    ─────────────────────────────────────────────────────
-   • Cream card REMOVED — portrait sits directly on canvas
-   • Portrait static, z:20, slightly enlarged
-   • Box-less SVG icons orbit at z:10 (behind portrait)
-     bg-transparent, border-none, no chip/frame
-   • Orbit ring: stroke rgba(245,240,225,0.14)
-   • Hover: drop-shadow glow + scale + name pill
+   Mechanics (from reactbits.dev/animations/logo-loop):
+   • Items placed on a circular orbit using parametric
+     sin/cos with perspective depth projection.
+   • Depth makes back-items smaller + dimmer (z-depth).
+   • Continuous rAF scroll, pauses on hover.
+   • Counter-rotation keeps every badge upright.
+   • Muted (greyscale + dim) by default; hovered/active
+     item jumps to full colour + orange glow border.
+   • Tooltip appears below the active badge.
 ═══════════════════════════════════════════════════════ */
 
 const ORBIT_LOGOS = [
-  { id:'pr',        name:'Premiere Pro',    src:'/logos/premiere-pro.svg',    glow:'rgba(153,153,255,0.6)' },
-  { id:'ae',        name:'After Effects',   src:'/logos/after-effects.svg',   glow:'rgba(153,153,255,0.6)' },
-  { id:'ai',        name:'Illustrator',     src:'/logos/illustrator.svg',     glow:'rgba(255,107,26,0.65)' },
-  { id:'ps',        name:'Photoshop',       src:'/logos/photoshop.svg',       glow:'rgba(49,168,255,0.65)'  },
-  { id:'lr',        name:'Lightroom',       src:'/logos/lightroom.svg',       glow:'rgba(49,168,255,0.65)'  },
-  { id:'davinci',   name:'DaVinci Resolve', src:'/logos/davinci-resolve.svg', glow:'rgba(255,107,26,0.5)'   },
-  { id:'coreldraw', name:'CorelDRAW',       src:'/logos/coreldraw.svg',       glow:'rgba(74,222,128,0.6)'   },
+  { slug:'lightroom',     name:'Lightroom',      color:'#4FC3F7' },
+  { slug:'after-effects', name:'After Effects',  color:'#9999FF' },
+  { slug:'photoshop',     name:'Photoshop',      color:'#31A8FF' },
+  { slug:'react',         name:'React',          color:'#61DAFB' },
+  { slug:'docker',        name:'Docker',         color:'#2496ED' },
+  { slug:'premiere-pro',  name:'Premiere Pro',   color:'#9999FF' },
+  { slug:'illustrator',   name:'Illustrator',    color:'#FF9A00' },
+  { slug:'coreldraw',     name:'CorelDRAW',      color:'#5BBD2B' },
+  { slug:'davinci-resolve',name:'DaVinci',       color:'#5DD8F5' },
+  { slug:'github',        name:'GitHub',         color:'#F5F0E1' },
+  { slug:'behance',       name:'Behance',        color:'#1769FF' },
 ];
 
-function PortraitFrame({ portraitSrc = '/images/spikey-portrait.png' }) {
-  const [hoveredId, setHoveredId] = useState(null);
-  const R = 190;   /* orbit radius px */
+function LogoOrbit({ radius = 170, speed = 0.6, badgeSize = 48 }) {
+  const rafRef    = useRef(null);
+  const angleRef  = useRef(0);       /* degrees, master scroll */
+  const pausedRef = useRef(false);
+  const [active, setActive] = useState(null);  /* slug string | null */
+
+  /* Perspective depth — matches React Bits orbit formula */
+  const DEPTH = radius * 5;
+  /* Tilt angle of the orbit plane (radians) — slight forward tilt */
+  const ALPHA = 0.38;
+
+  /* Project a 3D point on the orbit circle to 2D screen coords */
+  const project = useCallback((angleDeg) => {
+    const a = (angleDeg * Math.PI) / 180;
+    const x3 = radius * Math.sin(a);
+    const y3 = -radius * Math.sin(ALPHA) * Math.cos(a);
+    const z3 = radius * Math.cos(ALPHA) * Math.cos(a);
+    const pf = DEPTH / (DEPTH - z3);
+    return { x: x3 * pf, y: y3 * pf, pf, z: z3 };
+  }, [radius]);
+
+  /* rAF loop */
+  useEffect(() => {
+    const DEG_PER_MS = speed * 0.018;   /* ~full orbit in ~20s at speed=1 */
+    let last = performance.now();
+    const tick = (now) => {
+      if (!pausedRef.current) {
+        angleRef.current = (angleRef.current + DEG_PER_MS * (now - last)) % 360;
+      }
+      last = now;
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [speed]);
+
+  /* Throttled re-render at 60fps */
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setTick(t => t + 1), 16);
+    return () => clearInterval(id);
+  }, []);
+
+  const N = ORBIT_LOGOS.length;
+  const badges = ORBIT_LOGOS.map((logo, i) => {
+    const angleDeg = angleRef.current + (i * 360) / N;
+    const { x, y, pf, z } = project(angleDeg);
+    /* depth cues: items behind the portrait are dimmer + smaller */
+    const isFront = z < 0;
+    const scale = pf * 0.78 + 0.22;
+    const opacity = isFront ? 1 : 0.42;
+    const zIndex = isFront ? 30 : 8;
+    const isActive = active === logo.slug;
+    return { ...logo, x, y, scale, opacity, zIndex, isActive, isFront };
+  });
+
+  /* Sort: back items first so front items render on top */
+  const sorted = [...badges].sort((a, b) => b.zIndex - a.zIndex);
 
   return (
-    <>
-      <style>{`
-        @keyframes orbit-spin   { to { transform: rotate(360deg);  } }
-        @keyframes orbit-unspin { to { transform: rotate(-360deg); } }
-        @media (prefers-reduced-motion: reduce) {
-          .orbit-track, .orbit-icon-wrap { animation: none !important; }
-        }
-      `}</style>
-
-      <div style={{
-        position:'relative',
-        display:'flex', alignItems:'center', justifyContent:'center',
-        width:'clamp(380px,48vw,520px)',
-        aspectRatio:'1/1',
-        userSelect:'none',
-        flexShrink:0,
-      }}>
-
-        {/* ── Ambient glows ── */}
-        <div aria-hidden="true" style={{
-          pointerEvents:'none', position:'absolute',
-          top:'-24px', left:'-24px', width:220, height:220,
-          borderRadius:'50%', background:'rgba(255,107,26,.18)', filter:'blur(60px)',
-        }}/>
-        <div aria-hidden="true" style={{
-          pointerEvents:'none', position:'absolute',
-          bottom:'-24px', right:'-16px', width:220, height:220,
-          borderRadius:'50%', background:'rgba(41,98,255,.18)', filter:'blur(60px)',
-        }}/>
-
-        {/* ── LAYER 1 (z:10) — dashed orbit ring + box-less spinning logos ── */}
-        <div style={{
-          position:'absolute', inset:0, zIndex:10,
-          display:'flex', alignItems:'center', justifyContent:'center',
-          pointerEvents:'none',
-        }}>
-          {/* Orbital ring */}
-          <svg viewBox="0 0 420 420" aria-hidden="true"
-            style={{ position:'absolute', width:'96%', height:'96%', overflow:'visible' }}>
-            <circle cx="210" cy="210" r="190"
-              fill="none" stroke="rgba(245,240,225,0.14)"
-              strokeWidth="1.25" strokeDasharray="4 6"/>
-          </svg>
-
-          {/* Spinning container */}
-          <div className="orbit-track" style={{
-            position:'absolute', width:420, height:420, borderRadius:'50%',
-            animation:'orbit-spin 32s linear infinite',
-            animationPlayState: hoveredId ? 'paused' : 'running',
-          }}>
-            {ORBIT_LOGOS.map((logo, i) => {
-              const angleDeg = (360 / ORBIT_LOGOS.length) * i;
-              const isHov = hoveredId === logo.id;
-              return (
-                <div key={logo.id} style={{
-                  position:'absolute', top:'50%', left:'50%',
-                  marginLeft:-20, marginTop:-20,
-                  transform:`rotate(${angleDeg}deg) translate(${R}px) rotate(-${angleDeg}deg)`,
-                }}>
-                  {/* Counter-rotation — icon stays upright */}
-                  <div className="orbit-icon-wrap"
-                    style={{
-                      animation:'orbit-unspin 32s linear infinite',
-                      animationPlayState: hoveredId ? 'paused' : 'running',
-                      display:'flex', flexDirection:'column', alignItems:'center',
-                      gap:5, cursor:'pointer', pointerEvents:'auto',
-                    }}
-                    onMouseEnter={() => setHoveredId(logo.id)}
-                    onMouseLeave={() => setHoveredId(null)}
-                  >
-                    {/* Box-less SVG icon — bg-transparent, border-none, p-0 */}
-                    <img
-                      src={logo.src} alt={logo.name} draggable={false}
-                      width={38} height={38}
-                      style={{
-                        display:'block', objectFit:'contain',
-                        background:'transparent', border:'none', padding:0,
-                        pointerEvents:'none', userSelect:'none',
-                        transform: isHov ? 'scale(1.22)' : 'scale(1)',
-                        transition:'transform .2s, filter .2s',
-                        filter: isHov
-                          ? `drop-shadow(0 0 10px ${logo.glow}) drop-shadow(0 0 24px ${logo.glow})`
-                          : 'drop-shadow(0 2px 8px rgba(0,0,0,.7))',
-                      }}
-                      onError={e => {
-                        if (!e.currentTarget.src.endsWith('.png'))
-                          e.currentTarget.src = logo.src.replace('.svg', '.png');
-                        else e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                    {/* Hover name pill */}
-                    {isHov && (
-                      <span style={{
-                        padding:'2px 10px', borderRadius:999,
-                        fontSize:'11px', fontWeight:600, letterSpacing:'.04em',
-                        whiteSpace:'nowrap', background:'rgba(20,23,32,.96)',
-                        color:'#F5F0E1',
-                        border:`1px solid ${logo.glow.replace(/[\d.]+\)$/, '0.5)')}`,
-                        boxShadow:'0 4px 14px rgba(0,0,0,.5)',
-                        fontFamily:"'Space Grotesk',sans-serif",
-                      }}>{logo.name}</span>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+      {sorted.map(b => {
+        const sz = Math.round(badgeSize * b.scale);
+        const lit = b.isActive;
+        return (
+          <div
+            key={b.slug}
+            onMouseEnter={() => { pausedRef.current = true;  setActive(b.slug); }}
+            onMouseLeave={() => { pausedRef.current = false; setActive(null);   }}
+            style={{
+              position: 'absolute',
+              left: '50%',
+              top: '50%',
+              width: sz,
+              height: sz,
+              transform: `translate(calc(${b.x}px - 50%), calc(${b.y}px - 50%))`,
+              zIndex: b.zIndex,
+              cursor: 'pointer',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 5,
+              transition: 'transform .08s linear',
+            }}
+          >
+            {/* Badge chip */}
+            <div style={{
+              width: sz, height: sz,
+              borderRadius: Math.round(sz * 0.24),
+              background: lit ? 'rgba(28,32,46,0.98)' : 'rgba(28,32,46,0.82)',
+              border: lit
+                ? `2px solid ${b.color}`
+                : '1px solid rgba(255,255,255,0.09)',
+              boxShadow: lit
+                ? `0 0 0 3px ${b.color}30, 0 0 20px ${b.color}80, 0 0 40px rgba(41,98,255,.25)`
+                : '0 4px 14px rgba(0,0,0,.55)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              backdropFilter: 'blur(8px)',
+              opacity: b.opacity,
+              filter: lit ? 'none' : b.isFront ? 'none' : 'grayscale(0.6) brightness(0.7)',
+              transition: 'opacity .3s, filter .3s, border-color .25s, box-shadow .25s',
+            }}>
+              <img
+                src={`/logos/${b.slug}.svg`}
+                alt={b.name}
+                width={Math.round(sz * 0.6)}
+                height={Math.round(sz * 0.6)}
+                style={{ display:'block', userSelect:'none', pointerEvents:'none',
+                         filter: lit ? 'none' : 'grayscale(0.4) brightness(0.75)',
+                         transition: 'filter .3s' }}
+                onError={e => {
+                  if (!e.currentTarget.src.endsWith('.png'))
+                    e.currentTarget.src = `/logos/${b.slug}.png`;
+                  else e.currentTarget.style.display = 'none';
+                }}
+              />
+            </div>
+            {/* Tooltip — only when active */}
+            {lit && (
+              <div style={{
+                background: 'rgba(8,10,18,.97)',
+                border: `1px solid ${b.color}66`,
+                borderRadius: 999, padding: '3px 10px',
+                fontFamily: "'Space Grotesk',sans-serif",
+                fontWeight: 700, fontSize: '.58rem',
+                letterSpacing: '.06em', color: b.color,
+                whiteSpace: 'nowrap',
+                boxShadow: `0 0 10px ${b.color}44`,
+                pointerEvents: 'none',
+              }}>
+                {b.name}
+              </div>
+            )}
           </div>
-        </div>
+        );
+      })}
+    </div>
+  );
+}
 
-        {/* ── LAYER 2 (z:20) — static portrait, no card, no flip ── */}
-        <img
-          src={portraitSrc}
-          alt="Spikey Designer Portrait"
-          draggable={false}
-          style={{
-            position:'absolute',
-            /* Enlarged: taller than the stage so head clears the orbit ring */
-            bottom:0,
-            left:'50%',
-            transform:'translateX(-50%)',
-            width:'72%',
-            height:'96%',
-            objectFit:'contain',
-            objectPosition:'bottom center',
-            zIndex:20,
-            pointerEvents:'none',
-            userSelect:'none',
-            filter:'drop-shadow(0 12px 32px rgba(0,0,0,.72))',
-          }}
-          onError={e => { e.currentTarget.src = '/assets/spikey-color-portrait.png'; }}
-        />
+/* ═══════════════════════════════════════════════════════
+   PORTRAIT FRAME — cream card + portrait + orbit ring
+═══════════════════════════════════════════════════════ */
+function PortraitFrame() {
+  const STAGE = 460;   /* square stage px */
+  return (
+    <div style={{
+      position: 'relative',
+      width:  STAGE,
+      height: STAGE,
+      flexShrink: 0,
+      overflow: 'visible',
+    }}>
 
-        {/* Subtle ambient orange glow under portrait */}
-        <div aria-hidden="true" style={{
-          pointerEvents:'none', position:'absolute', inset:0, zIndex:0,
-          background:'radial-gradient(ellipse 55% 55% at 50% 55%, rgba(255,107,26,.07) 0%, transparent 70%)',
-        }}/>
+      {/* ── Cream tilted card ── */}
+      <div style={{
+        position: 'absolute',
+        top: '12%', left: '16%',
+        width: '68%', height: '78%',
+        background: 'linear-gradient(155deg,#F9F5EC 0%,#EDE8D8 100%)',
+        borderRadius: 30,
+        boxShadow: '0 20px 60px rgba(0,0,0,.52)',
+        transform: 'rotate(-5deg)',
+        zIndex: 5,
+      }}/>
+
+      {/* ── Portrait ── */}
+      <img
+        src="/assets/spikey-color-portrait.png"
+        alt="Spikey Portrait"
+        style={{
+          position: 'absolute',
+          bottom: '2%', left: '50%',
+          transform: 'translateX(-50%)',
+          width: '62%', height: '92%',
+          objectFit: 'contain', objectPosition: 'bottom center',
+          zIndex: 20,
+          pointerEvents: 'none', userSelect: 'none',
+          filter: 'drop-shadow(0 8px 20px rgba(0,0,0,.45))',
+        }}
+        draggable={false}
+        onError={e => { e.currentTarget.src = '/spikey-portrait.png'; }}
+      />
+
+      {/* ── Orbit ring of logos ── */}
+      <div style={{ position:'absolute', inset:0, zIndex:10, overflow:'visible' }}>
+        <LogoOrbit radius={188} speed={0.55} badgeSize={48} />
       </div>
-    </>
+
+      {/* Ambient orange glow */}
+      <div aria-hidden="true" style={{
+        position:'absolute', inset:0,
+        background:'radial-gradient(ellipse 55% 55% at 50% 50%, rgba(255,107,26,.07) 0%, transparent 70%)',
+        zIndex:0, pointerEvents:'none',
+      }}/>
+    </div>
   );
 }
 
@@ -509,7 +568,7 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
             className="flex-1 lg:max-w-[52%] relative flex items-center justify-center"
             style={{ minHeight: 'clamp(300px,44vw,520px)' }}
           >
-            <PortraitFrame portraitSrc="/images/spikey-portrait.png" />
+            <PortraitFrame />
           </div>
 
           {/* RIGHT — Let's Talk (right-aligned above SPIKEY) + SPIKEY wordmark + LOADING bar */}
