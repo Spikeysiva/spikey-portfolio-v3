@@ -55,14 +55,18 @@ function Asset({ seed }) {
   const rng     = useMemo(() => seeded(seed * 137), [seed]);
   const geo     = useMemo(() => buildGeo(SHAPES[Math.floor(rng() * SHAPES.length)]), []);
   const mat     = useMemo(() => MATS[Math.floor(rng() * MATS.length)], []);
-  const initPos = useMemo(() => [
-    (rng() - 0.5) * 14,
-    (rng() - 0.5) * 7,
-    -2 - rng() * 5,
-  ], []);
+  const initPos = useMemo(() => {
+    // Push assets toward edges — avoid center clearance zone
+    // Right half (x>2) is the SPIKEY text zone — keep assets x<-1 or z<-5
+    const side  = rng() > 0.5 ? 1 : -1;
+    const edgeX = side * (3 + rng() * 4);    // 3..7 from center, left or right
+    const edgeY = (rng() - 0.5) * 6;         // full vertical range
+    const edgeZ = -3 - rng() * 4;             // push further back
+    return [edgeX, edgeY, edgeZ];
+  }, []);
   const speed   = useMemo(() => 0.08 + rng() * 0.14, []);
   const phase   = useMemo(() => rng() * Math.PI * 2, []);
-  const rotRate = useMemo(() => [(rng()-0.5)*0.4,(rng()-0.5)*0.5,(rng()-0.5)*0.3], []);
+  const rotRate = useMemo(() => [(rng()-0.5)*0.2,(rng()-0.5)*0.25,(rng()-0.5)*0.15], []);
 
   const bounceRef = useRef(0); // 0..1 click bounce progress
 
@@ -71,8 +75,8 @@ function Asset({ seed }) {
     const t = (performance.now() / 1000) * speed;
     // Gentle float
     meshRef.current.position.set(
-      initPos[0] + Math.sin(t + phase) * 0.4 + mouse.x * 0.6,
-      initPos[1] + Math.cos(t * 0.7 + phase) * 0.3 + mouse.y * 0.4,
+      initPos[0] + Math.sin(t + phase) * 0.25 + mouse.x * 0.25,
+      initPos[1] + Math.cos(t * 0.7 + phase) * 0.2  + mouse.y * 0.2,
       initPos[2],
     );
     // Rotate
@@ -102,7 +106,7 @@ function Asset({ seed }) {
 }
 
 /* ── Glow ring on click (canvas overlay effect) ────────── */
-function Scene({ count = 22 }) {
+function Scene({ count = 16 }) {
   return (
     <>
       <ambientLight intensity={0.5} />

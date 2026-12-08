@@ -33,13 +33,20 @@ function PixelBar({ n = 6, total = 9 }) {
    ORBITAL ICONS — animated, hover/click interactive
 ═══════════════════════════════════════════════════════ */
 const ORBIT_TOOLS = [
-  { key:'ps', abbr:'Ps', name:'Photoshop',    ac:'#31A8FF', x: 4, y:72 },
-  { key:'ae', abbr:'Ae', name:'After Effects', ac:'#9999FF', x:10, y:52 },
-  { key:'lr', abbr:'Lr', name:'Lightroom',     ac:'#4FCCFF', x:14, y:34 },
-  { key:'pr', abbr:'Pr', name:'Premiere Pro',  ac:'#FF6B1A', x:35, y: 6 },
-  { key:'ai', abbr:'Ai', name:'Illustrator',   ac:'#FF9A00', x:62, y:12 },
-  { key:'cd', abbr:null, name:'CorelDRAW',     ac:'#44DD44', x:76, y:28 },
-  { key:'dv', abbr:null, name:'DaVinci',       ac:'#AA66FF', x:80, y:50 },
+  /* Far bottom-left — Ps */
+  { key:'ps', abbr:'Ps', name:'Photoshop',    ac:'#31A8FF', x: 2,  y:80 },
+  /* Left lower — Ae */
+  { key:'ae', abbr:'Ae', name:'After Effects', ac:'#9999FF', x: 8,  y:60 },
+  /* Left mid — Lr */
+  { key:'lr', abbr:'Lr', name:'Lightroom',     ac:'#4FCCFF', x:12,  y:38 },
+  /* Top — Pr (the hero "active" icon, slightly above card top-center) */
+  { key:'pr', abbr:'Pr', name:'Premiere Pro',  ac:'#FF6B1A', x:36,  y: 4 },
+  /* Top-right — Ai */
+  { key:'ai', abbr:'Ai', name:'Illustrator',   ac:'#FF9A00', x:60,  y:10 },
+  /* Right upper — CorelDRAW */
+  { key:'cd', abbr:null, name:'CorelDRAW',     ac:'#44DD44', x:78,  y:24 },
+  /* Right mid — DaVinci */
+  { key:'dv', abbr:null, name:'DaVinci',       ac:'#AA66FF', x:84,  y:46 },
 ];
 
 function CorelIcon({ s=22 }) {
@@ -100,15 +107,15 @@ function OrbitalIcons() {
 
   return (
     <>
-      {/* Arc track SVG */}
+      {/* Arc track SVG — wider ellipse matching new icon positions */}
       <svg aria-hidden="true" style={{ position:'absolute', inset:0, width:'100%', height:'100%', pointerEvents:'none', zIndex:1 }} viewBox="0 0 480 540" preserveAspectRatio="xMidYMid meet">
-        <ellipse cx="230" cy="270" rx="208" ry="228" fill="none" stroke="rgba(245,240,225,0.06)" strokeWidth="1" strokeDasharray="4 7"/>
+        <ellipse cx="235" cy="275" rx="220" ry="240" fill="none" stroke="rgba(245,240,225,0.055)" strokeWidth="1" strokeDasharray="4 8"/>
         {ORBIT_TOOLS.map((t,i) => {
           if (!i) return null;
           const p = ORBIT_TOOLS[i-1];
-          return <line key={t.key} x1={p.x/100*480} y1={p.y/100*540} x2={t.x/100*480} y2={t.y/100*540} stroke="rgba(245,240,225,0.09)" strokeWidth=".7"/>;
+          return <line key={t.key} x1={p.x/100*480} y1={p.y/100*540} x2={t.x/100*480} y2={t.y/100*540} stroke="rgba(245,240,225,0.08)" strokeWidth=".6"/>;
         })}
-        {ORBIT_TOOLS.map(t => <circle key={t.key} cx={t.x/100*480} cy={t.y/100*540} r="2.5" fill="rgba(245,240,225,0.14)"/>)}
+        {ORBIT_TOOLS.map(t => <circle key={t.key} cx={t.x/100*480} cy={t.y/100*540} r="2" fill="rgba(245,240,225,0.12)"/>)}
       </svg>
 
       {/* Icon buttons */}
@@ -116,7 +123,7 @@ function OrbitalIcons() {
         const on  = active === t.key;
         const hovering = hov === t.key;
         const lit = on || hovering;
-        const sz  = lit ? 50 : 40;
+        const sz  = lit ? 52 : 44;
         return (
           <button
             key={t.key}
@@ -147,9 +154,11 @@ function OrbitalIcons() {
               background: lit
                 ? `linear-gradient(145deg, ${t.ac}22, rgba(14,17,27,.96))`
                 : 'rgba(14,17,27,0.80)',
-              border:`1.5px solid ${lit ? t.ac : 'rgba(245,240,225,0.16)'}`,
+              border:`1.5px solid ${lit ? t.ac : 'rgba(245,240,225,0.14)'}`,
               boxShadow: on
-                ? `0 0 0 3px ${t.ac}55, 0 0 24px ${t.ac}77`
+                ? t.key==='pr'
+                  ? `0 0 0 3px rgba(255,107,26,.55), 0 0 0 5px rgba(41,98,255,.3), 0 0 28px rgba(255,107,26,.8)`
+                  : `0 0 0 3px ${t.ac}55, 0 0 24px ${t.ac}77`
                 : hovering
                 ? `0 0 0 2px ${t.ac}44, 0 0 14px ${t.ac}44`
                 : '0 4px 16px rgba(0,0,0,.5)',
