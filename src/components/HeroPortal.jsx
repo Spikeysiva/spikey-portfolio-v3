@@ -30,11 +30,10 @@ function PixelBar({ n = 6, total = 9 }) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   FLIP CARD FRONT — portrait layer
-   Layer 1 : cream base card
-   Layer 2 : /assets/spikey-color-portrait.png  (translateZ 35px)
-   The 3D props overlay is rendered as PropsOverlayFace inside
-   the same preserve-3d flip container — see below.
+   FLIP CARD FRONT — portrait layer (NO cream box)
+   The portrait PNG sits directly on the dark canvas,
+   slightly slanted, prominent, no background behind it.
+   The 3D props overlay is PropsOverlayFace (3rd face).
 ═══════════════════════════════════════════════════════ */
 function FlipCardFront() {
   return (
@@ -43,31 +42,25 @@ function FlipCardFront() {
       backfaceVisibility: 'hidden',
       WebkitBackfaceVisibility: 'hidden',
       borderRadius: 24,
-      background: '#F5F0E1',
-      boxShadow: '0 25px 60px rgba(0,0,0,0.65)',
+      /* Transparent — no cream box, portrait floats on canvas */
+      background: 'transparent',
+      boxShadow: 'none',
       overflow: 'visible',
       transformStyle: 'preserve-3d',
     }}>
-      {/* Base cream surface */}
-      <div style={{
-        position: 'absolute', inset: 0, borderRadius: 24,
-        background: 'linear-gradient(160deg,#F9F5EC 0%,#EDE8D8 100%)',
-        boxShadow: 'inset 0 2px 12px rgba(0,0,0,.07)',
-        zIndex: 1,
-      }}/>
-
-      {/* Portrait image — popping above card surface */}
+      {/* Portrait image — large, prominent, no card behind it */}
       <img
         src="/assets/spikey-color-portrait.png"
         alt="SPIKEY Designer Portrait"
         style={{
           position: 'absolute',
-          bottom: '-5%', left: '50%',
+          bottom: '-8%', left: '50%',
           transform: 'translateX(-50%) translateZ(35px)',
-          width: '90%', height: '110%',
+          /* 25-30% larger than before: 110% → ~135% */
+          width: '110%', height: '130%',
           objectFit: 'contain', objectPosition: 'bottom center',
           display: 'block', userSelect: 'none',
-          filter: 'drop-shadow(0 14px 28px rgba(0,0,0,.55))',
+          filter: 'drop-shadow(0 18px 36px rgba(0,0,0,.7))',
           zIndex: 3, pointerEvents: 'none',
         }}
         draggable={false}
@@ -258,8 +251,8 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
           */}
           <div style={{
             position: 'relative',
-            width:  'clamp(300px,42vw,480px)',
-            height: 'clamp(340px,50vw,540px)',
+            width:  'clamp(340px,48vw,560px)',
+            height: 'clamp(400px,56vw,620px)',
           }}>
 
             {/* ── Slanted flip card (z:10) ── */}
@@ -278,7 +271,7 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
                 onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') handleFlip(); }}
                 style={{
                   position: 'relative',
-                  width: 'clamp(190px,24vw,270px)',
+                  width: 'clamp(220px,28vw,320px)',
                   aspectRatio: '3/4',
                   cursor: 'pointer',
                   transformStyle: 'preserve-3d',
@@ -303,35 +296,42 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
                   overflow: 'hidden',
                 }}>
                   <div style={{ height: 4, background: 'linear-gradient(90deg,#FF6B1A,#2962FF)', borderRadius: 2, marginBottom: 12 }}/>
-                  <div style={{ marginBottom: 8 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 3 }}>
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                        <circle cx="12" cy="10" r="4" stroke="#FF6B1A" strokeWidth="2"/>
-                        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#FF6B1A" strokeWidth="2" strokeLinecap="round"/>
+                  {/* Profile badge */}
+                  <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:8 }}>
+                    <div style={{ width:36, height:36, borderRadius:'50%', background:'linear-gradient(135deg,#FF6B1A,#2962FF)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="10" r="4" stroke="#F5F0E1" strokeWidth="2"/>
+                        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#F5F0E1" strokeWidth="2" strokeLinecap="round"/>
                       </svg>
-                      <span style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight: 900, fontSize: 'clamp(.9rem,2vw,1.1rem)', color: '#141720' }}>ABOUT ME</span>
                     </div>
-                    <div style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight: 800, fontSize: '.62rem', letterSpacing: '.14em', textTransform: 'uppercase', color: '#FF6B1A' }}>
-                      CREATIVE DESIGNER &amp; DEVELOPER
+                    <div>
+                      <div style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:900, fontSize:'clamp(.85rem,2vw,1rem)', color:'#141720', lineHeight:1.1 }}>ABOUT ME</div>
+                      <div style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:800, fontSize:'.56rem', letterSpacing:'.12em', textTransform:'uppercase', color:'#FF6B1A' }}>CREATIVE DIRECTOR &amp; DESIGNER</div>
                     </div>
                   </div>
-                  <p style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight: 500, fontSize: 'clamp(.68rem,1.2vw,.8rem)', lineHeight: 1.6, color: 'rgba(20,23,32,.8)', flex: 1 }}>
-                    Hi, I'm Spikey. I create visual identities, animations, and digital experiences. Specialised in branding, video editing, and motion design.
+                  <p style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:500, fontSize:'clamp(.62rem,1.1vw,.75rem)', lineHeight:1.65, color:'rgba(20,23,32,.8)', flex:1, marginBottom:8 }}>
+                    Hi, I'm Spikey. I design visual identities, animations, and immersive digital experiences that tell compelling stories. Based in Chennai, India, working with brands worldwide.
                   </p>
-                  <div style={{ height: 1, background: 'rgba(20,23,32,.12)', margin: '8px 0' }}/>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  <div style={{ height:1, background:'rgba(20,23,32,.12)', margin:'6px 0' }}/>
+                  <div style={{ display:'flex', flexDirection:'column', gap:3 }}>
                     {[
                       ['ROLE',      'Creative Director'],
-                      ['BASED',     'Chennai, India'],
                       ['EXPERTISE', 'Brand · Motion · 3D'],
+                      ['STATUS',    'Available for Work ✦'],
                     ].map(([l, v]) => (
-                      <div key={l} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                        <span style={{ fontFamily: 'monospace', fontSize: '.55rem', letterSpacing: '.1em', color: 'rgba(20,23,32,.4)', textTransform: 'uppercase', width: 46, flexShrink: 0 }}>{l}</span>
-                        <span style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight: 700, fontSize: '.68rem', color: '#141720' }}>{v}</span>
+                      <div key={l} style={{ display:'flex', alignItems:'center', gap:8 }}>
+                        <span style={{ fontFamily:'monospace', fontSize:'.5rem', letterSpacing:'.1em', color:'rgba(20,23,32,.4)', textTransform:'uppercase', width:52, flexShrink:0 }}>{l}</span>
+                        <span style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:700, fontSize:'.62rem', color: l==='STATUS' ? '#2962FF' : '#141720' }}>{v}</span>
                       </div>
                     ))}
                   </div>
-                  <div style={{ height: 4, background: 'linear-gradient(90deg,#2962FF,#FF6B1A)', borderRadius: 2, marginTop: 12 }}/>
+                  <button
+                    onClick={handleFlip}
+                    style={{ marginTop:10, background:'none', border:'1px solid rgba(20,23,32,.2)', borderRadius:999, padding:'4px 12px', fontFamily:'monospace', fontSize:'.55rem', letterSpacing:'.1em', color:'rgba(20,23,32,.55)', cursor:'pointer', alignSelf:'center', transition:'all .2s' }}
+                    onMouseEnter={e => { e.currentTarget.style.borderColor='#FF6B1A'; e.currentTarget.style.color='#FF6B1A'; }}
+                    onMouseLeave={e => { e.currentTarget.style.borderColor='rgba(20,23,32,.2)'; e.currentTarget.style.color='rgba(20,23,32,.55)'; }}
+                  >CLICK TO FLIP BACK ↺</button>
+                  <div style={{ height:4, background:'linear-gradient(90deg,#2962FF,#FF6B1A)', borderRadius:2, marginTop:10 }}/>
                 </div>
 
                 {/* 3rd face — props overlay coupled to flip, floats 24px forward in 3D */}

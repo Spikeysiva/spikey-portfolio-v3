@@ -3,23 +3,22 @@ import { ChevronLeft, ChevronRight, Folder, Play } from 'lucide-react';
 
 export const PROJECTS = [
   {
-    id: 'brand-identity',
-    title: 'Brand Identity',
+    id: 'branding',
+    title: 'Branding',
     category: 'Branding & Visual System',
     description: 'Complete visual identity, custom typography, and neon-accented brand guidelines.',
     tags: ['Logo', 'Guidelines', 'Mockups'],
     accent: '#FF1E8E',
     artType: 'statue',
-    // modal fields
     subtitle: 'Neon Market Co.',
     type: 'Branding', year: '2026',
     bg: 'radial-gradient(circle at 50% 35%,#3E2A35 0%,#121015 100%)',
     border: '#FF1E8E', glyph: '◆',
   },
   {
-    id: 'poster-design',
-    title: 'Poster Design',
-    category: 'Print & Key Art',
+    id: 'motion',
+    title: 'Motion',
+    category: 'Motion & 2D Animation',
     description: 'High-contrast kinetic wave posters and experimental editorial layouts.',
     tags: ['Typography', 'Print', 'Illustration'],
     accent: '#448AFF',
@@ -43,8 +42,8 @@ export const PROJECTS = [
     border: '#FF6B1A', glyph: '▶', play: true,
   },
   {
-    id: 'packaging-design',
-    title: 'Packaging Design',
+    id: 'packaging',
+    title: 'Packaging',
     category: '3D Structural & Print',
     description: 'Tactile box structures, holographic foils, and shelf-ready retail packaging.',
     tags: ['Illustrator', '3D Mockup', 'Dielines'],
@@ -180,7 +179,7 @@ export default function FannedCarousel({ onOpenProject, onViewAll }) {
       {/* Header Row */}
       <div className="flex items-center justify-between gap-3 mb-3">
         <div className="inline-flex items-center gap-2 bg-[#FF6B1A] text-[#101218] px-4 py-2 rounded-full text-xs font-extrabold tracking-wider uppercase shadow-md">
-          <Folder className="w-3.5 h-3.5" /> FEATURED PROJECTS
+          <Folder className="w-3.5 h-3.5" /> FEATURED WORK
         </div>
       </div>
 
