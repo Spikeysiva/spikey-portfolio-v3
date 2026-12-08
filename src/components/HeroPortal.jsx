@@ -302,7 +302,7 @@ const ORBIT_LOGOS = [
 
 const SKILLS = ['UI Design','Video Editing','Motion Graphics','3D Art','Branding'];
 
-function PortraitFrame({ portraitSrc = '/assets/spikey-color-portrait.png' }) {
+function PortraitFrame({ portraitSrc = '/images/spikey-portrait.png' }) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [hoveredId, setHoveredId] = useState(null);
 
@@ -520,7 +520,7 @@ function PortraitFrame({ portraitSrc = '/assets/spikey-color-portrait.png' }) {
                   filter:'drop-shadow(0 14px 24px rgba(0,0,0,.60))',
                   pointerEvents:'none',
                 }}
-                onError={e => { e.currentTarget.src='/spikey-portrait.png'; }}
+                onError={e => { e.currentTarget.src='/assets/spikey-color-portrait.png'; }}
               />
               {/* Flip hint */}
               <div style={{
@@ -692,7 +692,7 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
             className="flex-1 lg:max-w-[52%] relative flex items-center justify-center"
             style={{ minHeight: 'clamp(300px,44vw,520px)' }}
           >
-            <PortraitFrame />
+            <PortraitFrame portraitSrc="/images/spikey-portrait.png" />
           </div>
 
           {/* RIGHT — Let's Talk (right-aligned above SPIKEY) + SPIKEY wordmark + LOADING bar */}
