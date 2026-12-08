@@ -278,206 +278,262 @@ function ContactModal({ open, onClose }) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   PORTRAIT FRAME — exact match to reference screenshot
+   ORBITAL PORTRAIT — interactive orbit matching reference
    ─────────────────────────────────────────────────────
-   Static badge layout. No orbit, no rAF scroll.
-   All positions hand-tuned to match the reference image.
-   Stage: 540 × 580 px logical.
-   Card:  tilted -8 deg, portrait-ratio, cream fill.
-   Left chain (dot-line):  Lr → Ae → Ps → React → ▲ → Docker
-   Right chain (dot-line): Pr(glow) → Ai → CorelDRAW → DaVinci → GitHub
+   Elliptical orbit with perspective depth projection.
+   Tilt ~22° so left side sits lower, right side higher.
+   Visible dashed orbit path SVG ring.
+   Badges scale+dim by depth. Active badge: largest,
+   full-colour, orange+cobalt glow, name tooltip below.
+   Auto-spotlight cycles; hover pauses orbit on that badge.
 ═══════════════════════════════════════════════════════ */
 
-/* ── Individual badge chip ── */
-function Chip({ slug, name, size = 46, glow = false, glowColor = '#FF6B1A', dimmed = false }) {
-  const [hov, setHov] = useState(false);
-  const lit = glow || hov;
-  return (
-    <div
-      style={{ position:'relative', display:'inline-flex', flexDirection:'column', alignItems:'center', gap:5 }}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
-    >
-      <div style={{
-        width: size, height: size,
-        borderRadius: Math.round(size * 0.22),
-        background: lit ? 'rgba(22,26,42,0.98)' : 'rgba(22,26,42,0.88)',
-        border: lit
-          ? `2px solid ${glowColor}`
-          : '1px solid rgba(255,255,255,0.10)',
-        boxShadow: glow
-          ? `0 0 0 3px rgba(255,107,26,.22), 0 0 20px rgba(255,107,26,.65), 0 0 40px rgba(41,98,255,.35)`
-          : hov
-          ? `0 0 0 2px ${glowColor}44, 0 0 14px ${glowColor}55`
-          : '0 4px 16px rgba(0,0,0,.60)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        backdropFilter: 'blur(10px)',
-        cursor: 'pointer',
-        transition: 'border-color .22s, box-shadow .22s',
-        filter: dimmed && !lit ? 'brightness(0.72)' : 'none',
-      }}>
-        <img
-          src={`/logos/${slug}.svg`}
-          alt={name}
-          width={Math.round(size * 0.60)}
-          height={Math.round(size * 0.60)}
-          style={{ display:'block', userSelect:'none', pointerEvents:'none' }}
-          onError={e => {
-            if (!e.currentTarget.src.endsWith('.png'))
-              e.currentTarget.src = `/logos/${slug}.png`;
-            else e.currentTarget.style.display = 'none';
-          }}
-        />
-      </div>
-      {/* Tooltip — always show for Pr (glow), show on hover for others */}
-      {lit && (
-        <div style={{
-          background: 'rgba(8,10,18,.97)',
-          border: `1px solid ${glowColor}55`,
-          borderRadius: 999, padding: '3px 10px',
-          fontFamily: "'Space Grotesk',sans-serif",
-          fontWeight: 700, fontSize: '.58rem', letterSpacing: '.06em',
-          color: glowColor, whiteSpace: 'nowrap',
-          boxShadow: `0 0 10px ${glowColor}33`,
-          pointerEvents: 'none',
-        }}>{name}</div>
-      )}
-    </div>
-  );
+const ORBIT_TOOLS = [
+  { slug:'premiere-pro',   name:'Premiere Pro',    color:'#FF6B1A', size:58, spotlight:true  },
+  { slug:'illustrator',    name:'Illustrator',     color:'#FF9A00', size:46, spotlight:false },
+  { slug:'coreldraw',      name:'CorelDRAW',       color:'#5BBD2B', size:40, spotlight:false },
+  { slug:'davinci-resolve',name:'DaVinci Resolve', color:'#5DD8F5', size:40, spotlight:false },
+  { slug:'github',         name:'GitHub',          color:'#F5F0E1', size:38, spotlight:false },
+  { slug:'docker',         name:'Docker',          color:'#2496ED', size:36, spotlight:false },
+  { slug:'blender',        name:'Blender',         color:'#E87D0D', size:36, spotlight:false },
+  { slug:'react',          name:'React',           color:'#61DAFB', size:40, spotlight:false },
+  { slug:'photoshop',      name:'Photoshop',       color:'#31A8FF', size:46, spotlight:false },
+  { slug:'after-effects',  name:'After Effects',   color:'#9999FF', size:46, spotlight:false },
+  { slug:'lightroom',      name:'Lightroom',       color:'#4FC3F7', size:52, spotlight:false },
+];
+
+/* Stage + ellipse geometry — tuned to reference */
+const SW   = 500;              /* stage width  */
+const SH   = 540;              /* stage height */
+const CX   = SW / 2;           /* orbit center X */
+const CY   = SH / 2 + 20;      /* orbit center Y — slightly below mid */
+const RX   = 210;              /* ellipse semi-major (horizontal) */
+const RY   = 155;              /* ellipse semi-minor (vertical)   */
+/* Tilt the whole ellipse ~22° CCW so left is lower, right is higher */
+const TILT = -22 * (Math.PI / 180);
+
+/* Point on the TILTED ellipse at parameter t [0..1] */
+function orbitPoint(t) {
+  const a = t * 2 * Math.PI;
+  /* untilted ellipse point */
+  const ex = RX * Math.cos(a);
+  const ey = RY * Math.sin(a);
+  /* rotate by TILT */
+  const x = CX + ex * Math.cos(TILT) - ey * Math.sin(TILT);
+  const y = CY + ex * Math.sin(TILT) + ey * Math.cos(TILT);
+  /* depth: sin of the angle — positive = front half */
+  const depth = Math.sin(a);
+  return { x, y, depth };
 }
 
-/* ── Dot-line SVG connector between two absolute-positioned badges ── */
-function DotConnector({ x1, y1, x2, y2 }) {
-  /* Bezier curve for the organic arc look in the reference */
-  const mx = (x1 + x2) / 2;
-  const my = (y1 + y2) / 2;
-  /* Control point offset — perpendicular to the line, outward */
-  const dx = x2 - x1, dy = y2 - y1;
-  const len = Math.sqrt(dx*dx + dy*dy) || 1;
-  const nx = -dy / len, ny = dx / len;   /* normal */
-  const bulge = len * 0.18;
-  const cpx = mx + nx * bulge;
-  const cpy = my + ny * bulge;
-  return (
-    <path
-      d={`M${x1},${y1} Q${cpx},${cpy} ${x2},${y2}`}
-      fill="none"
-      stroke="rgba(245,240,225,0.25)"
-      strokeWidth="1.4"
-      strokeDasharray="3 6"
-      strokeLinecap="round"
-    />
-  );
+/* Build a smooth SVG path string for the tilted ellipse */
+function buildOrbitPath() {
+  const pts = [];
+  const N = 64;
+  for (let i = 0; i <= N; i++) {
+    const { x, y } = orbitPoint(i / N);
+    pts.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  return pts.join(' ') + 'Z';
 }
+const ORBIT_PATH = buildOrbitPath();
 
-function PortraitFrame() {
-  /* Stage dimensions — give plenty of room for badges bleeding outside card */
-  const SW = 540, SH = 580;
+function OrbitalPortrait() {
+  const rafRef    = useRef(null);
+  const tRef      = useRef(0);                   /* master 0..1 scroll */
+  const pausedRef = useRef(false);
+  const [hovered, setHovered]   = useState(null);
+  const [autoIdx, setAutoIdx]   = useState(0);   /* auto spotlight index */
+  const [, forceRender]         = useState(0);
 
-  /* Badge definitions with exact pixel positions [left, top] within stage
-     Measured/tuned to match the reference screenshot proportions.         */
-  const LEFT = [
-    { slug:'lightroom',    name:'Lightroom',    pos:[54,  104], size:58, glow:false },  /* on card top-left */
-    { slug:'after-effects',name:'After Effects',pos:[18,  220], size:46, glow:false },  /* mid-left outside */
-    { slug:'photoshop',    name:'Photoshop',    pos:[8,   330], size:46, glow:false },  /* lower-left */
-    { slug:'react',        name:'React',        pos:[18,  440], size:40, glow:false, dimmed:true },
-    { slug:'blender',      name:'Blender',      pos:[114, 500], size:36, glow:false, dimmed:true }, /* ▲ */
-    { slug:'docker',       name:'Docker',       pos:[192, 510], size:36, glow:false, dimmed:true }, /* ship */
-  ];
-  const RIGHT = [
-    { slug:'premiere-pro', name:'Premiere Pro', pos:[358, 86],  size:58, glow:true,  glowColor:'#FF6B1A' },
-    { slug:'illustrator',  name:'Illustrator',  pos:[452, 170], size:46, glow:false },
-    { slug:'coreldraw',    name:'CorelDRAW',    pos:[474, 268], size:40, glow:false },
-    { slug:'davinci-resolve',name:'DaVinci Resolve',pos:[462,364],size:40,glow:false},
-    { slug:'github',       name:'GitHub',       pos:[422, 452], size:38, glow:false, dimmed:true },
-  ];
+  const N = ORBIT_TOOLS.length;
+  const SPEED = 1 / (28 * 60);   /* full orbit in ~28 s at 60fps */
 
-  /* Centre point of a badge (pos is top-left corner) */
-  const ctr = (b) => ({ x: b.pos[0] + b.size/2, y: b.pos[1] + b.size/2 });
+  /* Auto-spotlight cycle every 2 s */
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (!pausedRef.current) setAutoIdx(i => (i + 1) % N);
+    }, 2000);
+    return () => clearInterval(id);
+  }, []);
+
+  /* rAF loop — advances tRef and triggers re-render */
+  useEffect(() => {
+    const tick = () => {
+      if (!pausedRef.current) {
+        tRef.current = (tRef.current + SPEED + 1) % 1;
+      }
+      forceRender(x => x + 1);
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, []);
+
+  /* Compute badge positions at current tRef */
+  const badges = ORBIT_TOOLS.map((tool, i) => {
+    const t    = (tRef.current + i / N + 1) % 1;
+    const { x, y, depth } = orbitPoint(t);
+    /* depth ∈ [-1,1]: 1=front, -1=back */
+    const isFront  = depth > 0;
+    /* perspective scale: front items are bigger */
+    const pScale   = 0.68 + 0.32 * (depth * 0.5 + 0.5);
+    /* dim back items */
+    const opacity  = isFront ? 1 : 0.38 + 0.3 * (depth + 1) / 2;
+    const zIndex   = isFront ? 50 + Math.round(depth * 20) : 10 + Math.round((depth + 1) * 10);
+    const isActive = hovered === tool.slug || (!hovered && autoIdx === i);
+    const baseSize = Math.round(tool.size * pScale);
+    const finalSize = isActive ? Math.round(baseSize * 1.12) : baseSize;
+    return { ...tool, x, y, depth, isFront, pScale, opacity, zIndex, isActive, finalSize };
+  });
+
+  /* Sort: back-items render first (behind) */
+  const sorted = [...badges].sort((a, b) => a.zIndex - b.zIndex);
 
   return (
-    <div style={{
-      position: 'relative',
-      width:  SW,
-      height: SH,
-      flexShrink: 0,
-      overflow: 'visible',
-      /* Whole frame slight CCW tilt matching reference */
-      transform: 'rotate(-6deg)',
-    }}>
+    <div style={{ position:'relative', width:SW, height:SH, flexShrink:0, overflow:'visible' }}>
 
-      {/* ── Dot-line connectors (behind everything) ── */}
+      {/* ── Orbit path ring (dashed ellipse) ── */}
       <svg
         viewBox={`0 0 ${SW} ${SH}`}
         style={{ position:'absolute', inset:0, width:'100%', height:'100%',
-                 overflow:'visible', zIndex:2, pointerEvents:'none' }}
+                 overflow:'visible', zIndex:1, pointerEvents:'none' }}
         aria-hidden="true"
       >
-        {/* Left chain */}
-        {LEFT.slice(0,-1).map((b,i) => {
-          const a = ctr(b), next = ctr(LEFT[i+1]);
-          return <DotConnector key={b.slug} x1={a.x} y1={a.y} x2={next.x} y2={next.y}/>;
+        {/* Dashed orbit path */}
+        <path
+          d={ORBIT_PATH}
+          fill="none"
+          stroke="rgba(245,240,225,0.18)"
+          strokeWidth="1.4"
+          strokeDasharray="4 9"
+        />
+        {/* Small tick dot at each badge's resting start position */}
+        {ORBIT_TOOLS.map((_,i) => {
+          const { x, y } = orbitPoint(i / N);
+          return <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r="2" fill="rgba(245,240,225,0.2)"/>;
         })}
-        {/* Right chain */}
-        {RIGHT.slice(0,-1).map((b,i) => {
-          const a = ctr(b), next = ctr(RIGHT[i+1]);
-          return <DotConnector key={b.slug} x1={a.x} y1={a.y} x2={next.x} y2={next.y}/>;
-        })}
-        {/* Arc from Lr (top-left) to Pr (top-right) across the top */}
-        <DotConnector x1={ctr(LEFT[0]).x} y1={ctr(LEFT[0]).y} x2={ctr(RIGHT[0]).x} y2={ctr(RIGHT[0]).y}/>
       </svg>
 
-      {/* ── Cream card — behind portrait, tilted ── */}
+      {/* ── Cream card ── */}
       <div style={{
-        position: 'absolute',
-        left: '20%', top: '6%',
-        width: '58%', height: '86%',
-        background: 'linear-gradient(155deg,#F7F3EA 0%,#EAE4D2 100%)',
-        borderRadius: 36,
-        boxShadow: '0 28px 72px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.4)',
-        zIndex: 5,
+        position:'absolute',
+        left:'18%', top:'7%',
+        width:'62%', height:'84%',
+        background:'linear-gradient(155deg,#F7F3EA 0%,#EAE4D2 100%)',
+        borderRadius:34,
+        boxShadow:'0 28px 72px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.4)',
+        transform:'rotate(-6deg)',
+        zIndex:5,
       }}/>
 
-      {/* ── Portrait — head breaks above card, body fills card ── */}
+      {/* ── Portrait ── */}
       <img
         src="/assets/spikey-color-portrait.png"
         alt="Spikey Portrait"
         style={{
-          position: 'absolute',
-          bottom: '2%', left: '50%',
-          transform: 'translateX(-50%)',
-          width: '62%', height: '96%',
-          objectFit: 'contain', objectPosition: 'bottom center',
-          zIndex: 20,
-          pointerEvents: 'none', userSelect: 'none',
-          filter: 'drop-shadow(0 6px 18px rgba(0,0,0,.35))',
+          position:'absolute',
+          bottom:'1%', left:'50%',
+          transform:'translateX(-50%)',
+          width:'60%', height:'96%',
+          objectFit:'contain', objectPosition:'bottom center',
+          zIndex:20,
+          pointerEvents:'none', userSelect:'none',
+          filter:'drop-shadow(0 6px 18px rgba(0,0,0,.35))',
         }}
         draggable={false}
-        onError={e => { e.currentTarget.src = '/spikey-portrait.png'; }}
+        onError={e => { e.currentTarget.src='/spikey-portrait.png'; }}
       />
 
-      {/* ── Left badges ── */}
-      {LEFT.map(b => (
-        <div key={b.slug} style={{ position:'absolute', left:b.pos[0], top:b.pos[1], zIndex:30 }}>
-          <Chip slug={b.slug} name={b.name} size={b.size} glow={!!b.glow}
-                glowColor={b.glowColor||'#FF6B1A'} dimmed={!!b.dimmed}/>
-        </div>
-      ))}
-
-      {/* ── Right badges ── */}
-      {RIGHT.map(b => (
-        <div key={b.slug} style={{ position:'absolute', left:b.pos[0], top:b.pos[1], zIndex:30 }}>
-          <Chip slug={b.slug} name={b.name} size={b.size} glow={!!b.glow}
-                glowColor={b.glowColor||'#FF8533'} dimmed={!!b.dimmed}/>
+      {/* ── Orbiting badges ── */}
+      {sorted.map(b => (
+        <div
+          key={b.slug}
+          style={{
+            position:'absolute',
+            left: b.x,
+            top:  b.y,
+            transform:'translate(-50%,-50%)',
+            zIndex: b.zIndex,
+            display:'flex', flexDirection:'column', alignItems:'center', gap:5,
+            cursor:'pointer',
+          }}
+          onMouseEnter={() => { pausedRef.current = true;  setHovered(b.slug); }}
+          onMouseLeave={() => { pausedRef.current = false; setHovered(null);   }}
+        >
+          {/* Badge chip */}
+          <div style={{
+            width:  b.finalSize,
+            height: b.finalSize,
+            borderRadius: Math.round(b.finalSize * 0.22),
+            background: b.isActive ? 'rgba(20,24,40,0.98)' : 'rgba(20,24,40,0.84)',
+            border: b.isActive
+              ? `2px solid ${b.color}`
+              : '1px solid rgba(255,255,255,0.09)',
+            boxShadow: b.isActive
+              ? `0 0 0 3px ${b.color}30, 0 0 22px ${b.color}88, 0 0 44px rgba(41,98,255,.25)`
+              : '0 4px 16px rgba(0,0,0,.55)',
+            display:'flex', alignItems:'center', justifyContent:'center',
+            backdropFilter:'blur(10px)',
+            opacity: b.opacity,
+            filter: b.isActive
+              ? 'none'
+              : b.isFront
+              ? 'none'
+              : 'grayscale(0.65) brightness(0.65)',
+            transition:'width .2s, height .2s, border-color .25s, box-shadow .25s, filter .3s',
+          }}>
+            <img
+              src={`/logos/${b.slug}.svg`}
+              alt={b.name}
+              width={Math.round(b.finalSize * 0.60)}
+              height={Math.round(b.finalSize * 0.60)}
+              style={{ display:'block', userSelect:'none', pointerEvents:'none',
+                       filter: b.isActive ? 'none' : b.isFront ? 'none' : 'grayscale(0.5) brightness(0.7)',
+                       transition:'filter .3s' }}
+              onError={e => {
+                if (!e.currentTarget.src.endsWith('.png'))
+                  e.currentTarget.src = `/logos/${b.slug}.png`;
+                else e.currentTarget.style.display = 'none';
+              }}
+            />
+          </div>
+          {/* Tooltip under active badge */}
+          {b.isActive && (
+            <div style={{
+              background:'rgba(8,10,18,.97)',
+              border:`1px solid ${b.color}55`,
+              borderRadius:999, padding:'3px 10px',
+              fontFamily:"'Space Grotesk',sans-serif",
+              fontWeight:700, fontSize:'.58rem',
+              letterSpacing:'.06em', color:b.color,
+              whiteSpace:'nowrap',
+              boxShadow:`0 0 10px ${b.color}44`,
+              pointerEvents:'none',
+            }}>{b.name}</div>
+          )}
         </div>
       ))}
 
       {/* Ambient orange glow */}
       <div aria-hidden="true" style={{
         position:'absolute', inset:0,
-        background:'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255,107,26,.06) 0%, transparent 70%)',
+        background:'radial-gradient(ellipse 55% 55% at 50% 52%, rgba(255,107,26,.07) 0%, transparent 70%)',
         zIndex:0, pointerEvents:'none',
       }}/>
+    </div>
+  );
+}
+
+function PortraitFrame() {
+  return (
+    <div style={{
+      position:'relative',
+      display:'inline-flex',
+      alignItems:'center', justifyContent:'center',
+      overflow:'visible',
+    }}>
+      <OrbitalPortrait />
     </div>
   );
 }
