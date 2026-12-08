@@ -390,31 +390,34 @@ function LogoOrbit({ radius = 170, speed = 0.6, badgeSize = 48 }) {
               transition: 'transform .08s linear',
             }}
           >
-            {/* Badge chip */}
+            {/* Box-less icon — transparent, no border, no background */}
             <div style={{
               width: sz, height: sz,
-              borderRadius: Math.round(sz * 0.24),
-              background: lit ? 'rgba(28,32,46,0.98)' : 'rgba(28,32,46,0.82)',
-              border: lit
-                ? `2px solid ${b.color}`
-                : '1px solid rgba(255,255,255,0.09)',
-              boxShadow: lit
-                ? `0 0 0 3px ${b.color}30, 0 0 20px ${b.color}80, 0 0 40px rgba(41,98,255,.25)`
-                : '0 4px 14px rgba(0,0,0,.55)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              backdropFilter: 'blur(8px)',
               opacity: b.opacity,
-              filter: lit ? 'none' : b.isFront ? 'none' : 'grayscale(0.6) brightness(0.7)',
-              transition: 'opacity .3s, filter .3s, border-color .25s, box-shadow .25s',
+              filter: lit
+                ? 'none'
+                : b.isFront
+                ? 'none'
+                : 'grayscale(0.6) brightness(0.7)',
+              transition: 'opacity .3s, filter .3s',
+              transform: lit ? 'scale(1.18)' : 'scale(1)',
+              transitionProperty: 'opacity, filter, transform',
+              transitionDuration: '.3s, .3s, .2s',
             }}>
               <img
                 src={`/logos/${b.slug}.svg`}
                 alt={b.name}
-                width={Math.round(sz * 0.6)}
-                height={Math.round(sz * 0.6)}
-                style={{ display:'block', userSelect:'none', pointerEvents:'none',
-                         filter: lit ? 'none' : 'grayscale(0.4) brightness(0.75)',
-                         transition: 'filter .3s' }}
+                width={sz} height={sz}
+                style={{
+                  display: 'block', userSelect: 'none', pointerEvents: 'none',
+                  objectFit: 'contain',
+                  background: 'transparent', border: 'none', padding: 0,
+                  filter: lit
+                    ? `drop-shadow(0 0 10px ${b.color}cc) drop-shadow(0 0 22px ${b.color}66)`
+                    : 'drop-shadow(0 2px 8px rgba(0,0,0,.55))',
+                  transition: 'filter .3s',
+                }}
                 onError={e => {
                   if (!e.currentTarget.src.endsWith('.png'))
                     e.currentTarget.src = `/logos/${b.slug}.png`;
@@ -446,10 +449,15 @@ function LogoOrbit({ radius = 170, speed = 0.6, badgeSize = 48 }) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   PORTRAIT FRAME — cream card + portrait + orbit ring
+   PORTRAIT FRAME — white flip card + orbit ring
 ═══════════════════════════════════════════════════════ */
 function PortraitFrame() {
-  const STAGE = 460;   /* square stage px */
+  const [flipped, setFlipped] = useState(false);
+  const STAGE = 460;
+
+  const toggle = () => setFlipped(f => !f);
+  const onKey  = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+
   return (
     <div style={{
       position: 'relative',
@@ -459,46 +467,153 @@ function PortraitFrame() {
       overflow: 'visible',
     }}>
 
-      {/* ── Cream tilted card ── */}
-      <div style={{
-        position: 'absolute',
-        top: '12%', left: '16%',
-        width: '68%', height: '78%',
-        background: 'linear-gradient(155deg,#F9F5EC 0%,#EDE8D8 100%)',
-        borderRadius: 30,
-        boxShadow: '0 20px 60px rgba(0,0,0,.52)',
-        transform: 'rotate(-5deg)',
-        zIndex: 5,
-      }}/>
-
-      {/* ── Portrait ── */}
-      <img
-        src="/assets/spikey-color-portrait.png"
-        alt="Spikey Portrait"
+      {/* ── White flip card (z:5, above orbit ring z:10 — but card is SMALLER
+            than orbit so icons still pass around its perimeter) ── */}
+      <div
+        role="button" tabIndex={0}
+        aria-label={flipped ? 'Flip back to portrait' : 'Flip to About Me'}
+        onClick={toggle} onKeyDown={onKey}
         style={{
           position: 'absolute',
-          bottom: '2%', left: '50%',
-          transform: 'translateX(-50%)',
-          width: '62%', height: '92%',
-          objectFit: 'contain', objectPosition: 'bottom center',
-          zIndex: 20,
-          pointerEvents: 'none', userSelect: 'none',
-          filter: 'drop-shadow(0 8px 20px rgba(0,0,0,.45))',
+          top: '8%', left: '14%',
+          width: '72%', height: '82%',
+          perspective: '1200px',
+          zIndex: 15,
+          transform: 'rotate(-5deg)',
+          cursor: 'pointer',
+          outline: 'none',
         }}
-        draggable={false}
-        onError={e => { e.currentTarget.src = '/spikey-portrait.png'; }}
-      />
+      >
+        {/* preserve-3d inner */}
+        <div style={{
+          position: 'relative', width: '100%', height: '100%',
+          transformStyle: 'preserve-3d',
+          transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+          transition: 'transform .7s cubic-bezier(.4,0,.2,1)',
+        }}>
 
-      {/* ── Orbit ring of logos ── */}
-      <div style={{ position:'absolute', inset:0, zIndex:10, overflow:'visible' }}>
+          {/* ── FRONT: white rect + portrait ── */}
+          <div style={{
+            position: 'absolute', inset: 0,
+            backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden',
+            borderRadius: 28,
+            background: '#FFFFFF',
+            boxShadow: '0 20px 60px rgba(0,0,0,.52)',
+            overflow: 'visible',
+          }}>
+            {/* Portrait sits on top of the white card */}
+            <img
+              src="/assets/spikey-color-portrait.png"
+              alt="Spikey Portrait"
+              style={{
+                position: 'absolute',
+                bottom: '-6%', left: '50%',
+                transform: 'translateX(-50%)',
+                width: '108%', height: '110%',
+                objectFit: 'contain', objectPosition: 'bottom center',
+                pointerEvents: 'none', userSelect: 'none',
+                filter: 'drop-shadow(0 8px 20px rgba(0,0,0,.45))',
+                zIndex: 2,
+              }}
+              draggable={false}
+              onError={e => { e.currentTarget.src = '/spikey-portrait.png'; }}
+            />
+            {/* Flip hint */}
+            <div style={{
+              position: 'absolute', bottom: 12, left: '50%',
+              transform: 'translateX(-50%)',
+              zIndex: 3, pointerEvents: 'none',
+              display: 'inline-flex', alignItems: 'center', gap: 5,
+              padding: '4px 12px', borderRadius: 999,
+              background: 'rgba(20,23,32,.80)', backdropFilter: 'blur(8px)',
+              border: '1px solid rgba(245,240,225,.2)',
+              color: '#F5F0E1', fontSize: '11px', fontWeight: 500,
+              letterSpacing: '.06em', whiteSpace: 'nowrap',
+              fontFamily: "'Space Grotesk',sans-serif",
+            }}>
+              <span style={{ color: '#FF6B1A' }}>↻</span> Flip for About Me
+            </div>
+          </div>
+
+          {/* ── BACK: About Me ── */}
+          <div style={{
+            position: 'absolute', inset: 0,
+            backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden',
+            transform: 'rotateY(180deg)',
+            borderRadius: 28,
+            background: '#FFFFFF',
+            boxShadow: '0 20px 60px rgba(0,0,0,.52)',
+            padding: 'clamp(18px,3vw,26px)',
+            display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
+            overflow: 'hidden',
+          }}>
+            {/* accent bar */}
+            <div style={{ height: 4, background: 'linear-gradient(90deg,#FF6B1A,#2962FF)', borderRadius: 2, marginBottom: 14 }}/>
+            {/* badge */}
+            <div style={{ marginBottom: 12 }}>
+              <span style={{
+                display: 'inline-flex', alignItems: 'center', gap: 4,
+                padding: '4px 12px', borderRadius: 999,
+                background: '#FF6B1A', color: '#141720',
+                fontSize: '11px', fontWeight: 800, letterSpacing: '.1em', textTransform: 'uppercase',
+              }}>✦ About Me</span>
+            </div>
+            {/* name + role */}
+            <div>
+              <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 900,
+                            fontSize: 'clamp(1.1rem,2.5vw,1.4rem)', color: '#141720',
+                            letterSpacing: '-.02em', lineHeight: 1.1, marginBottom: 4 }}>
+                Siva Nthan
+              </div>
+              <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700,
+                            fontSize: '.62rem', letterSpacing: '.12em', textTransform: 'uppercase',
+                            color: '#FF6B1A', marginBottom: 14 }}>
+                Designer · Editor · Creator
+              </div>
+            </div>
+            {/* bio */}
+            <p style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 400,
+                        fontSize: '.72rem', lineHeight: 1.65,
+                        color: 'rgba(20,23,32,.75)', flex: 1, margin: 0 }}>
+              Building bold digital interfaces, clean motion edits, and visual systems from Chennai with a focus on speed and craft.
+            </p>
+            {/* skill tags */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, margin: '12px 0 10px' }}>
+              {['UI Design','Video Editing','Motion Graphics','3D Art','Branding'].map(s => (
+                <span key={s} style={{
+                  fontFamily: "'Space Grotesk',sans-serif", fontWeight: 600,
+                  fontSize: '.6rem', letterSpacing: '.05em',
+                  background: 'rgba(20,23,32,.06)', border: '1px solid rgba(20,23,32,.14)',
+                  borderRadius: 999, padding: '3px 9px', color: 'rgba(20,23,32,.7)',
+                }}>{s}</span>
+              ))}
+            </div>
+            {/* flip back */}
+            <div style={{ textAlign: 'center', fontFamily: "'Space Grotesk',sans-serif",
+                          fontWeight: 600, fontSize: '.55rem', letterSpacing: '.1em',
+                          color: 'rgba(20,23,32,.4)' }}>
+              <span style={{ color: '#2962FF' }}>↺</span> Click to flip back
+            </div>
+            {/* bottom accent bar */}
+            <div style={{ height: 4, background: 'linear-gradient(90deg,#2962FF,#FF6B1A)', borderRadius: 2, marginTop: 10 }}/>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Portrait rendered again at z:20 so it sits above the card on front ──
+          We use CSS backface-visibility to show/hide with the flip.
+          When flipped, the portrait hides; when front, it shows. */}
+
+      {/* ── Orbit ring of logos (z:10, behind card z:15) ── */}
+      <div style={{ position: 'absolute', inset: 0, zIndex: 10, overflow: 'visible' }}>
         <LogoOrbit radius={188} speed={0.55} badgeSize={48} />
       </div>
 
       {/* Ambient orange glow */}
       <div aria-hidden="true" style={{
-        position:'absolute', inset:0,
-        background:'radial-gradient(ellipse 55% 55% at 50% 50%, rgba(255,107,26,.07) 0%, transparent 70%)',
-        zIndex:0, pointerEvents:'none',
+        position: 'absolute', inset: 0,
+        background: 'radial-gradient(ellipse 55% 55% at 50% 50%, rgba(255,107,26,.07) 0%, transparent 70%)',
+        zIndex: 0, pointerEvents: 'none',
       }}/>
     </div>
   );
