@@ -1,8 +1,9 @@
 import React, { useState, useRef } from 'react';
 import TechText from './TechText';
+import { navigate } from '../router.js';
 
 /* ─── constants ───────────────────────────────────────── */
-const MODES = ['Design', 'Edit', 'Create', 'Brand'];
+const MODES = ['Design', 'Edit', 'Create'];
 
 /* ─── micro: 8-bit pixel bar ──────────────────────────── */
 function PixelBar({ n = 6, total = 9 }) {
@@ -198,6 +199,60 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
                 {boost ? 'READY 100%' : bars >= 9 ? 'BOOSTING!' : 'LOADING...'}
               </div>
             </button>
+          </div>
+
+          {/* ── "ABOUT SPIKEY" pill + "Let's Talk ↗" CTA ── */}
+          <div style={{ display:'flex', alignItems:'center', gap:10, flexWrap:'wrap' }}>
+
+            {/* Dark pill badge with diamond accents */}
+            <button
+              type="button"
+              onClick={() => navigate('/about')}
+              style={{
+                display:'inline-flex', alignItems:'center', gap:7,
+                background:'rgba(8,10,18,.92)',
+                border:'1px solid rgba(255,255,255,.1)',
+                borderRadius:999,
+                padding:'9px 16px',
+                cursor:'pointer',
+                backdropFilter:'blur(10px)',
+                transition:'border-color .2s',
+              }}
+              onMouseEnter={e=>{ e.currentTarget.style.borderColor='rgba(255,107,26,.4)'; }}
+              onMouseLeave={e=>{ e.currentTarget.style.borderColor='rgba(255,255,255,.1)'; }}
+            >
+              {/* Orange diamond */}
+              <span style={{ display:'block', width:7, height:7, background:'#FF6B1A', transform:'rotate(45deg)', flexShrink:0, boxShadow:'0 0 6px rgba(255,107,26,.7)' }}/>
+              <span style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:700, fontSize:'.75rem', letterSpacing:'.06em', color:'rgba(245,240,225,.88)', whiteSpace:'nowrap' }}>
+                ABOUT SPIKEY
+              </span>
+              {/* Cobalt diamond */}
+              <span style={{ display:'block', width:7, height:7, background:'#2962FF', transform:'rotate(45deg)', flexShrink:0, boxShadow:'0 0 6px rgba(41,98,255,.7)' }}/>
+            </button>
+
+            {/* Orange brushed CTA */}
+            <button
+              type="button"
+              onClick={() => navigate('/about')}
+              style={{
+                display:'inline-flex', alignItems:'center', gap:6,
+                background:'linear-gradient(135deg,#FF6B1A 0%,#FF8533 100%)',
+                border:'none', borderRadius:999,
+                padding:'9px 20px',
+                fontFamily:"'Space Grotesk',sans-serif", fontWeight:700,
+                fontSize:'.82rem', letterSpacing:'.03em',
+                color:'#080A12', cursor:'pointer',
+                boxShadow:'0 0 18px rgba(255,107,26,.35)',
+                transition:'box-shadow .2s, transform .15s',
+                whiteSpace:'nowrap',
+              }}
+              onMouseEnter={e=>{ e.currentTarget.style.boxShadow='0 0 28px rgba(255,107,26,.55)'; e.currentTarget.style.transform='translateY(-1px)'; }}
+              onMouseLeave={e=>{ e.currentTarget.style.boxShadow='0 0 18px rgba(255,107,26,.35)'; e.currentTarget.style.transform='none'; }}
+            >
+              Let's Talk
+              <span style={{ fontSize:'1rem', fontWeight:700 }}>↗</span>
+            </button>
+
           </div>
 
         </div>{/* end right column */}
