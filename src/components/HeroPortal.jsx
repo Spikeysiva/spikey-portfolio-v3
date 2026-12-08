@@ -278,46 +278,35 @@ function ContactModal({ open, onClose }) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   ORBITAL PORTRAIT + FLIP CARD  v3
+   PORTRAIT + BOX-LESS ORBIT  v4
    ─────────────────────────────────────────────────────
-   Direct port of the shared TypeScript component:
-   • Orbit: CSS rotate(360deg)/32s on container,
-            counter-rotate(-360deg) per icon to stay upright
-   • Icons: dark rounded-square chip (matches screenshot)
-   • Card:  orange→cobalt rim gradient glow, backdrop-blur,
-            preserve-3d CSS flip, 0.65s spring cubic
-   • Layers: orbit z:10 behind card z:20
+   • Cream card REMOVED — portrait sits directly on canvas
+   • Portrait static, z:20, slightly enlarged
+   • Box-less SVG icons orbit at z:10 (behind portrait)
+     bg-transparent, border-none, no chip/frame
+   • Orbit ring: stroke rgba(245,240,225,0.14)
+   • Hover: drop-shadow glow + scale + name pill
 ═══════════════════════════════════════════════════════ */
 
-/* Logo slugs + brand colours — Docker/React/Blender/Figma excluded */
 const ORBIT_LOGOS = [
-  { id:'pr',        name:'Premiere Pro',    src:'/logos/premiere-pro.svg',    glow:'rgba(153,153,255,0.5)' },
-  { id:'ae',        name:'After Effects',   src:'/logos/after-effects.svg',   glow:'rgba(153,153,255,0.5)' },
-  { id:'ai',        name:'Illustrator',     src:'/logos/illustrator.svg',     glow:'rgba(255,107,26,0.55)' },
-  { id:'ps',        name:'Photoshop',       src:'/logos/photoshop.svg',       glow:'rgba(49,168,255,0.55)' },
-  { id:'lr',        name:'Lightroom',       src:'/logos/lightroom.svg',       glow:'rgba(49,168,255,0.55)' },
-  { id:'davinci',   name:'DaVinci Resolve', src:'/logos/davinci-resolve.svg', glow:'rgba(255,107,26,0.4)'  },
-  { id:'coreldraw', name:'CorelDRAW',       src:'/logos/coreldraw.svg',       glow:'rgba(74,222,128,0.5)'  },
+  { id:'pr',        name:'Premiere Pro',    src:'/logos/premiere-pro.svg',    glow:'rgba(153,153,255,0.6)' },
+  { id:'ae',        name:'After Effects',   src:'/logos/after-effects.svg',   glow:'rgba(153,153,255,0.6)' },
+  { id:'ai',        name:'Illustrator',     src:'/logos/illustrator.svg',     glow:'rgba(255,107,26,0.65)' },
+  { id:'ps',        name:'Photoshop',       src:'/logos/photoshop.svg',       glow:'rgba(49,168,255,0.65)'  },
+  { id:'lr',        name:'Lightroom',       src:'/logos/lightroom.svg',       glow:'rgba(49,168,255,0.65)'  },
+  { id:'davinci',   name:'DaVinci Resolve', src:'/logos/davinci-resolve.svg', glow:'rgba(255,107,26,0.5)'   },
+  { id:'coreldraw', name:'CorelDRAW',       src:'/logos/coreldraw.svg',       glow:'rgba(74,222,128,0.6)'   },
 ];
 
-const SKILLS = ['UI Design','Video Editing','Motion Graphics','3D Art','Branding'];
-
 function PortraitFrame({ portraitSrc = '/images/spikey-portrait.png' }) {
-  const [isFlipped, setIsFlipped] = useState(false);
   const [hoveredId, setHoveredId] = useState(null);
-
-  const toggle = () => setIsFlipped(f => !f);
-  const onKey  = (e) => { if (e.key==='Enter'||e.key===' '){e.preventDefault();toggle();} };
-
-  /* orbit radius — just outside the card perimeter, matching screenshot */
-  const R = 190;
+  const R = 190;   /* orbit radius px */
 
   return (
     <>
-      {/* keyframes — injected once */}
       <style>{`
-        @keyframes orbit-spin     { to { transform: rotate(360deg);  } }
-        @keyframes orbit-unspin   { to { transform: rotate(-360deg); } }
+        @keyframes orbit-spin   { to { transform: rotate(360deg);  } }
+        @keyframes orbit-unspin { to { transform: rotate(-360deg); } }
         @media (prefers-reduced-motion: reduce) {
           .orbit-track, .orbit-icon-wrap { animation: none !important; }
         }
@@ -335,63 +324,48 @@ function PortraitFrame({ portraitSrc = '/images/spikey-portrait.png' }) {
         {/* ── Ambient glows ── */}
         <div aria-hidden="true" style={{
           pointerEvents:'none', position:'absolute',
-          top:'-24px', left:'-24px',
-          width:220, height:220, borderRadius:'50%',
-          background:'rgba(255,107,26,.18)', filter:'blur(60px)',
+          top:'-24px', left:'-24px', width:220, height:220,
+          borderRadius:'50%', background:'rgba(255,107,26,.18)', filter:'blur(60px)',
         }}/>
         <div aria-hidden="true" style={{
           pointerEvents:'none', position:'absolute',
-          bottom:'-24px', right:'-16px',
-          width:220, height:220, borderRadius:'50%',
-          background:'rgba(41,98,255,.18)', filter:'blur(60px)',
+          bottom:'-24px', right:'-16px', width:220, height:220,
+          borderRadius:'50%', background:'rgba(41,98,255,.18)', filter:'blur(60px)',
         }}/>
 
-        {/* ════════════════════════════════════════════
-            LAYER 1 — Orbit ring + spinning logo loop
-            z:10, sits behind the glass card
-        ════════════════════════════════════════════ */}
+        {/* ── LAYER 1 (z:10) — dashed orbit ring + box-less spinning logos ── */}
         <div style={{
           position:'absolute', inset:0, zIndex:10,
           display:'flex', alignItems:'center', justifyContent:'center',
           pointerEvents:'none',
         }}>
-          {/* Dashed orbit track SVG */}
+          {/* Orbital ring */}
           <svg viewBox="0 0 420 420" aria-hidden="true"
             style={{ position:'absolute', width:'96%', height:'96%', overflow:'visible' }}>
             <circle cx="210" cy="210" r="190"
-              fill="none" stroke="rgba(245,240,225,0.16)"
+              fill="none" stroke="rgba(245,240,225,0.14)"
               strokeWidth="1.25" strokeDasharray="4 6"/>
           </svg>
 
           {/* Spinning container */}
-          <div
-            className="orbit-track"
-            style={{
-              position:'absolute',
-              width:420, height:420,
-              borderRadius:'50%',
-              animation: `orbit-spin 32s linear infinite`,
-              animationPlayState: hoveredId ? 'paused' : 'running',
-            }}
-          >
+          <div className="orbit-track" style={{
+            position:'absolute', width:420, height:420, borderRadius:'50%',
+            animation:'orbit-spin 32s linear infinite',
+            animationPlayState: hoveredId ? 'paused' : 'running',
+          }}>
             {ORBIT_LOGOS.map((logo, i) => {
               const angleDeg = (360 / ORBIT_LOGOS.length) * i;
               const isHov = hoveredId === logo.id;
               return (
-                <div
-                  key={logo.id}
-                  style={{
-                    position:'absolute',
-                    top:'50%', left:'50%',
-                    marginLeft:-20, marginTop:-20,
-                    transform:`rotate(${angleDeg}deg) translate(${R}px) rotate(-${angleDeg}deg)`,
-                  }}
-                >
-                  {/* Counter-rotation wrapper — icon stays upright */}
-                  <div
-                    className="orbit-icon-wrap"
+                <div key={logo.id} style={{
+                  position:'absolute', top:'50%', left:'50%',
+                  marginLeft:-20, marginTop:-20,
+                  transform:`rotate(${angleDeg}deg) translate(${R}px) rotate(-${angleDeg}deg)`,
+                }}>
+                  {/* Counter-rotation — icon stays upright */}
+                  <div className="orbit-icon-wrap"
                     style={{
-                      animation:`orbit-unspin 32s linear infinite`,
+                      animation:'orbit-unspin 32s linear infinite',
                       animationPlayState: hoveredId ? 'paused' : 'running',
                       display:'flex', flexDirection:'column', alignItems:'center',
                       gap:5, cursor:'pointer', pointerEvents:'auto',
@@ -399,49 +373,34 @@ function PortraitFrame({ portraitSrc = '/images/spikey-portrait.png' }) {
                     onMouseEnter={() => setHoveredId(logo.id)}
                     onMouseLeave={() => setHoveredId(null)}
                   >
-                    {/* Dark rounded-square badge chip — matches screenshot exactly */}
-                    <div style={{
-                      width:40, height:40,
-                      borderRadius:10,
-                      background: isHov ? 'rgba(16,20,34,0.98)' : 'rgba(16,20,34,0.82)',
-                      border: isHov
-                        ? `1.5px solid ${logo.glow.replace(/[\d.]+\)$/,'0.9)')}`
-                        : '1px solid rgba(255,255,255,0.08)',
-                      boxShadow: isHov
-                        ? `0 0 0 2px ${logo.glow},0 0 18px ${logo.glow},0 0 36px ${logo.glow}`
-                        : '0 4px 14px rgba(0,0,0,.55)',
-                      display:'flex', alignItems:'center', justifyContent:'center',
-                      backdropFilter:'blur(8px)',
-                      transition:'border-color .22s,box-shadow .22s,background .22s',
-                    }}>
-                      <img
-                        src={logo.src} alt={logo.name} draggable={false}
-                        width={26} height={26}
-                        style={{
-                          display:'block', objectFit:'contain',
-                          pointerEvents:'none', userSelect:'none',
-                          transform: isHov ? 'scale(1.15)' : 'scale(1)',
-                          transition:'transform .2s, filter .2s',
-                          filter: isHov
-                            ? `drop-shadow(0 0 8px ${logo.glow})`
-                            : 'none',
-                        }}
-                        onError={e => {
-                          if (!e.currentTarget.src.endsWith('.png'))
-                            e.currentTarget.src = logo.src.replace('.svg','.png');
-                          else e.currentTarget.style.display='none';
-                        }}
-                      />
-                    </div>
-                    {/* Hover label */}
+                    {/* Box-less SVG icon — bg-transparent, border-none, p-0 */}
+                    <img
+                      src={logo.src} alt={logo.name} draggable={false}
+                      width={38} height={38}
+                      style={{
+                        display:'block', objectFit:'contain',
+                        background:'transparent', border:'none', padding:0,
+                        pointerEvents:'none', userSelect:'none',
+                        transform: isHov ? 'scale(1.22)' : 'scale(1)',
+                        transition:'transform .2s, filter .2s',
+                        filter: isHov
+                          ? `drop-shadow(0 0 10px ${logo.glow}) drop-shadow(0 0 24px ${logo.glow})`
+                          : 'drop-shadow(0 2px 8px rgba(0,0,0,.7))',
+                      }}
+                      onError={e => {
+                        if (!e.currentTarget.src.endsWith('.png'))
+                          e.currentTarget.src = logo.src.replace('.svg', '.png');
+                        else e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                    {/* Hover name pill */}
                     {isHov && (
                       <span style={{
                         padding:'2px 10px', borderRadius:999,
                         fontSize:'11px', fontWeight:600, letterSpacing:'.04em',
-                        whiteSpace:'nowrap',
-                        background:'rgba(20,23,32,.96)',
+                        whiteSpace:'nowrap', background:'rgba(20,23,32,.96)',
                         color:'#F5F0E1',
-                        border:`1px solid ${logo.glow.replace(/[\d.]+\)$/,'0.5)')}`,
+                        border:`1px solid ${logo.glow.replace(/[\d.]+\)$/, '0.5)')}`,
                         boxShadow:'0 4px 14px rgba(0,0,0,.5)',
                         fontFamily:"'Space Grotesk',sans-serif",
                       }}>{logo.name}</span>
@@ -453,180 +412,34 @@ function PortraitFrame({ portraitSrc = '/images/spikey-portrait.png' }) {
           </div>
         </div>
 
-        {/* ════════════════════════════════════════════
-            LAYER 2 — Large tilted frosted-glass flip card
-            z:20, sits above the orbit ring
-        ════════════════════════════════════════════ */}
-        <div
-          role="button" tabIndex={0}
-          aria-label={isFlipped ? 'Flip card back to portrait' : 'Flip card to view About Me'}
-          onClick={toggle} onKeyDown={onKey}
+        {/* ── LAYER 2 (z:20) — static portrait, no card, no flip ── */}
+        <img
+          src={portraitSrc}
+          alt="Spikey Designer Portrait"
+          draggable={false}
           style={{
-            position:'relative', zIndex:20,
-            width:'clamp(260px,30vw,300px)',
-            height:'clamp(348px,40vw,400px)',
-            transform:'rotate(-3deg)',
-            cursor:'pointer',
-            perspective:'1200px',
-            flexShrink:0,
-            outline:'none',
+            position:'absolute',
+            /* Enlarged: taller than the stage so head clears the orbit ring */
+            bottom:0,
+            left:'50%',
+            transform:'translateX(-50%)',
+            width:'72%',
+            height:'96%',
+            objectFit:'contain',
+            objectPosition:'bottom center',
+            zIndex:20,
+            pointerEvents:'none',
+            userSelect:'none',
+            filter:'drop-shadow(0 12px 32px rgba(0,0,0,.72))',
           }}
-        >
-          {/* Outer orange→cobalt rim glow */}
-          <div aria-hidden="true" style={{
-            pointerEvents:'none', position:'absolute',
-            inset:'-1.5px', borderRadius:28,
-            background:'linear-gradient(135deg,rgba(255,107,26,.8) 0%,rgba(245,240,225,.22) 50%,rgba(41,98,255,.8) 100%)',
-            filter:'blur(1px)', opacity:.92,
-          }}/>
-          <div aria-hidden="true" style={{
-            pointerEvents:'none', position:'absolute',
-            inset:'-8px', borderRadius:32,
-            background:'linear-gradient(135deg,rgba(255,107,26,.22) 0%,transparent 50%,rgba(41,98,255,.22) 100%)',
-            filter:'blur(16px)',
-          }}/>
+          onError={e => { e.currentTarget.src = '/assets/spikey-color-portrait.png'; }}
+        />
 
-          {/* preserve-3d inner — flips on click */}
-          <div style={{
-            position:'relative', width:'100%', height:'100%',
-            transformStyle:'preserve-3d',
-            transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
-            transition:'transform .65s cubic-bezier(.25,.46,.45,.94)',
-          }}>
-
-            {/* ── FRONT FACE ── frosted glass + cutout portrait ── */}
-            <div style={{
-              position:'absolute', inset:0,
-              backfaceVisibility:'hidden', WebkitBackfaceVisibility:'hidden',
-              borderRadius:27,
-              background:'rgba(20,23,32,.60)',
-              backdropFilter:'blur(20px)', WebkitBackdropFilter:'blur(20px)',
-              border:'1px solid rgba(245,240,225,.15)',
-              boxShadow:'0 24px 60px rgba(0,0,0,.65), inset 0 1px 1px rgba(245,240,225,.18)',
-              display:'flex', flexDirection:'column',
-              alignItems:'center', justifyContent:'flex-end',
-              overflow:'visible',
-            }}>
-              {/* Subtle inner glass sheen */}
-              <div aria-hidden="true" style={{
-                pointerEvents:'none', position:'absolute', inset:0,
-                borderRadius:27,
-                background:'linear-gradient(135deg,rgba(41,98,255,.08) 0%,transparent 50%,rgba(255,107,26,.12) 100%)',
-              }}/>
-              {/* Portrait cutout */}
-              <img
-                src={portraitSrc} alt="Spikey portrait"
-                draggable={false}
-                style={{
-                  position:'relative', zIndex:10,
-                  width:'94%', height:'auto', maxWidth:'none',
-                  objectFit:'contain', objectPosition:'bottom',
-                  filter:'drop-shadow(0 14px 24px rgba(0,0,0,.60))',
-                  pointerEvents:'none',
-                }}
-                onError={e => { e.currentTarget.src='/assets/spikey-color-portrait.png'; }}
-              />
-              {/* Flip hint */}
-              <div style={{
-                position:'absolute', bottom:14, zIndex:20,
-                display:'inline-flex', alignItems:'center', gap:6,
-                padding:'4px 14px', borderRadius:999,
-                background:'rgba(20,23,32,.82)', backdropFilter:'blur(8px)',
-                border:'1px solid rgba(245,240,225,.2)',
-                color:'#F5F0E1', fontSize:'11px', fontWeight:500,
-                letterSpacing:'.06em', whiteSpace:'nowrap',
-                fontFamily:"'Space Grotesk',sans-serif",
-                boxShadow:'0 4px 14px rgba(0,0,0,.45)',
-              }}>
-                <span style={{color:'#FF6B1A'}}>↻</span>
-                Flip for About Me
-              </div>
-            </div>
-
-            {/* ── BACK FACE ── About Me bio card ── */}
-            <div style={{
-              position:'absolute', inset:0,
-              backfaceVisibility:'hidden', WebkitBackfaceVisibility:'hidden',
-              transform:'rotateY(180deg)',
-              borderRadius:27,
-              background:'rgba(20,23,32,.88)',
-              backdropFilter:'blur(20px)', WebkitBackdropFilter:'blur(20px)',
-              border:'1px solid rgba(245,240,225,.2)',
-              boxShadow:'0 24px 60px rgba(0,0,0,.70), inset 0 1px 1px rgba(245,240,225,.18)',
-              padding:'clamp(20px,3vw,28px)',
-              display:'flex', flexDirection:'column',
-              justifyContent:'space-between',
-              overflow:'hidden',
-            }}>
-              <div aria-hidden="true" style={{
-                pointerEvents:'none', position:'absolute', inset:0,
-                borderRadius:27,
-                background:'linear-gradient(135deg,rgba(255,107,26,.10) 0%,transparent 50%,rgba(41,98,255,.12) 100%)',
-              }}/>
-
-              {/* Top content */}
-              <div style={{ position:'relative', zIndex:1 }}>
-                {/* Orange/cobalt top bar */}
-                <div style={{ height:3, background:'linear-gradient(90deg,#FF6B1A,#2962FF)',
-                              borderRadius:2, marginBottom:16 }}/>
-                {/* ABOUT ME badge */}
-                <div style={{ marginBottom:14 }}>
-                  <span style={{
-                    background:'#FF6B1A', color:'#080A12',
-                    borderRadius:999, padding:'4px 14px',
-                    fontFamily:"'Space Grotesk',sans-serif",
-                    fontWeight:800, fontSize:'.62rem', letterSpacing:'.1em',
-                  }}>ABOUT ME</span>
-                </div>
-                {/* Name */}
-                <div style={{
-                  fontFamily:"'Space Grotesk',sans-serif", fontWeight:900,
-                  fontSize:'clamp(1.1rem,2.5vw,1.4rem)', color:'#F5F0E1',
-                  letterSpacing:'-.02em', lineHeight:1.1, marginBottom:4,
-                }}>Spikey</div>
-                {/* Role */}
-                <div style={{
-                  fontFamily:"'Space Grotesk',sans-serif", fontWeight:700,
-                  fontSize:'.62rem', letterSpacing:'.12em', textTransform:'uppercase',
-                  color:'#FF6B1A', marginBottom:14,
-                }}>Designer · Editor · Creator</div>
-                {/* Bio */}
-                <p style={{
-                  fontFamily:"'Space Grotesk',sans-serif", fontWeight:400,
-                  fontSize:'.72rem', lineHeight:1.65,
-                  color:'rgba(245,240,225,.72)', margin:0,
-                }}>
-                  I craft visual identities, motion graphics, and immersive digital
-                  experiences. Based in Chennai — working with brands worldwide.
-                </p>
-              </div>
-
-              {/* Skill tags + flip cue */}
-              <div style={{ position:'relative', zIndex:1 }}>
-                <div style={{ display:'flex', flexWrap:'wrap', gap:5, marginBottom:14 }}>
-                  {SKILLS.map(tag => (
-                    <span key={tag} style={{
-                      fontFamily:"'Space Grotesk',sans-serif",
-                      fontWeight:600, fontSize:'.58rem', letterSpacing:'.05em',
-                      background:'rgba(255,255,255,.07)',
-                      border:'1px solid rgba(255,255,255,.12)',
-                      borderRadius:999, padding:'3px 9px',
-                      color:'rgba(245,240,225,.82)',
-                    }}>{tag}</span>
-                  ))}
-                </div>
-                <div style={{
-                  textAlign:'center',
-                  fontFamily:"'Space Grotesk',sans-serif",
-                  fontWeight:600, fontSize:'.55rem', letterSpacing:'.1em',
-                  color:'rgba(245,240,225,.38)',
-                }}>↺ Click to flip back</div>
-              </div>
-            </div>
-
-          </div>{/* end preserve-3d */}
-        </div>{/* end flip card */}
-
+        {/* Subtle ambient orange glow under portrait */}
+        <div aria-hidden="true" style={{
+          pointerEvents:'none', position:'absolute', inset:0, zIndex:0,
+          background:'radial-gradient(ellipse 55% 55% at 50% 55%, rgba(255,107,26,.07) 0%, transparent 70%)',
+        }}/>
       </div>
     </>
   );
