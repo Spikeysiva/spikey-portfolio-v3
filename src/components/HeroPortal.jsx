@@ -86,36 +86,12 @@ function FlipCardFront() {
 /* ═══════════════════════════════════════════════════════
    PROPS FRAME OVERLAY — split into two z-layers
 
-   The PNG (image_a416503d_2.png, ~1:1 square) has:
-     • Upper ~55% → Ai / Ps / CorelDRAW balloon (top-left)
-                     Ae / Pr / DaVinci aperture  (top-right)
-     • Lower ~45% → pen tablet · paint wave · easel
+   Same PNG rendered twice with clip-path:
+     BACK  (z:5)  — upper 55%: icon cluster, behind card (z:10)
+     FRONT (z:30) — lower 45%: tablet/wave/easel, in front of card
 
-   We render the same image TWICE with clip-path so:
-     BACK  (z: 5)  upper portion — behind the card
-                   portrait face is fully unoccluded
-     FRONT (z: 30) lower portion — in front of the card
-                   overlaps only outer/lower card edges
-
-   Both layers: pointer-events:none, background:transparent,
-   no border box, identical sizing/position.
+   Both layers: pointer-events:none, no border, transparent bg.
 ═══════════════════════════════════════════════════════ */
-
-/* Shared base style for both layers — call with extra overrides */
-const OVERLAY_BASE = {
-  position:      'absolute',
-  top:           '50%',
-  left:          '50%',
-  /* 165% so the frame comfortably bleeds outside card edges */
-  width:         '165%',
-  height:        '165%',
-  transform:     'translate(-50%, -50%)',
-  objectFit:     'contain',
-  background:    'transparent',
-  pointerEvents: 'none',
-  userSelect:    'none',
-  animation:     'propsFrameFloat 6s ease-in-out infinite',
-};
 
 function PropsFrameBack() {
   return (
@@ -123,15 +99,16 @@ function PropsFrameBack() {
       src="/assets/spikey-3d-props-overlay.png"
       alt="" aria-hidden="true" draggable={false}
       style={{
-        ...OVERLAY_BASE,
-        /* Behind the flip-card wrapper (z:10) */
+        position: 'absolute',
+        top: '50%', left: '50%',
+        width: '165%', height: '165%',
+        transform: 'translate(-50%, -50%)',
+        objectFit: 'contain',
+        background: 'transparent',
+        pointerEvents: 'none',
+        userSelect: 'none',
+        animation: 'propsFrameFloat 6s ease-in-out infinite',
         zIndex: 5,
-        /*
-          Show only the upper 55% of the image — the icon cluster.
-          clip-path polygon: full-width, top-to-55%-height strip.
-          The lower tools (tablet / wave / easel) are hidden here
-          so they don't peek out behind the card bottom edge.
-        */
         clipPath: 'polygon(0% 0%, 100% 0%, 100% 55%, 0% 55%)',
       }}
       onError={e => { e.currentTarget.style.display = 'none'; }}
@@ -145,20 +122,16 @@ function PropsFrameFront() {
       src="/assets/spikey-3d-props-overlay.png"
       alt="" aria-hidden="true" draggable={false}
       style={{
-        ...OVERLAY_BASE,
-        /*
-          In front of everything in the stage — the card itself
-          sits at z:10 inside a perspective wrapper, so z:30 here
-          (on the stage's stacking context) puts this on top.
-        */
+        position: 'absolute',
+        top: '50%', left: '50%',
+        width: '165%', height: '165%',
+        transform: 'translate(-50%, -50%)',
+        objectFit: 'contain',
+        background: 'transparent',
+        pointerEvents: 'none',
+        userSelect: 'none',
+        animation: 'propsFrameFloat 6s ease-in-out infinite',
         zIndex: 30,
-        /*
-          Show only the lower 45% of the image — tablet/wave/easel.
-          Clips away the icon cluster so it doesn't double-render
-          over the card face.
-          A slight feather: start the clip at 48% (small overlap
-          with the back layer) so there's no visible gap seam.
-        */
         clipPath: 'polygon(0% 48%, 100% 48%, 100% 100%, 0% 100%)',
       }}
       onError={e => { e.currentTarget.style.display = 'none'; }}
