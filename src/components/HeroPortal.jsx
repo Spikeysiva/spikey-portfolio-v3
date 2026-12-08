@@ -28,6 +28,144 @@ function PixelBar({ n = 6, total = 9 }) {
   );
 }
 
+/* ═══════════════════════════════════════════════════════
+   ORBITAL ICONS — 7 software tools arcing around card
+═══════════════════════════════════════════════════════ */
+
+/*
+  Icon positions are % of a 480×540 viewBox, placed along
+  an elliptical arc from bottom-left → upper-left → top → top-right.
+  Each icon has: abbr text or SVG, name label, accent color, and
+  x/y position as percentages of the container.
+*/
+const ORBIT_TOOLS = [
+  /* bottom-left area */
+  { key:'ps',  abbr:'Ps',   name:'Photoshop',    ac:'#31A8FF', x:4,  y:72 },
+  /* left-mid */
+  { key:'ae',  abbr:'Ae',   name:'After Effects', ac:'#9999FF', x:10, y:52 },
+  /* left */
+  { key:'lr',  abbr:'Lr',   name:'Lightroom',     ac:'#4FCCFF', x:14, y:34 },
+  /* top-left */
+  { key:'pr',  abbr:'Pr',   name:'Premiere Pro',  ac:'#EA77FF', x:35, y:6  },
+  /* top-right of card */
+  { key:'ai',  abbr:'Ai',   name:'Illustrator',   ac:'#FF9A00', x:62, y:12 },
+  /* right-upper */
+  { key:'cd',  abbr:null,   name:'CorelDRAW',     ac:'#44DD44', x:76, y:28 },
+  /* right */
+  { key:'dv',  abbr:null,   name:'DaVinci',       ac:'#AA66FF', x:80, y:50 },
+];
+
+function CorelIcon({ size=22 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 22 22" fill="none" aria-hidden="true">
+      <ellipse cx="11" cy="9" rx="6" ry="7" fill="#44DD44" opacity=".9"/>
+      <ellipse cx="8.5" cy="6.5" rx="2" ry="3.5" fill="rgba(255,255,255,.25)"/>
+      <line x1="11" y1="2" x2="11" y2="16" stroke="rgba(255,255,255,.25)" strokeWidth=".7"/>
+      <rect x="8" y="15" width="6" height="4" rx="1.5" fill="#2A6B2A" stroke="#44DD44" strokeWidth=".6"/>
+      <line x1="8" y1="15" x2="6" y2="15" stroke="#44DD44" strokeWidth=".8"/>
+      <line x1="14" y1="15" x2="16" y2="15" stroke="#44DD44" strokeWidth=".8"/>
+    </svg>
+  );
+}
+
+function DaVinciIcon({ size=22 }) {
+  const C=['#FF3B3B','#FF9900','#FFE600','#4BDE80','#3BAAFF','#9B5CFF','#FF3B8F'];
+  return (
+    <svg width={size} height={size} viewBox="0 0 22 22" fill="none" aria-hidden="true">
+      {C.map((c,i)=>{
+        const a0=(i*360/C.length-90)*Math.PI/180, a1=a0+2*Math.PI/C.length;
+        const r=9,cx=11,cy=11;
+        const x1=cx+r*Math.cos(a0),y1=cy+r*Math.sin(a0),x2=cx+r*Math.cos(a1),y2=cy+r*Math.sin(a1);
+        return <path key={i} d={`M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z`} fill={c} opacity=".88"/>;
+      })}
+      <circle cx="11" cy="11" r="4" fill="#141720"/>
+      <circle cx="11" cy="11" r="1.5" fill="rgba(255,255,255,.7)"/>
+    </svg>
+  );
+}
+
+function OrbitalIcons() {
+  const [active, setActive] = React.useState(null);
+  return (
+    <>
+      {/* Dashed ellipse track */}
+      <svg aria-hidden="true" style={{ position:'absolute', inset:0, width:'100%', height:'100%', pointerEvents:'none', zIndex:1 }} viewBox="0 0 480 540" preserveAspectRatio="xMidYMid meet">
+        <ellipse cx="230" cy="270" rx="208" ry="228" fill="none" stroke="rgba(245,240,225,0.07)" strokeWidth="1.2" strokeDasharray="4 7"/>
+        {/* Connecting line segments between stops */}
+        {ORBIT_TOOLS.map((t,i) => {
+          if (i === 0) return null;
+          const prev = ORBIT_TOOLS[i-1];
+          return <line key={t.key} x1={prev.x/100*480} y1={prev.y/100*540} x2={t.x/100*480} y2={t.y/100*540} stroke="rgba(245,240,225,0.1)" strokeWidth=".8"/>;
+        })}
+        {/* Dot at each stop */}
+        {ORBIT_TOOLS.map(t => (
+          <circle key={t.key} cx={t.x/100*480} cy={t.y/100*540} r="2.5" fill="rgba(245,240,225,0.18)"/>
+        ))}
+      </svg>
+
+      {/* Icons */}
+      {ORBIT_TOOLS.map(t => {
+        const on = active === t.key;
+        return (
+          <button
+            key={t.key}
+            type="button"
+            onClick={() => setActive(a => a===t.key ? null : t.key)}
+            title={t.name}
+            aria-pressed={on}
+            style={{
+              position:'absolute',
+              left:`${t.x}%`, top:`${t.y}%`,
+              transform:'translate(-50%,-50%)',
+              zIndex:20,
+              background:'none', border:'none', cursor:'pointer', padding:0,
+              display:'flex', flexDirection:'column', alignItems:'center', gap:4,
+            }}
+          >
+            {/* Icon badge */}
+            <div style={{
+              width: on ? 48 : 40,
+              height: on ? 48 : 40,
+              borderRadius: 12,
+              background: on
+                ? `radial-gradient(circle at 38% 36%, ${t.ac}44, rgba(14,17,27,.95))`
+                : 'rgba(14,17,27,0.82)',
+              border: `1.5px solid ${on ? t.ac : 'rgba(245,240,225,0.18)'}`,
+              boxShadow: on ? `0 0 0 3px ${t.ac}44, 0 0 20px ${t.ac}66` : '0 4px 16px rgba(0,0,0,.5)',
+              display:'flex', alignItems:'center', justifyContent:'center',
+              transition:'all .25s cubic-bezier(.34,1.56,.64,1)',
+              backdropFilter:'blur(8px)',
+            }}>
+              {t.abbr ? (
+                <span style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:900, fontSize: on ? 15 : 13, fontStyle:'italic', color: on ? t.ac : 'rgba(245,240,225,.7)', transition:'all .2s', letterSpacing:'-.3px' }}>
+                  {t.abbr}
+                </span>
+              ) : t.key==='cd' ? <CorelIcon size={on?22:18}/> : <DaVinciIcon size={on?22:18}/>}
+            </div>
+
+            {/* Label badge — only when active */}
+            {on && (
+              <div style={{
+                background:'rgba(14,17,27,.95)', backdropFilter:'blur(8px)',
+                border:`1px solid ${t.ac}66`,
+                borderRadius:8, padding:'3px 8px',
+                fontFamily:"'Space Grotesk',sans-serif", fontWeight:700,
+                fontSize:'.62rem', letterSpacing:'.05em', textTransform:'uppercase',
+                color: t.ac, whiteSpace:'nowrap',
+                boxShadow:`0 0 12px ${t.ac}44`,
+                animation:'orbitLabelIn .15s ease both',
+              }}>
+                {t.name}
+              </div>
+            )}
+          </button>
+        );
+      })}
+      <style>{`@keyframes orbitLabelIn{from{opacity:0;transform:translateY(-4px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}`}</style>
+    </>
+  );
+}
+
 /* ═══════════════════════════════════════════════════════ */
 export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
   const [mode,        setMode]       = useState(activeMode ?? 'Design');
@@ -72,116 +210,125 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
         style={{ minHeight:'clamp(360px,60vw,520px)', padding:'clamp(8px,2vw,24px) clamp(16px,3vw,36px) 0' }}
       >
 
-        {/* LEFT: CSS 3D flip card — fixed slanted, click to flip portrait ↔ about */}
+        {/* LEFT: Flip card + orbital software icons arc */}
         <div
-          className="flex-1 lg:max-w-[48%] flex items-center justify-center"
-          style={{ minHeight:'clamp(300px,45vw,480px)', perspective: '1200px' }}
+          className="flex-1 lg:max-w-[52%] relative flex items-center justify-center"
+          style={{ minHeight:'clamp(300px,45vw,500px)' }}
         >
-          {/* Flip container */}
+          {/*
+            Orbital container — slightly larger than the card to give
+            room for icons around the edges. Perspective on this div
+            so the flip card inside gets proper 3D depth.
+          */}
           <div
-            onClick={() => setCardFlipped(f => !f)}
-            aria-label={cardFlipped ? 'Click to see portrait' : 'Click to see About Me'}
-            role="button"
-            tabIndex={0}
-            onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') setCardFlipped(f => !f); }}
             style={{
               position: 'relative',
-              width: 'clamp(220px, 30vw, 320px)',
-              aspectRatio: '3/4',
-              cursor: 'pointer',
-              transformStyle: 'preserve-3d',
-              transform: `rotate(-8deg) ${cardFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)'}`,
-              transition: 'transform .7s cubic-bezier(.4,0,.2,1)',
+              width: 'clamp(300px, 42vw, 480px)',
+              height: 'clamp(340px, 50vw, 540px)',
             }}
           >
-            {/* ── FRONT FACE — portrait ── */}
-            <div style={{
-              position: 'absolute', inset: 0,
-              backfaceVisibility: 'hidden',
-              WebkitBackfaceVisibility: 'hidden',
-              borderRadius: 24,
-              background: '#F5F0E1',
-              boxShadow: '0 32px 80px rgba(0,0,0,.55), 0 8px 24px rgba(0,0,0,.3)',
-              overflow: 'hidden',
-            }}>
-              <img
-                src="/spikey-portrait.png"
-                alt="Spikey Siva portrait"
-                style={{
-                  width: '100%', height: '100%',
-                  objectFit: 'cover', objectPosition: 'top center',
-                  display: 'block',
-                  userSelect: 'none',
-                }}
-                draggable={false}
+            {/* ── Orbital SVG arc track ── */}
+            <svg
+              aria-hidden="true"
+              style={{ position:'absolute', inset:0, width:'100%', height:'100%', pointerEvents:'none', zIndex:1 }}
+              viewBox="0 0 480 540"
+              preserveAspectRatio="xMidYMid meet"
+            >
+              {/* Subtle elliptical arc running bottom-left → top-right around the card */}
+              <ellipse
+                cx="230" cy="270" rx="210" ry="230"
+                fill="none"
+                stroke="rgba(245,240,225,0.07)"
+                strokeWidth="1"
+                strokeDasharray="4 6"
               />
-            </div>
+              {/* Connector dots at each icon stop — drawn per icon position below */}
+            </svg>
 
-            {/* ── BACK FACE — About Me ── */}
-            <div style={{
-              position: 'absolute', inset: 0,
-              backfaceVisibility: 'hidden',
-              WebkitBackfaceVisibility: 'hidden',
-              transform: 'rotateY(180deg)',
-              borderRadius: 24,
-              background: '#F5F0E1',
-              boxShadow: '0 32px 80px rgba(0,0,0,.55)',
-              padding: 'clamp(18px,3vw,28px)',
-              display: 'flex', flexDirection: 'column',
-              justifyContent: 'space-between',
-              overflow: 'hidden',
-            }}>
-              {/* Top accent bar */}
-              <div style={{ height: 4, background: 'linear-gradient(90deg,#FF6B1A,#2962FF)', borderRadius: 2, marginBottom: 14 }}/>
-
-              {/* Header */}
-              <div style={{ marginBottom: 10 }}>
+            {/* ── 3D flip card (centered within orbital area) ── */}
+            <div
+              style={{
+                position: 'absolute',
+                top: '50%', left: '50%',
+                transform: 'translate(-50%, -50%)',
+                perspective: '1200px',
+                zIndex: 10,
+              }}
+            >
+              <div
+                onClick={() => setCardFlipped(f => !f)}
+                aria-label={cardFlipped ? 'Click to see portrait' : 'Click to see About Me'}
+                role="button"
+                tabIndex={0}
+                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') setCardFlipped(f => !f); }}
+                style={{
+                  position: 'relative',
+                  width: 'clamp(190px, 24vw, 270px)',
+                  aspectRatio: '3/4',
+                  cursor: 'pointer',
+                  transformStyle: 'preserve-3d',
+                  transform: `rotate(-8deg) ${cardFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)'}`,
+                  transition: 'transform .7s cubic-bezier(.4,0,.2,1)',
+                }}
+              >
+                {/* FRONT — portrait */}
                 <div style={{
-                  display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4,
+                  position:'absolute', inset:0,
+                  backfaceVisibility:'hidden', WebkitBackfaceVisibility:'hidden',
+                  borderRadius:24, background:'#F5F0E1',
+                  boxShadow:'0 32px 80px rgba(0,0,0,.55)',
+                  overflow:'hidden',
                 }}>
-                  {/* Badge icon */}
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                    <circle cx="12" cy="10" r="4" stroke="#FF6B1A" strokeWidth="2"/>
-                    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#FF6B1A" strokeWidth="2" strokeLinecap="round"/>
-                  </svg>
-                  <span style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:900, fontSize:'clamp(1rem,2.2vw,1.25rem)', color:'#141720', letterSpacing:'-.01em' }}>
-                    ABOUT ME
-                  </span>
+                  <img
+                    src="/spikey-portrait.png" alt="Spikey Siva portrait"
+                    style={{ width:'100%', height:'100%', objectFit:'cover', objectPosition:'top center', display:'block', userSelect:'none' }}
+                    draggable={false}
+                  />
                 </div>
-                <div style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:800, fontSize:'clamp(.6rem,1.1vw,.72rem)', letterSpacing:'.16em', textTransform:'uppercase', color:'#FF6B1A' }}>
-                  CREATIVE DESIGNER &amp; DEVELOPER
-                </div>
-              </div>
 
-              {/* Bio */}
-              <p style={{
-                fontFamily:"'Space Grotesk',sans-serif", fontWeight:500,
-                fontSize:'clamp(.72rem,1.3vw,.85rem)', lineHeight:1.6,
-                color:'rgba(20,23,32,.8)', flex:1,
-              }}>
-                Hi, I'm Spikey. I create visual identities, animations, and digital experiences that bring ideas to life. Specialised in branding, video editing, and motion design.
-              </p>
-
-              {/* Divider */}
-              <div style={{ height:1, background:'rgba(20,23,32,.12)', margin:'10px 0' }}/>
-
-              {/* Info rows */}
-              <div style={{ display:'flex', flexDirection:'column', gap:5 }}>
-                {[
-                  { label:'ROLE', value:'Creative Director' },
-                  { label:'BASED', value:'Chennai, India' },
-                  { label:'EXPERTISE', value:'Brand · Motion · 3D' },
-                ].map(({ label, value }) => (
-                  <div key={label} style={{ display:'flex', alignItems:'center', gap:10 }}>
-                    <span style={{ fontFamily:'monospace', fontSize:'.58rem', letterSpacing:'.1em', color:'rgba(20,23,32,.45)', textTransform:'uppercase', width:52, flexShrink:0 }}>{label}</span>
-                    <span style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:700, fontSize:'.72rem', color:'#141720' }}>{value}</span>
+                {/* BACK — About Me */}
+                <div style={{
+                  position:'absolute', inset:0,
+                  backfaceVisibility:'hidden', WebkitBackfaceVisibility:'hidden',
+                  transform:'rotateY(180deg)',
+                  borderRadius:24, background:'#F5F0E1',
+                  boxShadow:'0 32px 80px rgba(0,0,0,.55)',
+                  padding:'clamp(16px,2.5vw,24px)',
+                  display:'flex', flexDirection:'column', justifyContent:'space-between',
+                  overflow:'hidden',
+                }}>
+                  <div style={{ height:4, background:'linear-gradient(90deg,#FF6B1A,#2962FF)', borderRadius:2, marginBottom:12 }}/>
+                  <div style={{ marginBottom:8 }}>
+                    <div style={{ display:'flex', alignItems:'center', gap:7, marginBottom:3 }}>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="10" r="4" stroke="#FF6B1A" strokeWidth="2"/>
+                        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#FF6B1A" strokeWidth="2" strokeLinecap="round"/>
+                      </svg>
+                      <span style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:900, fontSize:'clamp(.9rem,2vw,1.1rem)', color:'#141720' }}>ABOUT ME</span>
+                    </div>
+                    <div style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:800, fontSize:'.62rem', letterSpacing:'.14em', textTransform:'uppercase', color:'#FF6B1A' }}>
+                      CREATIVE DESIGNER &amp; DEVELOPER
+                    </div>
                   </div>
-                ))}
+                  <p style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:500, fontSize:'clamp(.68rem,1.2vw,.8rem)', lineHeight:1.6, color:'rgba(20,23,32,.8)', flex:1 }}>
+                    Hi, I'm Spikey. I create visual identities, animations, and digital experiences. Specialised in branding, video editing, and motion design.
+                  </p>
+                  <div style={{ height:1, background:'rgba(20,23,32,.12)', margin:'8px 0' }}/>
+                  <div style={{ display:'flex', flexDirection:'column', gap:4 }}>
+                    {[['ROLE','Creative Director'],['BASED','Chennai, India'],['EXPERTISE','Brand · Motion · 3D']].map(([l,v]) => (
+                      <div key={l} style={{ display:'flex', alignItems:'center', gap:8 }}>
+                        <span style={{ fontFamily:'monospace', fontSize:'.55rem', letterSpacing:'.1em', color:'rgba(20,23,32,.4)', textTransform:'uppercase', width:46, flexShrink:0 }}>{l}</span>
+                        <span style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:700, fontSize:'.68rem', color:'#141720' }}>{v}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div style={{ height:4, background:'linear-gradient(90deg,#2962FF,#FF6B1A)', borderRadius:2, marginTop:12 }}/>
+                </div>
               </div>
-
-              {/* Bottom cobalt accent */}
-              <div style={{ height:4, background:'linear-gradient(90deg,#2962FF,#FF6B1A)', borderRadius:2, marginTop:14 }}/>
             </div>
+
+            {/* ── Orbital icons — 7 items on elliptical arc ── */}
+            <OrbitalIcons />
           </div>
         </div>
 
