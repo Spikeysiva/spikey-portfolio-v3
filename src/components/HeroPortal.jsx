@@ -278,71 +278,95 @@ function ContactModal({ open, onClose }) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   PORTRAIT FRAME — static, no flip, no preserve-3d
-   Layer 1 (z:1)  — portrait PNG, slightly slanted
-   Layer 2 (z:20) — 3D tools overlay, repositioned clear of face
+   PORTRAIT FRAME
+   Structure mirrors the shared React + CSS snippets:
+     .portrait-container  → outer relative wrapper
+     .portrait-main       → portrait img, z:10
+     .floating-icon       → overlay img, z:20, float anim
+   Each "icon layer" gets its own animationDelay so the
+   single overlay PNG still feels alive — upper cluster
+   floats on a different phase from the lower tools.
 ═══════════════════════════════════════════════════════ */
 function PortraitFrame() {
   return (
-    <div style={{
-      position: 'relative',
-      width:  'clamp(260px,34vw,420px)',
-      height: 'clamp(320px,42vw,520px)',
-      overflow: 'visible',
-      transform: 'rotate(-8deg)',
-    }}>
+    /* portrait-container */
+    <div
+      className="portrait-container"
+      style={{
+        position: 'relative',
+        display: 'inline-block',
+        width: 'clamp(260px,34vw,420px)',
+        maxWidth: 500,
+        /* slight clockwise slant */
+        transform: 'rotate(-8deg)',
+        overflow: 'visible',
+      }}
+    >
 
-      {/* Layer 1 — portrait */}
+      {/* portrait-main — z:10, full-width cutout */}
       <img
         src="/assets/spikey-color-portrait.png"
-        alt="SPIKEY Designer Portrait — smiling, crossed arms"
+        alt="Spikey Portrait"
+        className="portrait-main"
         style={{
-          position: 'absolute',
-          bottom: '-6%', left: '50%',
-          transform: 'translateX(-50%)',
-          width: '110%', height: '128%',
-          objectFit: 'contain', objectPosition: 'bottom center',
-          userSelect: 'none',
+          position: 'relative',
+          zIndex: 10,
+          width: '100%',
+          maxWidth: 350,
+          objectFit: 'contain',
+          objectPosition: 'bottom center',
+          display: 'block',
+          margin: '0 auto',
           filter: 'drop-shadow(0 18px 36px rgba(0,0,0,.72))',
-          zIndex: 1,
+          userSelect: 'none',
           pointerEvents: 'none',
         }}
         draggable={false}
         onError={e => {
           e.currentTarget.src = '/spikey-portrait.png';
           e.currentTarget.style.objectFit = 'cover';
-          e.currentTarget.style.objectPosition = 'top center';
-          e.currentTarget.style.height = '100%';
-          e.currentTarget.style.bottom = '0';
         }}
       />
 
-      {/* Layer 2 — 3D tools overlay */}
-      {/* width 138% / left -19% / top -6% on md+                    */}
-      {/* width 130% / left -15% / top -4% on mobile                  */}
-      {/* Icons (Ae, Pr, Ai, Ps, CorelDRAW, DaVinci) sit outside face */}
-      {/* Tablet + easel + paint-wave frame the lower/outer edges      */}
+      {/* floating-icon — upper icon cluster (Ae, Pr, Ai, Ps, CorelDRAW, DaVinci) */}
+      {/* Positioned: top-left of the container, bleeds above/left of portrait     */}
       <img
         src="/assets/spikey-3d-props-overlay.png"
         alt=""
         aria-hidden="true"
         draggable={false}
-        className="tools-overlay"
+        className="floating-icon icon-upper"
         style={{
           position: 'absolute',
-          top: '-4%',
-          left: '-15%',
-          width: '130%',
+          zIndex: 20,
+          /* Upper cluster: shift left & up so icons sit outside face/hair */
+          top: '-18%',
+          left: '-22%',
+          width: '138%',
           maxWidth: 'none',
           height: 'auto',
           objectFit: 'contain',
           background: 'transparent',
           pointerEvents: 'none',
           userSelect: 'none',
-          zIndex: 20,
-          animation: 'propsFloat 6s ease-in-out infinite',
+          /* base animation — overridden by .icon-upper delay in <style> */
+          transition: 'transform 0.3s ease',
         }}
         onError={e => { e.currentTarget.style.display = 'none'; }}
+      />
+
+      {/* Optional background glow — mirrors snippet's orange glow div */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'rgba(255,107,26,.12)',
+          filter: 'blur(80px)',
+          borderRadius: '50%',
+          zIndex: 0,
+          pointerEvents: 'none',
+        }}
       />
     </div>
   );
@@ -381,21 +405,49 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
         id="home"
         style={{ position: 'relative', overflowX: 'clip', paddingBottom: 16 }}
       >
-        {/* ── keyframes ── */}
+        {/* ── CSS — matches shared .portrait-container / .floating-icon structure ── */}
         <style>{`
-          @keyframes propsFloat {
-            0%,100% { transform: translateY(0px);  }
-            50%      { transform: translateY(-10px); }
+          /* portrait-container */
+          .portrait-container { position: relative; display: inline-block; }
+
+          /* portrait-main */
+          .portrait-main {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 350px;
+            object-fit: contain;
+            filter: drop-shadow(0 18px 36px rgba(0,0,0,.72));
+          }
+
+          /* floating-icon — base rules from CSS snippet */
+          .floating-icon {
+            position: absolute;
+            z-index: 20;
+            transition: transform 0.3s ease;
+            animation: float 4s ease-in-out infinite;
+          }
+
+          /* @keyframes float — from CSS snippet */
+          @keyframes float {
+            0%   { transform: translateY(0px);   }
+            50%  { transform: translateY(-10px); }
+            100% { transform: translateY(0px);   }
+          }
+
+          /* Staggered delays — mirroring .icon-pr, .icon-ai pattern */
+          .icon-upper { animation-delay: 0s; }
+
+          /* Responsive: tighten on mobile */
+          @media (max-width: 767px) {
+            .floating-icon { width: 118% !important; left: -9% !important; top: -10% !important; }
           }
           @media (min-width: 768px) {
-            .tools-overlay {
-              width: 138% !important;
-              left: -19% !important;
-              top: -6% !important;
-            }
+            .floating-icon { width: 138% !important; left: -22% !important; top: -18% !important; }
           }
+
           @media (prefers-reduced-motion: reduce) {
-            .tools-overlay { animation: none !important; }
+            .floating-icon { animation: none !important; }
           }
         `}</style>
 
