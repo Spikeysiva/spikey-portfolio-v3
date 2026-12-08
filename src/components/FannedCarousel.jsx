@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { ChevronLeft, ChevronRight, Folder, Play, ArrowUpRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Folder, Play } from 'lucide-react';
 
 export const PROJECTS = [
   {
@@ -182,13 +182,6 @@ export default function FannedCarousel({ onOpenProject, onViewAll }) {
         <div className="inline-flex items-center gap-2 bg-[#FF6B1A] text-[#101218] px-4 py-2 rounded-full text-xs font-extrabold tracking-wider uppercase shadow-md">
           <Folder className="w-3.5 h-3.5" /> FEATURED PROJECTS
         </div>
-        <button
-          type="button"
-          onClick={() => onViewAll ? onViewAll(PROJECTS) : onOpenProject?.(PROJECTS[activeIndex])}
-          className="inline-flex items-center gap-1 bg-[#2962FF] hover:bg-[#448AFF] text-white px-4 py-2 rounded-full text-xs font-bold transition shadow-md"
-        >
-          View All <ArrowUpRight className="w-3.5 h-3.5" />
-        </button>
       </div>
 
       {/* Carousel Container */}
@@ -282,22 +275,7 @@ export default function FannedCarousel({ onOpenProject, onViewAll }) {
           })}
         </div>
 
-        {/* Synced Pagination Dots */}
-        <div className="flex items-center justify-center gap-2 mt-3">
-          {PROJECTS.map((proj, idx) => (
-            <button
-              key={proj.id}
-              type="button"
-              aria-label={`Select ${proj.title}`}
-              onClick={() => { setActiveIndex(idx); resetTimer(); }}
-              className={`h-2.5 rounded-full transition-all duration-300 ${
-                idx === activeIndex
-                  ? 'w-6 bg-[#FF6B1A] shadow-[0_0_10px_rgba(255,107,26,0.6)]'
-                  : 'w-2.5 bg-white/25 hover:bg-[#448AFF]'
-              }`}
-            />
-          ))}
-        </div>
+        {/* Synced Pagination Dots — removed per design */}
       </div>
     </section>
   );

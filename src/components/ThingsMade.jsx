@@ -202,10 +202,7 @@ export default function ThingsMade({ onExplore }) {
           <span style={{ color: '#FF6B1A' }}>.</span>
         </h2>
 
-        {/* Subtitle */}
-        <p className="text-sm" style={{ fontFamily:"'Space Grotesk',sans-serif", color: 'rgba(245,240,225,.45)', letterSpacing: '.01em' }}>
-          A little bit of everything. A lot of creativity in every project.
-        </p>
+        {/* Subtitle removed per design */}
       </div>
 
       {/* ── Category filter pills ──────────────────── */}
