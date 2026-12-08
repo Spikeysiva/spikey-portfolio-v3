@@ -1,15 +1,8 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import TechText from './TechText';
-import { navigate } from '../router.js';
 
 /* ─── constants ───────────────────────────────────────── */
-const MODES    = ['Design', 'Edit', 'Create', 'Brand'];
-const SERVICES = [
-  'Logo Design','Brand Identity','Business Card Design',
-  'Brochures & Pamphlets','Catalog Design','Video Editing',
-  '2D Animation','Illustration','Packaging Design',
-  'Product Design','Social Media Content','Print Media',
-];
+const MODES = ['Design', 'Edit', 'Create', 'Brand'];
 
 /* ─── micro: 8-bit pixel bar ──────────────────────────── */
 function PixelBar({ n = 6, total = 9 }) {
@@ -76,10 +69,8 @@ function PortraitFrame() {
       />
 
       {/* ── Layer 2: 3D creative tools overlay (z:20) ── */}
-      {/* Sized to 190% so it bleeds outside the frame on all sides.    */}
-      {/* Anchored bottom-centre so the paint-wave / tablet sit low     */}
-      {/* and the icon cluster (Ai, Ps, Ae, Pr…) floats in the upper    */}
-      {/* corners — all in front of the portrait outer/lower edges.     */}
+      {/* Wider than before and shifted left so Ae/Pr sit clear of face/hair. */}
+      {/* tablet + easel + paint-wave frame the lower/outer edges in front.    */}
       <img
         src="/assets/spikey-3d-props-overlay.png"
         alt=""
@@ -87,9 +78,9 @@ function PortraitFrame() {
         draggable={false}
         style={{
           position: 'absolute',
-          top: '50%', left: '50%',
-          width: '190%', height: '190%',
-          transform: 'translate(-50%, -50%)',
+          top: '2%',
+          left: '-11%',
+          width: '122%', height: '122%',
           objectFit: 'contain',
           background: 'transparent',
           pointerEvents: 'none',
@@ -189,34 +180,6 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
               reach={200} speed={1} strokeWidth={1.5} lineStyle="dashed"
               dashLength={4} dashGap={2} intro="none" guides={false}
             />
-          </div>
-
-          {/* 12 dot-separated services + CREATIVE PORTFOLIO ↗ */}
-          <div className="flex flex-col items-center text-center">
-            <div style={{ display:'flex', flexWrap:'wrap', alignItems:'center', justifyContent:'center', gap:'3px 5px', padding:'0 8px' }}>
-              {SERVICES.map((s, i) => (
-                <React.Fragment key={s}>
-                  <span
-                    role="button" tabIndex={0}
-                    style={{ fontFamily:'monospace', fontSize:10, letterSpacing:'.08em', color:'rgba(200,205,220,.75)', textTransform:'uppercase', cursor:'pointer', transition:'color .18s' }}
-                    onMouseEnter={e => { e.currentTarget.style.color = '#FF8533'; }}
-                    onMouseLeave={e => { e.currentTarget.style.color = 'rgba(200,205,220,.75)'; }}
-                  >{s}</span>
-                  {i < SERVICES.length - 1 && (
-                    <span aria-hidden="true" style={{ color:'rgba(200,205,220,.4)', fontSize:10 }}>·</span>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-            <button
-              onClick={() => navigate('/projects')}
-              style={{ display:'inline-flex', alignItems:'center', gap:6, marginTop:10, background:'none', border:'none', cursor:'pointer', fontFamily:'monospace', fontSize:11, fontWeight:700, letterSpacing:'.28em', textTransform:'uppercase', color:'#EAE7D8', transition:'color .2s' }}
-              onMouseEnter={e => { e.currentTarget.style.color = '#FF8533'; }}
-              onMouseLeave={e => { e.currentTarget.style.color = '#EAE7D8'; }}
-            >
-              CREATIVE PORTFOLIO
-              <span style={{ color:'#FF6B1A', letterSpacing:0, fontSize:16, fontWeight:700 }}>↗</span>
-            </button>
           </div>
 
           {/* Segmented orange LOADING bar */}
