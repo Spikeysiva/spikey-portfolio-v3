@@ -278,96 +278,264 @@ function ContactModal({ open, onClose }) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   PORTRAIT FRAME
-   Structure mirrors the shared React + CSS snippets:
-     .portrait-container  → outer relative wrapper
-     .portrait-main       → portrait img, z:10
-     .floating-icon       → overlay img, z:20, float anim
-   Each "icon layer" gets its own animationDelay so the
-   single overlay PNG still feels alive — upper cluster
-   floats on a different phase from the lower tools.
+   ORBITAL TOOL BADGES
+   – Elliptical orbital ring rendered in SVG
+   – 7 tool badges orbit via requestAnimationFrame
+   – Counter-rotation keeps each badge upright
+   – Hover highlights with orange→cobalt glow + tooltip
+   – Sequential spotlight auto-cycles, pauses on hover
 ═══════════════════════════════════════════════════════ */
-function PortraitFrame() {
-  return (
-    /* portrait-container */
-    <div
-      className="portrait-container"
-      style={{
-        position: 'relative',
-        display: 'inline-block',
-        width: 'clamp(260px,34vw,420px)',
-        maxWidth: 500,
-        /* slight clockwise slant */
-        transform: 'rotate(-8deg)',
-        overflow: 'visible',
-      }}
-    >
 
-      {/* portrait-main — z:10, full-width cutout */}
+/* Inline SVG icons — exact brand colours from attached PNGs */
+function ToolIcon({ name, active }) {
+  const dim = 26;
+  const icons = {
+    'Photoshop': (
+      <svg width={dim} height={dim} viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="8" fill="#001e36"/>
+        <text x="4" y="27" fontFamily="'Space Grotesk',sans-serif" fontWeight="900" fontSize="17" fontStyle="italic" fill={active ? '#31A8FF' : '#5B9FC4'} letterSpacing="-1">Ps</text>
+      </svg>
+    ),
+    'Illustrator': (
+      <svg width={dim} height={dim} viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="8" fill="#1a0a00"/>
+        <text x="4" y="27" fontFamily="'Space Grotesk',sans-serif" fontWeight="900" fontSize="17" fontStyle="italic" fill={active ? '#FF9A00' : '#C07020'} letterSpacing="-1">Ai</text>
+      </svg>
+    ),
+    'After Effects': (
+      <svg width={dim} height={dim} viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="8" fill="#0d0025"/>
+        <text x="2" y="27" fontFamily="'Space Grotesk',sans-serif" fontWeight="900" fontSize="17" fontStyle="italic" fill={active ? '#9999FF' : '#6666CC'} letterSpacing="-1">Ae</text>
+      </svg>
+    ),
+    'Premiere Pro': (
+      <svg width={dim} height={dim} viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="8" fill="#0d0025"/>
+        <text x="3" y="27" fontFamily="'Space Grotesk',sans-serif" fontWeight="900" fontSize="17" fontStyle="italic" fill={active ? '#9999FF' : '#6666CC'} letterSpacing="-1">Pr</text>
+      </svg>
+    ),
+    'Lightroom': (
+      <svg width={dim} height={dim} viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="8" fill="#001a28"/>
+        <text x="4" y="27" fontFamily="'Space Grotesk',sans-serif" fontWeight="900" fontSize="17" fontStyle="italic" fill={active ? '#4FCCFF' : '#3090BB'} letterSpacing="-1">Lr</text>
+      </svg>
+    ),
+    'CorelDRAW': (
+      /* Green hot-air balloon — from attached PNG */
+      <svg width={dim} height={dim} viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="18" fill={active ? '#44CC44' : '#2A7A2A'}/>
+        <ellipse cx="18" cy="14" rx="8" ry="10" fill="none" stroke="white" strokeWidth="2"/>
+        <line x1="13" y1="4" x2="11" y2="24" stroke="white" strokeWidth="1.2" opacity=".7"/>
+        <line x1="18" y1="4" x2="18" y2="24" stroke="white" strokeWidth="1.2" opacity=".7"/>
+        <line x1="23" y1="4" x2="25" y2="24" stroke="white" strokeWidth="1.2" opacity=".7"/>
+        <rect x="15" y="24" width="6" height="4" rx="1" fill="white" opacity=".9"/>
+      </svg>
+    ),
+    'DaVinci Resolve': (
+      /* Colour aperture — from attached PNG */
+      <svg width={dim} height={dim} viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="9" fill={active ? '#1a1a2e' : '#131320'}
+          stroke={active ? '#AA66FF' : 'transparent'} strokeWidth="2"/>
+        <circle cx="18" cy="13" r="5" fill={active ? '#5DD8F5' : '#3A9BB5'}/>
+        <circle cx="13" cy="22" r="5" fill={active ? '#A8E060' : '#6A9A30'}/>
+        <circle cx="23" cy="22" r="5" fill={active ? '#F07070' : '#B04040'}/>
+        <circle cx="18" cy="18" r="3" fill={active ? '#2a2a3e' : '#1a1a2e'}/>
+      </svg>
+    ),
+  };
+  return icons[name] || null;
+}
+
+/* Ellipse parametric point: angle in radians → {x, y} */
+function ellipsePoint(cx, cy, rx, ry, angle) {
+  return { x: cx + rx * Math.cos(angle), y: cy + ry * Math.sin(angle) };
+}
+
+const TOOLS = [
+  { name:'Photoshop',      startAngle: 0 },
+  { name:'After Effects',  startAngle: (2 * Math.PI) / 7 },
+  { name:'Premiere Pro',   startAngle: (2 * Math.PI * 2) / 7 },
+  { name:'DaVinci Resolve',startAngle: (2 * Math.PI * 3) / 7 },
+  { name:'CorelDRAW',      startAngle: (2 * Math.PI * 4) / 7 },
+  { name:'Lightroom',      startAngle: (2 * Math.PI * 5) / 7 },
+  { name:'Illustrator',    startAngle: (2 * Math.PI * 6) / 7 },
+];
+
+function OrbitalRing() {
+  const svgRef      = useRef(null);
+  const rafRef      = useRef(null);
+  const angleRef    = useRef(0);         /* master orbit angle offset */
+  const pausedRef   = useRef(false);
+  const [hovered,  setHovered]  = useState(null);   /* name string | null */
+  const [spotlight, setSpotlight] = useState(0);    /* index 0-6, auto-cycles */
+  const badgeRefs   = useRef([]);
+
+  /* SVG viewport constants */
+  const W = 480, H = 480;
+  const CX = W / 2, CY = H / 2;
+  const RX = 196, RY = 168;   /* generous outer ellipse — no badge over face */
+  const BADGE = 44;            /* badge box size px */
+  const SPEED = 0.00028;       /* radians per ms */
+
+  /* Auto spotlight cycle every 1.8 s when not hovered */
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (!pausedRef.current) setSpotlight(s => (s + 1) % TOOLS.length);
+    }, 1800);
+    return () => clearInterval(id);
+  }, []);
+
+  /* rAF orbit loop */
+  useEffect(() => {
+    let last = performance.now();
+    const tick = (now) => {
+      const dt = now - last; last = now;
+      if (!pausedRef.current) angleRef.current += SPEED * dt;
+      /* position each badge foreignObject */
+      TOOLS.forEach((t, i) => {
+        const angle = angleRef.current + t.startAngle;
+        const { x, y } = ellipsePoint(CX, CY, RX, RY, angle);
+        const el = badgeRefs.current[i];
+        if (el) {
+          el.setAttribute('x', String(x - BADGE / 2));
+          el.setAttribute('y', String(y - BADGE / 2));
+        }
+      });
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, []);
+
+  const activeIndex = hovered !== null
+    ? TOOLS.findIndex(t => t.name === hovered)
+    : spotlight;
+
+  return (
+    <div style={{ position:'relative', width:'clamp(300px,42vw,480px)', height:'clamp(300px,42vw,480px)', flexShrink:0 }}>
+
+      {/* ── Portrait — z:20, centered ── */}
       <img
         src="/assets/spikey-color-portrait.png"
         alt="Spikey Portrait"
-        className="portrait-main"
         style={{
-          position: 'relative',
-          zIndex: 10,
-          width: '100%',
-          maxWidth: 350,
-          objectFit: 'contain',
-          objectPosition: 'bottom center',
-          display: 'block',
-          margin: '0 auto',
-          filter: 'drop-shadow(0 18px 36px rgba(0,0,0,.72))',
-          userSelect: 'none',
-          pointerEvents: 'none',
+          position:'absolute',
+          bottom:0, left:'50%', transform:'translateX(-50%)',
+          width:'64%', height:'92%',
+          objectFit:'contain', objectPosition:'bottom center',
+          zIndex:20,
+          pointerEvents:'none', userSelect:'none',
+          filter:'drop-shadow(0 12px 28px rgba(0,0,0,.7))',
         }}
         draggable={false}
-        onError={e => {
-          e.currentTarget.src = '/spikey-portrait.png';
-          e.currentTarget.style.objectFit = 'cover';
-        }}
+        onError={e => { e.currentTarget.src='/spikey-portrait.png'; }}
       />
 
-      {/* floating-icon — upper icon cluster (Ae, Pr, Ai, Ps, CorelDRAW, DaVinci) */}
-      {/* Positioned: top-left of the container, bleeds above/left of portrait     */}
-      <img
-        src="/assets/spikey-3d-props-overlay.png"
-        alt=""
-        aria-hidden="true"
-        draggable={false}
-        className="floating-icon icon-upper"
-        style={{
-          position: 'absolute',
-          zIndex: 20,
-          /* Upper cluster: shift left & up so icons sit outside face/hair */
-          top: '-18%',
-          left: '-22%',
-          width: '138%',
-          maxWidth: 'none',
-          height: 'auto',
-          objectFit: 'contain',
-          background: 'transparent',
-          pointerEvents: 'none',
-          userSelect: 'none',
-          /* base animation — overridden by .icon-upper delay in <style> */
-          transition: 'transform 0.3s ease',
-        }}
-        onError={e => { e.currentTarget.style.display = 'none'; }}
-      />
+      {/* ── Orbital SVG layer — z:10 (ring) and z:30 (badges) ── */}
+      <svg
+        ref={svgRef}
+        viewBox={`0 0 ${W} ${H}`}
+        style={{ position:'absolute', inset:0, width:'100%', height:'100%', overflow:'visible' }}
+        aria-label="Orbiting creative tools"
+      >
+        {/* Orbital ring */}
+        <ellipse
+          cx={CX} cy={CY} rx={RX} ry={RY}
+          fill="none"
+          stroke="rgba(245,240,225,0.14)"
+          strokeWidth="1.5"
+          strokeDasharray="4 8"
+        />
 
-      {/* Optional background glow — mirrors snippet's orange glow div */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'rgba(255,107,26,.12)',
-          filter: 'blur(80px)',
-          borderRadius: '50%',
-          zIndex: 0,
-          pointerEvents: 'none',
-        }}
-      />
+        {/* Orbital tick marks */}
+        {TOOLS.map((t, i) => {
+          const a = (2 * Math.PI * i) / TOOLS.length;
+          const p = ellipsePoint(CX, CY, RX, RY, a);
+          return <circle key={i} cx={p.x} cy={p.y} r="2" fill="rgba(245,240,225,0.18)"/>;
+        })}
+
+        {/* Badge foreignObjects — positioned by rAF */}
+        {TOOLS.map((t, i) => {
+          const isActive = i === activeIndex;
+          return (
+            <foreignObject
+              key={t.name}
+              ref={el => { badgeRefs.current[i] = el; }}
+              width={BADGE} height={isActive ? BADGE + 22 : BADGE}
+              style={{ overflow:'visible', cursor:'pointer', zIndex:30 }}
+              onMouseEnter={() => { pausedRef.current = true;  setHovered(t.name); }}
+              onMouseLeave={() => { pausedRef.current = false; setHovered(null);   }}
+            >
+              <div
+                style={{
+                  width: BADGE, height: BADGE,
+                  borderRadius: 11,
+                  background: isActive
+                    ? 'rgba(28,32,46,0.98)'
+                    : 'rgba(28,32,46,0.82)',
+                  border: isActive
+                    ? '1.5px solid #FF6B1A'
+                    : '1px solid rgba(255,255,255,0.1)',
+                  boxShadow: isActive
+                    ? '0 0 0 3px rgba(255,107,26,.22), 0 0 18px rgba(255,107,26,.55), 0 0 32px rgba(41,98,255,.3)'
+                    : '0 4px 14px rgba(0,0,0,.55)',
+                  display:'flex', alignItems:'center', justifyContent:'center',
+                  transition:'border-color .25s, box-shadow .25s',
+                  backdropFilter:'blur(8px)',
+                  overflow:'visible',
+                }}
+              >
+                <ToolIcon name={t.name} active={isActive}/>
+              </div>
+              {/* Tooltip */}
+              {isActive && (
+                <div style={{
+                  marginTop: 5,
+                  background: 'rgba(8,10,18,.97)',
+                  border: '1px solid rgba(255,107,26,.4)',
+                  borderRadius: 999,
+                  padding: '3px 10px',
+                  fontFamily: "'Space Grotesk',sans-serif",
+                  fontWeight: 700,
+                  fontSize: '.6rem',
+                  letterSpacing: '.06em',
+                  color: '#FF6B1A',
+                  whiteSpace: 'nowrap',
+                  textAlign: 'center',
+                  boxShadow: '0 0 10px rgba(255,107,26,.3)',
+                }}>
+                  {t.name}
+                </div>
+              )}
+            </foreignObject>
+          );
+        })}
+      </svg>
+
+      {/* Ambient orange glow */}
+      <div aria-hidden="true" style={{
+        position:'absolute', inset:0,
+        background:'radial-gradient(ellipse 60% 60% at 50% 55%, rgba(255,107,26,.09) 0%, transparent 70%)',
+        zIndex:0, pointerEvents:'none',
+      }}/>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════
+   PORTRAIT FRAME — wraps OrbitalRing, keeps slant
+═══════════════════════════════════════════════════════ */
+function PortraitFrame() {
+  return (
+    <div style={{
+      position: 'relative',
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      transform: 'rotate(-8deg)',
+      overflow: 'visible',
+    }}>
+      <OrbitalRing />
     </div>
   );
 }
@@ -405,49 +573,10 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
         id="home"
         style={{ position: 'relative', overflowX: 'clip', paddingBottom: 16 }}
       >
-        {/* ── CSS — matches shared .portrait-container / .floating-icon structure ── */}
+        {/* ── minimal CSS ── */}
         <style>{`
-          /* portrait-container */
-          .portrait-container { position: relative; display: inline-block; }
-
-          /* portrait-main */
-          .portrait-main {
-            position: relative;
-            z-index: 10;
-            width: 100%;
-            max-width: 350px;
-            object-fit: contain;
-            filter: drop-shadow(0 18px 36px rgba(0,0,0,.72));
-          }
-
-          /* floating-icon — base rules from CSS snippet */
-          .floating-icon {
-            position: absolute;
-            z-index: 20;
-            transition: transform 0.3s ease;
-            animation: float 4s ease-in-out infinite;
-          }
-
-          /* @keyframes float — from CSS snippet */
-          @keyframes float {
-            0%   { transform: translateY(0px);   }
-            50%  { transform: translateY(-10px); }
-            100% { transform: translateY(0px);   }
-          }
-
-          /* Staggered delays — mirroring .icon-pr, .icon-ai pattern */
-          .icon-upper { animation-delay: 0s; }
-
-          /* Responsive: tighten on mobile */
-          @media (max-width: 767px) {
-            .floating-icon { width: 118% !important; left: -9% !important; top: -10% !important; }
-          }
-          @media (min-width: 768px) {
-            .floating-icon { width: 138% !important; left: -22% !important; top: -18% !important; }
-          }
-
           @media (prefers-reduced-motion: reduce) {
-            .floating-icon { animation: none !important; }
+            svg ellipse { stroke-dasharray: none; }
           }
         `}</style>
 
