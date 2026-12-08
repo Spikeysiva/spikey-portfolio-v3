@@ -33,8 +33,8 @@ function PixelBar({ n = 6, total = 9 }) {
    FLIP CARD FRONT — portrait layer
    Layer 1 : cream base card
    Layer 2 : /assets/spikey-color-portrait.png  (translateZ 35px)
-   The 3D props are rendered as back/front siblings outside
-   the card — see PropsFrameBack / PropsFrameFront below.
+   The 3D props overlay is rendered as PropsOverlayFace inside
+   the same preserve-3d flip container — see below.
 ═══════════════════════════════════════════════════════ */
 function FlipCardFront() {
   return (
@@ -84,22 +84,19 @@ function FlipCardFront() {
 }
 
 /* ═══════════════════════════════════════════════════════
-   PROPS FRAME OVERLAY
+   PROPS FRAME OVERLAY — 3rd face inside the flip container
    ─────────────────────────────────────────────────────
-   The PNG is rendered as a SINGLE layer, positioned as a
-   sibling of the stage div inside the left column.
+   Lives inside the same `transformStyle: preserve-3d` div
+   as the front/back faces, so it rotates in perfect lockstep
+   with the card flip.
 
-   KEY: the stage wrapper has `position:relative` but NO
-   transform/perspective on itself — those live only on
-   the inner flip card div. This means the overlay's
-   z-index is compared directly against the flip card
-   wrapper (z:10) with no stacking-context interference.
-
-   z-index: 20  — above the card wrapper (z:10)
-   pointer-events: none — clicks pass through to card
+   translateZ(24px) — floats 24 px in front of the cream card
+   backfaceVisibility: hidden — vanishes when card flips to
+     About Me (same behaviour as the front face)
+   pointer-events: none — clicks pass through to the card
    no background, no border, no box
 ═══════════════════════════════════════════════════════ */
-function PropsFrameOverlay() {
+function PropsOverlayFace() {
   return (
     <img
       src="/assets/spikey-3d-props-overlay.png"
@@ -107,10 +104,12 @@ function PropsFrameOverlay() {
       style={{
         position: 'absolute',
         top: '50%', left: '50%',
-        width: '170%', height: '170%',
-        transform: 'translate(-50%, -50%)',
+        width: '210%', height: '210%',
+        transform: 'translate(-50%, -50%) translateZ(24px)',
         objectFit: 'contain',
         background: 'transparent',
+        backfaceVisibility: 'hidden',
+        WebkitBackfaceVisibility: 'hidden',
         pointerEvents: 'none',
         userSelect: 'none',
         zIndex: 20,
@@ -334,15 +333,14 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
                   </div>
                   <div style={{ height: 4, background: 'linear-gradient(90deg,#2962FF,#FF6B1A)', borderRadius: 2, marginTop: 12 }}/>
                 </div>
-              </div>
+
+                {/* 3rd face — props overlay coupled to flip, floats 24px forward in 3D */}
+                <PropsOverlayFace />
+
+              </div>{/* end tiltDiv / preserve-3d container */}
             </div>{/* end flip card perspective wrapper */}
 
           </div>
-
-          {/* ── PNG overlay (z:20) — above card, below nothing, pointer-events:none ── */}
-          {/* Positioned relative to the left column (position:relative), not the stage */}
-          {/* This keeps it outside the card's preserve-3d stacking context entirely   */}
-          <PropsFrameOverlay />
 
         </div>{/* end left column */}
 
