@@ -30,11 +30,11 @@ function PixelBar({ n = 6, total = 9 }) {
 }
 
 /* ═══════════════════════════════════════════════════════
-   FLIP CARD FRONT — two-PNG layer 3D composition
+   FLIP CARD FRONT — portrait layer
    Layer 1 : cream base card
    Layer 2 : /assets/spikey-color-portrait.png  (translateZ 35px)
-   The 3D props frame is rendered as a separate sibling
-   element OUTSIDE the card (see PropsFrameOverlay below).
+   The 3D props are rendered as back/front siblings outside
+   the card — see PropsFrameBack / PropsFrameFront below.
 ═══════════════════════════════════════════════════════ */
 function FlipCardFront() {
   return (
@@ -84,55 +84,84 @@ function FlipCardFront() {
 }
 
 /* ═══════════════════════════════════════════════════════
-   PROPS FRAME OVERLAY
-   ─────────────────────────────────────────────────────
-   image_a416503d_2.png  (spikey-3d-props-overlay.png)
-   The PNG has a fully transparent background and frames
-   the card from the outside — icons upper-left/right,
-   pen tablet + paint wave + easel along the lower edge.
+   PROPS FRAME OVERLAY — split into two z-layers
 
-   Sizing: the PNG is a square composition ~1:1 aspect.
-   We place it centered on the card stage and size it
-   to 160% of the stage so it bleeds outside on all
-   sides, putting the empty center over the card.
+   The PNG (image_a416503d_2.png, ~1:1 square) has:
+     • Upper ~55% → Ai / Ps / CorelDRAW balloon (top-left)
+                     Ae / Pr / DaVinci aperture  (top-right)
+     • Lower ~45% → pen tablet · paint wave · easel
 
-   z-index: 5 — just above the stage background but the
-   card wrapper sits at z-index 10 so the card flips
-   on top of the overlay frame naturally.
+   We render the same image TWICE with clip-path so:
+     BACK  (z: 5)  upper portion — behind the card
+                   portrait face is fully unoccluded
+     FRONT (z: 30) lower portion — in front of the card
+                   overlaps only outer/lower card edges
 
-   pointer-events: none — clicks pass straight through
-   to the card and all other interactive elements.
+   Both layers: pointer-events:none, background:transparent,
+   no border box, identical sizing/position.
 ═══════════════════════════════════════════════════════ */
-function PropsFrameOverlay() {
+
+/* Shared base style for both layers — call with extra overrides */
+const OVERLAY_BASE = {
+  position:      'absolute',
+  top:           '50%',
+  left:          '50%',
+  /* 165% so the frame comfortably bleeds outside card edges */
+  width:         '165%',
+  height:        '165%',
+  transform:     'translate(-50%, -50%)',
+  objectFit:     'contain',
+  background:    'transparent',
+  pointerEvents: 'none',
+  userSelect:    'none',
+  animation:     'propsFrameFloat 6s ease-in-out infinite',
+};
+
+function PropsFrameBack() {
   return (
     <img
       src="/assets/spikey-3d-props-overlay.png"
-      alt=""
-      aria-hidden="true"
-      draggable={false}
+      alt="" aria-hidden="true" draggable={false}
       style={{
-        /* absolute, centered on the stage */
-        position: 'absolute',
-        top: '50%', left: '50%',
-        /* bleed: 160% wide, same height so the frame wraps all edges */
-        width: '160%',
-        height: '160%',
-        transform: 'translate(-50%, -50%)',
-        objectFit: 'contain',
-        /* fully transparent bg — no white box */
-        background: 'transparent',
-        /* non-interactive overlay */
-        pointerEvents: 'none',
-        userSelect: 'none',
-        /* above stage bg (z:1–3), below the card wrapper (z:10) */
+        ...OVERLAY_BASE,
+        /* Behind the flip-card wrapper (z:10) */
         zIndex: 5,
-        /* subtle float */
-        animation: 'propsFrameFloat 6s ease-in-out infinite',
+        /*
+          Show only the upper 55% of the image — the icon cluster.
+          clip-path polygon: full-width, top-to-55%-height strip.
+          The lower tools (tablet / wave / easel) are hidden here
+          so they don't peek out behind the card bottom edge.
+        */
+        clipPath: 'polygon(0% 0%, 100% 0%, 100% 55%, 0% 55%)',
       }}
-      onError={e => {
-        /* hide cleanly if image not yet uploaded */
-        e.currentTarget.style.display = 'none';
+      onError={e => { e.currentTarget.style.display = 'none'; }}
+    />
+  );
+}
+
+function PropsFrameFront() {
+  return (
+    <img
+      src="/assets/spikey-3d-props-overlay.png"
+      alt="" aria-hidden="true" draggable={false}
+      style={{
+        ...OVERLAY_BASE,
+        /*
+          In front of everything in the stage — the card itself
+          sits at z:10 inside a perspective wrapper, so z:30 here
+          (on the stage's stacking context) puts this on top.
+        */
+        zIndex: 30,
+        /*
+          Show only the lower 45% of the image — tablet/wave/easel.
+          Clips away the icon cluster so it doesn't double-render
+          over the card face.
+          A slight feather: start the clip at 48% (small overlap
+          with the back layer) so there's no visible gap seam.
+        */
+        clipPath: 'polygon(0% 48%, 100% 48%, 100% 100%, 0% 100%)',
       }}
+      onError={e => { e.currentTarget.style.display = 'none'; }}
     />
   );
 }
@@ -279,8 +308,8 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
             height: 'clamp(340px,50vw,540px)',
           }}>
 
-            {/* ── Uploaded PNG: 3D props frame (z:5, below card at z:10) ── */}
-            <PropsFrameOverlay />
+            {/* ── Back layer: upper icon cluster (z:5, behind card) ── */}
+            <PropsFrameBack />
 
             {/* ── Slanted flip card (z:10) ── */}
             <div style={{
@@ -354,10 +383,12 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
                   <div style={{ height: 4, background: 'linear-gradient(90deg,#2962FF,#FF6B1A)', borderRadius: 2, marginTop: 12 }}/>
                 </div>
               </div>
-            </div>
+            </div>{/* end flip card perspective wrapper */}
+
+            {/* ── Front layer: lower tablet/wave/easel (z:30, in front of card) ── */}
+            <PropsFrameFront />
 
           </div>
-        </div>{/* end left column */}
 
         {/* ══════════════════════════════════════════════
             RIGHT — SPIKEY wordmark · services · CTA · bar
