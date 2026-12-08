@@ -352,12 +352,9 @@ function PortraitFrame() {
    MAIN EXPORT
 ═══════════════════════════════════════════════════════ */
 export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
-  const [mode,        setMode]        = useState(activeMode ?? 'Design');
   const [bars,        setBars]        = useState(6);
   const [boost,       setBoost]       = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-
-  const handleModeChange = (m) => { setMode(m); onModeChange?.(m); };
 
   const rechargeRef = useRef(null);
   const recharge = () => {
@@ -382,7 +379,7 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
 
       <section
         id="home"
-        style={{ position: 'relative', overflowX: 'clip', paddingBottom: 56 }}
+        style={{ position: 'relative', overflowX: 'clip', paddingBottom: 16 }}
       >
         {/* ── keyframes ── */}
         <style>{`
@@ -429,11 +426,11 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
             <PortraitFrame />
           </div>
 
-          {/* RIGHT — Let's Talk → SPIKEY wordmark → LOADING bar */}
-          <div className="flex-1 lg:max-w-[52%] flex flex-col justify-center gap-4 py-2">
+          {/* RIGHT — Let's Talk (right-aligned above SPIKEY) + SPIKEY wordmark + LOADING bar */}
+          <div className="flex-1 lg:max-w-[52%] flex flex-col justify-center gap-2 py-2">
 
-            {/* "Let's Talk ↗" CTA — ABOVE the wordmark */}
-            <div>
+            {/* "Let's Talk ↗" pinned to the RIGHT edge, sitting above the wordmark */}
+            <div style={{ display:'flex', justifyContent:'flex-end' }}>
               <button
                 type="button"
                 onClick={() => setContactOpen(true)}
@@ -468,12 +465,12 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
               />
             </div>
 
-            {/* Segmented orange LOADING bar — BELOW the wordmark */}
-            <div className="flex flex-col items-start">
+            {/* Segmented orange LOADING bar — centred under SPIKEY */}
+            <div className="flex flex-col items-center">
               <button
                 onClick={recharge}
                 title="Click to recharge"
-                style={{ cursor:'pointer', background:'none', border:'none', padding:0, textAlign:'left' }}
+                style={{ cursor:'pointer', background:'none', border:'none', padding:0, textAlign:'center' }}
                 className="group hover:scale-105 transition-transform duration-200"
               >
                 <PixelBar n={bars}/>
@@ -488,44 +485,6 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
 
           </div>{/* end right column */}
         </div>{/* end split layout */}
-
-        {/* ── Bottom Design | Edit | Create pill ── */}
-        <div style={{
-          position: 'absolute', bottom: 4, left: '50%', transform: 'translateX(-50%)',
-          zIndex: 30,
-          display: 'inline-flex', alignItems: 'center', gap: 4,
-          borderRadius: 999,
-          background: 'rgba(8,10,18,.97)', backdropFilter: 'blur(12px)',
-          border: '1.5px solid rgba(255,107,26,.72)',
-          padding: '7px 8px',
-          boxShadow: '0 0 22px rgba(255,107,26,.18), 0 14px 38px rgba(0,0,0,.7)',
-          whiteSpace: 'nowrap',
-        }}>
-          {MODES.map((m, idx) => {
-            const on = mode === m;
-            return (
-              <React.Fragment key={m}>
-                <button
-                  onClick={() => handleModeChange(m)}
-                  style={{
-                    padding:'7px 20px', borderRadius:999,
-                    fontSize:12, fontFamily:"'Space Grotesk',sans-serif",
-                    fontWeight:on?700:500, letterSpacing:'.04em',
-                    cursor:'pointer', border:'none', transition:'all .2s',
-                    background:on?'#FF6B1A':'transparent',
-                    color:on?'#0A0B10':'rgba(243,236,218,.85)',
-                    boxShadow:on?'0 0 20px rgba(255,107,26,.55), inset 0 1px 0 rgba(255,255,255,.15)':'none',
-                  }}
-                  onMouseEnter={e => { if (!on) { e.currentTarget.style.color='#FF8533'; e.currentTarget.style.background='rgba(255,107,26,.08)'; }}}
-                  onMouseLeave={e => { if (!on) { e.currentTarget.style.color='rgba(243,236,218,.85)'; e.currentTarget.style.background='transparent'; }}}
-                >{m}</button>
-                {idx < MODES.length - 1 && (
-                  <span style={{ color:'rgba(255,255,255,.18)', fontSize:12 }}>|</span>
-                )}
-              </React.Fragment>
-            );
-          })}
-        </div>
 
       </section>
     </>

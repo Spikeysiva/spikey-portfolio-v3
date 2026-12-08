@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useRouter, navigate } from './router.js';
 
 import Navbar         from './components/Navbar';
@@ -12,6 +12,54 @@ import ProjectsPage   from './pages/ProjectsPage';
 import ShowreelModal  from './components/modals/ShowreelModal';
 import CaseStudyModal from './components/modals/CaseStudyModal';
 import InquiryModal   from './components/modals/InquiryModal';
+
+const HERO_MODES = ['Design', 'Edit', 'Create'];
+
+/* ── Centered mode pill + FEATURED WORK badge row ── */
+function ModePillAndBadge({ mode, setMode, onOpenProject }) {
+  return (
+    <div
+      className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10"
+      style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:14, marginTop:0, marginBottom:8 }}
+    >
+      {/* Design | Edit | Create pill */}
+      <div style={{
+        display:'inline-flex', alignItems:'center', gap:4,
+        borderRadius:999,
+        background:'rgba(8,10,18,.97)', backdropFilter:'blur(12px)',
+        border:'1.5px solid rgba(255,107,26,.72)',
+        padding:'7px 8px',
+        boxShadow:'0 0 22px rgba(255,107,26,.18), 0 14px 38px rgba(0,0,0,.7)',
+        whiteSpace:'nowrap',
+      }}>
+        {HERO_MODES.map((m, idx) => {
+          const on = mode === m;
+          return (
+            <React.Fragment key={m}>
+              <button
+                onClick={() => setMode(m)}
+                style={{
+                  padding:'7px 20px', borderRadius:999,
+                  fontSize:12, fontFamily:"'Space Grotesk',sans-serif",
+                  fontWeight:on?700:500, letterSpacing:'.04em',
+                  cursor:'pointer', border:'none', transition:'all .2s',
+                  background:on?'#FF6B1A':'transparent',
+                  color:on?'#0A0B10':'rgba(243,236,218,.85)',
+                  boxShadow:on?'0 0 20px rgba(255,107,26,.55), inset 0 1px 0 rgba(255,255,255,.15)':'none',
+                }}
+                onMouseEnter={e=>{ if(!on){e.currentTarget.style.color='#FF8533';e.currentTarget.style.background='rgba(255,107,26,.08)';} }}
+                onMouseLeave={e=>{ if(!on){e.currentTarget.style.color='rgba(243,236,218,.85)';e.currentTarget.style.background='transparent';} }}
+              >{m}</button>
+              {idx < HERO_MODES.length - 1 && (
+                <span style={{ color:'rgba(255,255,255,.18)', fontSize:12 }}>|</span>
+              )}
+            </React.Fragment>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 /* ── Home page ── */
 function HomePage({ onShowreel, onCaseStudy, heroMode, setHeroMode }) {
@@ -27,8 +75,11 @@ function HomePage({ onShowreel, onCaseStudy, heroMode, setHeroMode }) {
         />
       </div>
 
+      {/* ── Mode pill centered above FEATURED WORK ── */}
+      <ModePillAndBadge mode={heroMode} setMode={setHeroMode} onOpenProject={onCaseStudy} />
+
       {/* ── Featured Work carousel ── */}
-      <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 mt-10 sm:mt-14">
+      <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 mt-2 sm:mt-4">
         <FannedCarousel onOpenProject={onCaseStudy} />
       </div>
 
