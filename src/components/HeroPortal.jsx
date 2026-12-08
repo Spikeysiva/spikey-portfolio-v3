@@ -91,30 +91,6 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
       style={{ position:'relative', overflowX:'clip', paddingBottom:8 }}
     >
 
-      {/* ── Orange left capsule — floats on open canvas ── */}
-      <button
-        onClick={recharge}
-        title="Boost energy"
-        className="hidden sm:block absolute cursor-pointer hover:scale-y-110 transition-transform duration-200"
-        style={{
-          left: 0, top:'50%', transform:'translateY(-50%)',
-          width:13, height:110, borderRadius:999, border:'none', zIndex:12,
-          background:'linear-gradient(180deg,#FF8533 0%,#E65100 100%)',
-          boxShadow:'0 0 24px rgba(255,107,26,.8)',
-        }}
-      />
-      {/* ── Cobalt right capsule — floats on open canvas ── */}
-      <div
-        aria-hidden="true"
-        className="hidden sm:block absolute"
-        style={{
-          right:0, top:'50%', transform:'translateY(-50%)',
-          width:13, height:110, borderRadius:999, zIndex:12,
-          background:'linear-gradient(180deg,#448AFF 0%,#1D4ED8 100%)',
-          boxShadow:'0 0 24px rgba(41,98,255,.8)',
-        }}
-      />
-
       {/* ── Split two-column layout ── */}
       <div
         className="relative z-10 flex flex-col lg:flex-row gap-6"

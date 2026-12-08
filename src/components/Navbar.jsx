@@ -8,13 +8,10 @@ const NAV = [
 ];
 
 export default function Navbar() {
-  const [active,  setActive]  = useState('Home');
-  const [menuOpen, setMenu]   = useState(false);
+  const [active,   setActive]  = useState('Home');
+  const [menuOpen, setMenu]    = useState(false);
 
-  const handleNav = (label) => {
-    setActive(label);
-    setMenu(false);
-  };
+  const handleNav = (label) => { setActive(label); setMenu(false); };
 
   const linkStyle = (on) => ({
     padding: '8px 18px',
@@ -34,41 +31,23 @@ export default function Navbar() {
 
   return (
     <header style={{ width:'100%', background:'transparent', padding:'12px 0 14px', position:'relative', zIndex:50 }}>
-      {/* Main pill nav */}
+
+      {/* ── Centered nav pill — links only, no logo, no extra icons ── */}
       <nav
         aria-label="Primary Navigation"
         style={{
-          display:'flex', alignItems:'center', justifyContent:'space-between', gap:10,
+          display:'inline-flex', alignItems:'center', justifyContent:'center',
+          gap: 2,
           background:'#0E1015',
           border:'1px solid rgba(255,255,255,0.07)',
-          borderRadius:999,
-          padding:'6px 8px 6px 20px',
+          borderRadius: 999,
+          padding:'6px 10px',
           boxShadow:'0 4px 24px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.05)',
+          /* Center the pill horizontally */
+          position:'relative', left:'50%', transform:'translateX(-50%)',
         }}
       >
-        {/* Logo — minimal mark only, text already shown in hero SPIKEY wordmark */}
-        <a
-          href="#home"
-          onClick={() => handleNav('Home')}
-          className="no-min"
-          style={{
-            fontFamily:"'Space Grotesk',sans-serif",
-            fontWeight:800, fontSize:'clamp(0.9rem,2vw,1.08rem)',
-            letterSpacing:'0.08em', color:'#FF6B1A',
-            textDecoration:'none', display:'inline-flex', alignItems:'center',
-            cursor:'pointer', userSelect:'none', flexShrink:0,
-            minHeight:'unset', minWidth:'unset',
-            gap:5,
-          }}
-        >
-          {/* Orange diamond mark */}
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <path d="M7 0 L14 7 L7 14 L0 7 Z" fill="#FF6B1A"/>
-          </svg>
-          <sup style={{ fontSize:'0.65rem', color:'rgba(245,240,225,.75)', fontWeight:600, letterSpacing:'.06em' }}>SPIKEY®</sup>
-        </a>
-
-        {/* Desktop links — hidden on mobile */}
+        {/* Desktop links */}
         <div className="hidden sm:flex items-center gap-1">
           {NAV.map(({ label, href }) => {
             const on = active === label;
@@ -85,7 +64,7 @@ export default function Navbar() {
           })}
         </div>
 
-        {/* Mobile hamburger — visible only on xs */}
+        {/* Mobile hamburger */}
         <button
           type="button"
           onClick={() => setMenu(o => !o)}

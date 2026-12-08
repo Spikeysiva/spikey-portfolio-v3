@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import Navbar          from './components/Navbar';
 import HeroPortal      from './components/HeroPortal';
-import CircuitDivider  from './components/CircuitDivider';
 import FannedCarousel  from './components/FannedCarousel';
 import ThingsMade      from './components/ThingsMade';
 import SoftwareCtaDock from './components/SoftwareCtaDock';
@@ -38,10 +37,6 @@ export default function App() {
           onOpenReel={() => setShowreel(true)}
           activeMode={heroMode}
           onModeChange={setHeroMode}
-        />
-        <CircuitDivider
-          onShowreel={() => setShowreel(true)}
-          activeMode={heroMode}
         />
       </div>
 
