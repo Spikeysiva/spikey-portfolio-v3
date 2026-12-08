@@ -1,8 +1,5 @@
-import React, { useState, Suspense, lazy } from 'react';
+import React, { useState } from 'react';
 import TechText from './TechText';
-
-/* Lazy-load the heavy Three.js Lanyard */
-const Lanyard = lazy(() => import('./Lanyard'));
 
 /* ─── constants ───────────────────────────────────────── */
 const SERVICES = [
@@ -31,34 +28,12 @@ function PixelBar({ n = 6, total = 9 }) {
   );
 }
 
-/* ─── Lanyard loading skeleton ─────────────────────────── */
-function LanyardSkeleton() {
-  return (
-    <div style={{
-      width:'100%', height:'100%',
-      display:'flex', alignItems:'center', justifyContent:'center',
-      flexDirection:'column', gap:12,
-    }}>
-      <div style={{ width:4, height:80, background:'linear-gradient(180deg,rgba(255,107,26,.4),rgba(41,98,255,.4))', borderRadius:4 }}/>
-      <div style={{
-        width:120, height:166, borderRadius:12,
-        background:'rgba(255,255,255,.04)',
-        border:'1px solid rgba(255,255,255,.08)',
-        display:'flex', alignItems:'center', justifyContent:'center',
-      }}>
-        <span style={{ fontFamily:'monospace', fontSize:10, color:'rgba(245,240,225,.3)', letterSpacing:'.1em' }}>
-          LOADING...
-        </span>
-      </div>
-    </div>
-  );
-}
-
 /* ═══════════════════════════════════════════════════════ */
 export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
-  const [mode,  setMode]  = useState(activeMode ?? 'Design');
-  const [bars,  setBars]  = useState(6);
-  const [boost, setBoost] = useState(false);
+  const [mode,        setMode]       = useState(activeMode ?? 'Design');
+  const [bars,        setBars]       = useState(6);
+  const [boost,       setBoost]      = useState(false);
+  const [cardFlipped, setCardFlipped] = useState(false);
 
   /* Keep mode in sync with App but no longer render pill locally */
   const handleModeChange = (m) => { setMode(m); onModeChange?.(m); };
@@ -97,61 +72,116 @@ export default function HeroPortal({ onOpenReel, activeMode, onModeChange }) {
         style={{ minHeight:'clamp(360px,60vw,520px)', padding:'clamp(8px,2vw,24px) clamp(16px,3vw,36px) 0' }}
       >
 
-        {/* LEFT: 3D Lanyard — open on canvas */}
+        {/* LEFT: CSS 3D flip card — fixed slanted, click to flip portrait ↔ about */}
         <div
-          className="flex-1 lg:max-w-[48%] relative"
-          style={{ minHeight:'clamp(300px,45vw,480px)' }}
+          className="flex-1 lg:max-w-[48%] flex items-center justify-center"
+          style={{ minHeight:'clamp(300px,45vw,480px)', perspective: '1200px' }}
         >
-          <Suspense fallback={<LanyardSkeleton />}>
-            <div className="w-full h-full" style={{ minHeight:'clamp(300px,45vw,480px)' }}>
-              <Lanyard
-                frontImage="/spikey-portrait.png"
-                backImage="/spikey-about-card.png"
-                cardColor="#F5F0E1"
-                strapColor="#141720"
-                orientation="portrait"
-                finish="glossy"
-                metal="silver"
-                size={0.82}
-                strapLength={0.35}
-                strapWidth={0.65}
-                cornerRadius={0.3}
-                gravity={1}
-                damping={0.5}
-                elasticity={0.5}
-                breeze={0.3}
-                interactive={true}
-                intro={true}
-              />
-            </div>
-          </Suspense>
-
-          {/* TRY DRAGGING hint */}
+          {/* Flip container */}
           <div
-            aria-hidden="true"
+            onClick={() => setCardFlipped(f => !f)}
+            aria-label={cardFlipped ? 'Click to see portrait' : 'Click to see About Me'}
+            role="button"
+            tabIndex={0}
+            onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') setCardFlipped(f => !f); }}
             style={{
-              position:'absolute', bottom:14, right:12,
-              pointerEvents:'none', userSelect:'none',
-              display:'flex', flexDirection:'column', alignItems:'flex-end', gap:2,
+              position: 'relative',
+              width: 'clamp(220px, 30vw, 320px)',
+              aspectRatio: '3/4',
+              cursor: 'pointer',
+              transformStyle: 'preserve-3d',
+              transform: `rotate(-8deg) ${cardFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)'}`,
+              transition: 'transform .7s cubic-bezier(.4,0,.2,1)',
             }}
           >
-            <svg width="52" height="28" viewBox="0 0 52 28" fill="none" style={{ opacity:.55 }}>
-              <path d="M4 6 C4 6, 2 14, 10 20 C14 23, 20 24, 24 22"
-                stroke="#F5F0E1" strokeWidth="1.3" strokeLinecap="round" fill="none"/>
-              <path d="M24 22 L20 18 M24 22 L22 26"
-                stroke="#F5F0E1" strokeWidth="1.3" strokeLinecap="round"/>
-              <path d="M36 4 C36 4, 44 8, 46 16 C47 20, 46 24, 42 26"
-                stroke="#F5F0E1" strokeWidth="1.3" strokeLinecap="round" fill="none"/>
-              <path d="M42 26 L38 23 M42 26 L44 22"
-                stroke="#F5F0E1" strokeWidth="1.3" strokeLinecap="round"/>
-            </svg>
-            <span style={{
-              fontFamily:"'Alex Brush', cursive",
-              fontSize:15, color:'rgba(245,240,225,.65)',
-              lineHeight:1, letterSpacing:'.02em',
+            {/* ── FRONT FACE — portrait ── */}
+            <div style={{
+              position: 'absolute', inset: 0,
+              backfaceVisibility: 'hidden',
+              WebkitBackfaceVisibility: 'hidden',
+              borderRadius: 24,
+              background: '#F5F0E1',
+              boxShadow: '0 32px 80px rgba(0,0,0,.55), 0 8px 24px rgba(0,0,0,.3)',
+              overflow: 'hidden',
             }}>
-              TRY DRAGGING
-            </span>
+              <img
+                src="/spikey-portrait.png"
+                alt="Spikey Siva portrait"
+                style={{
+                  width: '100%', height: '100%',
+                  objectFit: 'cover', objectPosition: 'top center',
+                  display: 'block',
+                  userSelect: 'none',
+                }}
+                draggable={false}
+              />
+            </div>
+
+            {/* ── BACK FACE — About Me ── */}
+            <div style={{
+              position: 'absolute', inset: 0,
+              backfaceVisibility: 'hidden',
+              WebkitBackfaceVisibility: 'hidden',
+              transform: 'rotateY(180deg)',
+              borderRadius: 24,
+              background: '#F5F0E1',
+              boxShadow: '0 32px 80px rgba(0,0,0,.55)',
+              padding: 'clamp(18px,3vw,28px)',
+              display: 'flex', flexDirection: 'column',
+              justifyContent: 'space-between',
+              overflow: 'hidden',
+            }}>
+              {/* Top accent bar */}
+              <div style={{ height: 4, background: 'linear-gradient(90deg,#FF6B1A,#2962FF)', borderRadius: 2, marginBottom: 14 }}/>
+
+              {/* Header */}
+              <div style={{ marginBottom: 10 }}>
+                <div style={{
+                  display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4,
+                }}>
+                  {/* Badge icon */}
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="10" r="4" stroke="#FF6B1A" strokeWidth="2"/>
+                    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#FF6B1A" strokeWidth="2" strokeLinecap="round"/>
+                  </svg>
+                  <span style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:900, fontSize:'clamp(1rem,2.2vw,1.25rem)', color:'#141720', letterSpacing:'-.01em' }}>
+                    ABOUT ME
+                  </span>
+                </div>
+                <div style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:800, fontSize:'clamp(.6rem,1.1vw,.72rem)', letterSpacing:'.16em', textTransform:'uppercase', color:'#FF6B1A' }}>
+                  CREATIVE DESIGNER &amp; DEVELOPER
+                </div>
+              </div>
+
+              {/* Bio */}
+              <p style={{
+                fontFamily:"'Space Grotesk',sans-serif", fontWeight:500,
+                fontSize:'clamp(.72rem,1.3vw,.85rem)', lineHeight:1.6,
+                color:'rgba(20,23,32,.8)', flex:1,
+              }}>
+                Hi, I'm Spikey. I create visual identities, animations, and digital experiences that bring ideas to life. Specialised in branding, video editing, and motion design.
+              </p>
+
+              {/* Divider */}
+              <div style={{ height:1, background:'rgba(20,23,32,.12)', margin:'10px 0' }}/>
+
+              {/* Info rows */}
+              <div style={{ display:'flex', flexDirection:'column', gap:5 }}>
+                {[
+                  { label:'ROLE', value:'Creative Director' },
+                  { label:'BASED', value:'Chennai, India' },
+                  { label:'EXPERTISE', value:'Brand · Motion · 3D' },
+                ].map(({ label, value }) => (
+                  <div key={label} style={{ display:'flex', alignItems:'center', gap:10 }}>
+                    <span style={{ fontFamily:'monospace', fontSize:'.58rem', letterSpacing:'.1em', color:'rgba(20,23,32,.45)', textTransform:'uppercase', width:52, flexShrink:0 }}>{label}</span>
+                    <span style={{ fontFamily:"'Space Grotesk',sans-serif", fontWeight:700, fontSize:'.72rem', color:'#141720' }}>{value}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Bottom cobalt accent */}
+              <div style={{ height:4, background:'linear-gradient(90deg,#2962FF,#FF6B1A)', borderRadius:2, marginTop:14 }}/>
+            </div>
           </div>
         </div>
 
