@@ -297,10 +297,8 @@ const ORBIT_LOGOS = [
 ];
 
 function LogoOrbit({ radius = 192, speed = 0.52, badgeSize = 50 }) {
-  const rafRef    = useRef(null);
-  const angleRef  = useRef(0);
-  const pausedRef = useRef(false);
-  const [active, setActive] = useState(null);
+  const rafRef   = useRef(null);
+  const angleRef = useRef(0);
 
   const DEPTH = radius * 5;
   const ALPHA = 0.38;
@@ -318,8 +316,7 @@ function LogoOrbit({ radius = 192, speed = 0.52, badgeSize = 50 }) {
     const DEG_PER_MS = speed * 0.018;
     let last = performance.now();
     const tick = (now) => {
-      if (!pausedRef.current)
-        angleRef.current = (angleRef.current + DEG_PER_MS * (now - last)) % 360;
+      angleRef.current = (angleRef.current + DEG_PER_MS * (now - last)) % 360;
       last = now;
       rafRef.current = requestAnimationFrame(tick);
     };
@@ -339,77 +336,42 @@ function LogoOrbit({ radius = 192, speed = 0.52, badgeSize = 50 }) {
     const { x, y, pf, z } = project(angleDeg);
     const isFront = z < 0;
     const scale   = pf * 0.78 + 0.22;
-    const opacity = isFront ? 1 : 0.42;
-    const isActive = active === logo.slug;
-    return { ...logo, x, y, scale, opacity, isFront, isActive,
-             sz: Math.round(badgeSize * scale * (isActive ? 1.12 : 1)) };
+    return { ...logo, x, y, scale, isFront,
+             sz: Math.round(badgeSize * scale) };
   });
 
-  /* All icons render above portrait (z:30) — depth only affects scale/opacity */
-  const sorted = [...badges].sort((a, b) => a.scale - b.scale); /* back items render first */
+  const sorted = [...badges].sort((a, b) => a.scale - b.scale);
 
   return (
     <div style={{ position:'relative', width:'100%', height:'100%' }}>
-      {sorted.map(b => {
-        const lit = b.isActive;
-        return (
-          <div
-            key={b.slug}
-            onMouseEnter={() => { pausedRef.current = true;  setActive(b.slug); }}
-            onMouseLeave={() => { pausedRef.current = false; setActive(null);   }}
+      {sorted.map(b => (
+        <div
+          key={b.slug}
+          style={{
+            position:'absolute', left:'50%', top:'50%',
+            width:b.sz, height:b.sz,
+            transform:`translate(calc(${b.x}px - 50%), calc(${b.y}px - 50%))`,
+            zIndex:30,
+            display:'flex', alignItems:'center', justifyContent:'center',
+          }}
+        >
+          {/* Plain icon — no box, no border, no effects */}
+          <img
+            src={`/logos/${b.slug}.svg`} alt={b.name} draggable={false}
+            width={b.sz} height={b.sz}
             style={{
-              position:'absolute', left:'50%', top:'50%',
-              width:b.sz, height:b.sz,
-              transform:`translate(calc(${b.x}px - 50%), calc(${b.y}px - 50%))`,
-              zIndex:30,
-              cursor:'pointer',
-              display:'flex', flexDirection:'column', alignItems:'center', gap:5,
+              display:'block', objectFit:'contain',
+              userSelect:'none', pointerEvents:'none',
+              opacity: b.isFront ? 1 : 0.55,
             }}
-          >
-            {/* Dark rounded-square chip */}
-            <div style={{
-              width:b.sz, height:b.sz,
-              borderRadius:Math.round(b.sz * 0.22),
-              background: lit ? 'rgba(22,26,42,0.98)' : 'rgba(22,26,42,0.88)',
-              border: lit
-                ? `2px solid ${b.color}`
-                : '1px solid rgba(255,255,255,0.10)',
-              boxShadow: lit
-                ? `0 0 0 3px ${b.color}30, 0 0 20px ${b.color}99, 0 0 44px ${b.color}44`
-                : '0 4px 16px rgba(0,0,0,.60)',
-              display:'flex', alignItems:'center', justifyContent:'center',
-              backdropFilter:'blur(8px)',
-              opacity:b.opacity,
-              filter: lit ? 'none' : b.isFront ? 'none' : 'grayscale(0.5) brightness(0.65)',
-              transition:'border-color .22s, box-shadow .22s, filter .3s',
-            }}>
-              <img
-                src={`/logos/${b.slug}.svg`} alt={b.name} draggable={false}
-                width={Math.round(b.sz * 0.68)} height={Math.round(b.sz * 0.68)}
-                style={{ display:'block', objectFit:'contain',
-                         userSelect:'none', pointerEvents:'none' }}
-                onError={e => {
-                  if (!e.currentTarget.src.endsWith('.png'))
-                    e.currentTarget.src = `/logos/${b.slug}.png`;
-                  else e.currentTarget.style.display = 'none';
-                }}
-              />
-            </div>
-            {lit && (
-              <div style={{
-                background:'rgba(8,10,18,.97)',
-                border:`1px solid ${b.color}66`,
-                borderRadius:999, padding:'3px 10px',
-                fontFamily:"'Space Grotesk',sans-serif",
-                fontWeight:700, fontSize:'.58rem',
-                letterSpacing:'.06em', color:b.color,
-                whiteSpace:'nowrap', boxShadow:`0 0 10px ${b.color}44`,
-                pointerEvents:'none',
-              }}>{b.name}</div>
-            )}
-          </div>
-        );
-      })}
+            onError={e => {
+              if (!e.currentTarget.src.endsWith('.png'))
+                e.currentTarget.src = `/logos/${b.slug}.png`;
+              else e.currentTarget.style.display = 'none';
+            }}
+          />
+        </div>
+      ))}
     </div>
   );
 }
@@ -446,8 +408,8 @@ function PortraitFrame() {
         onError={e => { e.currentTarget.src='/spikey-portrait.png'; }}
       />
 
-      {/* Orbit — ALL icons z:30, above portrait z:20 */}
-      <div style={{ position:'absolute', inset:0, overflow:'visible', zIndex:0 }}>
+      {/* Orbit — z:25, above portrait z:20, plain icons only */}
+      <div style={{ position:'absolute', inset:0, overflow:'visible', zIndex:25 }}>
         <LogoOrbit />
       </div>
 
